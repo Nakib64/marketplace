@@ -27,25 +27,47 @@ export class RolesGuard implements CanActivate {
       throw new ForbiddenException('Access denied. User role not resolved.');
     }
 
-    // Direct match
-    if (requiredRoles.includes(user.role)) {
-      return true;
-    }
+    // Strict admin actor verification: never allow customer Role.ADMIN claims without userType === 'ADMIN'
+    const requiresAdminActor = requiredRoles.some(
+      (role) =>
+        role === Role.ADMIN ||
+        role === AdminRole.SUPER_ADMIN ||
+        role === AdminRole.ADMIN ||
+        role === AdminRole.MODERATOR ||
+        role === AdminRole.SUPPORT,
+    );
 
-    // If the authenticated entity is an Admin:
     if (user.userType === 'ADMIN') {
-      // SUPER_ADMIN has full permissions across all admin routes
+      // SUPER_ADMIN holds full permissions across all admin routes
       if (user.role === AdminRole.SUPER_ADMIN) {
         return true;
       }
-      // If the route allows general admin access (e.g. 'ADMIN', AdminRole.ADMIN, or Role.ADMIN)
+
+      // Exact staff role match (MODERATOR, SUPPORT, ADMIN)
+      if (requiredRoles.includes(user.role)) {
+        return true;
+      }
+
+      // Routes marked with legacy Role.ADMIN allow AdminRole.ADMIN (not MODERATOR or SUPPORT)
       if (
-        requiredRoles.includes('ADMIN') ||
-        requiredRoles.includes(AdminRole.ADMIN) ||
-        requiredRoles.includes(Role.ADMIN)
+        user.role === AdminRole.ADMIN &&
+        (requiredRoles.includes(Role.ADMIN) || requiredRoles.includes('ADMIN'))
       ) {
         return true;
       }
+
+      throw new ForbiddenException(
+        `Forbidden staff resource. Requires one of roles: [${requiredRoles.join(', ')}]`,
+      );
+    }
+
+    // Prevent customer tokens (even legacy Role.ADMIN) from entering staff routes
+    if (requiresAdminActor) {
+      throw new ForbiddenException('Staff authentication required.');
+    }
+
+    if (requiredRoles.includes(user.role)) {
+      return true;
     }
 
     throw new ForbiddenException(

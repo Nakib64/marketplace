@@ -17,16 +17,18 @@ export class AdminAuthTokensSubService {
   ) {}
 
   /**
-   * Generates admin dual tokens using separate secrets and cryptographic salt:
-   * - Access Token signed with JWT_ACCESS_SECRET (24h)
-   * - Refresh Token signed with JWT_REFRESH_SECRET (7d) containing unique jti salt
+   * Generates admin dual tokens using isolated admin secrets and cryptographic salt:
+   * - Access Token signed with JWT_ADMIN_ACCESS_SECRET (24h)
+   * - Refresh Token signed with JWT_ADMIN_REFRESH_SECRET (7d) containing unique jti salt
    * - Stores SHA-256 hash in Redis for tamper-proof storage
    */
   async generateTokens(admin: { id: string; email: string; role: string }) {
     const accessSecret =
+      this.configService.get<string>('JWT_ADMIN_ACCESS_SECRET') ||
       this.configService.get<string>('JWT_ACCESS_SECRET') ||
       this.configService.get<string>('JWT_SECRET', 'fallback_jwt_secret_dev');
     const refreshSecret =
+      this.configService.get<string>('JWT_ADMIN_REFRESH_SECRET') ||
       this.configService.get<string>('JWT_REFRESH_SECRET') ||
       this.configService.get<string>('JWT_SECRET', 'fallback_jwt_secret_dev');
 
@@ -73,10 +75,11 @@ export class AdminAuthTokensSubService {
   }
 
   /**
-   * Rotates admin refresh token using JWT_REFRESH_SECRET and verifies account active status.
+   * Rotates admin refresh token using JWT_ADMIN_REFRESH_SECRET and verifies account active status.
    */
   async refreshTokens(refreshToken: string) {
     const refreshSecret =
+      this.configService.get<string>('JWT_ADMIN_REFRESH_SECRET') ||
       this.configService.get<string>('JWT_REFRESH_SECRET') ||
       this.configService.get<string>('JWT_SECRET', 'fallback_jwt_secret_dev');
 

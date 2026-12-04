@@ -2,6 +2,9 @@
 
 Welcome to the **Marketplace Backend System** documentation. The backend is an enterprise-grade REST and real-time engine built with **NestJS 12**, **TypeScript**, **PostgreSQL**, **Prisma ORM**, **Redis**, and **BullMQ**.
 
+> [!NOTE]
+> **v2 B2B Evolution:** The domain specifications linked below document the implemented v1 freelance core. For the upcoming schema and API expansion into **Organizations, KYB, Product Catalogs, Multi-Line RFQs, Purchase Orders, GRN Inspection, and Corporate Bank Rails**, see the [B2B Product Procurement Transformation Plan](../plans/b2b-procurement-transformation-plan.md).
+
 ---
 
 ## Documentation Directory Map

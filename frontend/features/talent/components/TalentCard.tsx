@@ -15,9 +15,11 @@ export function TalentCard({ profile }: TalentCardProps) {
   const user = useAuthStore((s) => s.user);
   const isFreelancer = user?.role === 'FREELANCER';
 
-  const displayName = profile.title
-    ? profile.user.email.split('@')[0]
-    : 'Web3 Specialist';
+  const displayName =
+    profile.user?.email?.split('@')[0] ||
+    profile.title ||
+    profile.slug ||
+    'Verified Specialist';
   const hourlyRate = profile.hourlyRate ? Number(profile.hourlyRate) : 0;
   const rating = Number(profile.rating || 5.0);
   const totalReviews = profile.totalReviews || 0;

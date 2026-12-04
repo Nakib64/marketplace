@@ -15,7 +15,7 @@ export class WalletService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Retrieves current wallet balance and history for the authenticated user.
+   * Retrieves current wallet balance and bounded recent history for the authenticated user.
    */
   async getWalletBalance(userId: string) {
     const user = await this.prisma.user.findUnique({
@@ -32,24 +32,27 @@ export class WalletService {
       throw new NotFoundException('User not found.');
     }
 
-    const withdrawals = await this.prisma.withdrawal.findMany({
-      where: { freelancerId: userId },
-      orderBy: { createdAt: 'desc' },
-    });
-
-    const refunds = await this.prisma.refund.findMany({
-      where: { clientId: userId },
-      include: {
-        contract: {
-          select: {
-            id: true,
-            jobId: true,
-            job: { select: { id: true, title: true } },
+    const [withdrawals, refunds] = await Promise.all([
+      this.prisma.withdrawal.findMany({
+        where: { freelancerId: userId },
+        orderBy: { createdAt: 'desc' },
+        take: 100,
+      }),
+      this.prisma.refund.findMany({
+        where: { clientId: userId },
+        include: {
+          contract: {
+            select: {
+              id: true,
+              jobId: true,
+              job: { select: { id: true, title: true } },
+            },
           },
         },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+        orderBy: { createdAt: 'desc' },
+        take: 100,
+      }),
+    ]);
 
     return {
       walletBalance: Number(user.walletBalance),
@@ -59,30 +62,36 @@ export class WalletService {
   }
 
   /**
-   * Submits a withdrawal request and immediately deducts the amount from the freelancer's balance.
+   * Submits a withdrawal request with an atomic conditional balance guard inside $transaction.
    */
   async requestWithdrawal(freelancerId: string, dto: RequestWithdrawalDto) {
     const user = await this.prisma.user.findUnique({
       where: { id: freelancerId },
+      select: { id: true, walletBalance: true },
     });
 
     if (!user) {
       throw new NotFoundException('User not found.');
     }
 
-    const currentBalance = Number(user.walletBalance);
-    if (currentBalance < dto.amount) {
+    if (Number(user.walletBalance) < dto.amount) {
       throw new BadRequestException('Insufficient wallet balance for this withdrawal.');
     }
 
     return await this.prisma.$transaction(async (tx) => {
-      // 1. Immediately deduct the requested amount
-      await tx.user.update({
-        where: { id: freelancerId },
+      // Atomic conditional balance deduction prevents concurrent double-withdrawals
+      const deducted = await tx.user.updateMany({
+        where: {
+          id: freelancerId,
+          walletBalance: { gte: dto.amount },
+        },
         data: { walletBalance: { decrement: dto.amount } },
       });
 
-      // 2. Create pending withdrawal record
+      if (deducted.count === 0) {
+        throw new BadRequestException('Insufficient wallet balance for this withdrawal.');
+      }
+
       const withdrawal = await tx.withdrawal.create({
         data: {
           freelancerId,
@@ -115,32 +124,39 @@ export class WalletService {
         },
       },
       orderBy: { createdAt: 'desc' },
+      take: 100,
     });
   }
 
   /**
-   * Admin marks a withdrawal request as APPROVED once funds are sent.
+   * Admin marks a withdrawal request as APPROVED atomically once funds are sent.
    */
   async approveWithdrawal(withdrawalId: string) {
-    const withdrawal = await this.prisma.withdrawal.findUnique({
-      where: { id: withdrawalId },
-    });
+    return await this.prisma.$transaction(async (tx) => {
+      const updated = await tx.withdrawal.updateMany({
+        where: {
+          id: withdrawalId,
+          status: WithdrawalStatus.PENDING,
+        },
+        data: { status: WithdrawalStatus.APPROVED },
+      });
 
-    if (!withdrawal) {
-      throw new NotFoundException('Withdrawal request not found.');
-    }
-    if (withdrawal.status !== WithdrawalStatus.PENDING) {
-      throw new BadRequestException('Only pending withdrawal requests can be approved.');
-    }
+      if (updated.count === 0) {
+        const existing = await tx.withdrawal.findUnique({
+          where: { id: withdrawalId },
+        });
+        if (!existing) {
+          throw new NotFoundException('Withdrawal request not found.');
+        }
+        throw new BadRequestException('Only pending withdrawal requests can be approved.');
+      }
 
-    return await this.prisma.withdrawal.update({
-      where: { id: withdrawalId },
-      data: { status: WithdrawalStatus.APPROVED },
+      return await tx.withdrawal.findUnique({ where: { id: withdrawalId } });
     });
   }
 
   /**
-   * Admin rejects a withdrawal request and transactionally refunds the amount to the freelancer.
+   * Admin rejects a withdrawal request and transactionally refunds the amount once.
    */
   async rejectWithdrawal(withdrawalId: string) {
     const withdrawal = await this.prisma.withdrawal.findUnique({
@@ -155,16 +171,25 @@ export class WalletService {
     }
 
     return await this.prisma.$transaction(async (tx) => {
-      // 1. Mark withdrawal status as REJECTED
-      const updatedWithdrawal = await tx.withdrawal.update({
-        where: { id: withdrawalId },
+      const updated = await tx.withdrawal.updateMany({
+        where: {
+          id: withdrawalId,
+          status: WithdrawalStatus.PENDING,
+        },
         data: { status: WithdrawalStatus.REJECTED },
       });
 
-      // 2. Refund balance back to freelancer
+      if (updated.count === 0) {
+        throw new ConflictException('Withdrawal request has already been processed.');
+      }
+
       await tx.user.update({
         where: { id: withdrawal.freelancerId },
         data: { walletBalance: { increment: withdrawal.amount } },
+      });
+
+      const updatedWithdrawal = await tx.withdrawal.findUnique({
+        where: { id: withdrawalId },
       });
 
       return {
@@ -175,7 +200,7 @@ export class WalletService {
   }
 
   /**
-   * Admin cancels/rejects a funded project, refunds escrow to client wallet, and stores a permanent refund record.
+   * Admin cancels/rejects a funded project atomically and stores a permanent refund record.
    */
   async refundContract(adminId: string, contractId: string, dto: CreateRefundDto) {
     const contract = await this.prisma.contract.findUnique({
@@ -195,25 +220,28 @@ export class WalletService {
     const escrowAmount = Number(contract.escrowAmount);
 
     return await this.prisma.$transaction(async (tx) => {
-      // 1. Update contract status to REFUNDED
-      const updatedContract = await tx.contract.update({
-        where: { id: contractId },
+      const transition = await tx.contract.updateMany({
+        where: {
+          id: contractId,
+          status: { notIn: [ContractStatus.COMPLETED, ContractStatus.REFUNDED] },
+        },
         data: { status: ContractStatus.REFUNDED },
       });
 
-      // 2. Update job status to CANCELED
+      if (transition.count === 0) {
+        throw new ConflictException('Contract status changed concurrently and cannot be refunded.');
+      }
+
       await tx.job.update({
         where: { id: contract.jobId },
         data: { status: JobStatus.CANCELED },
       });
 
-      // 3. Refund escrow amount to client wallet balance
       await tx.user.update({
         where: { id: contract.clientId },
         data: { walletBalance: { increment: escrowAmount } },
       });
 
-      // 4. Create permanent Refund audit record
       const refund = await tx.refund.create({
         data: {
           contractId,
@@ -222,6 +250,10 @@ export class WalletService {
           reason: dto.reason,
           adminId,
         },
+      });
+
+      const updatedContract = await tx.contract.findUnique({
+        where: { id: contractId },
       });
 
       return {
@@ -233,7 +265,7 @@ export class WalletService {
   }
 
   /**
-   * Retrieves all refund records for admin review.
+   * Retrieves recent refund records for admin review.
    */
   async getAdminRefunds() {
     return await this.prisma.refund.findMany({
@@ -260,6 +292,7 @@ export class WalletService {
         },
       },
       orderBy: { createdAt: 'desc' },
+      take: 100,
     });
   }
 }

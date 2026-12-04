@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -12,7 +13,7 @@ export class ContractLifecycleSubService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Freelancer submits completed work for review.
+   * Freelancer submits completed work for review atomically.
    */
   async submitWork(freelancerId: string, contractId: string) {
     const contract = await this.prisma.contract.findUnique({
@@ -29,14 +30,24 @@ export class ContractLifecycleSubService {
       throw new BadRequestException(`Cannot submit work for contract in ${contract.status} status.`);
     }
 
-    return await this.prisma.contract.update({
-      where: { id: contractId },
+    const updated = await this.prisma.contract.updateMany({
+      where: {
+        id: contractId,
+        freelancerId,
+        status: ContractStatus.FUNDED,
+      },
       data: { status: ContractStatus.PENDING_APPROVAL },
     });
+
+    if (updated.count === 0) {
+      throw new ConflictException('Contract status changed concurrently.');
+    }
+
+    return await this.prisma.contract.findUnique({ where: { id: contractId } });
   }
 
   /**
-   * Client approves work, releasing net payout (escrowAmount - platformFee) to Freelancer.
+   * Client approves work atomically, releasing net payout once to Freelancer.
    */
   async approveWork(clientId: string, contractId: string) {
     const contract = await this.prisma.contract.findUnique({
@@ -58,19 +69,25 @@ export class ContractLifecycleSubService {
     const netPayout = Number((escrowAmount - platformFee).toFixed(2));
 
     return await this.prisma.$transaction(async (tx) => {
-      // 1. Mark contract as COMPLETED
-      const updatedContract = await tx.contract.update({
-        where: { id: contractId },
+      // Atomic conditional transition guards against concurrent double-approval payouts
+      const transition = await tx.contract.updateMany({
+        where: {
+          id: contractId,
+          clientId,
+          status: ContractStatus.PENDING_APPROVAL,
+        },
         data: { status: ContractStatus.COMPLETED },
       });
 
-      // 2. Transfer net payout to Freelancer's wallet balance
+      if (transition.count === 0) {
+        throw new ConflictException('Contract has already been approved or updated.');
+      }
+
       await tx.user.update({
         where: { id: contract.freelancerId },
         data: { walletBalance: { increment: netPayout } },
       });
 
-      // 3. Update Freelancer Profile stats
       await tx.freelancerProfile.update({
         where: { userId: contract.freelancerId },
         data: {
@@ -79,24 +96,22 @@ export class ContractLifecycleSubService {
         },
       });
 
-      // 4. Update Client Profile stats
       await tx.clientProfile.update({
         where: { userId: clientId },
         data: { totalSpent: { increment: escrowAmount } },
       });
 
-      // 5. Update Job status to COMPLETED
       await tx.job.update({
         where: { id: contract.jobId },
         data: { status: JobStatus.COMPLETED },
       });
 
-      return updatedContract;
+      return await tx.contract.findUnique({ where: { id: contractId } });
     });
   }
 
   /**
-   * Flags a contract as DISPUTED.
+   * Flags a contract as DISPUTED atomically.
    */
   async disputeContract(userId: string, contractId: string) {
     const contract = await this.prisma.contract.findUnique({
@@ -116,9 +131,18 @@ export class ContractLifecycleSubService {
       throw new BadRequestException(`Cannot dispute contract in ${contract.status} status.`);
     }
 
-    return await this.prisma.contract.update({
-      where: { id: contractId },
+    const updated = await this.prisma.contract.updateMany({
+      where: {
+        id: contractId,
+        status: { in: [ContractStatus.FUNDED, ContractStatus.PENDING_APPROVAL] },
+      },
       data: { status: ContractStatus.DISPUTED },
     });
+
+    if (updated.count === 0) {
+      throw new ConflictException('Contract status changed concurrently.');
+    }
+
+    return await this.prisma.contract.findUnique({ where: { id: contractId } });
   }
 }

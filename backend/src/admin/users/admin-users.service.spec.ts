@@ -156,9 +156,9 @@ describe('Admin Users Sub-Services', () => {
 
   describe('AdminUsersActionsService.updateClientProfile', () => {
     it('should update client profile and log audit action', async () => {
+      prismaMock.user.findUnique.mockResolvedValue({ id: 'u-5', email: 'c@test.com' });
       prismaMock.clientProfile = {
-        findUnique: vi.fn().mockResolvedValue({ userId: 'u-5', companyName: 'Old Inc' }),
-        update: vi.fn().mockResolvedValue({ userId: 'u-5', companyName: 'New Inc' }),
+        upsert: vi.fn().mockResolvedValue({ userId: 'u-5', companyName: 'New Inc' }),
       };
 
       const result = await actionsService.updateClientProfile('admin-1', 'u-5', {
@@ -166,16 +166,15 @@ describe('Admin Users Sub-Services', () => {
       });
 
       expect(result.companyName).toBe('New Inc');
-      expect(prismaMock.clientProfile.update).toHaveBeenCalledWith({
+      expect(prismaMock.clientProfile.upsert).toHaveBeenCalledWith({
         where: { userId: 'u-5' },
-        data: { companyName: 'New Inc' },
+        create: { userId: 'u-5', companyName: 'New Inc' },
+        update: { companyName: 'New Inc' },
       });
     });
 
-    it('should throw NotFoundException if client profile not found', async () => {
-      prismaMock.clientProfile = {
-        findUnique: vi.fn().mockResolvedValue(null),
-      };
+    it('should throw NotFoundException if client user not found', async () => {
+      prismaMock.user.findUnique.mockResolvedValue(null);
 
       await expect(
         actionsService.updateClientProfile('admin-1', 'invalid', { companyName: 'Inc' }),
@@ -185,9 +184,9 @@ describe('Admin Users Sub-Services', () => {
 
   describe('AdminUsersActionsService.updateFreelancerProfile', () => {
     it('should update freelancer profile and log audit action', async () => {
+      prismaMock.user.findUnique.mockResolvedValue({ id: 'u-6', email: 'f@test.com' });
       prismaMock.freelancerProfile = {
-        findUnique: vi.fn().mockResolvedValue({ userId: 'u-6', title: 'Developer' }),
-        update: vi.fn().mockResolvedValue({ userId: 'u-6', title: 'Senior Developer' }),
+        upsert: vi.fn().mockResolvedValue({ userId: 'u-6', title: 'Senior Developer' }),
       };
 
       const result = await actionsService.updateFreelancerProfile('admin-1', 'u-6', {
@@ -195,16 +194,15 @@ describe('Admin Users Sub-Services', () => {
       });
 
       expect(result.title).toBe('Senior Developer');
-      expect(prismaMock.freelancerProfile.update).toHaveBeenCalledWith({
+      expect(prismaMock.freelancerProfile.upsert).toHaveBeenCalledWith({
         where: { userId: 'u-6' },
-        data: { title: 'Senior Developer' },
+        create: { userId: 'u-6', title: 'Senior Developer' },
+        update: { title: 'Senior Developer' },
       });
     });
 
-    it('should throw NotFoundException if freelancer profile not found', async () => {
-      prismaMock.freelancerProfile = {
-        findUnique: vi.fn().mockResolvedValue(null),
-      };
+    it('should throw NotFoundException if freelancer user not found', async () => {
+      prismaMock.user.findUnique.mockResolvedValue(null);
 
       await expect(
         actionsService.updateFreelancerProfile('admin-1', 'invalid', { title: 'Dev' }),

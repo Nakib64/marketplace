@@ -1,0 +1,179 @@
+enum Role {
+  CLIENT
+  FREELANCER
+  ADMIN // Deprecated legacy role; customer registration is restricted to CLIENT/FREELANCER
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  MODERATOR
+  SUPPORT
+}
+
+model Admin {
+  id               String     @id @default(uuid())
+  email            String     @unique
+  passwordHash     String
+  name             String
+  role             AdminRole  @default(ADMIN)
+  isActive         Boolean    @default(true)
+  twoFactorSecret  String?
+  twoFactorEnabled Boolean    @default(false)
+  lastLoginAt      DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  auditLogs AuditLog[]
+
+  @@index([email])
+}
+
+model User {
+  id              String   @id @default(uuid())
+  email           String   @unique
+  passwordHash    String
+  role            Role
+  isEmailVerified Boolean  @default(false)
+  isBanned        Boolean  @default(false)
+  walletBalance   Decimal  @default(0.00) @db.Decimal(12, 2)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  clientProfile           ClientProfile?
+  freelancerProfile       FreelancerProfile?
+  postedJobs              Job[]              @relation("ClientJobs")
+  proposals               Proposal[]
+  clientContracts         Contract[]         @relation("ClientContracts")
+  freelancerContracts     Contract[]         @relation("FreelancerContracts")
+  givenReviews            Review[]           @relation("GivenReviews")
+  receivedReviews         Review[]           @relation("ReceivedReviews")
+  withdrawals             Withdrawal[]
+  refunds                 Refund[]
+  workHistories           WorkHistory[]
+  reportedJobs            JobReport[]        @relation("ReportedJobs")
+  clientConversations     Conversation[]     @relation("ClientConversations")
+  freelancerConversations Conversation[]     @relation("FreelancerConversations")
+  sentMessages            Message[]          @relation("SentMessages")
+
+  @@index([email])
+  @@index([role])
+}
+
+model ClientProfile {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug           String?  @unique
+  companyName    String?
+  billingDetails String?
+  totalJobPosts  Int      @default(0)
+  totalSpent     Decimal  @default(0.00) @db.Decimal(12, 2)
+  rating         Float    @default(0.0)
+  totalReviews   Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([slug])
+}
+
+model FreelancerProfile {
+  id             String          @id @default(uuid())
+  userId         String          @unique
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug           String?         @unique
+  title          String?
+  description    String?
+  hourlyRate     Decimal?        @db.Decimal(10, 2)
+  skills         String[]
+  country        String?         @default("Bangladesh")
+  city           String?
+  address        String?
+  totalProjects  Int             @default(0)
+  earnings       Decimal         @default(0.00) @db.Decimal(12, 2)
+  rating         Float           @default(0.0)
+  totalReviews   Int             @default(0)
+  successRate    Float           @default(0.0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  portfolioItems PortfolioItem[]
+  certificates   Certificate[]
+  educations     Education[]
+
+  @@index([slug])
+}
+
+model Certificate {
+  id                  String            @id @default(uuid())
+  freelancerProfileId String
+  freelancerProfile   FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  title               String
+  issuer              String
+  issueDate           DateTime
+  credentialUrl       String?
+  imageUrl            String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  @@index([freelancerProfileId])
+}
+
+model Education {
+  id                  String            @id @default(uuid())
+  freelancerProfileId String
+  freelancerProfile   FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  institution         String
+  degree              String
+  fieldOfStudy        String?
+  startDate           DateTime
+  endDate             DateTime?
+  isCurrent           Boolean           @default(false)
+  description         String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  @@index([freelancerProfileId])
+}
+
+model WorkHistory {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  company     String
+  location    String?
+  description String?
+  startDate   DateTime
+  endDate     DateTime?
+  isCurrent   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model PortfolioItem {
+  id                  String            @id @default(uuid())
+  freelancerProfileId String
+  freelancerProfile   FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  title               String
+  details             String
+  liveLink            String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  images              PortfolioImage[]
+
+  @@index([freelancerProfileId])
+}
+
+model PortfolioImage {
+  id              String        @id @default(uuid())
+  portfolioItemId String
+  portfolioItem   PortfolioItem @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
+  imageUrl        String
+  subtitle        String?
+  order           Int           @default(0)
+  createdAt       DateTime      @default(now())
+
+  @@index([portfolioItemId])
+}

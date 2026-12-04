@@ -67,7 +67,7 @@ export interface TalentReview {
 
 export interface FreelancerUser {
   id: string;
-  email: string;
+  email?: string;
   createdAt: string;
   workHistories?: WorkHistory[];
   receivedReviews?: any[];

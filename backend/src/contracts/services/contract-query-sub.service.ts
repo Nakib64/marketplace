@@ -47,6 +47,7 @@ export class ContractQuerySubService {
         freelancer: { select: { id: true, email: true } },
       },
       orderBy: { createdAt: 'desc' },
+      take: 100,
     });
   }
 }

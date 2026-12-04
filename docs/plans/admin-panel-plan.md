@@ -1,6 +1,8 @@
 # Marketplace Admin Command Center — Comprehensive Frontend Plan
 
-This plan establishes the complete, production-grade architecture and implementation roadmap for the **Marketplace Admin Command Center** (`frontend/app/admin`).
+> **B2B Procurement Alignment:** As the platform evolves into a product-based B2B procurement marketplace ([B2B Transformation Plan](./b2b-procurement-transformation-plan.md)), the Admin Command Center (`admin/`) expands to support **KYB corporate document review**, **Product Catalog moderation**, **Offline Bank EFT/RTGS escrow reconciliation**, **Corporate bank payout processing**, and **GRN inspection photo evidence in Dispute Arbitration**.
+
+This plan establishes the complete, production-grade architecture and implementation roadmap for the **Marketplace Admin Command Center** (`frontend/app/admin` / `admin/app`).
 
 It is structured into two distinct execution horizons:
 * **Phase 1: Launch-Ready Command Center (Implement Now):** Everything required to safely launch, monitor financial transactions, process withdrawals, arbitrate disputes, govern users, and enforce platform rules.

@@ -26,7 +26,7 @@ export interface ClientProfileData {
 
 export interface JobClientInfo {
   id: string;
-  email: string;
+  email?: string;
   createdAt: string;
   clientProfile?: ClientProfileData | null;
 }

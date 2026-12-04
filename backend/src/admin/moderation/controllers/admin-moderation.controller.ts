@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, Patch, Query } from '@nestjs/common';
-import { Role } from '@prisma/client';
+import { AdminRole } from '@prisma/client';
 import { CurrentUser } from '../../../auth/decorators/current-user.decorator.js';
 import { Roles } from '../../../auth/decorators/roles.decorator.js';
 import { DeleteReviewDto } from '../dto/delete-review.dto.js';
@@ -7,7 +7,7 @@ import { ModerateJobDto } from '../dto/moderate-job.dto.js';
 import { ModerationQueryDto } from '../dto/moderation-query.dto.js';
 import { AdminModerationService } from '../services/admin-moderation.service.js';
 
-@Roles(Role.ADMIN)
+@Roles(AdminRole.ADMIN, AdminRole.MODERATOR)
 @Controller('admin/moderation')
 export class AdminModerationController {
   constructor(private readonly moderationService: AdminModerationService) {}

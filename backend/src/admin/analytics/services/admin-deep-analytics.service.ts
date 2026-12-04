@@ -77,6 +77,7 @@ export class AdminDeepAnalyticsService {
       this.prisma.contract.findMany({
         where: {
           status: { in: [ContractStatus.FUNDED, ContractStatus.COMPLETED] },
+          ...dateFilter,
         },
         select: {
           createdAt: true,
@@ -86,9 +87,11 @@ export class AdminDeepAnalyticsService {
         },
       }),
       this.prisma.job.findMany({
+        where: dateFilter,
         select: { createdAt: true, budget: true, categoryId: true },
       }),
       this.prisma.proposal.findMany({
+        where: dateFilter,
         select: { createdAt: true, status: true },
       }),
     ]);

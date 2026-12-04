@@ -26,13 +26,14 @@ describe('ContractsService', () => {
       proposal: {
         findUnique: vi.fn(),
         update: vi.fn(),
-        updateMany: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       contract: {
         findUnique: vi.fn(),
         findMany: vi.fn(),
         create: vi.fn(),
         update: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       conversation: {
         findUnique: vi.fn().mockResolvedValue(null),
@@ -46,6 +47,7 @@ describe('ContractsService', () => {
       user: {
         findUnique: vi.fn(),
         update: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       freelancerProfile: {
         update: vi.fn(),
@@ -55,6 +57,7 @@ describe('ContractsService', () => {
       },
       job: {
         update: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       $transaction: vi.fn((cb) => cb(prismaMock)),
     };
@@ -153,7 +156,30 @@ describe('ContractsService', () => {
       expect(res.gatewayUrl).toBeDefined();
     });
 
-    it('should lock escrow and create contract when client wallet balance is sufficient', async () => {
+    it('should prevent concurrent double-spend on wallet escrow lock', async () => {
+      prismaMock.proposal.findUnique.mockResolvedValue({
+        id: 'prop-1',
+        jobId: 'job-1',
+        freelancerId: 'free-1',
+        bidAmount: 1000,
+        status: ProposalStatus.PENDING,
+        job: { id: 'job-1', clientId: 'client-1', status: JobStatus.OPEN },
+      });
+      prismaMock.contract.findUnique.mockResolvedValue(null);
+      prismaMock.platformSetting.findUnique.mockResolvedValue({
+        id: 'default',
+        platformFeePercentage: 10.0,
+      });
+      prismaMock.user.findUnique.mockResolvedValue({ id: 'client-1', walletBalance: 1500 });
+      prismaMock.user.updateMany.mockResolvedValue({ count: 0 });
+
+      await expect(contractsService.acceptProposal('client-1', 'prop-1')).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(prismaMock.contract.create).not.toHaveBeenCalled();
+    });
+
+    it('should lock escrow atomically and create contract when client wallet balance is sufficient', async () => {
       prismaMock.proposal.findUnique.mockResolvedValue({
         id: 'prop-1',
         jobId: 'job-1',
@@ -183,8 +209,8 @@ describe('ContractsService', () => {
 
       expect(res.paymentRequired).toBe(false);
       expect(res.contract?.status).toBe(ContractStatus.FUNDED);
-      expect(prismaMock.user.update).toHaveBeenCalledWith({
-        where: { id: 'client-1' },
+      expect(prismaMock.user.updateMany).toHaveBeenCalledWith({
+        where: { id: 'client-1', walletBalance: { gte: 1000 } },
         data: { walletBalance: { decrement: 1000 } },
       });
     });
@@ -192,21 +218,23 @@ describe('ContractsService', () => {
 
   describe('submitWork & approveWork', () => {
     it('should allow freelancer to submit work for FUNDED contract', async () => {
-      prismaMock.contract.findUnique.mockResolvedValue({
-        id: 'contract-1',
-        freelancerId: 'free-1',
-        status: ContractStatus.FUNDED,
-      });
-      prismaMock.contract.update.mockResolvedValue({
-        id: 'contract-1',
-        status: ContractStatus.PENDING_APPROVAL,
-      });
+      prismaMock.contract.findUnique
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          freelancerId: 'free-1',
+          status: ContractStatus.FUNDED,
+        })
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          status: ContractStatus.PENDING_APPROVAL,
+        });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 1 });
 
       const res = await contractsService.submitWork('free-1', 'contract-1');
-      expect(res.status).toBe(ContractStatus.PENDING_APPROVAL);
+      expect(res?.status).toBe(ContractStatus.PENDING_APPROVAL);
     });
 
-    it('should calculate platform fee deduction and payout net amount to freelancer on approval', async () => {
+    it('should prevent double payout when approveWork races concurrently', async () => {
       prismaMock.contract.findUnique.mockResolvedValue({
         id: 'contract-1',
         jobId: 'job-1',
@@ -216,14 +244,34 @@ describe('ContractsService', () => {
         platformFee: 100,
         status: ContractStatus.PENDING_APPROVAL,
       });
-      prismaMock.contract.update.mockResolvedValue({
-        id: 'contract-1',
-        status: ContractStatus.COMPLETED,
-      });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 0 });
+
+      await expect(contractsService.approveWork('client-1', 'contract-1')).rejects.toThrow(
+        ConflictException,
+      );
+      expect(prismaMock.user.update).not.toHaveBeenCalled();
+    });
+
+    it('should calculate platform fee deduction and payout net amount to freelancer on approval', async () => {
+      prismaMock.contract.findUnique
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          jobId: 'job-1',
+          clientId: 'client-1',
+          freelancerId: 'free-1',
+          escrowAmount: 1000,
+          platformFee: 100,
+          status: ContractStatus.PENDING_APPROVAL,
+        })
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          status: ContractStatus.COMPLETED,
+        });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 1 });
 
       const res = await contractsService.approveWork('client-1', 'contract-1');
 
-      expect(res.status).toBe(ContractStatus.COMPLETED);
+      expect(res?.status).toBe(ContractStatus.COMPLETED);
       // Net payout = 1000 - 100 = 900
       expect(prismaMock.user.update).toHaveBeenCalledWith({
         where: { id: 'free-1' },
@@ -246,19 +294,21 @@ describe('ContractsService', () => {
 
   describe('disputeContract', () => {
     it('should set status to DISPUTED when called by participant', async () => {
-      prismaMock.contract.findUnique.mockResolvedValue({
-        id: 'contract-1',
-        clientId: 'client-1',
-        freelancerId: 'free-1',
-        status: ContractStatus.FUNDED,
-      });
-      prismaMock.contract.update.mockResolvedValue({
-        id: 'contract-1',
-        status: ContractStatus.DISPUTED,
-      });
+      prismaMock.contract.findUnique
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          clientId: 'client-1',
+          freelancerId: 'free-1',
+          status: ContractStatus.FUNDED,
+        })
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          status: ContractStatus.DISPUTED,
+        });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 1 });
 
       const res = await contractsService.disputeContract('free-1', 'contract-1');
-      expect(res.status).toBe(ContractStatus.DISPUTED);
+      expect(res?.status).toBe(ContractStatus.DISPUTED);
     });
   });
 
@@ -274,7 +324,6 @@ describe('ContractsService', () => {
       sslCommerzMock.validatePayload.mockReturnValue(true);
       const tranId = 'TRAN_VALID_123';
 
-      // Pre-populate intent in mock redis
       await (globalThis as any).redisMockInstance.set(
         `payment:intent:${tranId}`,
         JSON.stringify({
@@ -288,6 +337,7 @@ describe('ContractsService', () => {
         }),
       );
 
+      prismaMock.contract.findUnique.mockResolvedValue(null);
       prismaMock.contract.create.mockResolvedValue({
         id: 'new-contract-id',
         proposalId: 'prop-1',
@@ -299,12 +349,12 @@ describe('ContractsService', () => {
       expect(res.success).toBe(true);
       expect(res.status).toBe('SUCCESS');
       expect(prismaMock.contract.create).toHaveBeenCalled();
-      expect(prismaMock.job.update).toHaveBeenCalledWith({
-        where: { id: 'job-1' },
+      expect(prismaMock.job.updateMany).toHaveBeenCalledWith({
+        where: { id: 'job-1', status: JobStatus.OPEN },
         data: { status: JobStatus.IN_PROGRESS },
       });
-      expect(prismaMock.proposal.update).toHaveBeenCalledWith({
-        where: { id: 'prop-1' },
+      expect(prismaMock.proposal.updateMany).toHaveBeenCalledWith({
+        where: { id: 'prop-1', status: ProposalStatus.PENDING },
         data: { status: ProposalStatus.ACCEPTED },
       });
     });

@@ -1,5 +1,7 @@
 # Marketplace Backend Server & Infrastructure — Comprehensive Architecture Plan
 
+> **B2B Procurement Alignment:** For the upcoming v2 domain expansion into **Organizations, KYB Verification, Product Catalogs, Multi-Line RFQs, Purchase Orders, GRN Inspection, and Bank EFT/RTGS rails**, see the [B2B Product Procurement Transformation Plan](./b2b-procurement-transformation-plan.md). The security, audit, FinOps, and circuit-breaker foundation below remains the backbone for v2.
+
 This document establishes the complete, production-grade backend architecture, security controls, financial integrity safeguards, and implementation roadmap for the **Marketplace Backend Server** (`backend/src`).
 
 It is structured into two distinct execution horizons:

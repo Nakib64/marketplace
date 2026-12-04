@@ -28,7 +28,7 @@ export function JobClientCard({ client }: JobClientCardProps) {
         <div className="min-w-0">
           <h4 className="text-sm font-bold text-on-surface truncate">{companyName}</h4>
           <p className="text-xs text-on-surface-variant truncate">
-            {profile?.billingDetails ? 'Billing details verified' : 'Employer & Project Manager'}
+            {profile?.companyName ? 'Verified Corporate Client' : 'Employer & Project Manager'}
           </p>
         </div>
       </div>

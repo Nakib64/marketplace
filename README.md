@@ -1,6 +1,8 @@
-# Freelance Marketplace Platform
+# B2B Procurement & Escrow Marketplace Platform
 
-An enterprise-grade, full-stack freelance marketplace (similar to Upwork / Fiverr) designed for secure transactions, safe escrow holding vaults, real-time workroom messaging, double-blind reviews, local mobile financial services (bKash & Nagad), and an autonomous back-office administration command center.
+> **Strategic Direction (v1 -> v2):** The implemented v1 codebase provides the core NestJS/Next.js escrow engine originally built for freelance work, and is actively transitioning into an **image-first, product-based B2B Procurement Marketplace** built to **clean, minimal European luxury web standards**. See the [B2B Product Procurement Transformation Plan](docs/plans/b2b-procurement-transformation-plan.md) and [Design System Directive](docs/frontend/design-patterns.md).
+
+An enterprise-grade, full-stack marketplace engineered for verified corporate sourcing, secure milestone & PO escrow holding vaults, real-time workroom messaging, double-blind scorecards, local & corporate payment rails (SSLCommerz, Bank EFT/RTGS, bKash & Nagad), and an autonomous back-office administration command center.
 
 ---
 
@@ -29,9 +31,10 @@ marketplace/
 │
 └── docs/                              # Centralized Enterprise Documentation Hub
     ├── README.md                      # Master Documentation Hub & Navigation
-    ├── plans/                         # Strategic Roadmaps (Admin Panel, Server Architecture)
+    ├── plans/                         # Strategic Roadmaps (B2B Transformation, Admin, Server)
+    ├── phases/                        # Per-Phase B2B Execution Playbooks (Phases 00–06)
     ├── backend/                       # Modular backend specifications, architecture, and domains
-    ├── frontend/                      # Frontend guidelines, UI/UX directives & work patterns
+    ├── frontend/                      # Frontend guidelines, European luxury design & work patterns
     └── api-reference/                 # Endpoints catalog, JSON schemas & error code dictionary
 ```
 
@@ -42,12 +45,14 @@ marketplace/
 All technical documentation and strategic execution plans have been consolidated into the centralized [`docs/`](docs/README.md) portal:
 
 * **[Master Documentation Hub](docs/README.md)** — The interactive index to all guides.
-* **[Admin Command Center Plan](docs/plans/admin-panel-plan.md)** — Two-phase roadmap for `frontend/app/admin`.
+* **[B2B Procurement Transformation Plan](docs/plans/b2b-procurement-transformation-plan.md)** — Master v2 blueprint for product catalogs, multi-line RFQs, PO/GRN lifecycles, and European luxury UI.
+* **[B2B Phase-by-Phase Execution Playbooks](docs/phases/README.md)** — Individual phase guides (`00`–`06`) showing current state, target end state, and step-by-step execution.
+* **[Admin Command Center Plan](docs/plans/admin-panel-plan.md)** — Two-phase roadmap for the staff back-office console.
 * **[Server Architecture Plan](docs/plans/server-architecture-plan.md)** — Backend hardening and enterprise scalability roadmap.
 * **[Backend System Specifications](docs/backend/README.md)** — Architecture, sub-service pattern (<120 LOC), and domain guides.
 * **[API Reference & Contracts](docs/backend/api-reference/endpoints-catalog.md)** — Complete endpoint catalogs and JSON schemas.
 * **[SRE On-Call Runbooks](docs/backend/operations/sre-runbooks.md)** — Incident playbooks for on-call engineers.
-* **[Frontend Design & Engineering Guidelines](docs/frontend/README.md)** — Creative UI/UX directive and work patterns.
+* **[Frontend Design & Engineering Guidelines](docs/frontend/README.md)** — European minimalist luxury UI/UX directive and work patterns.
 
 ---
 

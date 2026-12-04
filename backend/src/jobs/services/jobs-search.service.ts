@@ -95,9 +95,14 @@ export class JobsSearchService {
           client: {
             select: {
               id: true,
-              email: true,
               clientProfile: {
-                select: { companyName: true, totalJobPosts: true, totalSpent: true },
+                select: {
+                  companyName: true,
+                  totalJobPosts: true,
+                  totalSpent: true,
+                  rating: true,
+                  totalReviews: true,
+                },
               },
             },
           },
@@ -138,9 +143,19 @@ export class JobsSearchService {
         client: {
           select: {
             id: true,
-            email: true,
             createdAt: true,
-            clientProfile: true,
+            clientProfile: {
+              select: {
+                id: true,
+                slug: true,
+                companyName: true,
+                totalJobPosts: true,
+                totalSpent: true,
+                rating: true,
+                totalReviews: true,
+                createdAt: true,
+              },
+            },
           },
         },
         _count: { select: { proposals: true } },
@@ -157,9 +172,19 @@ export class JobsSearchService {
           client: {
             select: {
               id: true,
-              email: true,
               createdAt: true,
-              clientProfile: true,
+              clientProfile: {
+                select: {
+                  id: true,
+                  slug: true,
+                  companyName: true,
+                  totalJobPosts: true,
+                  totalSpent: true,
+                  rating: true,
+                  totalReviews: true,
+                  createdAt: true,
+                },
+              },
             },
           },
           _count: { select: { proposals: true } },

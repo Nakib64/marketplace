@@ -40,7 +40,7 @@ export class FreelancersSearchService {
         orderBy: { successRate: 'desc' },
         include: {
           user: {
-            select: { id: true, email: true, createdAt: true },
+            select: { id: true, createdAt: true },
           },
           portfolioItems: {
             take: 2,
@@ -67,7 +67,6 @@ export class FreelancersSearchService {
       user: {
         select: {
           id: true,
-          email: true,
           createdAt: true,
           workHistories: { orderBy: { startDate: 'desc' as const } },
           receivedReviews: {
@@ -77,7 +76,6 @@ export class FreelancersSearchService {
               reviewer: {
                 select: {
                   id: true,
-                  email: true,
                   role: true,
                   clientProfile: {
                     select: {

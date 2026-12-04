@@ -200,7 +200,6 @@ export class ReviewsService {
         reviewer: {
           select: {
             id: true,
-            email: true,
             role: true,
             clientProfile: {
               select: {

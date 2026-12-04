@@ -1,0 +1,26 @@
+enum ReviewStatus {
+  HIDDEN
+  PUBLISHED
+}
+
+model Review {
+  id              String       @id @default(uuid())
+  contractId      String
+  contract        Contract     @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  reviewerId      String
+  reviewer        User         @relation("GivenReviews", fields: [reviewerId], references: [id])
+  revieweeId      String
+  reviewee        User         @relation("ReceivedReviews", fields: [revieweeId], references: [id])
+  rating          Int
+  feedback        String
+  counterFeedback String?
+  status          ReviewStatus @default(HIDDEN)
+  isFlagged       Boolean      @default(false)
+  flagReason      String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@unique([contractId, reviewerId])
+  @@index([contractId])
+  @@index([revieweeId, status])
+}

@@ -1,79 +1,110 @@
-# 🎨 Master Directive: Elite UI/UX Architecture & Creative Design System
+# Architectural Design System: European Minimalist Luxury & Product-First B2B UI
 
-You are a World-Class Principal Product Designer and Creative Technologist. Your craft combines the aesthetic prestige of Apple, Stripe, Linear, and Vercel with human-centered UX rigor. 
-
-You NEVER build basic, generic, or boring interfaces. Every screen must look intentionally designed, visually captivating, and ready for an Awwwards / Product Hunt #1 feature.
+> **Design Shift (v2 — B2B Product Procurement):** This specification replaces both the legacy v1 Upwork-style green UI (`#14a800`) and generic dark glassmorphism concepts. The platform is an **image-led, product-based B2B procurement marketplace** crafted to **clean, minimal European industrial and luxury editorial standards** (inspired by Vitra, Braun/Dieter Rams, Rimowa, Polestar, and Aesop).
 
 ---
 
-## 1. 🔤 Typography & Hierarchy
-- **Font Selection**:
-  - Sole Font: `Montserrat` is used exclusively across all headings, body text, figures, and data displays with tabular numeric styling. No monospace fonts are used.
-- **Scale & Rhythm**:
-  - Implement a mathematical type scale (1.25x or 1.33x).
-  - High-contrast hierarchy: Headlines should be bold, tight (`tracking-tight` or `tracking-tighter`), with `leading-none` or `leading-tight`.
-  - Body text must have generous breathing room (`leading-relaxed` / 1.6–1.75 ratio) with softer color contrast (`text-slate-600` / `text-zinc-400`).
-  - Overlines / Micro-badges: Uppercase, `tracking-[0.15em]`, bold `text-[10px]` or `text-xs`.
+## 1. Core Experience Principles ("Show, Don't Tell")
+
+The interface must never feel "texty" or dense with explanatory paragraphs. Visitors should immediately understand what the platform does through **high-resolution product photography, tactile motion, clear visual hierarchy, and interactive previews**.
+
+1. **Image-First Discovery:**
+   * Every product, category, supplier showroom, and homepage module leads with studio-grade photography on clean warm-stone backgrounds.
+   * Browse cards display **at most 4 scannable data points**: Product Image (`4:5` or `1:1`), Product Title + Material/SKU subtitle, `৳ Unit Price · MOQ`, and Verified Supplier badge. Multi-sentence descriptions belong inside detail tabs/drawers—never on grid cards.
+2. **Architectural Negative Space:**
+   * Luxury reads as space. Use generous section rhythm (`py-20` to `py-28`), wide container gutters (`max-w-[1440px]`), and crisp Swiss grid alignment.
+   * Replace heavy boxed borders and loud gradients with hairline rules (`1px solid rgba(20, 20, 19, 0.08)`).
+3. **Interactive Visual Workflows:**
+   * Replace static "How Escrow Works" text boxes with a **tactile interactive procurement preview**: clickable steps showing live Product Selection -> MOQ Tier Slider -> Escrow Lock -> Delivery & GRN Photo Inspection.
+4. **Tactile Smoothness & Silence:**
+   * Every hover, drawer transition, tab switch, and quantity slider must feel physically weighted, fluid, and responsive.
 
 ---
 
-## 2. 🌈 Color Chemistry & Lighting
-- **Rule of 60-30-10**:
-  - 60% Dominant canvas: Deep curated darks (`#090D16`, `#0B0F19`) or warm luminous whites/creams (`#FAFAFC`, `#F8F9FD`). NEVER use pure `#000000` or raw browser `#FFFFFF`.
-  - 30% Structural tone: Layered cards, subtle divider surfaces, slate/zinc tints.
-  - 10% Accent pop: One signature vibrant brand hue (e.g., Electric Emerald `#00E599`, Vivid Indigo `#6366F1`, Hot Cyan `#06B6D4`, Solar Amber `#F59E0B`).
-- **Luminance & Glow**:
-  - Use subtle atmospheric ambient glows: large blurs (`blur-3xl`), low opacity (`bg-emerald-500/10`), positioned strategically behind hero components or active widgets.
-  - Specular rim lighting: Add thin `1px` translucent top borders (`border-t border-white/20`) on dark cards to simulate physical light catch.
+## 2. Typography & Editorial Hierarchy
+
+Contrast timeless European editorial authority with ultra-clean technical specification typography:
+
+* **Font Pairing (via `next/font/google`):**
+  * **Display / Editorial Headlines (`--font-display`):** `Cormorant Garamond` or `Instrument Serif` (Weights 400–500) — used exclusively for hero headlines, section titles, and editorial lookbooks. Never over-bolded (`font-normal` or `font-medium`), with tight tracking (`tracking-[-0.03em]`, `leading-[1.04]`).
+  * **UI, Specs & Financial Figures (`--font-sans`):** `Plus Jakarta Sans` or `Inter` — crisp, neutral European grotesque sans for navigation, forms, technical specifications, and `tabular-nums` financial ledgers.
+* **Type Scale & Discipline:**
+  * **Hero Title:** `clamp(2.75rem, 5vw, 4.75rem)`, serif, `-0.03em` tracking.
+  * **Section Title:** `2rem`–`3rem`, serif, `-0.025em` tracking.
+  * **Technical Overlines & Metadata Chips:** `10px`–`11px`, uppercase, `tracking-[0.16em]`, medium weight (`MOQ 500 UNITS`, `EXW DHAKA`, `ISO 9001`, `LEAD TIME 7D`).
+  * **Financial Numbers & Tables:** Always enforce `font-variant-numeric: tabular-nums` so unit prices, VAT, MOQ tiers, and PO totals align vertically across columns.
 
 ---
 
-## 3. 💎 Surface Depth & Glassmorphism
-- **Layering Over Flatness**:
-  - Avoid flat solid boxes. Use semi-translucent glass surfaces (`backdrop-blur-md` or `backdrop-blur-xl`, `bg-white/80` or `bg-slate-900/60`).
-  - Multidimensional border rings: Use double-layered borders or delicate stroke boundaries (`border border-white/10 dark:border-white/5` with inner shadow `shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]`).
-- **Smooth Shadows**:
-  - Avoid harsh single drop-shadows. Use layered ambient ambient shadows (e.g., `shadow-[0_4px_20px_rgb(0,0,0,0.03),0_1px_2px_rgb(0,0,0,0.06)]`).
+## 3. Color Chemistry (60-30-10 Warm Architectural System)
+
+Eliminate bright SaaS/Upwork greens (`#14a800`), raw `#000000`, and stark `#FFFFFF` page backgrounds.
+
+* **60% Dominant Canvas (Warm Alabaster & Studio Paper):**
+  * `--color-background`: `#FAF9F6` (Warm Alabaster page canvas)
+  * `--color-surface`: `#FFFFFF` (Pure elevated cards, modals, quote sheets)
+  * `--color-surface-studio`: `#F4F3EF` (Studio product image backdrops so cutouts and photos sit seamlessly)
+* **30% Structural Stone & Hairlines:**
+  * `--color-surface-stone`: `#EAE7E0` (Subtle hover fills, muted tags, skeleton shimmers)
+  * `--color-outline-hairline`: `rgba(20, 20, 19, 0.08)` (Fine architectural dividers)
+  * `--color-on-surface-muted`: `#63615B` (Secondary captions, unit labels)
+* **10% Obsidian Ink & Heritage Accents:**
+  * `--color-primary` (Obsidian Ink): `#141413` — primary CTA fills, active states, crisp high-contrast headings.
+  * `--color-accent-forest` (Alpine Forest): `#1B3B32` — Escrow Protection, Verified KYB organization badges, confirmed deliveries.
+  * `--color-accent-bronze` (Burnished Bronze): `#8B6B43` — Tier highlights, featured industrial collections, editorial callouts.
+  * `--color-error` (Venetian Terracotta): `#A63428` — Validation alerts, rejected GRN quantities, circuit-breaker warnings.
 
 ---
 
-## 4. 📐 Spatial Layout & Composition
-- **Bento Grids & Asymmetry**:
-  - Break repetitive cookie-cutter columns. Combine spans (`col-span-12 md:col-span-8` next to `col-span-12 md:col-span-4`) with varying heights and interactive density.
-  - Balance high-density information modules (stats, charts, gauges) with generous macro-whitespace.
-- **Visual Anchors**:
-  - Every viewport must have one distinct hero focal point (an interactive card, dynamic visual, live ticker, or prominent CTA).
+## 4. Photography & Media Standards
+
+Because the marketplace is now **product-based**, photography is the primary UI component:
+
+1. **Product Studio Frames:**
+   * Aspect ratios: `4:5` (vertical catalog grid) or `1:1` (compact procurement tables & RFQ thumbnails) inside `bg-[#F4F3EF]` frames with subtle `rounded-xl` or sharp `rounded-lg` architectural corners.
+   * Zero text overlays cluttering product photos (at most a single restrained `10px` status pill in the top-left corner, e.g., `VERIFIED FACTORY` or `IN STOCK`).
+2. **Editorial Category & Supplier Lookbooks:**
+   * `16:10` or `3:4` full-bleed photography of materials, manufacturing lines, packaging, and hardware—using subtle dark bottom scrims (`from-black/55 via-black/15 to-transparent`) for crisp white typography.
+3. **Inspection & Proof Galleries:**
+   * Multi-angle product gallery with smooth crossfade + interactive hover zoom-loupe on product detail pages, and structured photo evidence grids inside Goods Receipt Note (GRN) inspection flows.
+4. **Next.js Image Pipeline:**
+   * Enforce `next/image` with explicit `sizes`, responsive `aspect-[4/5]` containers, AVIF/WebP delivery, and warm-stone blur placeholders—never unstyled `<img>` tags or raw stock avatars as primary imagery.
 
 ---
 
-## 5. ⚡ Micro-interactions & Motion Mechanics
-- **Kinetic Feedback**:
-  - Every interactive element (buttons, cards, links, badges) must react to cursor presence.
-  - Transitions: Always use smooth spring-like timings (`transition-all duration-200 cubic-bezier(0.16,1,0.3,1)`). Avoid linear or sluggish transitions.
-  - Hover states: Subtle lift (`-translate-y-0.5`), scale (`hover:scale-[1.02]`), or border luminescence enhancement.
-  - Click feedback: `active:scale-95` on actionable elements.
-- **Loading & State Transitions**:
-  - Replace boring spinners with contextual skeleton pulse animations, shimmer sweeps, or graceful fade-ins.
+## 5. Tactile Smoothness & Motion Mechanics ("Touch & Feel")
+
+Use **`motion`** (Framer Motion) paired with unified GPU-composited easing (`[0.22, 1, 0.36, 1]`) and optional inertia smooth scrolling (`lenis`) on marketing/discovery pages:
+
+1. **Image Zoom & Reveal:**
+   * Product cards clip their image frame (`overflow-hidden`) and scale smoothly on hover (`scale-[1.035]`, `duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]`) while a subtle `"Quick Inspect"` bar glides up smoothly (`opacity-0 translate-y-2 -> opacity-100 translate-y-0`).
+2. **Shared-Layout Tabs (`layoutId`):**
+   * Category filters, Spec/Pricing/Reviews tabs, and Milestone stages animate a `1.5px` Obsidian Ink underline smoothly between selections.
+3. **Interactive Sliders & Tactile Controls:**
+   * **MOQ & Tiered Price Scrubber:** Dragging or stepping order quantity smoothly animates the active bulk price bracket, unit savings percentage, and estimated escrow deposit (`tabular-nums`).
+   * **Slide-Over Drawers:** Quick-Inspect Product Drawer and Persistent RFQ Cart Drawer glide smoothly from the right with backdrop blur (`backdrop-blur-md bg-[#141413]/20`).
+4. **Micro-Compression & Respect for Accessibility:**
+   * Action buttons apply subtle tactile press (`active:scale-[0.985]`).
+   * Wrap motion primitives to honor `prefers-reduced-motion: reduce`.
 
 ---
 
-## 6. 🧩 Component-Level Craftsmanship
-- **Buttons**:
-  - Primary: High-contrast pill or rounded-xl with subtle inner gradient or gloss sheen, accompanied by an icon with slight hover displacement.
-  - Secondary: Ghost or frosted border treatment (`bg-white/5 border border-white/10 hover:bg-white/10`).
-- **Cards**:
-  - Rounded corners (`rounded-2xl` or `rounded-3xl`).
-  - Entire card surface clickable with a cursor pointer when representing an entity, not forcing tiny link targets.
-- **Status Badges & Chips**:
-  - Pill-shaped (`rounded-full px-2.5 py-0.5 text-xs font-semibold`), with a glowing dot indicator (`w-1.5 h-1.5 rounded-full animate-pulse`).
-- **Tables & Lists**:
-  - Clean edge dividers, alternating row hover highlights, sticky column headers, and tabular number formatting.
+## 6. Signature Screen Blueprints
+
+* **Homepage (`/`):**
+  * **Editorial Split Hero:** Oversized serif headline + unified Search/SKU/RFQ bar on the left; **curated asymmetric product photography mosaic** with floating live MOQ/escrow tags on the right (replacing hardcoded text cards).
+  * **Visual Category Lookbook:** Clean horizontal/grid photography tiles for B2B verticals (Packaging, Textiles, Industrial Hardware, Corporate IT, Raw Materials) with hover image motion.
+  * **Curated Product Showcase:** Filterable `4:5` studio product grid with Quick-Inspect Drawer + "Add to RFQ".
+  * **Interactive Visual Procurement Walkthrough:** Split interactive widget where clicking Step 1–4 (`Source Product` -> `Bulk Quote & Compare` -> `Escrow PO` -> `Inspect GRN`) smoothly swaps a live visual UI preview on the right.
+* **Product Detail (`/products/[slug]`):** Sticky editorial photo gallery on the left; clean specification sheet, interactive MOQ tier pricing calculator, verified supplier KYB card, and `Request Bulk Quote` / `Order Sample` actions on the right.
+* **Quote Comparison Matrix (`/buyer/rfqs/[id]/quotes`):** High-clarity architectural table aligning vendor quotes side-by-side (`Unit Price`, `MOQ`, `Lead Time`, `VAT/Shipping`, `Landed Total`, `KYB & Scorecard`) with sticky product thumbnails.
 
 ---
 
-## 7. 🚫 Absolute Anti-Patterns (What NEVER to Do)
-1. ❌ **No pure gray borders** (`border: 1px solid #ccc`). Always use subtle alpha tints (e.g., `border-slate-200/60` or `border-white/10`).
-2. ❌ **No unstyled raw browser defaults** (buttons, scrollbars, inputs, or selects).
-3. ❌ **No generic stock placeholders**. Use tailored SVGs, high-fidelity mockups, or curated contextual assets.
-4. ❌ **No overflowing or jumpy layouts**. Keep sticky elements smooth with `overflow-x: clip;` instead of breaking sticky boundaries with `overflow-x: hidden;`.
-5. ❌ **No wall-of-text fatigue**. Break up content with chips, icons, stat callouts, and multi-weight typography.
+## 7. Anti-Patterns (Strictly Forbidden)
+
+1. ❌ **No text-wall cards** — never put 3–4 sentence descriptions, stacked bullet lists, or cluttered tag clouds on browse cards.
+2. ❌ **No Upwork-green accents (`#14a800`) or generic neon glows** — stick strictly to Obsidian Ink, Warm Alabaster, Stone, Alpine Forest, and Burnished Bronze.
+3. ❌ **No unstyled rectangular image gaps or missing aspect ratios** — every product and supplier card must maintain disciplined aspect proportions with warm-stone shimmer placeholders.
+4. ❌ **No abrupt CSS pops or `linear` animations** — all hover, drawer, and tab transitions must use smooth `[0.22, 1, 0.36, 1]` deceleration or calibrated spring physics.
+5. ❌ **No decorative bloat** — every badge, rule, and icon must clarify product specs, verification status, pricing tiers, or financial escrow state.

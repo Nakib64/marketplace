@@ -8,9 +8,11 @@ interface TalentDossierHeaderProps {
 }
 
 export function TalentDossierHeader({ profile }: TalentDossierHeaderProps) {
-  const displayName = profile.title
-    ? profile.user.email.split('@')[0]
-    : 'Web3 Specialist';
+  const displayName =
+    profile.user?.email?.split('@')[0] ||
+    profile.title ||
+    profile.slug ||
+    'Verified Specialist';
   const handle = `${displayName.toLowerCase().replace(/\s+/g, '')}.eth`;
 
   return (

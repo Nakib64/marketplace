@@ -15,6 +15,7 @@ describe('Admin Disputes Sub-Services', () => {
         findMany: vi.fn(),
         findUnique: vi.fn(),
         update: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       user: {
         update: vi.fn(),
@@ -98,18 +99,20 @@ describe('Admin Disputes Sub-Services', () => {
     });
 
     it('should refund 100% escrow to client, cancel job, and record refund', async () => {
-      prismaMock.contract.findUnique.mockResolvedValue({
-        id: 'c-1',
-        jobId: 'j-1',
-        clientId: 'client-1',
-        freelancerId: 'free-1',
-        escrowAmount: 2000,
-        status: ContractStatus.DISPUTED,
-      });
-      prismaMock.contract.update.mockResolvedValue({
-        id: 'c-1',
-        status: ContractStatus.REFUNDED,
-      });
+      prismaMock.contract.findUnique
+        .mockResolvedValueOnce({
+          id: 'c-1',
+          jobId: 'j-1',
+          clientId: 'client-1',
+          freelancerId: 'free-1',
+          escrowAmount: 2000,
+          status: ContractStatus.DISPUTED,
+        })
+        .mockResolvedValueOnce({
+          id: 'c-1',
+          status: ContractStatus.REFUNDED,
+        });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 1 });
       prismaMock.refund.create.mockResolvedValue({
         id: 'r-1',
         contractId: 'c-1',
@@ -134,19 +137,21 @@ describe('Admin Disputes Sub-Services', () => {
 
   describe('AdminDisputesVerdictsService.forceReleaseToFreelancer', () => {
     it('should release net payout to freelancer, complete job, and update earnings', async () => {
-      prismaMock.contract.findUnique.mockResolvedValue({
-        id: 'c-1',
-        jobId: 'j-1',
-        clientId: 'client-1',
-        freelancerId: 'free-1',
-        escrowAmount: 2000,
-        platformFee: 200,
-        status: ContractStatus.DISPUTED,
-      });
-      prismaMock.contract.update.mockResolvedValue({
-        id: 'c-1',
-        status: ContractStatus.COMPLETED,
-      });
+      prismaMock.contract.findUnique
+        .mockResolvedValueOnce({
+          id: 'c-1',
+          jobId: 'j-1',
+          clientId: 'client-1',
+          freelancerId: 'free-1',
+          escrowAmount: 2000,
+          platformFee: 200,
+          status: ContractStatus.DISPUTED,
+        })
+        .mockResolvedValueOnce({
+          id: 'c-1',
+          status: ContractStatus.COMPLETED,
+        });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 1 });
 
       const res = await verdictsService.forceReleaseToFreelancer('admin-1', 'c-1', {
         adminNotes: 'Deliverables satisfied original job specification.',
@@ -170,19 +175,21 @@ describe('Admin Disputes Sub-Services', () => {
       // Escrow: 1000, 10% fee rate -> platformFee = 100
       // 40% client refund -> 400 BDT to client
       // 600 BDT gross to freelancer -> 10% fee on 600 = 60 BDT fee -> 540 BDT net to freelancer
-      prismaMock.contract.findUnique.mockResolvedValue({
-        id: 'c-1',
-        jobId: 'j-1',
-        clientId: 'client-1',
-        freelancerId: 'free-1',
-        escrowAmount: 1000,
-        platformFee: 100,
-        status: ContractStatus.DISPUTED,
-      });
-      prismaMock.contract.update.mockResolvedValue({
-        id: 'c-1',
-        status: ContractStatus.COMPLETED,
-      });
+      prismaMock.contract.findUnique
+        .mockResolvedValueOnce({
+          id: 'c-1',
+          jobId: 'j-1',
+          clientId: 'client-1',
+          freelancerId: 'free-1',
+          escrowAmount: 1000,
+          platformFee: 100,
+          status: ContractStatus.DISPUTED,
+        })
+        .mockResolvedValueOnce({
+          id: 'c-1',
+          status: ContractStatus.COMPLETED,
+        });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 1 });
       prismaMock.refund.create.mockResolvedValue({
         id: 'r-1',
         amount: 400,

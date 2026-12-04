@@ -16,16 +16,19 @@ describe('WalletService', () => {
       user: {
         findUnique: vi.fn(),
         update: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       withdrawal: {
         findUnique: vi.fn(),
         findMany: vi.fn(),
         create: vi.fn(),
         update: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       contract: {
         findUnique: vi.fn(),
         update: vi.fn(),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
       job: {
         update: vi.fn(),
@@ -84,7 +87,24 @@ describe('WalletService', () => {
       ).rejects.toThrow(BadRequestException);
     });
 
-    it('should deduct balance and create PENDING withdrawal successfully', async () => {
+    it('should reject concurrent double-withdrawal when atomic balance guard returns count 0', async () => {
+      prismaMock.user.findUnique.mockResolvedValue({
+        id: 'free-1',
+        walletBalance: 1000,
+      });
+      prismaMock.user.updateMany.mockResolvedValue({ count: 0 });
+
+      await expect(
+        walletService.requestWithdrawal('free-1', {
+          amount: 500,
+          method: WithdrawalMethod.BKASH,
+          accountNumber: '01711223344',
+        }),
+      ).rejects.toThrow(BadRequestException);
+      expect(prismaMock.withdrawal.create).not.toHaveBeenCalled();
+    });
+
+    it('should deduct balance atomically and create PENDING withdrawal successfully', async () => {
       prismaMock.user.findUnique.mockResolvedValue({
         id: 'free-1',
         walletBalance: 1000,
@@ -105,8 +125,8 @@ describe('WalletService', () => {
       });
 
       expect(res.withdrawal.status).toBe(WithdrawalStatus.PENDING);
-      expect(prismaMock.user.update).toHaveBeenCalledWith({
-        where: { id: 'free-1' },
+      expect(prismaMock.user.updateMany).toHaveBeenCalledWith({
+        where: { id: 'free-1', walletBalance: { gte: 500 } },
         data: { walletBalance: { decrement: 500 } },
       });
     });
@@ -114,41 +134,56 @@ describe('WalletService', () => {
 
   describe('approveWithdrawal & rejectWithdrawal', () => {
     it('should approve a pending withdrawal', async () => {
+      prismaMock.withdrawal.updateMany.mockResolvedValue({ count: 1 });
       prismaMock.withdrawal.findUnique.mockResolvedValue({
-        id: 'w-1',
-        status: WithdrawalStatus.PENDING,
-      });
-      prismaMock.withdrawal.update.mockResolvedValue({
         id: 'w-1',
         status: WithdrawalStatus.APPROVED,
       });
 
       const res = await walletService.approveWithdrawal('w-1');
-      expect(res.status).toBe(WithdrawalStatus.APPROVED);
+      expect(res?.status).toBe(WithdrawalStatus.APPROVED);
     });
 
     it('should reject a pending withdrawal and refund balance back to freelancer', async () => {
-      prismaMock.withdrawal.findUnique.mockResolvedValue({
-        id: 'w-1',
-        freelancerId: 'free-1',
-        amount: 500,
-        status: WithdrawalStatus.PENDING,
-      });
-      prismaMock.withdrawal.update.mockResolvedValue({
-        id: 'w-1',
-        status: WithdrawalStatus.REJECTED,
-      });
+      prismaMock.withdrawal.findUnique
+        .mockResolvedValueOnce({
+          id: 'w-1',
+          freelancerId: 'free-1',
+          amount: 500,
+          status: WithdrawalStatus.PENDING,
+        })
+        .mockResolvedValueOnce({
+          id: 'w-1',
+          freelancerId: 'free-1',
+          amount: 500,
+          status: WithdrawalStatus.REJECTED,
+        });
+      prismaMock.withdrawal.updateMany.mockResolvedValue({ count: 1 });
 
       const res = await walletService.rejectWithdrawal('w-1');
 
-      expect(res.withdrawal.status).toBe(WithdrawalStatus.REJECTED);
+      expect(res.withdrawal?.status).toBe(WithdrawalStatus.REJECTED);
       expect(prismaMock.user.update).toHaveBeenCalledWith({
         where: { id: 'free-1' },
         data: { walletBalance: { increment: 500 } },
       });
     });
 
+    it('should prevent double refund when rejectWithdrawal races concurrently', async () => {
+      prismaMock.withdrawal.findUnique.mockResolvedValue({
+        id: 'w-1',
+        freelancerId: 'free-1',
+        amount: 500,
+        status: WithdrawalStatus.PENDING,
+      });
+      prismaMock.withdrawal.updateMany.mockResolvedValue({ count: 0 });
+
+      await expect(walletService.rejectWithdrawal('w-1')).rejects.toThrow(ConflictException);
+      expect(prismaMock.user.update).not.toHaveBeenCalled();
+    });
+
     it('should throw BadRequestException when attempting to approve or reject a non-pending withdrawal', async () => {
+      prismaMock.withdrawal.updateMany.mockResolvedValue({ count: 0 });
       prismaMock.withdrawal.findUnique.mockResolvedValue({
         id: 'w-1',
         status: WithdrawalStatus.APPROVED,
@@ -191,17 +226,19 @@ describe('WalletService', () => {
     });
 
     it('should refund escrow to client, cancel job, mark contract REFUNDED, and store Refund record', async () => {
-      prismaMock.contract.findUnique.mockResolvedValue({
-        id: 'contract-1',
-        jobId: 'job-1',
-        clientId: 'client-1',
-        escrowAmount: 1500,
-        status: ContractStatus.FUNDED,
-      });
-      prismaMock.contract.update.mockResolvedValue({
-        id: 'contract-1',
-        status: ContractStatus.REFUNDED,
-      });
+      prismaMock.contract.findUnique
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          jobId: 'job-1',
+          clientId: 'client-1',
+          escrowAmount: 1500,
+          status: ContractStatus.FUNDED,
+        })
+        .mockResolvedValueOnce({
+          id: 'contract-1',
+          status: ContractStatus.REFUNDED,
+        });
+      prismaMock.contract.updateMany.mockResolvedValue({ count: 1 });
       prismaMock.refund.create.mockResolvedValue({
         id: 'refund-1',
         contractId: 'contract-1',
@@ -215,7 +252,7 @@ describe('WalletService', () => {
         reason: 'Freelancer inactive',
       });
 
-      expect(res.contract.status).toBe(ContractStatus.REFUNDED);
+      expect(res.contract?.status).toBe(ContractStatus.REFUNDED);
       expect(prismaMock.job.update).toHaveBeenCalledWith({
         where: { id: 'job-1' },
         data: { status: JobStatus.CANCELED },

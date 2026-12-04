@@ -123,6 +123,7 @@ export class ProposalsService {
         },
       },
       orderBy: { createdAt: 'desc' },
+      take: 100,
     });
   }
 }

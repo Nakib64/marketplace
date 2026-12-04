@@ -27,10 +27,15 @@ export class AdminDisputesVerdictsService {
     const escrowAmount = Number(contract.escrowAmount);
 
     const result = await this.prisma.$transaction(async (tx) => {
-      const updatedContract = await tx.contract.update({
-        where: { id: contractId },
+      const claimed = await tx.contract.updateMany({
+        where: { id: contractId, status: ContractStatus.DISPUTED },
         data: { status: ContractStatus.REFUNDED },
       });
+      if (claimed.count === 0) {
+        throw new BadRequestException('Dispute has already been resolved.');
+      }
+
+      const updatedContract = await tx.contract.findUnique({ where: { id: contractId } });
 
       await tx.job.update({
         where: { id: contract.jobId },
@@ -88,10 +93,15 @@ export class AdminDisputesVerdictsService {
     const netPayout = Number((escrowAmount - platformFee).toFixed(2));
 
     const result = await this.prisma.$transaction(async (tx) => {
-      const updatedContract = await tx.contract.update({
-        where: { id: contractId },
+      const claimed = await tx.contract.updateMany({
+        where: { id: contractId, status: ContractStatus.DISPUTED },
         data: { status: ContractStatus.COMPLETED },
       });
+      if (claimed.count === 0) {
+        throw new BadRequestException('Dispute has already been resolved.');
+      }
+
+      const updatedContract = await tx.contract.findUnique({ where: { id: contractId } });
 
       await tx.user.update({
         where: { id: contract.freelancerId },
@@ -156,13 +166,18 @@ export class AdminDisputesVerdictsService {
     const freelancerNet = Number((freelancerGross - platformFee).toFixed(2));
 
     const result = await this.prisma.$transaction(async (tx) => {
-      const updatedContract = await tx.contract.update({
-        where: { id: contractId },
+      const claimed = await tx.contract.updateMany({
+        where: { id: contractId, status: ContractStatus.DISPUTED },
         data: {
           status: ContractStatus.COMPLETED,
           platformFee,
         },
       });
+      if (claimed.count === 0) {
+        throw new BadRequestException('Dispute has already been resolved.');
+      }
+
+      const updatedContract = await tx.contract.findUnique({ where: { id: contractId } });
 
       await tx.user.update({
         where: { id: contract.clientId },

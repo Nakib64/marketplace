@@ -1,0 +1,205 @@
+-- PostgreSQL Row-Level Security (RLS) Policy Script
+-- Apply via psql once connected as database owner/superuser, and configure the
+-- runtime application DATABASE_URL to use a NON-SUPERUSER role (e.g. marketplace_app)
+-- combined with PrismaService.runWithRlsContext().
+
+-- Helper expression notes:
+--   nullif(current_setting('app.current_user_id', true), '') -> active user UUID
+--   current_setting('app.is_admin', true) = 'true'           -> staff back-office session
+
+-- 1. Enable & Force RLS on sensitive user/financial/messaging tables
+ALTER TABLE "Admin" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Admin" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "AuditLog" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "AuditLog" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "User" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "User" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "ClientProfile" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ClientProfile" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "FreelancerProfile" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "FreelancerProfile" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "WorkHistory" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "WorkHistory" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Job" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Job" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Proposal" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Proposal" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Contract" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Contract" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Withdrawal" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Withdrawal" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Refund" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Refund" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Review" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Review" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Conversation" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Conversation" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Message" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Message" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "MessageAttachment" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "MessageAttachment" FORCE ROW LEVEL SECURITY;
+
+-- 2. Admin & AuditLog (Staff-only)
+DROP POLICY IF EXISTS admin_staff_only ON "Admin";
+CREATE POLICY admin_staff_only ON "Admin"
+  USING (current_setting('app.is_admin', true) = 'true');
+
+DROP POLICY IF EXISTS audit_log_staff_only ON "AuditLog";
+CREATE POLICY audit_log_staff_only ON "AuditLog"
+  USING (current_setting('app.is_admin', true) = 'true');
+
+-- 3. User Account (Self or Staff)
+DROP POLICY IF EXISTS user_self_or_admin ON "User";
+CREATE POLICY user_self_or_admin ON "User"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR id = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+-- 4. Profiles & WorkHistory (Public read for discovery, owner/admin write)
+DROP POLICY IF EXISTS client_profile_read ON "ClientProfile";
+CREATE POLICY client_profile_read ON "ClientProfile" FOR SELECT USING (true);
+DROP POLICY IF EXISTS client_profile_write ON "ClientProfile";
+CREATE POLICY client_profile_write ON "ClientProfile" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "userId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS freelancer_profile_read ON "FreelancerProfile";
+CREATE POLICY freelancer_profile_read ON "FreelancerProfile" FOR SELECT USING (true);
+DROP POLICY IF EXISTS freelancer_profile_write ON "FreelancerProfile";
+CREATE POLICY freelancer_profile_write ON "FreelancerProfile" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "userId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS work_history_read ON "WorkHistory";
+CREATE POLICY work_history_read ON "WorkHistory" FOR SELECT USING (true);
+DROP POLICY IF EXISTS work_history_write ON "WorkHistory";
+CREATE POLICY work_history_write ON "WorkHistory" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "userId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+-- 5. Jobs & Proposals
+DROP POLICY IF EXISTS job_public_read ON "Job";
+CREATE POLICY job_public_read ON "Job" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR status = 'OPEN'
+    OR "clientId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS job_owner_write ON "Job";
+CREATE POLICY job_owner_write ON "Job" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "clientId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS proposal_participant_access ON "Proposal";
+CREATE POLICY proposal_participant_access ON "Proposal"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "freelancerId" = nullif(current_setting('app.current_user_id', true), '')
+    OR EXISTS (
+      SELECT 1 FROM "Job" j
+      WHERE j.id = "Proposal"."jobId"
+        AND j."clientId" = nullif(current_setting('app.current_user_id', true), '')
+    )
+  );
+
+-- 6. Contracts, Withdrawals & Refunds (Participants or Staff only)
+DROP POLICY IF EXISTS contract_participant_access ON "Contract";
+CREATE POLICY contract_participant_access ON "Contract"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "clientId" = nullif(current_setting('app.current_user_id', true), '')
+    OR "freelancerId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS withdrawal_owner_access ON "Withdrawal";
+CREATE POLICY withdrawal_owner_access ON "Withdrawal"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "freelancerId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS refund_owner_access ON "Refund";
+CREATE POLICY refund_owner_access ON "Refund"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "clientId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+-- 7. Reviews (Published visible publicly; hidden visible only to participants/admin)
+DROP POLICY IF EXISTS review_visibility ON "Review";
+CREATE POLICY review_visibility ON "Review" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR status = 'PUBLISHED'
+    OR "reviewerId" = nullif(current_setting('app.current_user_id', true), '')
+    OR "revieweeId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS review_author_write ON "Review";
+CREATE POLICY review_author_write ON "Review" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "reviewerId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+-- 8. Conversations, Messages & Attachments (Strict participants or Staff)
+DROP POLICY IF EXISTS conversation_participant_access ON "Conversation";
+CREATE POLICY conversation_participant_access ON "Conversation"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "clientId" = nullif(current_setting('app.current_user_id', true), '')
+    OR "freelancerId" = nullif(current_setting('app.current_user_id', true), '')
+  );
+
+DROP POLICY IF EXISTS message_participant_access ON "Message";
+CREATE POLICY message_participant_access ON "Message"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "Conversation" c
+      WHERE c.id = "Message"."conversationId"
+        AND (
+          c."clientId" = nullif(current_setting('app.current_user_id', true), '')
+          OR c."freelancerId" = nullif(current_setting('app.current_user_id', true), '')
+        )
+    )
+  );
+
+DROP POLICY IF EXISTS attachment_participant_access ON "MessageAttachment";
+CREATE POLICY attachment_participant_access ON "MessageAttachment"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "Message" m
+      JOIN "Conversation" c ON c.id = m."conversationId"
+      WHERE m.id = "MessageAttachment"."messageId"
+        AND (
+          c."clientId" = nullif(current_setting('app.current_user_id', true), '')
+          OR c."freelancerId" = nullif(current_setting('app.current_user_id', true), '')
+        )
+    )
+  );

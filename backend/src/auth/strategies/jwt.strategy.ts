@@ -16,12 +16,29 @@ export interface JwtPayload {
   userType?: 'USER' | 'ADMIN';
 }
 
+function decodeUnverifiedUserType(rawToken: string): string | undefined {
+  try {
+    const parts = rawToken.split('.');
+    if (parts.length !== 3) return undefined;
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+    return payload?.userType;
+  } catch {
+    return undefined;
+  }
+}
+
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor(
     configService: ConfigService,
     private readonly prisma: PrismaService,
   ) {
+    const userSecret =
+      configService.get<string>('JWT_ACCESS_SECRET') ||
+      configService.get<string>('JWT_SECRET', 'fallback_jwt_secret_dev');
+    const adminSecret =
+      configService.get<string>('JWT_ADMIN_ACCESS_SECRET') || userSecret;
+
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
         (request: Request) => {
@@ -29,29 +46,34 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
             return null;
           }
           const url = request.originalUrl || request.url || '';
+          // Strictly isolate staff vs customer session cookies by route namespace
           if (url.startsWith('/admin')) {
-            return (
-              request.cookies[ADMIN_ACCESS_TOKEN_COOKIE] ||
-              request.cookies[ACCESS_TOKEN_COOKIE] ||
-              null
-            );
+            return request.cookies[ADMIN_ACCESS_TOKEN_COOKIE] || null;
           }
-          return (
-            request.cookies[ACCESS_TOKEN_COOKIE] ||
-            request.cookies[ADMIN_ACCESS_TOKEN_COOKIE] ||
-            null
-          );
+          return request.cookies[ACCESS_TOKEN_COOKIE] || null;
         },
         ExtractJwt.fromAuthHeaderAsBearerToken(),
       ]),
       ignoreExpiration: false,
-      secretOrKey:
-        configService.get<string>('JWT_ACCESS_SECRET') ||
-        configService.get<string>('JWT_SECRET', 'fallback_jwt_secret_dev'),
+      passReqToCallback: true,
+      secretOrKeyProvider: (
+        request: Request,
+        rawJwtToken: string,
+        done: (err: any, secret?: string | Buffer) => void,
+      ) => {
+        const url = request?.originalUrl || request?.url || '';
+        const tokenUserType = decodeUnverifiedUserType(rawJwtToken);
+        if (url.startsWith('/admin') || tokenUserType === 'ADMIN') {
+          return done(null, adminSecret);
+        }
+        return done(null, userSecret);
+      },
     });
   }
 
-  async validate(payload: JwtPayload) {
+  async validate(request: Request, payload: JwtPayload) {
+    const url = request?.originalUrl || request?.url || '';
+
     if (payload.userType === 'ADMIN') {
       const admin = await this.prisma.admin.findUnique({
         where: { id: payload.sub },
@@ -75,6 +97,10 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
         role: admin.role,
         userType: 'ADMIN' as const,
       };
+    }
+
+    if (url.startsWith('/admin')) {
+      throw new UnauthorizedException('Customer token cannot access admin endpoints.');
     }
 
     const user = await this.prisma.user.findUnique({

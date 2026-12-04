@@ -7,7 +7,7 @@ import {
   Patch,
   Query,
 } from '@nestjs/common';
-import { Role } from '@prisma/client';
+import { AdminRole } from '@prisma/client';
 import { CurrentUser } from '../../../auth/decorators/current-user.decorator.js';
 import { Roles } from '../../../auth/decorators/roles.decorator.js';
 import { AdminJobQueryDto } from '../dto/admin-job-query.dto.js';
@@ -15,7 +15,7 @@ import { AdminUpdateJobDto } from '../dto/admin-update-job.dto.js';
 import { AdminUpdateProposalDto } from '../dto/admin-update-proposal.dto.js';
 import { AdminJobsService } from '../services/admin-jobs.service.js';
 
-@Roles(Role.ADMIN)
+@Roles(AdminRole.ADMIN, AdminRole.MODERATOR)
 @Controller('admin')
 export class AdminJobsController {
   constructor(private readonly adminJobsService: AdminJobsService) {}

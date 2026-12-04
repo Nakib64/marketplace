@@ -197,15 +197,38 @@ export class ContractFormationSubService {
       };
     }
 
-    // Client has sufficient wallet balance: Execute transactional escrow lock
+    // Client has sufficient wallet balance: Execute transactional escrow lock with atomic guards
     const contract = await this.prisma.$transaction(async (tx) => {
-      // 1. Deduct escrow amount from client wallet balance
-      await tx.user.update({
-        where: { id: clientId },
+      // 1. Atomically deduct escrow amount only if sufficient balance remains
+      const balanceUpdate = await tx.user.updateMany({
+        where: {
+          id: clientId,
+          walletBalance: { gte: escrowAmount },
+        },
         data: { walletBalance: { decrement: escrowAmount } },
       });
+      if (balanceUpdate.count === 0) {
+        throw new BadRequestException('Insufficient wallet balance for escrow lock.');
+      }
 
-      // 2. Create Contract record
+      // 2. Atomically claim job and proposal before forming contract
+      const jobClaim = await tx.job.updateMany({
+        where: { id: proposal.jobId, status: JobStatus.OPEN },
+        data: { status: JobStatus.IN_PROGRESS },
+      });
+      if (jobClaim.count === 0) {
+        throw new ConflictException('Job is no longer open for contract formation.');
+      }
+
+      const proposalClaim = await tx.proposal.updateMany({
+        where: { id: proposalId, status: ProposalStatus.PENDING },
+        data: { status: ProposalStatus.ACCEPTED },
+      });
+      if (proposalClaim.count === 0) {
+        throw new ConflictException('Proposal has already been processed.');
+      }
+
+      // 3. Create Contract record
       const createdContract = await tx.contract.create({
         data: {
           proposalId,
@@ -218,19 +241,7 @@ export class ContractFormationSubService {
         },
       });
 
-      // 3. Update Job status to IN_PROGRESS
-      await tx.job.update({
-        where: { id: proposal.jobId },
-        data: { status: JobStatus.IN_PROGRESS },
-      });
-
-      // 4. Update Proposal status to ACCEPTED
-      await tx.proposal.update({
-        where: { id: proposalId },
-        data: { status: ProposalStatus.ACCEPTED },
-      });
-
-      // 5. Reject other pending proposals for this job
+      // 4. Reject other pending proposals for this job
       await tx.proposal.updateMany({
         where: {
           jobId: proposal.jobId,
@@ -334,7 +345,25 @@ export class ContractFormationSubService {
 
     // Form the contract in database atomically
     const contract = await this.prisma.$transaction(async (tx) => {
-      // 1. Create Contract
+      const existingByTran = await tx.contract.findUnique({
+        where: { sslcommerzId: tranId },
+      });
+      if (existingByTran) {
+        return existingByTran;
+      }
+
+      // 1. Update Job & Proposal atomically
+      await tx.job.updateMany({
+        where: { id: intent.jobId, status: JobStatus.OPEN },
+        data: { status: JobStatus.IN_PROGRESS },
+      });
+
+      await tx.proposal.updateMany({
+        where: { id: intent.proposalId, status: ProposalStatus.PENDING },
+        data: { status: ProposalStatus.ACCEPTED },
+      });
+
+      // 2. Create Contract
       const created = await tx.contract.create({
         data: {
           proposalId: intent.proposalId,
@@ -348,19 +377,7 @@ export class ContractFormationSubService {
         },
       });
 
-      // 2. Update Job status to IN_PROGRESS
-      await tx.job.update({
-        where: { id: intent.jobId },
-        data: { status: JobStatus.IN_PROGRESS },
-      });
-
-      // 3. Update Proposal status to ACCEPTED
-      await tx.proposal.update({
-        where: { id: intent.proposalId },
-        data: { status: ProposalStatus.ACCEPTED },
-      });
-
-      // 4. Reject other pending proposals for this job
+      // 3. Reject other pending proposals for this job
       await tx.proposal.updateMany({
         where: {
           jobId: intent.jobId,

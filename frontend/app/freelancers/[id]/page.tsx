@@ -16,7 +16,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   try {
     const profile = await talentApi.getFreelancerProfile(id);
-    const name = profile.user?.email.split('@')[0] || 'Freelancer';
+    const name =
+    profile.user?.email?.split('@')[0] ||
+    profile.title ||
+    profile.slug ||
+    'Freelancer';
     const title = `${name} – ${profile.title || 'Specialist'} | Banglance Dossier`;
     const description = profile.description?.slice(0, 160) || 'Verified technical freelancer on Banglance.';
     const profileUrl = `${siteUrl}/freelancers/${id}`;
@@ -76,7 +80,11 @@ export default async function FreelancerDossierPage({ params }: PageProps) {
     );
   }
 
-  const name = profile.user?.email.split('@')[0] || 'Freelancer';
+  const name =
+    profile.user?.email?.split('@')[0] ||
+    profile.title ||
+    profile.slug ||
+    'Freelancer';
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
