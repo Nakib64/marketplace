@@ -1,46 +1,41 @@
-# B2B Product Procurement Transformation — Phase-by-Phase Execution Playbooks
+# Execution Phases (`docs/phases/`)
 
-This directory breaks down the [B2B Product Procurement Transformation Plan](../plans/b2b-procurement-transformation-plan.md) into self-contained, executable phase blueprints.
-
-Every phase file follows the same structure:
-1. **What Is Now** — Exact audit of current files, Prisma models, APIs, and UI components in the repository.
-2. **What Will Be After Phase Complete** — Exact target database tables, endpoints, routes, visual design, and test coverage.
-3. **How It Can Be Executed** — Concrete step-by-step build instructions, exact file paths, schema/service/component layouts, and verification commands.
+Chronological rollout playbooks turning the feature specs in [`docs/plans/`](../plans/README.md) into executable stages. Each phase file shows **What Is Now**, **What Will Be After Phase Complete**, **Step-by-Step Execution**, and **Exit Criteria**.
 
 ---
 
-## Execution Dependency Flow
+## Execution Flow
 
 ```mermaid
 flowchart LR
-    P0[Phase 0: Brand, Product & Rail Lock] --> P1[Phase 1: European Luxury Design System & Visual Homepage]
-    P0 --> P2[Phase 2: Organizations, Team RBAC & KYB Foundation]
-    P1 --> P3[Phase 3: Media Pipeline & Visual Product Catalog]
+    P0[00 Brand & Rail Lock] --> P1[01 European Luxury UI]
+    P0 --> P2[02 Orgs & KYB]
+    P1 --> P3[03 Media & Visual Catalog]
     P2 --> P3
-    P3 --> P4[Phase 4: Multi-Line RFQs & Quote Comparison Matrix]
-    P2 --> P5[Phase 5: POs, Milestone Escrow, GRN & Bank Rails]
+    P3 --> P4[04 Multi-Line RFQ & Matrix]
+    P2 --> P5[05 PO, Escrow, GRN & Bank]
     P4 --> P5
-    P5 --> P6[Phase 6: Admin KYB, Reconciliation & Launch QA]
+    P5 --> P6[06 Admin KYB & Launch QA]
 ```
 
 ---
 
-## Phase Index
+## Phase Menu
 
-| Phase | File | Primary Focus | Target Area |
+| Phase | Target Area | Focus | Playbook |
 |---|---|---|---|
-| **Phase 0** | [00-product-brand-and-domain-lock.md](./00-product-brand-and-domain-lock.md) | Brand identity, B2B commission tiers, payment rails, sample photography & CMS copy lock | Product & Config |
-| **Phase 1** | [01-design-system-and-visual-overhaul.md](./01-design-system-and-visual-overhaul.md) | Replace `#14a800` text-heavy Upwork UI with image-first European minimalist luxury + `motion` | `frontend/` |
-| **Phase 2** | [02-organizations-and-kyb-foundation.md](./02-organizations-and-kyb-foundation.md) | `Organization`, `OrganizationMember`, `KybDocument`, `BankAccount`, org guards & limits | `backend/` & Prisma |
-| **Phase 3** | [03-visual-product-catalog-and-media-pipeline.md](./03-visual-product-catalog-and-media-pipeline.md) | Multi-angle `UploadModule`, `CatalogModule`, `/products`, `/products/[slug]`, MOQ scrubber, Quick-Inspect | `backend/` & `frontend/` |
-| **Phase 4** | [04-multi-line-rfq-and-quote-matrix.md](./04-multi-line-rfq-and-quote-matrix.md) | Multi-line BOQ RFQs, sealed tenders, persistent RFQ basket, Quote Comparison Matrix | `backend/` & `frontend/` |
-| **Phase 5** | [05-purchase-orders-escrow-grn-and-bank-rails.md](./05-purchase-orders-escrow-grn-and-bank-rails.md) | Purchase Orders, Milestone Escrow, Bank EFT/RTGS proof, Shipments, GRN inspection, VAT Invoices & Scorecards | `backend/` & `frontend/` |
-| **Phase 6** | [06-admin-kyb-reconciliation-and-launch.md](./06-admin-kyb-reconciliation-and-launch.md) | Admin KYB review, Bank escrow deposit verification, EFT payouts, B2B CMS/taxonomy & E2E verification | `admin/` & `backend/` |
+| **00** | Product & Config | Brand name, B2B commission tiers, payment rails & studio photo pack | [00-product-brand-and-domain-lock.md](./00-product-brand-and-domain-lock.md) |
+| **01** | `frontend/` | Warm Alabaster/Obsidian UI tokens, `motion` primitives & image-first `/` | [01-design-system-and-visual-overhaul.md](./01-design-system-and-visual-overhaul.md) |
+| **02** | `backend/` & Prisma | `Organization`, `OrganizationMember`, `KybDocument`, `BankAccount` & org guards | [02-organizations-and-kyb-foundation.md](./02-organizations-and-kyb-foundation.md) |
+| **03** | `backend/` & `frontend/` | Multi-angle `UploadModule`, `CatalogModule`, `/products` & MOQ scrubber | [03-visual-product-catalog-and-media-pipeline.md](./03-visual-product-catalog-and-media-pipeline.md) |
+| **04** | `backend/` & `frontend/` | Multi-line BOQ RFQs, RFQ basket, sealed tenders & Quote Comparison Matrix | [04-multi-line-rfq-and-quote-matrix.md](./04-multi-line-rfq-and-quote-matrix.md) |
+| **05** | `backend/` & `frontend/` | Purchase Orders, Milestone Escrow, Bank EFT proofs, Shipments, GRN & VAT PDFs | [05-purchase-orders-escrow-grn-and-bank-rails.md](./05-purchase-orders-escrow-grn-and-bank-rails.md) |
+| **06** | `admin/` & `backend/` | Admin KYB review, Bank deposit reconciliation, GRN disputes & launch QA | [06-admin-kyb-reconciliation-and-launch.md](./06-admin-kyb-reconciliation-and-launch.md) |
 
 ---
 
-## Non-Negotiable Engineering Guardrails Across All Phases
-* **Backend Modularity:** Follow the existing Facade + `<120 LOC` Sub-Service convention (`docs/backend/README.md`).
-* **Frontend Architecture:** Keep every `page.tsx` a pure Server Component (`metadata` export, no `'use client'`) and keep client leaves `<120 LOC` (`docs/frontend/work-patterns.md`).
-* **Zero Financial Drift:** Every balance, escrow hold, GRN release, split settlement, and bank payout executes inside atomic Prisma `$transaction` blocks with `Decimal(12, 2)` precision.
-* **Image-First European Luxury:** Zero text-wall cards, zero `#14a800` Upwork accents, disciplined `4:5`/`1:1` studio frames, Warm Alabaster (`#FAF9F6`) + Obsidian Ink (`#141413`), and `[0.22, 1, 0.36, 1]` motion physics (`docs/frontend/design-patterns.md`).
+## Cross-Cutting Standards
+
+* **Backend & FinOps Rules:** [docs/backend/README.md](../backend/README.md)
+* **Frontend Design & Code Rules:** [docs/frontend/README.md](../frontend/README.md)
+* **All Feature Plans:** [docs/plans/README.md](../plans/README.md)

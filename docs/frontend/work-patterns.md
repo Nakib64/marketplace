@@ -27,7 +27,7 @@ The golden standard for this codebase is **human-readable, modular, and maintain
 
 ## 2. Directory Structure (Domain-Driven Feature Slices)
 
-> **Migration Note:** Current v1 routes (`/jobs`, `/freelancers`, `/client`, `/freelancer`, `/contracts`) are transitioning to the v2 **B2B Product Procurement** slice structure below (see [`b2b-procurement-transformation-plan.md`](../plans/b2b-procurement-transformation-plan.md)).
+> **Migration Note:** Current v1 routes (`/jobs`, `/freelancers`, `/client`, `/freelancer`, `/contracts`) are transitioning to the v2 **B2B Product Procurement** slice structure below (see [`docs/plans/frontend-ux/`](../plans/frontend-ux/README.md) and [`docs/phases/`](../phases/README.md)).
 
 ```
 frontend/

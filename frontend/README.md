@@ -1,60 +1,38 @@
-# B2B Procurement Marketplace - Frontend Application
+# Consumer Web Application (`frontend/`)
 
-> 📚 **Complete Documentation:** Frontend architecture specifications, design systems, and engineering patterns are centralized in [**`docs/frontend/`**](../docs/frontend/README.md).
-
-A modern, image-first web application built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **`motion`**, and **Tailwind CSS v4**.
+Customer-facing Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4 application running on port `3000`. It hosts public discovery pages, authenticated buyer/client and talent/supplier dashboards, real-time messaging, contracts/orders, and wallet flows.
 
 ---
 
-## 🎨 Architectural & Design Directives
+## Directory Menu
 
-* **[B2B Transformation Plan](../docs/plans/b2b-procurement-transformation-plan.md)** — Master blueprint for the pivot to an image-first, product-based B2B procurement marketplace.
-* **[Frontend Architecture Overview](../docs/frontend/README.md)** — App Router hierarchy, domain-driven feature slices, and state management.
-* **[European Minimalist Luxury Design System](../docs/frontend/design-patterns.md)** — Master directive for product photography, editorial serif/sans typography, warm alabaster surfaces, and tactile motion.
-* **[Engineering Work Patterns](../docs/frontend/work-patterns.md)** — The ~120-line file ceiling, Server Component orchestrators, media/motion rules, and React 19 leaf patterns.
-
----
-
-## 🚀 Getting Started
-
-### 1. Install Dependencies
-```bash
-npm install
-```
-
-### 2. Configure Environment
-Ensure `.env.local` contains:
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000
-NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
-```
-
-### 3. Run Development Server
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+| Folder | What Happens Here | Link |
+|---|---|---|
+| `app/` | Next.js App Router pages (pure Server Component orchestrators) | [frontend/app/](./app) |
+| `features/` | Domain-driven business slices (`api`, `hooks`, `schemas`, `components`) | [frontend/features/README.md](./features/README.md) |
+| `components/` | Shared `AppShell`, navigation, providers & reusable UI primitives | [frontend/components/](./components) |
+| `lib/` | Axios client with silent refresh, TanStack Query & Socket.io manager | [frontend/lib/](./lib) |
+| `public/` | Static assets and brand imagery | [frontend/public/](./public) |
+| `stores/` | Global Zustand session & UI state stores | [frontend/stores/](./stores) |
+| `types/` | Shared global TypeScript interfaces | [frontend/types/](./types) |
 
 ---
 
-## 📁 Directory Structure
+## Related Documentation
 
-```
-frontend/
-├── app/                              # Next.js App Router (Routing, Layouts, Route Groups)
-│   ├── (auth)/                       # /login, /register, /verify-email
-│   ├── (public)/                     # /, /jobs, /freelancers
-│   ├── (dashboard)/                  # Client & Freelancer protected dashboards
-│   │   ├── client/                   # /client/jobs, /client/jobs/new
-│   │   ├── freelancer/               # /freelancer/proposals, /freelancer/profile/edit
-│   │   ├── contracts/                # /contracts, /contracts/[id]
-│   │   ├── messages/                 # /messages
-│   │   └── wallet/                   # /wallet
-│   └── admin/                        # Dedicated Staff Command Center portal
-├── features/                         # Domain-driven feature slices (contracts, messages, proposals)
-├── components/                       # Shared UI components, AppShell, layouts
-├── hooks/                            # Global custom React hooks
-├── lib/                              # Axios client instance, auth store, utilities
-└── types/                            # Shared TypeScript interfaces
-```
+* **Frontend Architecture & Coding Rules:** [docs/frontend/README.md](../docs/frontend/README.md)
+* **European Minimalist Luxury Design System:** [docs/frontend/design-patterns.md](../docs/frontend/design-patterns.md)
+* **v2 B2B Frontend UX Plans:** [docs/plans/frontend-ux/README.md](../docs/plans/frontend-ux/README.md)
+
+---
+
+## Quick Start
+
+1. Install dependencies: `npm install`
+2. Configure `.env.local`:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:5000
+   NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
+   ```
+3. Run dev server: `npm run dev` (opens `http://localhost:3000`)
+4. Verify types & build: `npx tsc --noEmit` and `npm run build`

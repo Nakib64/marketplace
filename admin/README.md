@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Admin Command Center (`admin/`)
 
-## Getting Started
+Dedicated Next.js 16 (`next@16.4.2`) + React 19 + TanStack Query + Chart.js + Zustand back-office portal running on port `3001`. Completely isolated from the consumer storefront for staff governance, treasury monitoring, dispute arbitration, payout approvals, moderation, CMS management, and audit inspection.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Directory & Route Menu
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Folder | What Happens Here | Link |
+|---|---|---|
+| `app/login/` | Staff sign-in & RFC 6238 TOTP 2FA verification | [app/login/](./app/login) |
+| `app/dashboard/` | Executive telemetry & real-time operations overview | [app/dashboard/](./app/dashboard) |
+| `app/analytics/` | Cash-flow, client, freelancer, job & proposal analytics | [app/analytics/](./app/analytics) |
+| `app/payouts/` | Withdrawal approval/rejection queue & escrow disbursements | [app/payouts/](./app/payouts) |
+| `app/disputes/` | Active dispute queue & `[id]` evidentiary arbitration court | [app/disputes/](./app/disputes) |
+| `app/users/` | Client & freelancer directory, verifications & bans | [app/users/](./app/users) |
+| `app/jobs/` | Global job monitoring & flagged listing moderation | [app/jobs/](./app/jobs) |
+| `app/categories/` & `app/skills/` | Taxonomy management (main categories, subcategories, skills) | [app/categories/](./app/categories) |
+| `app/cms/` | Homepage hero, metrics, testimonials, trusted brands & CTA CMS | [app/cms/](./app/cms) |
+| `app/settings/` | Billing/fee config, compliance, notifications & security/circuit breakers | [app/settings/](./app/settings) |
+| `app/audit/` | Searchable immutable staff mutation audit log explorer | [app/audit/](./app/audit) |
+| `components/`, `lib/`, `stores/`, `types/` | Shared admin UI, cookie-aware API client & Zustand staff store | [components/](./components) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Related Documentation
 
-## Learn More
+* **v2 B2B Admin Feature Plans:** [docs/plans/admin/README.md](../docs/plans/admin/README.md)
+* **Backend Admin Endpoints:** [docs/backend/api-reference/endpoints-catalog.md](../docs/backend/api-reference/endpoints-catalog.md)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Quick Start
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies: `npm install`
+2. Run dev server: `npm run dev` (starts on `http://localhost:3001`)
+3. Production check: `npx tsc --noEmit` and `npm run build`
