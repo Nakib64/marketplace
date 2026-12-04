@@ -1,92 +1,93 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #14a800;
-  --color-primary-container: #108a00;
-  --color-on-primary: #ffffff;
-  --color-on-primary-container: #001e00;
-  
-  --color-secondary: #13544e;
-  --color-secondary-container: #001e00;
-  --color-on-secondary: #ffffff;
-  --color-on-secondary-container: #ffffff;
-  
-  --color-tertiary: #108a00;
-  --color-tertiary-container: #e4ebe4;
-  
-  --color-background: #ffffff;
-  --color-on-background: #001e00;
-  
-  --color-surface: #ffffff;
-  --color-surface-dim: #f9faf9;
-  --color-surface-bright: #ffffff;
-  
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f9faf9;
-  --color-surface-container: #f2f7f2;
-  --color-surface-container-high: #e4ebe4;
-  --color-surface-container-highest: #d5e0d5;
-  
-  --color-on-surface: #001e00;
-  --color-on-surface-variant: #5e6d55;
-  
-  --color-outline: #9aaa97;
-  --color-outline-variant: #e4ebe4;
-  
-  --color-error: #bc2c1a;
-  --color-error-container: #fdedec;
-  
-  --font-sans: var(--font-montserrat), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: var(--font-montserrat), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-primary: #141413;
+  --color-primary-container: #262523;
+  --color-on-primary: #FAF9F6;
+  --color-on-primary-container: #FAF9F6;
+
+  --color-secondary: #1B3B32;
+  --color-secondary-container: #E9EFEA;
+  --color-on-secondary: #FFFFFF;
+  --color-on-secondary-container: #1B3B32;
+
+  --color-tertiary: #8B6B43;
+  --color-tertiary-container: #F3EDE4;
+
+  --color-background: #FAF9F6;
+  --color-on-background: #141413;
+
+  --color-surface: #FFFFFF;
+  --color-surface-dim: #F4F3EF;
+  --color-surface-bright: #FAF9F6;
+
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F7F6F2;
+  --color-surface-container: #F4F3EF;
+  --color-surface-container-high: #EAE7E0;
+  --color-surface-container-highest: #DDD8CE;
+
+  --color-on-surface: #141413;
+  --color-on-surface-variant: #63615B;
+
+  --color-outline: #C8C3B8;
+  --color-outline-variant: #E8E4DB;
+
+  --color-error: #A63428;
+  --color-error-container: #FBECEA;
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-serif: var(--font-cormorant), Georgia, 'Times New Roman', serif;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #001e00;
+  --background: #FAF9F6;
+  --foreground: #141413;
 }
 
-body, code, kbd, samp, pre {
+body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar matching Upwork */
+.tabular-figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-border {
+  border-color: rgba(20, 20, 19, 0.08);
+}
+
+.studio-backdrop {
+  background-color: #F4F3EF;
+}
+
+.transition-luxury {
+  transition: all 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Warm architectural scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f9faf9;
+  background: #FAF9F6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d5e0d5;
+  background: #DDD8CE;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9aaa97;
-}
-
-/* Upwork border and card utilities */
-.upwork-card {
-  background: #ffffff;
-  border: 1px solid #e4ebe4;
-  border-radius: 1rem;
-  transition: all 150ms ease-in-out;
-}
-
-.upwork-card:hover {
-  border-color: #14a800;
-  box-shadow: 0 4px 20px rgba(0, 30, 0, 0.06);
-}
-
-/* Spring motion transition */
-.transition-spring {
-  transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: #B4AEA2;
 }
 
 /* Google Material Symbols Outlined */

@@ -29,3 +29,4 @@ Full-stack marketplace platform engineered with **Next.js 16**, **NestJS 12**, *
 * **What the docs cover & how to navigate:** [docs/README.md](./docs/README.md)
 * **B2B transformation feature plans:** [docs/plans/README.md](./docs/plans/README.md)
 * **Step-by-step phase execution playbooks:** [docs/phases/README.md](./docs/phases/README.md)
+* **Release & branch changelog:** [CHANGELOG.md](./CHANGELOG.md)

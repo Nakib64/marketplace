@@ -1,0 +1,10 @@
+# Enterprise Code Ownership Rules
+# Critical financial, database, auth, and staff governance paths require review before merging to main/staging.
+
+*                               @Nakib64
+/backend/prisma/                @Nakib64
+/backend/src/auth/              @Nakib64
+/backend/src/contracts/         @Nakib64
+/backend/src/wallet/            @Nakib64
+/backend/src/admin/             @Nakib64
+/admin/                         @Nakib64

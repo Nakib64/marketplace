@@ -1,42 +1,44 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Providers } from "@/components/providers/Providers";
+import { AppShell } from "@/components/layout/AppShell";
+import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  variable: '--font-montserrat',
+  weight: ['400', '500', '600'],
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
-import { Providers } from "@/components/providers/Providers";
-import { AppShell } from "@/components/layout/AppShell";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://banglance.saasfactry.com';
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(BRAND.siteUrl),
   title: {
-    default: 'Banglance | Hire Talent & Find Freelance Work in Bangladesh',
-    template: '%s | Banglance',
+    default: `${BRAND.name} | ${BRAND.tagline}`,
+    template: `%s | ${BRAND.name}`,
   },
-  description:
-    'Premier freelance marketplace in Bangladesh with 100% financial escrow payment protection, SSLCommerz gateway, and automated local mobile payouts via bKash and Nagad.',
+  description: BRAND.description,
   keywords: [
-    'Banglance',
-    'freelance marketplace Bangladesh',
-    'hire developers Bangladesh',
-    'freelance software engineers',
-    'escrow payment protection',
-    'bKash freelancer payout',
-    'Nagad payout',
-    'SSLCommerz freelance escrow',
-    'web development bounties',
-    'UI UX designer jobs',
-    'remote talent marketplace',
+    'B2B procurement Bangladesh',
+    'wholesale manufacturing sourcing',
+    'MOQ bulk pricing',
+    'escrow purchase orders',
+    'verified industrial suppliers',
+    'RFQ tender marketplace',
+    'SSLCommerz B2B escrow',
+    'GRN goods inspection',
   ],
-  authors: [{ name: 'Banglance', url: siteUrl }],
-  creator: 'Banglance',
-  publisher: 'Banglance Inc.',
+  authors: [{ name: BRAND.name, url: BRAND.siteUrl }],
+  creator: BRAND.name,
+  publisher: BRAND.legalName,
   formatDetection: {
     email: false,
     address: false,
@@ -46,20 +48,12 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Banglance | Hire Talent & Find Freelance Work in Bangladesh',
-    description:
-      'Premier freelance marketplace in Bangladesh with 100% financial escrow payment protection and local mobile payouts.',
-    url: siteUrl,
-    siteName: 'Banglance',
+    title: `${BRAND.name} | ${BRAND.tagline}`,
+    description: BRAND.description,
+    url: BRAND.siteUrl,
+    siteName: BRAND.name,
     locale: 'en_US',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Banglance | Hire Talent & Find Freelance Work in Bangladesh',
-    description:
-      'Premier freelance marketplace in Bangladesh with 100% financial escrow payment protection and local mobile payouts.',
-    creator: '@banglance',
   },
   robots: {
     index: true,
@@ -72,9 +66,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -83,30 +74,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-        name: 'Banglance',
-        url: siteUrl,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${siteUrl}/opengraph-image`,
-        },
-        description:
-          'Premier freelance marketplace with 100% financial escrow payment protection and local mobile payouts.',
-        sameAs: [],
+        '@id': `${BRAND.siteUrl}/#organization`,
+        name: BRAND.name,
+        url: BRAND.siteUrl,
+        description: BRAND.description,
       },
       {
         '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        url: siteUrl,
-        name: 'Banglance',
-        publisher: {
-          '@id': `${siteUrl}/#organization`,
-        },
+        '@id': `${BRAND.siteUrl}/#website`,
+        url: BRAND.siteUrl,
+        name: BRAND.name,
+        publisher: { '@id': `${BRAND.siteUrl}/#organization` },
         potentialAction: {
           '@type': 'SearchAction',
           target: {
             '@type': 'EntryPoint',
-            urlTemplate: `${siteUrl}/jobs?q={search_term_string}`,
+            urlTemplate: `${BRAND.siteUrl}/jobs?q={search_term_string}`,
           },
           'query-input': 'required name=search_term_string',
         },
@@ -117,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -131,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-on-surface">
+      <body className="min-h-full flex flex-col bg-background text-on-surface selection:bg-[#141413] selection:text-[#FAF9F6]">
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>

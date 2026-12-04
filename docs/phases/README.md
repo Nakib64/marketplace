@@ -22,20 +22,21 @@ flowchart LR
 
 ## Phase Menu
 
-| Phase | Target Area | Focus | Playbook |
-|---|---|---|---|
-| **00** | Product & Config | Brand name, B2B commission tiers, payment rails & studio photo pack | [00-product-brand-and-domain-lock.md](./00-product-brand-and-domain-lock.md) |
-| **01** | `frontend/` | Warm Alabaster/Obsidian UI tokens, `motion` primitives & image-first `/` | [01-design-system-and-visual-overhaul.md](./01-design-system-and-visual-overhaul.md) |
-| **02** | `backend/` & Prisma | `Organization`, `OrganizationMember`, `KybDocument`, `BankAccount` & org guards | [02-organizations-and-kyb-foundation.md](./02-organizations-and-kyb-foundation.md) |
-| **03** | `backend/` & `frontend/` | Multi-angle `UploadModule`, `CatalogModule`, `/products` & MOQ scrubber | [03-visual-product-catalog-and-media-pipeline.md](./03-visual-product-catalog-and-media-pipeline.md) |
-| **04** | `backend/` & `frontend/` | Multi-line BOQ RFQs, RFQ basket, sealed tenders & Quote Comparison Matrix | [04-multi-line-rfq-and-quote-matrix.md](./04-multi-line-rfq-and-quote-matrix.md) |
-| **05** | `backend/` & `frontend/` | Purchase Orders, Milestone Escrow, Bank EFT proofs, Shipments, GRN & VAT PDFs | [05-purchase-orders-escrow-grn-and-bank-rails.md](./05-purchase-orders-escrow-grn-and-bank-rails.md) |
-| **06** | `admin/` & `backend/` | Admin KYB review, Bank deposit reconciliation, GRN disputes & launch QA | [06-admin-kyb-reconciliation-and-launch.md](./06-admin-kyb-reconciliation-and-launch.md) |
+| Phase | Target Area | Status | Focus | Playbook |
+|---|---|---|---|---|
+| **00** | Product & Config | Pending Brand Lock | Brand name, B2B commission tiers, payment rails & studio photo pack | [00-product-brand-and-domain-lock.md](./00-product-brand-and-domain-lock.md) |
+| **01** | `frontend/` | Implemented on `development` (UI) | Warm Alabaster/Obsidian UI tokens, `motion` primitives & image-first `/` | [01-design-system-and-visual-overhaul.md](./01-design-system-and-visual-overhaul.md) |
+| **02** | `backend/` & Prisma | Next | `Organization`, `OrganizationMember`, `KybDocument`, `BankAccount` & org guards | [02-organizations-and-kyb-foundation.md](./02-organizations-and-kyb-foundation.md) |
+| **03** | `backend/` & `frontend/` | Planned | Multi-angle `UploadModule`, `CatalogModule`, `/products` & MOQ scrubber | [03-visual-product-catalog-and-media-pipeline.md](./03-visual-product-catalog-and-media-pipeline.md) |
+| **04** | `backend/` & `frontend/` | Planned | Multi-line BOQ RFQs, RFQ basket, sealed tenders & Quote Comparison Matrix | [04-multi-line-rfq-and-quote-matrix.md](./04-multi-line-rfq-and-quote-matrix.md) |
+| **05** | `backend/` & `frontend/` | Planned | Purchase Orders, Milestone Escrow, Bank EFT proofs, Shipments, GRN & VAT PDFs | [05-purchase-orders-escrow-grn-and-bank-rails.md](./05-purchase-orders-escrow-grn-and-bank-rails.md) |
+| **06** | `admin/` & `backend/` | Planned | Admin KYB review, Bank deposit reconciliation, GRN disputes & launch QA | [06-admin-kyb-reconciliation-and-launch.md](./06-admin-kyb-reconciliation-and-launch.md) |
 
 ---
 
 ## Cross-Cutting Standards
 
+* **Written Release & Branch Updates:** [CHANGELOG.md](../../CHANGELOG.md)
 * **Backend & FinOps Rules:** [docs/backend/README.md](../backend/README.md)
 * **Frontend Design & Code Rules:** [docs/frontend/README.md](../frontend/README.md)
 * **All Feature Plans:** [docs/plans/README.md](../plans/README.md)
