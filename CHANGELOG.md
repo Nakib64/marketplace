@@ -6,7 +6,11 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ## [Unreleased]
 
-### Phase 5: Purchase Orders, Milestone Escrow, Shipments, GRN & Bank Rails (Implemented on `development`)
+---
+
+## [0.4.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
+
+### Phase 5: Purchase Orders, Milestone Escrow, Shipments, GRN & Bank Rails
 
 #### Added
 - **Prisma PO, Milestone, Deposit Proof, Shipment, GRN, Invoice & Scorecard Schema (`backend/prisma/`)**:
