@@ -1,5 +1,7 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { KybDocStatus, KybDocType, KybStatus } from '@prisma/client';
+import * as fs from 'fs';
+import * as path from 'path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { KybService } from './services/kyb.service.js';
 
@@ -11,8 +13,10 @@ describe('KybService', () => {
   beforeEach(() => {
     prismaMock = {
       organization: { findUnique: vi.fn(), update: vi.fn() },
+      organizationMember: { findUnique: vi.fn() },
       kybDocument: {
         findMany: vi.fn(),
+        findUnique: vi.fn(),
         findFirst: vi.fn(),
         create: vi.fn(),
         delete: vi.fn(),
@@ -64,5 +68,41 @@ describe('KybService', () => {
     const res = await service.deleteDocument('org-1', 'doc-p');
     expect(res.deleted).toBe(true);
     expect(uploadMock.deleteFile).toHaveBeenCalledWith('/uploads/kyb/pending.pdf');
+  });
+
+  it('blocks unauthorized users and path traversal on KYB file download, allowing members and admins', async () => {
+    prismaMock.kybDocument.findUnique.mockResolvedValue({
+      id: 'doc-1',
+      organizationId: 'org-1',
+      fileUrl: '/uploads/kyb/test-kyb-spec.pdf',
+    });
+    prismaMock.organizationMember.findUnique.mockResolvedValueOnce(null);
+
+    await expect(
+      service.getAuthorizedDocumentFile({ id: 'outsider', userType: 'USER' }, 'doc-1'),
+    ).rejects.toThrow(ForbiddenException);
+
+    const kybDir = path.resolve(process.cwd(), 'uploads', 'kyb');
+    fs.mkdirSync(kybDir, { recursive: true });
+    const tempFile = path.join(kybDir, 'test-kyb-spec.pdf');
+    fs.writeFileSync(tempFile, '%PDF-1.4 test');
+    try {
+      const adminFile = await service.getAuthorizedDocumentFile(
+        { id: 'admin-1', userType: 'ADMIN' },
+        'doc-1',
+      );
+      expect(adminFile.filename).toBe('test-kyb-spec.pdf');
+
+      prismaMock.kybDocument.findUnique.mockResolvedValueOnce({
+        id: 'doc-evil',
+        organizationId: 'org-1',
+        fileUrl: '/uploads/kyb/../../.env',
+      });
+      await expect(
+        service.getAuthorizedDocumentFile({ id: 'admin-1', userType: 'ADMIN' }, 'doc-evil'),
+      ).rejects.toThrow(ForbiddenException);
+    } finally {
+      if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
+    }
   });
 });

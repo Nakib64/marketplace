@@ -15,7 +15,8 @@ All notable workspace, architecture, security, and UI updates are recorded in th
   - Added idempotent user-to-organization migration script [`backfill-organizations.ts`](backend/prisma/backfill-organizations.ts) (`npm run prisma:backfill-orgs`).
 - **Backend Modules (`backend/src/`)**:
   - Added [`OrganizationsModule`](backend/src/organizations/organizations.module.ts) (`OrganizationsController`, `SuppliersController`, `OrgMemberGuard`, `KybVerifiedGuard`, `@OrgRoles()`, `@CurrentOrg()`, `OrgMembershipSubService`, `BankAccountsSubService`, `SuppliersQuerySubService`).
-  - Added [`KybModule`](backend/src/kyb/kyb.module.ts) (`POST /kyb/documents`, `GET /kyb/my-documents`, `DELETE /kyb/documents/:id`).
+  - Extended [`KybModule`](backend/src/kyb/kyb.module.ts) (`POST /kyb/documents`, `GET /kyb/my-documents`, `GET /kyb/documents/:id/file`, `DELETE /kyb/documents/:id`) and blocked public `/uploads/kyb` static hosting in [`main.ts`](backend/src/main.ts) so KYB documents require org-member or staff-admin auth.
+  - Added versioned baseline Prisma SQL migration ([`20261205000000_init_baseline/migration.sql`](backend/prisma/migrations/20261205000000_init_baseline/migration.sql)), `"prisma:deploy": "prisma migrate deploy"`, and non-superuser DB role prep script [`create-app-role.sql`](backend/prisma/sql/create-app-role.sql).
   - Extended [`UploadModule`](backend/src/upload/upload.module.ts) with [`DocumentUploadService`](backend/src/upload/services/document-upload.service.ts) and `POST /upload/document` (`application/pdf` + images up to 15MB with binary magic-byte header validation).
   - Extended auth session & registration payloads (`GET /auth/me`, `POST /auth/login`, `POST /auth/register`, `GET /users/me`) to return & initialize organization memberships cleanly.
   - Added Vitest unit tests covering `OrganizationsModule`, `OrgMemberGuard`/`KybVerifiedGuard`, `KybService`, and `DocumentUploadService` (`35` files, `217` tests passing).

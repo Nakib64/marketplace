@@ -1,15 +1,20 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { KybDocStatus, KybStatus } from '@prisma/client';
+import * as fs from 'fs';
+import * as path from 'path';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { UploadService } from '../../upload/services/upload.service.js';
 import { CreateKybDocumentDto } from '../dto/create-kyb-document.dto.js';
 
 @Injectable()
 export class KybService {
+  private readonly kybUploadRoot = path.resolve(process.cwd(), 'uploads', 'kyb');
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly uploadService: UploadService,
@@ -54,7 +59,6 @@ export class KybService {
           data: { kybStatus: KybStatus.PENDING_REVIEW, kybRejectionReason: null },
         });
       }
-
       return doc;
     });
   }
@@ -71,5 +75,33 @@ export class KybService {
     await this.prisma.kybDocument.delete({ where: { id: documentId } });
     await this.uploadService.deleteFile(doc.fileUrl);
     return { deleted: true, id: documentId };
+  }
+
+  async getAuthorizedDocumentFile(
+    actor: { id: string; userType?: 'USER' | 'ADMIN' },
+    documentId: string,
+  ) {
+    const doc = await this.prisma.kybDocument.findUnique({ where: { id: documentId } });
+    if (!doc) throw new NotFoundException('KYB document not found.');
+
+    if (actor.userType !== 'ADMIN') {
+      const membership = await this.prisma.organizationMember.findUnique({
+        where: { organizationId_userId: { organizationId: doc.organizationId, userId: actor.id } },
+      });
+      if (!membership?.isActive) {
+        throw new ForbiddenException('Not authorized to access this KYB document.');
+      }
+    }
+
+    const relative = doc.fileUrl.replace(/^\/uploads\/kyb\//, '');
+    const absolutePath = path.resolve(this.kybUploadRoot, relative);
+    if (!absolutePath.startsWith(this.kybUploadRoot + path.sep)) {
+      throw new ForbiddenException('Invalid KYB file storage path.');
+    }
+    if (!fs.existsSync(absolutePath)) {
+      throw new NotFoundException('Stored KYB document file not found.');
+    }
+
+    return { absolutePath, filename: path.basename(absolutePath) };
   }
 }

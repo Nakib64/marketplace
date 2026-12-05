@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FileCheck2, Trash2 } from 'lucide-react';
+import { Eye, FileCheck2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/Badge';
 import { organizationsApi } from '../api/organizationsApi';
@@ -22,6 +22,17 @@ export function KybDocumentsPanel({
       onChanged();
     } catch {
       toast.error('Verified documents cannot be deleted.');
+    }
+  };
+
+  const handlePreview = async (id: string) => {
+    try {
+      const blob = await organizationsApi.fetchKybDocumentBlob(id);
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch {
+      toast.error('Could not load private KYB document.');
     }
   };
 
@@ -52,6 +63,14 @@ export function KybDocumentsPanel({
               <Badge variant={doc.status === 'VERIFIED' ? 'success' : doc.status === 'REJECTED' ? 'danger' : 'warning'} withDot>
                 {doc.status}
               </Badge>
+              <button
+                type="button"
+                onClick={() => handlePreview(doc.id)}
+                aria-label="Preview document"
+                className="p-1.5 text-[#63615B] hover:text-[#141413] cursor-pointer"
+              >
+                <Eye className="w-4 h-4" />
+              </button>
               {doc.status !== 'VERIFIED' && (
                 <button
                   type="button"

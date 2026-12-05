@@ -51,6 +51,9 @@ export const organizationsApi = {
     documentNumber?: string;
   }) => apiClient.post<KybDocumentItem>('/kyb/documents', payload).then((r) => r.data),
 
+  fetchKybDocumentBlob: (id: string) =>
+    apiClient.get<Blob>(`/kyb/documents/${id}/file`, { responseType: 'blob' }).then((r) => r.data),
+
   deleteKybDocument: (id: string) => apiClient.delete(`/kyb/documents/${id}`).then((r) => r.data),
 
   listBankAccounts: () =>

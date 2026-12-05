@@ -10,7 +10,14 @@ import { AppModule } from './app.module.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Serve uploaded static files
+  // Block unauthenticated static downloads of private KYB compliance files
+  app.use('/uploads/kyb', (_req: express.Request, res: express.Response) => {
+    res.status(403).json({
+      message: 'Private KYB documents require authenticated download access.',
+    });
+  });
+
+  // Serve remaining uploaded static files
   app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
   // Security HTTP Headers

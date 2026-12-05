@@ -74,7 +74,8 @@
 
 * [x] Modular schema (`backend/prisma/schema/08-organizations-and-kyb.prisma`), PostgreSQL RLS rules ([enable-rls.sql](../../backend/prisma/sql/enable-rls.sql)), and idempotent backfill script (`backend/prisma/backfill-organizations.ts`) validate cleanly (`prisma validate` & `prisma generate`).
 * [x] `OrgMemberGuard` blocks non-members from reading/mutating another company's profile, team, or bank accounts (`org-member.guard.spec.ts`).
-* [x] `UploadModule` (`POST /upload/document`) + `KybModule` (`POST /kyb/documents`) support PDF/image uploads (`<= 15MB`) and transition organizations to `PENDING_REVIEW` (`document-upload.service.spec.ts`, `kyb.service.spec.ts`).
+* [x] `UploadModule` (`POST /upload/document`) + `KybModule` (`POST /kyb/documents`, authenticated `GET /kyb/documents/:id/file` with `/uploads/kyb` static access blocked) support PDF/image uploads (`<= 15MB`) cleanly (`document-upload.service.spec.ts`, `kyb.service.spec.ts`).
+* [x] Baseline Prisma SQL migration (`backend/prisma/migrations/20261205000000_init_baseline/migration.sql`) and non-superuser RLS role prep (`backend/prisma/sql/create-app-role.sql`) added.
 * [x] Frontend portals (`/settings/organization`, `/settings/team`, `/settings/bank-accounts`, `/suppliers`, `/suppliers/[slug]`) implemented as pure Server Component routes with luxury `<120 LOC` client views.
 * [x] `npm test` (`35` files, `217` tests) and `npm run build` pass in `backend/`, and `tsc --noEmit` + `next build` pass in `frontend/`.
 * [ ] Run `npx prisma db push`, `enable-rls.sql`, and `npm run prisma:backfill-orgs` against live Docker PostgreSQL and perform interactive browser QA.
