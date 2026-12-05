@@ -84,11 +84,11 @@ export function ProductQuickInspectDrawer({ product, onClose }: ProductQuickInsp
             Request Quote (RFQ) <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="/suppliers"
+            href={`/products/${product.slug}`}
             onClick={onClose}
             className="rounded-full border border-[#141413]/20 text-[#141413] py-3 px-5 text-xs font-medium hover:bg-[#EAE7E0] transition-colors"
           >
-            Supplier
+            Full Spec
           </Link>
         </div>
       </div>

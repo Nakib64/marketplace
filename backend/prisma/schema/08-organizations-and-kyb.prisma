@@ -57,10 +57,11 @@ model Organization {
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
-  activeUsers  User[]               @relation("ActiveOrganization")
-  members      OrganizationMember[]
-  kybDocuments KybDocument[]
-  bankAccounts BankAccount[]
+  activeUsers     User[]               @relation("ActiveOrganization")
+  members         OrganizationMember[]
+  kybDocuments    KybDocument[]
+  bankAccounts    BankAccount[]
+  catalogProducts CatalogProduct[]
 
   @@index([kybStatus, createdAt])
   @@index([type, kybStatus])

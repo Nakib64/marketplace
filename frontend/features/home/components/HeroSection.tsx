@@ -26,7 +26,7 @@ export function HeroSection() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = query.trim();
-    router.push(trimmed ? `/jobs?q=${encodeURIComponent(trimmed)}` : '/#catalog');
+    router.push(trimmed ? `/products?q=${encodeURIComponent(trimmed)}` : '/products');
   };
 
   return (
@@ -64,7 +64,7 @@ export function HeroSection() {
           </form>
 
           <div className="flex flex-wrap items-center gap-6 pt-1 text-xs font-medium text-[#141413]">
-            <Link href="/#catalog" className="underline underline-offset-4 decoration-[#8B6B43] hover:text-[#8B6B43]">
+            <Link href="/products" className="underline underline-offset-4 decoration-[#8B6B43] hover:text-[#8B6B43]">
               Explore Curated Catalog
             </Link>
             <Link href="/client/jobs/new" className="text-[#63615B] hover:text-[#141413] transition-colors">

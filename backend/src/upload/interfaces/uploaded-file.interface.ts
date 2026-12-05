@@ -14,7 +14,9 @@ export type UploadFolder =
   | 'chat'
   | 'media'
   | 'kyb'
-  | 'organizations';
+  | 'organizations'
+  | 'products'
+  | 'specs';
 
 export interface UploadResult {
   url: string;
@@ -22,4 +24,9 @@ export interface UploadResult {
   size: number;
   mimetype: string;
   folder: UploadFolder;
+}
+
+export interface ProductImageUploadResult extends UploadResult {
+  thumbnailUrl: string;
+  blurDataUrl: string;
 }

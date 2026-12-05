@@ -20,17 +20,17 @@ export function CategoryLookbook() {
             </h2>
           </div>
           <Link
-            href="/jobs"
+            href="/products"
             className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#141413] border-b border-[#141413]/30 pb-1 hover:border-[#141413] transition-colors w-fit"
           >
-            Browse Open Tenders <ArrowUpRight className="w-3.5 h-3.5" />
+            Browse Full Catalog <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </FadeReveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {CATEGORY_LOOKBOOKS.map((item, idx) => (
             <FadeReveal key={item.slug} delay={idx * 0.06} className="group">
-              <Link href={`/jobs?category=${item.slug}`} className="block space-y-3.5">
+              <Link href={`/products?category=${item.slug}`} className="block space-y-3.5">
                 <StudioImageFrame
                   src={item.imageUrl}
                   alt={item.title}

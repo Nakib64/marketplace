@@ -4,7 +4,7 @@ export interface NavItem {
 }
 
 export const PUBLIC_NAV: NavItem[] = [
-  { href: '/#catalog', label: 'Catalog' },
+  { href: '/products', label: 'Catalog' },
   { href: '/#categories', label: 'Collections' },
   { href: '/suppliers', label: 'Suppliers' },
   { href: '/jobs', label: 'Open RFQs' },
@@ -13,6 +13,7 @@ export const PUBLIC_NAV: NavItem[] = [
 
 export const CLIENT_NAV: NavItem[] = [
   { href: '/client/jobs', label: 'Workspace' },
+  { href: '/products', label: 'Catalog' },
   { href: '/jobs', label: 'Open RFQs' },
   { href: '/suppliers', label: 'Suppliers' },
   { href: '/contracts', label: 'Orders' },
@@ -21,6 +22,7 @@ export const CLIENT_NAV: NavItem[] = [
 
 export const VENDOR_NAV: NavItem[] = [
   { href: '/freelancer/dashboard', label: 'Studio' },
+  { href: '/supplier/products', label: 'Catalog SKUs' },
   { href: '/jobs', label: 'Open RFQs' },
   { href: '/contracts', label: 'Orders' },
   { href: '/messages', label: 'Messages' },

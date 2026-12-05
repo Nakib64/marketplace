@@ -65,6 +65,15 @@ ALTER TABLE "KybDocument" FORCE ROW LEVEL SECURITY;
 ALTER TABLE "BankAccount" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "BankAccount" FORCE ROW LEVEL SECURITY;
 
+ALTER TABLE "CatalogProduct" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CatalogProduct" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "ProductImage" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ProductImage" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "PriceTier" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PriceTier" FORCE ROW LEVEL SECURITY;
+
 -- 2. Admin & AuditLog (Staff-only)
 DROP POLICY IF EXISTS admin_staff_only ON "Admin";
 CREATE POLICY admin_staff_only ON "Admin"
@@ -254,6 +263,64 @@ CREATE POLICY bank_account_member_access ON "BankAccount"
     )
   );
 
+-- 10. Visual Product Catalog, Images & Bulk Price Tiers
+DROP POLICY IF EXISTS catalog_product_public_read ON "CatalogProduct";
+CREATE POLICY catalog_product_public_read ON "CatalogProduct" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "isActive" = true
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS catalog_product_org_write ON "CatalogProduct";
+CREATE POLICY catalog_product_org_write ON "CatalogProduct" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS product_image_public_read ON "ProductImage";
+CREATE POLICY product_image_public_read ON "ProductImage" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS product_image_org_write ON "ProductImage";
+CREATE POLICY product_image_org_write ON "ProductImage" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "ProductImage"."productId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS price_tier_public_read ON "PriceTier";
+CREATE POLICY price_tier_public_read ON "PriceTier" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS price_tier_org_write ON "PriceTier";
+CREATE POLICY price_tier_org_write ON "PriceTier" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "PriceTier"."productId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
 DROP POLICY IF EXISTS attachment_participant_access ON "MessageAttachment";
 CREATE POLICY attachment_participant_access ON "MessageAttachment"
   USING (
@@ -317,6 +384,64 @@ CREATE POLICY bank_account_member_access ON "BankAccount"
     OR EXISTS (
       SELECT 1 FROM "OrganizationMember" m
       WHERE m."organizationId" = "BankAccount"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+-- 10. Visual Product Catalog, Images & Bulk Price Tiers
+DROP POLICY IF EXISTS catalog_product_public_read ON "CatalogProduct";
+CREATE POLICY catalog_product_public_read ON "CatalogProduct" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "isActive" = true
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS catalog_product_org_write ON "CatalogProduct";
+CREATE POLICY catalog_product_org_write ON "CatalogProduct" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS product_image_public_read ON "ProductImage";
+CREATE POLICY product_image_public_read ON "ProductImage" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS product_image_org_write ON "ProductImage";
+CREATE POLICY product_image_org_write ON "ProductImage" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "ProductImage"."productId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS price_tier_public_read ON "PriceTier";
+CREATE POLICY price_tier_public_read ON "PriceTier" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS price_tier_org_write ON "PriceTier";
+CREATE POLICY price_tier_org_write ON "PriceTier" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "PriceTier"."productId"
         AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
         AND m."isActive" = true
     )

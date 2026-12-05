@@ -20,6 +20,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const isDashboardPage =
     (pathname.startsWith('/client/') || pathname === '/client') ||
     ((pathname.startsWith('/freelancer/') || pathname === '/freelancer') && !pathname.startsWith('/freelancers')) ||
+    ((pathname.startsWith('/supplier/') || pathname === '/supplier') && !pathname.startsWith('/suppliers')) ||
     pathname.startsWith('/contracts') ||
     pathname.startsWith('/wallet') ||
     pathname.startsWith('/messages') ||

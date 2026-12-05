@@ -6,6 +6,22 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ## [Unreleased]
 
+### Phase 3: Visual Media Pipeline & Image-First Product Catalog (Implemented on `development`)
+
+#### Added
+- **Prisma Catalog Schema, RLS, Migration & Seed (`backend/prisma/`)**:
+  - Added [`09-product-catalog.prisma`](backend/prisma/schema/09-product-catalog.prisma) (`ProductAngleTag`, `Incoterms`, `CatalogProduct`, `ProductImage`, `PriceTier`) and back-relations in [`02-taxonomy.prisma`](backend/prisma/schema/02-taxonomy.prisma) and [`08-organizations-and-kyb.prisma`](backend/prisma/schema/08-organizations-and-kyb.prisma).
+  - Added PostgreSQL RLS policies for public read & org-scoped writes in [`enable-rls.sql`](backend/prisma/sql/enable-rls.sql), SQL migration [`20261205133000_add_product_catalog/migration.sql`](backend/prisma/migrations/20261205133000_add_product_catalog/migration.sql), and idempotent seed script [`seed-catalog.ts`](backend/prisma/seed-catalog.ts) (`npm run prisma:seed-catalog`).
+- **Media Storage Abstraction & Multi-Angle Upload (`backend/src/upload/`)**:
+  - Added `StorageProvider` (`upload-storage.interface.ts`), `LocalStorageProvider`, and `ImagePipelineSubService` (generating lightweight SVG blur placeholders + multi-file validation).
+  - Added `'products'` and `'specs'` upload folders, batch studio image endpoint `POST /upload/product-images` (up to 8 images), and `POST /upload/spec-sheet` (PDF/image `<= 15MB`) in [`upload.controller.ts`](backend/src/upload/controllers/upload.controller.ts).
+- **Catalog API (`backend/src/catalog/`)**:
+  - Added `CatalogController` (`GET /products`, `GET /products/:slug`), `SupplierCatalogController` (`GET/POST/PATCH/DELETE /supplier/products`, org-guarded via `OrgMemberGuard` & `@OrgRoles('ORG_OWNER', 'SALES_MANAGER')`), faceted query utils, and non-overlapping `PriceTier` math (`tier-pricing.util.ts`).
+  - Verified with Vitest (`37` files, `224` tests passing) and `nest build` (`0` errors).
+- **Consumer Frontend Catalog & Supplier SKU Studio (`frontend/`)**:
+  - Updated [`next.config.ts`](frontend/next.config.ts) `remotePatterns`, [`AppShell.tsx`](frontend/components/layout/AppShell.tsx), [`navLinks.ts`](frontend/components/layout/navLinks.ts), [`DashboardNavLinks.tsx`](frontend/components/layout/DashboardNavLinks.tsx), [`HeroSection.tsx`](frontend/features/home/components/HeroSection.tsx), [`CategoryLookbook.tsx`](frontend/features/home/components/CategoryLookbook.tsx), [`ProductQuickInspectDrawer.tsx`](frontend/features/home/components/ProductQuickInspectDrawer.tsx), and live-hydrated [`CuratedCatalogGrid.tsx`](frontend/features/home/components/CuratedCatalogGrid.tsx) from `GET /products?featured=true`.
+  - Built modular `<120 LOC` slice in `frontend/features/products/` and pure Server Component routes at `/products`, `/products/[slug]`, `/supplier/products`, and `/supplier/products/new` (`0` ESLint errors, `tsc --noEmit` & `next build` clean).
+
 ---
 
 ## [0.2.1] — 2026-12-05 (Vercel Deployment Hotfix)

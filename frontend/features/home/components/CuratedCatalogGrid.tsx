@@ -1,7 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { CURATED_PRODUCTS, type ShowcaseProduct } from '@/features/home/data/b2bShowcaseData';
+import { useProducts } from '@/features/products/hooks/useProducts';
+import { mapCatalogProductToShowcase } from '@/features/products/utils/tierPricing';
 import { FadeReveal, StudioImageFrame } from '@/components/motion/MotionPrimitives';
 import { ProductQuickInspectDrawer } from './ProductQuickInspectDrawer';
 import { cn } from '@/lib/utils';
@@ -17,11 +20,16 @@ const CATEGORIES = [
 export function CuratedCatalogGrid() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [inspectedProduct, setInspectedProduct] = useState<ShowcaseProduct | null>(null);
+  const { data: liveCatalog } = useProducts({ featured: true, limit: 8 });
+
+  const catalogSource = liveCatalog?.items?.length
+    ? liveCatalog.items.map(mapCatalogProductToShowcase)
+    : CURATED_PRODUCTS;
 
   const items =
     selectedCategory === 'all'
-      ? CURATED_PRODUCTS
-      : CURATED_PRODUCTS.filter((p) => p.category === selectedCategory);
+      ? catalogSource
+      : catalogSource.filter((p) => p.category === selectedCategory);
 
   return (
     <section id="catalog" className="bg-[#F4F3EF] border-y border-[#141413]/8 py-20 md:py-28">
@@ -84,7 +92,7 @@ export function CuratedCatalogGrid() {
                     {product.materialSpec} · MOQ {product.moq.toLocaleString()}
                   </p>
                   <p className="text-sm font-semibold tabular-figures text-[#141413] pt-0.5">
-                    From ৳{product.tiers[product.tiers.length - 1].unitPrice.toLocaleString()} / {product.unit}
+                    From ৳{(product.tiers[product.tiers.length - 1]?.unitPrice ?? product.basePrice).toLocaleString()} / {product.unit}
                     <span className="ml-2 text-[11px] font-normal text-[#63615B]">
                       · {product.incoterms}
                     </span>
@@ -94,12 +102,15 @@ export function CuratedCatalogGrid() {
             </FadeReveal>
           ))}
         </div>
+
+        <div className="flex justify-center pt-2">
+          <Link href="/products" className="inline-flex items-center gap-2 rounded-full border border-[#141413]/20 bg-white px-6 py-2.5 text-xs font-medium text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6] transition-colors">
+            Explore All Catalog SKUs
+          </Link>
+        </div>
       </div>
 
-      <ProductQuickInspectDrawer
-        product={inspectedProduct}
-        onClose={() => setInspectedProduct(null)}
-      />
+      <ProductQuickInspectDrawer product={inspectedProduct} onClose={() => setInspectedProduct(null)} />
     </section>
   );
 }

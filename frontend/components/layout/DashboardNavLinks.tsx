@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   LayoutDashboard,
   Briefcase,
+  Package,
   Users,
   FileCheck2,
   MessageSquare,
@@ -35,6 +36,12 @@ export const DashboardNavLinks: React.FC<DashboardNavLinksProps> = ({
       href: isClient ? '/client/jobs' : '/freelancer/dashboard',
       icon: LayoutDashboard,
       active: isClient ? pathname === '/client/jobs' : pathname === '/freelancer/dashboard',
+    },
+    {
+      label: isClient ? 'Catalog' : 'Product Catalog',
+      href: isClient ? '/products' : '/supplier/products',
+      icon: Package,
+      active: isClient ? pathname.startsWith('/products') : pathname.startsWith('/supplier/products'),
     },
     {
       label: isClient ? 'Post a Job' : 'Find Work',
