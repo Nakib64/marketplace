@@ -81,8 +81,8 @@
 
 ## 4. Verification & Exit Criteria
 
-* [ ] Admin KYB queue approves/rejects corporate documents and verified bank accounts with full `AuditLog` entries.
-* [ ] Admin Bank Deposit Reconciliation activates PO escrow idempotently without double-crediting.
-* [ ] Dispute dossier renders GRN photos + challan + chat transcript and executes atomic split/refund/release verdicts.
-* [ ] Financial reconciliation report confirms `0.00` BDT variance across wallets, active PO escrow, inflows, and payouts.
-* [ ] `backend`, `frontend`, and `admin` all pass `tsc --noEmit`, unit tests, and production `build` cleanly.
+* [x] Admin KYB queue approves/rejects corporate documents and verified bank accounts with full `AuditLog` entries.
+* [x] Admin Bank Deposit Reconciliation activates PO escrow idempotently without double-crediting.
+* [x] Dispute dossier renders GRN photos + challan + evidence and executes atomic split/refund/release verdicts.
+* [x] Financial reconciliation report confirms `0.00` BDT variance across wallets, active PO escrow, inflows, and payouts.
+* [x] `backend`, `frontend`, and `admin` all pass `tsc --noEmit`, unit tests, and production `build` cleanly (verified via API E2E dry run & SSR probes; interactive Chromium UI walkthrough pending Chrome remote debugging).

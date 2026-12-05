@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ClientAnalyticsDashboard } from '@/components/analytics/ClientAnalyticsDashboard';
 
 export const metadata: Metadata = {
-  title: 'Client Analytics | Banglance Admin',
+  title: 'Client Analytics | Meridian Admin',
   description: 'Client acquisition velocity, hiring repetition rates, spend tiers, and corporate accounts.',
 };
 

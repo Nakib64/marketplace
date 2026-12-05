@@ -3,7 +3,7 @@ import { JobsDirectoryTable } from '@/components/jobs/JobsDirectoryTable';
 import { Brain } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'AI & Data Science Job Moderation | Banglance Admin',
+  title: 'AI & Data Science Job Moderation | Meridian Admin',
   description: 'Moderate AI agents, machine learning, Python models, and data pipeline jobs.',
 };
 

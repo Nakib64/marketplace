@@ -5,6 +5,7 @@ import { calculateTierBreakdown } from '../../catalog/utils/tier-pricing.util.js
 import { PrismaService } from '../../prisma/prisma.service.js';
 import type { CreateDirectOrderDto, CreateOrderFromQuoteDto } from '../dto/create-order.dto.js';
 import { buildDefaultPoMilestones, computePoFinancials, roundMoney } from '../utils/commission-tier.util.js';
+import { resolveSupplierDiscountBps } from '../../subscriptions/utils/subscription-quota.util.js';
 
 @Injectable()
 export class OrderFormationSubService {
@@ -36,10 +37,11 @@ export class OrderFormationSubService {
     }
 
     const setting = await this.prisma.platformSetting.findUnique({ where: { id: 'default' } });
+    const discountBps = await resolveSupplierDiscountBps(this.prisma, quote.supplierOrgId);
     const subtotal = roundMoney(Number(quote.subtotal));
     const shippingCost = roundMoney(Number(quote.shippingCost));
     const vatAmount = roundMoney(Number(quote.vatAmount));
-    const { platformFee, escrowAmount } = computePoFinancials(subtotal, shippingCost, vatAmount, setting?.commissionTiers);
+    const { platformFee, escrowAmount } = computePoFinancials(subtotal, shippingCost, vatAmount, setting?.commissionTiers, discountBps);
     const status = await this.resolveInitialStatus(buyerOrgId, userId, escrowAmount);
     const milestones = buildDefaultPoMilestones(escrowAmount);
 
@@ -83,7 +85,8 @@ export class OrderFormationSubService {
     const tiers = product.priceTiers.map((t) => ({ minQty: t.minQty, maxQty: t.maxQty, unitPrice: Number(t.unitPrice) }));
     const pricing = calculateTierBreakdown(dto.quantity, tiers);
     const setting = await this.prisma.platformSetting.findUnique({ where: { id: 'default' } });
-    const { platformFee, escrowAmount } = computePoFinancials(pricing.subtotal, 0, 0, setting?.commissionTiers);
+    const discountBps = await resolveSupplierDiscountBps(this.prisma, product.organizationId);
+    const { platformFee, escrowAmount } = computePoFinancials(pricing.subtotal, 0, 0, setting?.commissionTiers, discountBps);
     const status = await this.resolveInitialStatus(buyerOrgId, userId, escrowAmount);
     const milestones = buildDefaultPoMilestones(escrowAmount);
 

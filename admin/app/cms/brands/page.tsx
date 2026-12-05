@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { BrandsCmsEditor } from '@/components/cms/BrandsCmsEditor';
 
 export const metadata: Metadata = {
-  title: 'Trusted Brands CMS | Banglance Admin',
+  title: 'Trusted Brands CMS | Meridian Admin',
   description: 'Manage featured customer brands and partner social proof on the homepage.',
 };
 

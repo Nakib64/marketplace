@@ -156,6 +156,8 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Security & Access (SSO/MFA)', href: '/settings/security', icon: ShieldCheck },
       { label: 'Escrow & Gateways', href: '/settings/billing', icon: WalletCards },
       { label: 'KYC & Compliance', href: '/settings/compliance', icon: FileCheck },
+      { label: 'Supplier Plans & Quotas', href: '/settings/subscriptions', icon: Layers },
+      { label: 'Governance & 4-Eyes', href: '/settings/governance', icon: ShieldCheck },
       { label: 'Webhooks & Alerts', href: '/settings/notifications', icon: Bell },
     ],
   },

@@ -3,7 +3,7 @@ import { JobsDirectoryTable } from '@/components/jobs/JobsDirectoryTable';
 import { Paintbrush } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Design & Creative Job Moderation | Banglance Admin',
+  title: 'Design & Creative Job Moderation | Meridian Admin',
   description: 'Moderate UI/UX design, design systems, Figma, and creative branding job posts.',
 };
 

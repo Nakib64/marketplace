@@ -3,7 +3,7 @@ import { AuditTrailTable } from '@/components/audit/AuditTrailTable';
 import { History } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Audit Trail Explorer | Banglance Admin',
+  title: 'Audit Trail Explorer | Meridian Admin',
   description: 'Immutable record of staff authorizations, payout actions, dispute rulings, and kill switch mutations.',
 };
 

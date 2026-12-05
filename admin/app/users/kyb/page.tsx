@@ -3,7 +3,7 @@ import { ShieldCheck } from 'lucide-react';
 import { AdminKybQueueView } from '@/components/kyb/AdminKybQueueView';
 
 export const metadata: Metadata = {
-  title: 'KYB Compliance Queue | Banglance Admin',
+  title: 'KYB Compliance Queue | Meridian Admin',
   description: 'Review corporate BIN/VAT filings, Trade Licenses, bank accounts, and issue verified supplier/buyer badges.',
 };
 

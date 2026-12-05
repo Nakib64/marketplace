@@ -3,7 +3,7 @@ import { JobsDirectoryTable } from '@/components/jobs/JobsDirectoryTable';
 import { Terminal } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Engineering & Dev Job Moderation | Banglance Admin',
+  title: 'Engineering & Dev Job Moderation | Meridian Admin',
   description: 'Moderate software development, architecture, backend, and fullstack job posts.',
 };
 

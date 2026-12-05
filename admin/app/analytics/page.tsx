@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ExecutiveOverviewDashboard } from '@/components/analytics/ExecutiveOverviewDashboard';
 
 export const metadata: Metadata = {
-  title: 'Executive Analytics Radar | Banglance Admin',
+  title: 'Executive Analytics Radar | Meridian Admin',
   description: 'Cross-platform gross liquidity, contract volume, and marketplace transaction velocity.',
 };
 

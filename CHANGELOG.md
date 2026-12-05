@@ -8,6 +8,27 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ---
 
+## [0.6.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
+
+### Phase 0 Lock, Supplier Subscriptions (`v2`), S3 Storage & 4-Eyes Enterprise Governance
+
+#### Added
+- **Phase 0 Brand, Taxonomy & Escrow Bank Alignment (`backend/`, `frontend/`, `admin/`)**:
+  - Updated [`MailService`](backend/src/mail/mail.service.ts), auth route metadata in [`frontend/app/(auth)/`](frontend/app/(auth)/login/page.tsx), and Admin metadata titles from `Banglance` to **`MERIDIAN`**.
+  - Extended [`seed-catalog.ts`](backend/prisma/seed-catalog.ts) & [`seed-b2b-defaults.ts`](backend/prisma/seed-b2b-defaults.ts) to seed all 6 launch verticals, `PlatformSetting` tiered commissions, `HomepageCms` B2B copy, and 3 subscription tiers.
+  - Added `GET /orders/escrow-bank` in [`OrdersController`](backend/src/orders/controllers/orders.controller.ts) and escrow trust remittance coordinates in [`BankTransferProofForm.tsx`](frontend/features/orders/components/BankTransferProofForm.tsx), plus aligned `EscrowDepositProof` (`transactionRef`, `transferDate`, `slipUrl`) & `KybDocument` (`docType`, `title`) field mappings in `admin/`.
+- **Supplier Subscriptions & Quotas ([`SubscriptionsModule`](backend/src/subscriptions/subscriptions.module.ts))**:
+  - Added [`12-subscriptions-and-governance.prisma`](backend/prisma/schema/12-subscriptions-and-governance.prisma) (`SubscriptionPlan`, `OrganizationSubscription`), SQL migration [`20261205231500_add_subscriptions_and_governance`](backend/prisma/migrations/20261205231500_add_subscriptions_and_governance/migration.sql), and RLS policies in [`enable-rls.sql`](backend/prisma/sql/enable-rls.sql).
+  - Enforced server-side SKU limits (`CatalogMutationSubService`), monthly RFQ bid caps (`QuotesSubmissionSubService`), and supplier `commissionDiscountBps` discounts on `PurchaseOrder` creation (`OrderFormationSubService`), plus UI panels at `/settings/subscriptions` (`admin/`) and `/settings/organization` (`frontend/`).
+- **S3 Storage Adapter, Cryptographic Audit Chaining & 4-Eyes Governance**:
+  - Added zero-dependency AWS SigV4 [`S3StorageProvider`](backend/src/upload/services/s3-storage.provider.ts) wired via `UPLOAD_STORAGE_DRIVER=s3|local` in [`UploadModule`](backend/src/upload/upload.module.ts).
+  - Added SHA-256 hash chaining (`prevHash`, `entryHash`) in [`AuditLoggerService`](backend/src/admin/audit/services/audit-logger.service.ts) and [`AdminGovernanceModule`](backend/src/admin/governance/admin-governance.module.ts) (`AdminActionRequest` 4-eyes enforcement on high-value withdrawals `> HIGH_VALUE_PAYOUT_THRESHOLD`, audit-chain integrity check, collusion & SLA radar) with UI at `/settings/governance`.
+- **Verification & Security Fixes**:
+  - Applied non-breaking `npm audit fix` (`0` vulnerabilities in `admin/`; `follow-redirects`, `source-map-js`, and `sharp` patched in `frontend/`).
+  - Verified `backend/` (`47` Vitest files, `252` tests, `tsc --noEmit`, `nest build`), `admin/` (`eslint`, `tsc --noEmit`, `50`-route Next standalone & `VERCEL=1` builds), `frontend/` (`eslint`, `tsc --noEmit`, `39`-route Next standalone & `VERCEL=1` builds), live Docker Compose stack (`:3000`, `:3001`, `:5000`), and full E2E API dry run (`PO-2026-72469`, `0` ledger variance).
+
+---
+
 ## [0.5.1] — 2026-12-05 (Promoted `development` → `staging` → `main`)
 
 ### Security Upgrade: Next.js `16.5.0` (`admin/` & `frontend/`)

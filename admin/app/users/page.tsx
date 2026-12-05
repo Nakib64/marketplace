@@ -3,7 +3,7 @@ import { UsersDirectoryTable } from '@/components/users/UsersDirectoryTable';
 import { Users } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'User Governance & Risk | Banglance Admin',
+  title: 'User Governance & Risk | Meridian Admin',
   description: 'Identity verification, account balance tracking, and risk suspension management.',
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SubCategoriesManager } from '@/components/categories/SubCategoriesManager';
 
 export const metadata: Metadata = {
-  title: 'Subcategories Directory | Banglance Admin',
+  title: 'Subcategories Directory | Meridian Admin',
   description: 'Manage specialized subcategories, slugs, and domain parents.',
 };
 

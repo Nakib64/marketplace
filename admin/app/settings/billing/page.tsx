@@ -4,7 +4,7 @@ import { BillingGatewaysForm } from '@/components/settings/BillingGatewaysForm';
 import { WalletCards } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Escrow Engine & Payment Gateways | Banglance Admin',
+  title: 'Escrow Engine & Payment Gateways | Meridian Admin',
   description: 'Graduated commission tiers, escrow clearing windows, SSLCommerz, and bKash payout rules.',
 };
 
