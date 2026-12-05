@@ -11,6 +11,7 @@ Provide operational kill switches, progressive fee/gateway settings, immutable a
   * `AdminAuditInterceptor` logs mutating `/admin/*` requests to `AuditLog` with credential scrubbing.
 * **Target v2 Additions:**
   * **B2B Billing & SLA Settings (`admin/app/settings/billing/`):** Edit progressive commission brackets (`PlatformSetting.commissionTiers`), `sslcommerzMaxLimit`, GRN auto-approval SLA hours, and double-blind review auto-reveal days.
+  * **Supplier Subscription Plans (`admin/app/settings/subscriptions/`):** Create/update `SubscriptionPlan` tiers (`FREE`, `VERIFIED_PRO`, `ENTERPRISE`), pricing, SKU quotas, and commission discounts.
   * **Phase 2 Maker-Checker Queue (`admin/app/approvals/`):** 4-eyes approval workflow (`AdminActionRequest`) for high-value payouts (`> ৳25,000`), commission bracket updates, and org unbans.
   * **Phase 2 Visual JSON Diff Audit (`admin/app/audit/`):** Side-by-side before/after RFC 6902 diff viewer + tamper-evident SHA-256 hash chain verification badge.
 

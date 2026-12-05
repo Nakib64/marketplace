@@ -18,6 +18,7 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 #### Changed
 - Enabled `output: "standalone"` in [`frontend/next.config.ts`](frontend/next.config.ts) and [`admin/next.config.ts`](admin/next.config.ts).
 - Added **Quick Start (Docker Compose)** documentation in [`README.md`](README.md).
+- Aligned B2B plans (`docs/plans/`) and phase playbooks (`docs/phases/04`, `06`) with Alibaba/IndiaMART spec additions: [`supplier-subscriptions-and-plans.md`](docs/plans/business-model/supplier-subscriptions-and-plans.md), pre-order **Proforma Invoice (PI)** PDFs, and **Single (`DIRECT_INVITE`) vs. Broadcast (`BROADCAST`) RFQs**.
 
 ### Phase 1: European Minimalist Luxury Design System & Visual Homepage Overhaul
 

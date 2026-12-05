@@ -13,11 +13,13 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
@@ -28,7 +30,7 @@ jobs:
       - run: npm run build
 
   frontend:
-    name: Consumer Frontend (Typecheck, Lint & Build)
+    name: Consumer Frontend (Typecheck & Build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -37,10 +39,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
+          node-version: 24
+      - run: npm install --no-audit --no-fund
       - run: npx tsc --noEmit
       - run: npm run build
 
@@ -54,9 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: admin/package-lock.json
-      - run: npm ci
+          node-version: 24
+      - run: npm install --no-audit --no-fund
       - run: npx tsc --noEmit
       - run: npm run build

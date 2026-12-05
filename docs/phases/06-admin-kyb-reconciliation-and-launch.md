@@ -33,8 +33,8 @@
     * `PATCH /admin/orders/deposit-proofs/:id/reject`: Rejects slip with reason and notifies buyer.
   * **Corporate Payouts (`admin/withdrawals`)**:
     * Updated approval flow supporting `BANK_EFT` / `RTGS` UTR/beftn reference numbers alongside MFS references, plus configurable threshold triggering Phase 2 Maker-Checker 4-eyes sign-off.
-  * **Catalog & RFQ Moderation (`admin/moderation`)**:
-    * Flag/unpublish non-compliant `CatalogProduct` SKUs, review anomalous RFQ/quote circumvention alerts, and manage B2B procurement taxonomy (`Category` / `SubCategory` / `UnitOfMeasure` / `Certification` standards).
+  * **Catalog, Subscriptions & RFQ Moderation (`admin/moderation`, `admin/settings/subscriptions`)**:
+    * Flag/unpublish non-compliant `CatalogProduct` SKUs, review anomalous RFQ/quote circumvention alerts, configure supplier `SubscriptionPlan` quotas/pricing/commission perks, and manage B2B procurement taxonomy (`Category` / `SubCategory` / `UnitOfMeasure` / `Certification` standards).
   * **B2B Dispute Arbitration (`admin/disputes`)**:
     * `GET /admin/disputes/:poId` dossier compiles: PO line items, milestones, `Shipment` challans, `GoodsReceiptNote` inspection photos (`acceptedQty` vs `rejectedQty`), and PO workroom chat transcript.
     * Existing `refund`, `release`, and `split` arbitration endpoints operate on `PurchaseOrder` & `Organization.walletBalance`.
