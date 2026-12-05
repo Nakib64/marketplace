@@ -19,7 +19,7 @@ export const ContractDetailsHeader: React.FC<ContractDetailsHeaderProps> = ({
     <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6 pb-4 border-b border-outline-variant/30">
       <div className="flex flex-col gap-1.5">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap text-xs text-on-surface-variant font-medium">
-          <Link href="/freelancer/dashboard" className="hover:text-on-surface transition-colors">Contracts</Link>
+          <Link href="/dashboard" className="hover:text-on-surface transition-colors">Contracts</Link>
           <span className="text-surface-container-highest">/</span>
           <span>Active</span>
           <span className="text-surface-container-highest">/</span>

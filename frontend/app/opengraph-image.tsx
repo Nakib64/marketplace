@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
 
-export const alt = 'Banglance | Hire Talent & Find Freelance Work';
+export const alt = 'MERIDIAN | Enterprise B2B Procurement & Escrow';
 export const size = {
   width: 1200,
   height: 630,
@@ -42,7 +42,7 @@ export default async function Image() {
               boxShadow: '0 8px 24px rgba(16, 185, 129, 0.4)',
             }}
           >
-            B
+            M
           </div>
           <span
             style={{
@@ -52,7 +52,7 @@ export default async function Image() {
               letterSpacing: '-1px',
             }}
           >
-            Banglance
+            MERIDIAN
           </span>
           <span
             style={{
@@ -83,7 +83,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Hire Top Technical Talent & Find Verified Freelance Work
+            Wholesale Manufacturing &amp; Sealed RFQ Sourcing with USD Escrow
           </h1>
           <p
             style={{
@@ -94,7 +94,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Direct contracts with guaranteed financial escrow protection and automated local mobile payouts via bKash & Nagad.
+            Direct Purchase Orders with ring-fenced financial escrow protection, GRN inspection gates, and Stripe &amp; Corporate ACH settlement.
           </p>
         </div>
 
@@ -109,10 +109,10 @@ export default async function Image() {
             color: '#cbd5e1',
           }}
         >
-          <span>✓ Escrow Guaranteed</span>
-          <span>✓ Top 1% Verified Talent</span>
-          <span>✓ SSLCommerz Gateway</span>
-          <span>✓ Instant Mobile Payouts</span>
+          <span>✓ USD Escrow Guaranteed</span>
+          <span>✓ KYB Audited Factories</span>
+          <span>✓ Stripe Checkout &amp; ACH</span>
+          <span>✓ GRN Release Control</span>
         </div>
       </div>
     ),

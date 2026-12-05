@@ -12,7 +12,7 @@ interface PostJobBudgetStepProps {
 export function PostJobBudgetStep({ form }: PostJobBudgetStepProps) {
   const { register, formState: { errors } } = form;
   const [escrowType, setEscrowType] = useState<'milestone' | 'fixed'>('milestone');
-  const [currency, setCurrency] = useState('BDT');
+  const [currency, setCurrency] = useState('USD');
 
   return (
     <div className="bg-surface-container rounded-2xl p-6 sm:p-8 flex flex-col gap-6 border border-outline-variant/30 shadow-sm">
@@ -78,7 +78,7 @@ export function PostJobBudgetStep({ form }: PostJobBudgetStepProps) {
               onChange={(e) => setCurrency(e.target.value)}
               className="w-full appearance-none bg-surface-container-low border border-outline-variant/30 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface outline-none focus:border-primary transition-colors cursor-pointer"
             >
-              <option value="BDT">BDT (৳ - Bangladeshi Taka)</option>
+              <option value="USD">USD ($ - US Dollar)</option>
             </select>
           </div>
         </div>
@@ -86,18 +86,18 @@ export function PostJobBudgetStep({ form }: PostJobBudgetStepProps) {
         {/* Total Budget */}
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-bold text-on-surface uppercase tracking-wider">
-            Total Project Budget (BDT)
+            Total Project Budget (USD)
           </label>
           <div className="flex items-center bg-surface-container-low border border-outline-variant/30 px-3.5 py-2 rounded-xl focus-within:border-primary transition-colors">
-            <span className="text-lg font-bold text-primary mr-2 shrink-0">৳</span>
+            <span className="text-lg font-bold text-primary mr-2 shrink-0">$</span>
             <input
               type="number"
               {...register('budget', { valueAsNumber: true })}
-              placeholder="e.g. 50000"
+              placeholder="e.g. 2500"
               className="w-full bg-transparent text-lg font-bold text-on-surface outline-none"
             />
             <span className="text-xs text-primary bg-surface-container-high px-2 py-0.5 rounded ml-2 font-bold">
-              BDT
+              USD
             </span>
           </div>
           {errors.budget && (

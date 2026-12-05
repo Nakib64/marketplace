@@ -95,6 +95,13 @@ apiClient.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError as AxiosError, null);
         useAuthStore.getState().logout();
+        if (
+          typeof window !== 'undefined' &&
+          (window.location.pathname === '/dashboard' ||
+            window.location.pathname.startsWith('/dashboard/'))
+        ) {
+          window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+        }
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

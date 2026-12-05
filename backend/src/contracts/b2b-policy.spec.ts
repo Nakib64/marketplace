@@ -9,16 +9,16 @@ describe('B2bPolicySubService & Custom Runtime Split Rules', () => {
     await expect(
       svc.updatePolicy({
         commissionTiers: [{ maxAmount: null, ratePercent: 3.0 }],
-        sslcommerzMaxLimit: 500000,
+        stripeMaxLimit: 25000,
         milestoneAdvancePercent: 40,
         milestoneDispatchPercent: 40,
         milestoneGrnPercent: 30,
-        highValuePayoutThreshold: 25000,
-        escrowBankName: 'BRAC Bank PLC',
-        escrowBankBranch: 'Gulshan',
+        highValuePayoutThreshold: 2500,
+        escrowBankName: 'Column N.A.',
+        escrowBankBranch: 'San Francisco',
         escrowBankAccountName: 'Meridian Trust',
         escrowBankAccountNumber: '123456',
-        escrowBankRoutingNumber: '060261729',
+        escrowBankRoutingNumber: '121145349',
         requireKybBeforePayout: true,
         disputeWindowDays: 14,
       }),
@@ -29,16 +29,16 @@ describe('B2bPolicySubService & Custom Runtime Split Rules', () => {
     const upsert = vi.fn().mockResolvedValue({});
     const findUnique = vi.fn().mockResolvedValue({
       commissionTiers: [{ maxAmount: 50000, ratePercent: 4.0 }, { maxAmount: null, ratePercent: 1.5 }],
-      sslcommerzMaxLimit: 750000,
+      stripeMaxLimit: 35000,
       milestoneAdvancePercent: 20,
       milestoneDispatchPercent: 50,
       milestoneGrnPercent: 30,
-      highValuePayoutThreshold: 50000,
-      escrowBankName: 'City Bank PLC',
-      escrowBankBranch: 'Motijheel',
+      highValuePayoutThreshold: 5000,
+      escrowBankName: 'JPMorgan Chase',
+      escrowBankBranch: 'New York Commercial',
       escrowBankAccountName: 'Escrow A/C',
       escrowBankAccountNumber: '998877',
-      escrowBankRoutingNumber: '225261729',
+      escrowBankRoutingNumber: '021000021',
       requireKybBeforePayout: true,
       disputeWindowDays: 21,
     });
@@ -46,21 +46,21 @@ describe('B2bPolicySubService & Custom Runtime Split Rules', () => {
 
     const saved = await svc.updatePolicy({
       commissionTiers: [{ maxAmount: 50000, ratePercent: 4.0 }, { maxAmount: null, ratePercent: 1.5 }],
-      sslcommerzMaxLimit: 750000,
+      stripeMaxLimit: 35000,
       milestoneAdvancePercent: 20,
       milestoneDispatchPercent: 50,
       milestoneGrnPercent: 30,
-      highValuePayoutThreshold: 50000,
-      escrowBankName: 'City Bank PLC',
-      escrowBankBranch: 'Motijheel',
+      highValuePayoutThreshold: 5000,
+      escrowBankName: 'JPMorgan Chase',
+      escrowBankBranch: 'New York Commercial',
       escrowBankAccountName: 'Escrow A/C',
       escrowBankAccountNumber: '998877',
-      escrowBankRoutingNumber: '225261729',
+      escrowBankRoutingNumber: '021000021',
       requireKybBeforePayout: true,
       disputeWindowDays: 21,
     });
 
-    expect(saved.sslcommerzMaxLimit).toBe(750000);
+    expect(saved.stripeMaxLimit).toBe(35000);
     const milestones = buildDefaultPoMilestones(10_000, { advance: 20, dispatch: 50, grn: 30 });
     expect(milestones.map((m) => m.amount)).toEqual([2000, 5000, 3000]);
 

@@ -82,7 +82,7 @@ export function SkillsManager({ initialDomain, domainTitle }: Props = {}) {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0"
         >
           <Plus className="h-4 w-4" />
           <span>New Skill</span>
@@ -158,7 +158,7 @@ export function SkillsManager({ initialDomain, domainTitle }: Props = {}) {
           </p>
           <button
             onClick={handleOpenAdd}
-            className="px-4 py-2 rounded-xl bg-primary hover:bg-[#108a00] text-white text-xs font-bold cursor-pointer"
+            className="px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary text-xs font-bold cursor-pointer transition-colors"
           >
             Create Skill
           </button>
@@ -190,20 +190,20 @@ export function SkillsManager({ initialDomain, domainTitle }: Props = {}) {
                     </td>
                     <td className="py-3 px-4">
                       {skill.category ? (
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#f2f7f2] border border-[#e4ebe4] text-xs font-semibold text-on-surface">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-surface-secondary border border-outline text-xs font-semibold text-on-surface">
                           {skill.category}
                         </span>
                       ) : (
-                        <span className="text-outline italic text-[11px]">General</span>
+                        <span className="text-on-surface-muted italic text-[11px]">General</span>
                       )}
                     </td>
                     <td className="py-3 px-4">
                       {skill.isActive ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#14a800] bg-[#eaf5ea] px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-jade-text bg-jade-tint px-2 py-0.5 rounded-full">
                           <CheckCircle2 className="h-3 w-3" /> Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-coral-text bg-coral-tint px-2 py-0.5 rounded-full">
                           <XCircle className="h-3 w-3" /> Inactive
                         </span>
                       )}

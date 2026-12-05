@@ -72,7 +72,7 @@ export const EscrowVaultsView: React.FC = () => {
               <div>
                 <h3 className="text-sm font-bold text-on-surface">Available Balance</h3>
                 <span className="text-xs text-primary font-bold">
-                  ৳{walletBalance.toLocaleString()} BDT
+                  ${walletBalance.toLocaleString()} USD
                 </span>
               </div>
             </div>
@@ -82,7 +82,7 @@ export const EscrowVaultsView: React.FC = () => {
               className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">south_west</span>
-              <span>Withdraw via bKash / Nagad</span>
+              <span>Withdraw via Stripe / ACH</span>
             </button>
           </div>
         )}
@@ -114,7 +114,7 @@ export const EscrowVaultsView: React.FC = () => {
         onClose={() => setIsInitModalOpen(false)}
         onSubmit={async (payload) => {
           await walletApi.initializeVault(payload);
-          toast.success(`Project funds set up for ${payload.title} with ৳${payload.amount} ${payload.currency}`);
+          toast.success(`Project funds set up for ${payload.title} with $${payload.amount} ${payload.currency}`);
         }}
       />
 

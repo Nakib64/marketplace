@@ -2,26 +2,53 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
+import { adminAuthApi } from '@/lib/api/adminApi';
 import { useAdminAuthStore } from '@/stores/useAdminAuthStore';
 import { ShieldAlert } from 'lucide-react';
 
 export function AdminRoleGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { isAuthenticated } = useAdminAuthStore();
+  const { isAuthenticated, updateAdmin, logout } = useAdminAuthStore();
   const [isHydrated, setIsHydrated] = useState(false);
+  const [sessionVerified, setSessionVerified] = useState(false);
 
   useEffect(() => {
     setIsHydrated(true);
   }, []);
 
   useEffect(() => {
-    if (isHydrated && !isAuthenticated && pathname !== '/login') {
-      router.replace('/login');
+    if (!isHydrated || pathname === '/login') {
+      if (pathname === '/login') setSessionVerified(true);
+      return;
     }
-  }, [isHydrated, isAuthenticated, pathname, router]);
 
-  if (!isHydrated) {
+    let active = true;
+    const verify = async () => {
+      try {
+        const profile = await adminAuthApi.getProfile();
+        if (!active) return;
+        if (profile?.id) {
+          updateAdmin(profile);
+          setSessionVerified(true);
+        } else {
+          logout();
+          router.replace('/login');
+        }
+      } catch {
+        if (!active) return;
+        logout();
+        router.replace('/login');
+      }
+    };
+
+    verify();
+    return () => {
+      active = false;
+    };
+  }, [isHydrated, pathname, router, updateAdmin, logout]);
+
+  if (!isHydrated || (!sessionVerified && pathname !== '/login')) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-surface-dim">
         <div className="flex flex-col items-center gap-3">

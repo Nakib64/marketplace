@@ -33,13 +33,13 @@ export function buildProformaInvoicePdf(data: ProformaPdfInput): Buffer {
     '--------------------------------------------------------------------',
     ...data.lines.slice(0, 22).map(
       (l, i) =>
-        `${i + 1}. ${l.itemName.slice(0, 34)} | ${l.quantity} ${l.unitOfMeasure} x BDT ${l.unitPrice.toFixed(2)} = BDT ${l.lineTotal.toFixed(2)}`,
+        `${i + 1}. ${l.itemName.slice(0, 34)} | ${l.quantity} ${l.unitOfMeasure} x USD $${l.unitPrice.toFixed(2)} = USD $${l.lineTotal.toFixed(2)}`,
     ),
     '--------------------------------------------------------------------',
-    `Subtotal: BDT ${data.subtotal.toFixed(2)}`,
-    `Freight / Shipping: BDT ${data.shippingCost.toFixed(2)}`,
-    `VAT (${data.vatPercent.toFixed(1)}%): BDT ${data.vatAmount.toFixed(2)}`,
-    `GRAND TOTAL: BDT ${data.totalAmount.toFixed(2)}`,
+    `Subtotal: USD $${data.subtotal.toFixed(2)}`,
+    `Freight / Shipping: USD $${data.shippingCost.toFixed(2)}`,
+    `VAT (${data.vatPercent.toFixed(1)}%): USD $${data.vatAmount.toFixed(2)}`,
+    `GRAND TOTAL: USD $${data.totalAmount.toFixed(2)}`,
   ];
 
   const streamLines = ['BT', '/F1 10 Tf', '48 760 Td', '16 TL'];

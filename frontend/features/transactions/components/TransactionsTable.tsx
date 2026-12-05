@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { cn } from '@/lib/utils';
 import { LedgerTransaction } from '../types/transactionTypes';
 
 interface TransactionsTableProps {
@@ -13,76 +14,68 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
   onViewReceipt,
 }) => {
   return (
-    <div className="w-full rounded-xl bg-surface-container-low overflow-hidden border border-outline-variant/30 shadow-md">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr className="bg-surface-container/60 text-on-surface-variant uppercase tracking-wider text-[10px] border-b border-outline-variant/20">
-              <th className="py-3 px-4 font-semibold">Date</th>
-              <th className="py-3 px-3 font-semibold">Type</th>
-              <th className="py-3 px-3 font-semibold">Project &amp; Party</th>
-              <th className="py-3 px-3 font-semibold text-right">Amount</th>
-              <th className="py-3 px-3 font-semibold">Method</th>
-              <th className="py-3 px-3 font-semibold text-center">Status</th>
-              <th className="py-3 px-4 font-semibold text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-outline-variant/10">
-            {transactions.map((tx) => (
-              <tr key={tx.id} className="hover:bg-surface-container/40 transition-colors group">
-                <td className="py-3.5 px-4 whitespace-nowrap">
-                  <span className="text-on-surface font-medium">{tx.timestamp}</span>
-                </td>
-
-                <td className="py-3.5 px-3 whitespace-nowrap">
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-on-surface text-xs">
-                    <span className="material-symbols-outlined text-[14px] text-primary">{tx.typeIcon}</span>
-                    <span>{tx.typeLabel}</span>
-                  </div>
-                </td>
-
-                <td className="py-3.5 px-3">
-                  <div className="flex flex-col max-w-[200px]">
-                    <span className="text-on-surface font-medium truncate">{tx.contractTitle}</span>
-                    <span className="text-[11px] text-on-surface-variant truncate">{tx.counterparty}</span>
-                  </div>
-                </td>
-
-                <td className="py-3.5 px-3 text-right whitespace-nowrap">
-                  <div className="flex flex-col items-end">
-                    <span className={`font-semibold  ${tx.isCredit ? 'text-primary' : 'text-on-surface'}`}>
-                      {tx.isCredit ? '+' : '-'}৳{tx.amount.toLocaleString()}
-                    </span>
-                    <span className="text-[10px] text-on-surface-variant">{tx.currency === 'USDC' ? 'BDT' : (tx.currency || 'BDT')}</span>
-                  </div>
-                </td>
-
-                <td className="py-3.5 px-3 whitespace-nowrap">
-                  <span className="text-on-surface text-xs">{tx.network}</span>
-                </td>
-
-                <td className="py-3.5 px-3 text-center whitespace-nowrap">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-[11px] text-on-surface">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    <span>Completed</span>
+    <div className="rounded-md bg-surface-elevated border border-outline overflow-x-auto">
+      <table className="w-full text-left border-collapse min-w-[780px]">
+        <thead>
+          <tr className="border-b border-outline bg-surface-secondary text-on-surface-muted">
+            <th className="p-4"><span className="font-label text-label-sm uppercase">Date</span></th>
+            <th className="p-4"><span className="font-label text-label-sm uppercase">Type</span></th>
+            <th className="p-4"><span className="font-label text-label-sm uppercase">Project &amp; Party</span></th>
+            <th className="p-4 text-right"><span className="font-label text-label-sm uppercase">Amount</span></th>
+            <th className="p-4"><span className="font-label text-label-sm uppercase">Method</span></th>
+            <th className="p-4"><span className="font-label text-label-sm uppercase">Status</span></th>
+            <th className="p-4 text-right"><span className="font-label text-label-sm uppercase">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-outline tabular-nums">
+          {transactions.map((tx) => (
+            <tr key={tx.id} className="hover:bg-surface-secondary/50 transition-colors duration-state-change">
+              <td className="p-4 whitespace-nowrap font-body text-body-sm text-on-surface">
+                {tx.timestamp}
+              </td>
+              <td className="p-4 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface">
+                  <span className="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">
+                    {tx.typeIcon}
                   </span>
-                </td>
-
-                <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                  <button
-                    type="button"
-                    onClick={() => onViewReceipt(tx)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] transition-colors font-medium border border-outline-variant/30"
-                  >
-                    <span className="material-symbols-outlined text-[13px] text-on-surface-variant">receipt_long</span>
-                    <span>Receipt</span>
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                  {tx.typeLabel}
+                </span>
+              </td>
+              <td className="p-4">
+                <div className="flex flex-col max-w-[240px]">
+                  <span className="font-body text-body-sm text-on-surface truncate">{tx.contractTitle}</span>
+                  <span className="font-body text-body-sm text-on-surface-muted truncate">{tx.counterparty}</span>
+                </div>
+              </td>
+              <td className="p-4 text-right whitespace-nowrap">
+                <span className={cn('font-title text-title-md', tx.isCredit ? 'text-jade-text' : 'text-on-surface')}>
+                  {tx.isCredit ? '+' : '-'}${tx.amount.toLocaleString()}
+                </span>
+                <span className="block font-label text-label-sm text-on-surface-muted">
+                  {tx.currency === 'USDC' ? 'USD' : tx.currency || 'USD'}
+                </span>
+              </td>
+              <td className="p-4 whitespace-nowrap font-body text-body-sm text-on-surface-muted">
+                {tx.network}
+              </td>
+              <td className="p-4 whitespace-nowrap">
+                <span className="font-label text-label-md px-2.5 py-0.5 rounded-full bg-jade-tint text-jade-text">
+                  Confirmed
+                </span>
+              </td>
+              <td className="p-4 text-right whitespace-nowrap">
+                <button
+                  type="button"
+                  onClick={() => onViewReceipt(tx)}
+                  className="font-label text-label-md text-primary hover:underline cursor-pointer"
+                >
+                  Receipt &amp; IPFS
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };

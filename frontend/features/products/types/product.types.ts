@@ -38,7 +38,15 @@ export interface CatalogCategorySummary {
   name: string;
   slug: string;
   description?: string | null;
+  headline?: string | null;
+  imageUrl?: string | null;
+  specs?: string[];
+  displayOrder?: number;
+  startingPriceUsd?: number | null;
+  unit?: string;
+  minMoq?: number;
   subCategories?: Array<{ id: string; name: string; slug: string }>;
+  _count?: { catalogProducts?: number; products?: number; rfqs?: number };
 }
 
 export interface CatalogProductItem {

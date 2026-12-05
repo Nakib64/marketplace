@@ -54,7 +54,7 @@ export class RfqSearchSubService {
     };
   }
 
-  async getRfqDetail(slugOrId: string, viewerOrgId?: string) {
+  async getRfqDetail(slugOrId: string, verifiedUserId?: string, requestedOrgId?: string) {
     const rfq = await this.prisma.rfq.findFirst({
       where: { OR: [{ slug: slugOrId }, { id: slugOrId }] },
       include: {
@@ -73,8 +73,28 @@ export class RfqSearchSubService {
       },
     });
     if (!rfq) throw new NotFoundException('RFQ tender not found');
-    const isInvited = viewerOrgId && rfq.invitedSupplierOrgIds.includes(viewerOrgId);
-    if (rfq.visibility === RfqVisibility.DIRECT_INVITE && viewerOrgId !== rfq.buyerOrgId && !isInvited) {
+
+    let verifiedOrgIds: string[] = [];
+    if (verifiedUserId && this.prisma.organizationMember?.findMany) {
+      const memberships = await this.prisma.organizationMember.findMany({
+        where: { userId: verifiedUserId, isActive: true },
+        select: { organizationId: true },
+      });
+      verifiedOrgIds = memberships.map((m) => m.organizationId);
+    }
+
+    const viewerOrgId =
+      requestedOrgId && verifiedOrgIds.includes(requestedOrgId)
+        ? requestedOrgId
+        : verifiedOrgIds[0];
+
+    const isBuyerMember = verifiedOrgIds.includes(rfq.buyerOrgId);
+    if (rfq.isFlagged && !isBuyerMember) {
+      throw new NotFoundException('RFQ tender not found');
+    }
+
+    const isInvited = verifiedOrgIds.some((orgId) => rfq.invitedSupplierOrgIds.includes(orgId));
+    if (rfq.visibility === RfqVisibility.DIRECT_INVITE && !isBuyerMember && !isInvited && viewerOrgId !== rfq.buyerOrgId) {
       throw new ForbiddenException('This private RFQ is restricted to invited suppliers.');
     }
     return { ...rfq, quoteCount: rfq._count.quotes };

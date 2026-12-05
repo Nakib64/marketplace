@@ -24,14 +24,26 @@ export const TransactionsLedgerView: React.FC = () => {
     totalPinnedCount: 0,
   });
   const [transactions, setTransactions] = useState<LedgerTransaction[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedNetwork, setSelectedNetwork] = useState('Arbitrum One');
   const [selectedType, setSelectedType] = useState<TxType>('ALL');
   const [selectedTxForReceipt, setSelectedTxForReceipt] = useState<LedgerTransaction | null>(null);
 
   useEffect(() => {
-    transactionsApi.getMetrics().then(setMetrics);
-    transactionsApi.getTransactions().then(setTransactions);
+    let active = true;
+    Promise.all([transactionsApi.getMetrics(), transactionsApi.getTransactions()])
+      .then(([m, txs]) => {
+        if (!active) return;
+        setMetrics(m);
+        setTransactions(txs);
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const filteredTransactions = useMemo(() => {
@@ -50,40 +62,51 @@ export const TransactionsLedgerView: React.FC = () => {
   }, [transactions, selectedType, searchQuery]);
 
   return (
-    <main className="min-h-screen bg-surface px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1440px]">
-        <TransactionsHeader
-          onExportIrs={() => transactionsApi.exportIrsCsv()}
-          onExportQuickbooks={() => toast.info('QuickBooks Online accounting sync initiated.')}
-          onVerifyMerkle={() => toast.success('Batch cryptographic proof verified.')}
-        />
+    <div className="flex flex-col gap-6">
+      <TransactionsHeader
+        onExportIrs={() => transactionsApi.exportIrsCsv()}
+        onExportQuickbooks={() => toast.info('QuickBooks Online accounting sync initiated.')}
+        onVerifyMerkle={() => toast.success('Batch cryptographic proof verified.')}
+      />
 
-        <TransactionsKpiGrid metrics={metrics} />
+      {isLoading ? (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-28 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+            ))}
+          </div>
+          <div className="h-72 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+        </div>
+      ) : (
+        <>
+          <TransactionsKpiGrid metrics={metrics} />
 
-        <TransactionsFilterBar
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          selectedNetwork={selectedNetwork}
-          onNetworkChange={setSelectedNetwork}
-          selectedType={selectedType}
-          onTypeChange={setSelectedType}
-          onRefresh={() => {
-            transactionsApi.getTransactions().then(setTransactions);
-          }}
-        />
+          <TransactionsFilterBar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            selectedNetwork={selectedNetwork}
+            onNetworkChange={setSelectedNetwork}
+            selectedType={selectedType}
+            onTypeChange={setSelectedType}
+            onRefresh={() => {
+              transactionsApi.getTransactions().then(setTransactions);
+            }}
+          />
 
-        <TransactionsTable
-          transactions={filteredTransactions}
-          onViewReceipt={(tx) => setSelectedTxForReceipt(tx)}
-        />
+          <TransactionsTable
+            transactions={filteredTransactions}
+            onViewReceipt={(tx) => setSelectedTxForReceipt(tx)}
+          />
+        </>
+      )}
 
-        <ZkStateCommitmentBanner />
-      </div>
+      <ZkStateCommitmentBanner />
 
       <TransactionReceiptModal
         transaction={selectedTxForReceipt}
         onClose={() => setSelectedTxForReceipt(null)}
       />
-    </main>
+    </div>
   );
 };

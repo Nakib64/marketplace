@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, ArrowUpDown } from 'lucide-react';
 import { JobSearchParams } from '../types/jobsTypes';
 
 interface JobSearchBarProps {
@@ -23,67 +22,64 @@ export function JobSearchBar({ currentParams, onSearch }: JobSearchBarProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Upwork Clean Search Bar */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-full p-2 flex flex-col md:flex-row items-stretch md:items-center gap-2 border border-[#e4ebe4] shadow-xs focus-within:border-[#14a800]"
+        className="bg-surface-elevated rounded-md p-2 flex flex-col md:flex-row items-stretch md:items-center gap-2 border border-outline focus-within:border-primary transition-colors duration-state-change"
       >
-        <div className="flex items-center flex-1 px-4 py-1.5 gap-2.5">
-          <Search className="w-4 h-4 text-[#5e6d55] shrink-0" />
+        <div className="flex items-center flex-1 px-3 py-1.5 gap-2.5">
+          <span className="material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">
+            search
+          </span>
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search for jobs (e.g. Next.js, React, Python, UI/UX design)..."
-            className="bg-transparent text-sm text-[#001e00] placeholder:text-[#5e6d55] focus:outline-none w-full"
+            placeholder="Search QA audits, packaging CAD, customs compliance tenders..."
+            className="bg-transparent font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none w-full"
           />
         </div>
 
-        <div className="md:w-56 px-2">
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="w-full bg-[#f2f7f2] text-[#001e00] px-4 py-2 rounded-full text-xs font-medium focus:outline-none cursor-pointer border border-transparent"
-          >
-            <option value="all">All Categories</option>
-            <option value="development">Development &amp; IT</option>
-            <option value="design">Design &amp; Creative</option>
-            <option value="mobile">Mobile Apps</option>
-            <option value="security">Security &amp; Audit</option>
-          </select>
-        </div>
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="h-10 px-3.5 rounded-sm bg-surface-secondary text-on-surface font-label text-label-md focus:outline-none cursor-pointer border border-outline"
+        >
+          <option value="all">All Service Categories</option>
+          <option value="development">Development &amp; IT</option>
+          <option value="design">Design &amp; Creative</option>
+          <option value="mobile">Mobile Apps</option>
+          <option value="security">Security &amp; Audit</option>
+        </select>
 
         <button
           type="submit"
-          className="bg-[#14a800] hover:bg-[#108a00] text-white font-medium text-xs px-6 py-2.5 rounded-full flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+          className="bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md px-6 h-10 rounded-full transition-colors duration-state-change cursor-pointer shrink-0"
         >
-          <span>Search</span>
+          Search Tenders
         </button>
       </form>
 
-      {/* Quick Filters & Sort Bar */}
-      <div className="flex items-center justify-between gap-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          <span className="text-xs text-[#5e6d55] font-semibold pl-1">FILTER:</span>
-          <span className="px-3 py-1 rounded-full bg-[#f2f7f2] text-[#14a800] font-semibold border border-[#14a800]/20 flex items-center gap-1.5 cursor-pointer">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#14a800]" />
-            Payment Protected
+          <span className="font-label text-label-sm uppercase text-on-surface-muted pl-1">STATUS:</span>
+          <span className="px-3 py-1 rounded-full bg-jade-tint text-jade-text font-label text-label-md inline-flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-jade" />
+            Escrow Protected
           </span>
-          <span className="px-3 py-1 rounded-full bg-white text-[#5e6d55] border border-[#e4ebe4] hover:bg-[#f2f7f2] transition-colors cursor-pointer">
-            Payment Verified
+          <span className="px-3 py-1 rounded-full bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md">
+            KYB Verified Clients
           </span>
         </div>
 
-        {/* Sort selector */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <ArrowUpDown className="w-3.5 h-3.5 text-[#5e6d55]" />
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">sort</span>
           <select
             value={currentParams.sortBy || 'createdAt'}
             onChange={(e) => onSearch({ sortBy: e.target.value as 'createdAt' | 'budget' })}
-            className="bg-white px-3 py-1.5 rounded-full text-[#001e00] text-xs focus:outline-none cursor-pointer border border-[#e4ebe4]"
+            className="h-9 px-3 rounded-full bg-surface-elevated text-on-surface font-label text-label-md focus:outline-none cursor-pointer border border-outline"
           >
-            <option value="createdAt">Newest</option>
-            <option value="budget">Highest Budget</option>
+            <option value="createdAt">Newest Tenders</option>
+            <option value="budget">Highest Fixed Budget</option>
           </select>
         </div>
       </div>

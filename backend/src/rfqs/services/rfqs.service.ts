@@ -17,8 +17,8 @@ export class RfqsService {
     return this.searchSub.searchPublicRfqs(dto);
   }
 
-  getRfqDetail(slugOrId: string, viewerOrgId?: string) {
-    return this.searchSub.getRfqDetail(slugOrId, viewerOrgId);
+  getRfqDetail(slugOrId: string, verifiedUserId?: string, requestedOrgId?: string) {
+    return this.searchSub.getRfqDetail(slugOrId, verifiedUserId, requestedOrgId);
   }
 
   listBuyerRfqs(buyerOrgId: string) {

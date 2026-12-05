@@ -8,18 +8,18 @@ import { buildOrderDocumentPdf } from './utils/order-pdf.util.js';
 
 describe('OrdersModule financials, approval limit & partial GRN release', () => {
   it('computes tiered B2B commission brackets and exact zero-drift milestone splits', () => {
-    const small = computePoFinancials(80_000, 1000, 0);
+    const small = computePoFinancials(8_000, 200, 0);
     expect(small.rate).toBe(5);
-    expect(small.platformFee).toBe(4000);
-    expect(small.escrowAmount).toBe(81_000);
+    expect(small.platformFee).toBe(400);
+    expect(small.escrowAmount).toBe(8_200);
 
-    const mid = computePoFinancials(500_000, 0, 0);
+    const mid = computePoFinancials(50_000, 0, 0);
     expect(mid.rate).toBe(3.5);
-    expect(mid.platformFee).toBe(17_500);
+    expect(mid.platformFee).toBe(1_750);
 
-    const milestones = buildDefaultPoMilestones(100_000.01);
+    const milestones = buildDefaultPoMilestones(10_000.01);
     const sum = Math.round(milestones.reduce((s, m) => s + m.amount, 0) * 100) / 100;
-    expect(sum).toBe(100_000.01);
+    expect(sum).toBe(10_000.01);
   });
 
   it('routes direct catalog PO above member approvalLimit into PENDING_INTERNAL_APPROVAL', async () => {
@@ -37,7 +37,7 @@ describe('OrdersModule financials, approval limit & partial GRN release', () => 
 
     const formation = new OrderFormationSubService(prisma);
     const po = await formation.createDirectOrder('org-buy', 'u-1', {
-      productId: 'prod-1', quantity: 200, deliveryCity: 'Dhaka', deliveryAddress: 'Tejgaon',
+      productId: 'prod-1', quantity: 200, deliveryCity: 'Chicago, IL', deliveryAddress: '1400 Industrial Pkwy',
     });
     expect(po.status).toBe(OrderStatus.PENDING_INTERNAL_APPROVAL);
     expect(po.subtotal).toBe(20_000);
@@ -80,8 +80,8 @@ describe('OrdersModule financials, approval limit & partial GRN release', () => 
     ).rejects.toThrow(BadRequestException);
 
     const pdf = buildOrderDocumentPdf({
-      docTitle: 'TAX / VAT INVOICE', docNumber: 'INV-1', poNumber: 'PO-1', buyerName: 'Buyer Ltd',
-      supplierName: 'Supplier Ltd', incoterms: 'EXW', deliveryAddress: 'Dhaka',
+      docTitle: 'COMMERCIAL / VAT INVOICE', docNumber: 'INV-1', poNumber: 'PO-1', buyerName: 'Buyer Corp',
+      supplierName: 'Supplier Inc', incoterms: 'EXW', deliveryAddress: 'Chicago, IL',
       subtotal: 1000, shippingCost: 100, vatAmount: 50, totalAmount: 1150, status: 'FUNDED',
       lines: [{ itemName: 'Box', quantity: 10, unitOfMeasure: 'pc', unitPrice: 100, lineTotal: 1000 }],
     });

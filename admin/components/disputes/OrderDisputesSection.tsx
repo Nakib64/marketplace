@@ -22,50 +22,50 @@ export function OrderDisputesSection() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-outline-variant bg-white shadow-2xs overflow-hidden">
-        <div className="flex items-center justify-between p-4 border-b border-outline-variant">
+      <div className="rounded-md border border-outline bg-surface-elevated overflow-hidden">
+        <div className="flex items-center justify-between p-4 border-b border-outline">
           <div className="flex items-center gap-2">
             <Package className="h-4 w-4 text-primary" />
-            <h2 className="text-sm font-bold text-on-surface">B2B Purchase Order Escrow Disputes ({orders.length})</h2>
+            <h2 className="font-headline text-headline-sm text-on-surface">B2B Purchase Order Escrow Disputes ({orders.length})</h2>
           </div>
-          <button onClick={() => refetch()} className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary cursor-pointer">
+          <button onClick={() => refetch()} className="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted hover:text-primary cursor-pointer">
             <RefreshCw className="h-3.5 w-3.5" /> Refresh
           </button>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-surface-container text-on-surface-variant uppercase text-[11px] font-semibold border-b border-outline-variant">
+          <table className="w-full text-left border-collapse">
+            <thead className="bg-surface-secondary text-on-surface-muted border-b border-outline">
               <tr>
-                <th className="py-3 px-4">PO Number</th>
-                <th className="py-3 px-4">Buyer vs Supplier</th>
-                <th className="py-3 px-4">Escrow / Released</th>
-                <th className="py-3 px-4">Evidence</th>
-                <th className="py-3 px-4 text-right">Arbitrate</th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">PO Number</span></th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">Buyer vs Supplier</span></th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">Escrow / Released</span></th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">Evidence</span></th>
+                <th className="p-4 text-right"><span className="font-label text-label-sm uppercase">Arbitrate</span></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-outline-variant/60">
+            <tbody className="divide-y divide-outline tabular-figures">
               {isLoading ? (
-                <tr><td colSpan={5} className="py-6 text-center text-outline">Loading Purchase Order disputes...</td></tr>
+                <tr><td colSpan={5} className="py-6 text-center font-body text-body-sm text-on-surface-muted">Loading Purchase Order disputes...</td></tr>
               ) : orders.length === 0 ? (
-                <tr><td colSpan={5} className="py-6 text-center text-outline">Zero active Purchase Order disputes.</td></tr>
+                <tr><td colSpan={5} className="py-6 text-center font-body text-body-sm text-on-surface-muted">Zero active Purchase Order disputes.</td></tr>
               ) : (
                 orders.map((po) => (
-                  <tr key={po.id} className="hover:bg-surface-container-low">
-                    <td className="py-3 px-4 font-bold text-on-surface">{po.poNumber}</td>
-                    <td className="py-3 px-4">
+                  <tr key={po.id} className="hover:bg-surface-secondary/50">
+                    <td className="p-4 font-title text-title-md text-on-surface">{po.poNumber}</td>
+                    <td className="p-4 font-body text-body-sm text-on-surface">
                       {po.buyerOrg.tradeName || po.buyerOrg.legalName} → {po.supplierOrg.tradeName || po.supplierOrg.legalName}
                     </td>
-                    <td className="py-3 px-4 font-bold text-primary">
-                      ৳{Number(po.escrowAmount).toLocaleString()} (Released: ৳{Number(po.releasedAmount).toLocaleString()})
+                    <td className="p-4 font-title text-title-md text-primary">
+                      ${Number(po.escrowAmount).toLocaleString()} (Released: ${Number(po.releasedAmount).toLocaleString()})
                     </td>
-                    <td className="py-3 px-4 text-on-surface-variant">
+                    <td className="p-4 font-body text-body-sm text-on-surface-muted">
                       {po._count?.shipments ?? 0} Challans · {po._count?.grns ?? 0} GRNs
                     </td>
-                    <td className="py-3 px-4 text-right">
+                    <td className="p-4 text-right">
                       <button
                         onClick={() => openDossier(po.id)}
-                        className="px-3 py-1 rounded-lg bg-primary text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-4 py-1.5 rounded-full bg-coral text-on-coral font-label text-label-md inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5" /> Inspect PO
                       </button>

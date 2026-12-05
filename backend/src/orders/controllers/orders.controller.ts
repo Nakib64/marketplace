@@ -52,10 +52,10 @@ export class OrdersController {
     return this.ordersService.approveInternalOrder(orgId, userId, poId);
   }
 
-  @Post(':id/pay/sslcommerz')
+  @Post(':id/pay/stripe')
   @OrgRoles(OrgRole.ORG_OWNER, OrgRole.PROCUREMENT_OFFICER, OrgRole.FINANCE_APPROVER)
-  initiateSslCommerz(@CurrentOrg('organizationId') orgId: string, @CurrentUser('email') email: string, @Param('id') poId: string) {
-    return this.ordersService.initiateSslCommerz(orgId, email, poId);
+  initiateStripe(@CurrentOrg('organizationId') orgId: string, @CurrentUser('email') email: string, @Param('id') poId: string) {
+    return this.ordersService.initiateStripe(orgId, email, poId);
   }
 
   @Post(':id/deposit-proof')

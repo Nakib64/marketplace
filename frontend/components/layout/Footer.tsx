@@ -7,66 +7,62 @@ import { BRAND } from '@/lib/brand';
 
 const FOOTER_COLUMNS = [
   {
-    title: 'Sourcing & Catalog',
+    title: 'Procurement',
     links: [
-      { label: 'Curated B2B Catalog', href: '/#catalog' },
-      { label: 'Material Collections', href: '/#categories' },
-      { label: 'Verified Manufacturers', href: '/suppliers' },
-      { label: 'Active RFQ Tenders', href: '/jobs' },
+      { label: 'Catalog', href: '/catalog' },
+      { label: 'Collections', href: '/collections' },
+      { label: 'Suppliers', href: '/suppliers' },
+      { label: 'Open RFQs', href: '/rfqs' },
     ],
   },
   {
     title: 'Escrow & Compliance',
     links: [
-      { label: '4-Stage Procurement Flow', href: '/#workflow' },
-      { label: 'Post a Bulk RFQ', href: '/client/jobs/new' },
-      { label: 'KYB Factory Verification', href: '/#suppliers' },
-      { label: 'Supplier Onboarding', href: '/register' },
+      { label: 'Escrow Architecture', href: '/escrow' },
+      { label: 'GRN Inspection Protocol', href: '/escrow' },
+      { label: 'Wallet (USD)', href: '/dashboard/wallet' },
     ],
   },
   {
     title: 'Settlement Rails',
     links: [
-      { label: 'Escrow Ledger', href: '/wallet' },
-      { label: 'Purchase Orders', href: '/contracts' },
-      { label: 'Buyer Workspace', href: '/client/jobs' },
-      { label: 'Member Sign In', href: '/login' },
+      { label: 'Bank Accounts & Wire Transfer', href: '/dashboard/settings/bank-accounts' },
+      { label: 'Orders & Stripe Checkout', href: '/dashboard/orders' },
+      { label: 'Sign In to Desk', href: '/login' },
     ],
   },
 ];
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#141413] text-[#FAF9F6] pt-20 pb-24 md:pb-12 border-t border-[#FAF9F6]/10">
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#FAF9F6]/10">
-          <div className="md:col-span-5 space-y-5">
-            <div className="flex items-center gap-3">
+    <footer className="bg-dark-surface text-on-dark-surface border-t border-dark-outline pb-16 md:pb-0">
+      <div className="max-w-[1360px] mx-auto px-5 lg:px-10 py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-dark-outline">
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            <div className="inline-flex items-center gap-3">
               <BrandThemeLogo className="w-7 h-7" inverted />
-              <span className="font-serif text-xl font-medium tracking-[0.16em] uppercase text-[#FAF9F6]">
+              <span className="font-headline text-headline-sm tracking-widest uppercase text-on-dark-surface">
                 {BRAND.name}
               </span>
             </div>
-            <p className="text-sm text-[#B8B3A8] leading-relaxed max-w-sm">
-              {BRAND.description}
-            </p>
-            <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B6B43]">
-              SSLCommerz · Corporate Bank EFT/RTGS · KYB Verified
+            <p className="font-body text-body-sm text-on-dark-muted max-w-xs">
+              Escrow-protected global B2B wholesale infrastructure connecting KYB-verified
+              manufacturers and institutional buyers in USD.
             </p>
           </div>
 
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title} className="space-y-4">
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B8B3A8]">
+              <div key={col.title} className="flex flex-col gap-3">
+                <h3 className="font-label text-label-sm uppercase text-on-dark-muted">
                   {col.title}
-                </h4>
-                <ul className="space-y-2.5 text-xs text-[#FAF9F6]/80">
+                </h3>
+                <ul className="flex flex-col gap-2.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="hover:text-[#FAF9F6] hover:underline underline-offset-4 transition-colors"
+                        className="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change"
                       >
                         {link.label}
                       </Link>
@@ -78,9 +74,24 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[11px] text-[#9D9A92]">
-          <p>© {new Date().getFullYear()} {BRAND.legalName}. All rights reserved.</p>
-          <p>Protected B2B Purchase Orders · Dhaka & Global Export Corridors</p>
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="font-body text-body-sm text-on-dark-muted">
+            © {new Date().getFullYear()} {BRAND.legalName} All rights reserved. Currency: USD ($).
+          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/escrow"
+              className="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface transition-colors duration-state-change"
+            >
+              Terms of Escrow
+            </Link>
+            <Link
+              href="/suppliers"
+              className="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface transition-colors duration-state-change"
+            >
+              KYB Charter
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

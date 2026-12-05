@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Star, ShieldCheck, Heart } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { FreelancerProfile } from '../types/talentTypes';
@@ -20,6 +19,12 @@ export function TalentCard({ profile }: TalentCardProps) {
     profile.title ||
     profile.slug ||
     'Verified Specialist';
+  const initials = displayName
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0].toUpperCase())
+    .join('') || 'VS';
   const hourlyRate = profile.hourlyRate ? Number(profile.hourlyRate) : 0;
   const rating = Number(profile.rating || 5.0);
   const totalReviews = profile.totalReviews || 0;
@@ -27,101 +32,80 @@ export function TalentCard({ profile }: TalentCardProps) {
   const success = profile.successRate || 100;
 
   return (
-    <article className="group p-6 sm:p-7 rounded-2xl bg-white border border-[#e4ebe4] hover:border-[#14a800] transition-all duration-150 flex flex-col gap-4 shadow-xs">
-      {/* Top Header: Avatar, Name, Rate */}
-      <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <div className="relative w-14 h-14 rounded-full bg-[#f2f7f2] border border-[#e4ebe4] flex items-center justify-center shrink-0 text-xl font-bold text-[#14a800]">
-            {displayName.charAt(0).toUpperCase()}
-            <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#14a800] ring-2 ring-white" />
-          </div>
-
-          <div className="flex flex-col min-w-0">
-            <div className="flex items-center gap-2">
-              <Link
-                href={`/freelancers/${profile.slug || profile.id}`}
-                className="text-base sm:text-lg font-semibold text-[#001e00] hover:text-[#14a800] hover:underline capitalize truncate tracking-tight"
-              >
-                {displayName.replace('.', ' ')}
-              </Link>
+    <article className="p-6 rounded-md bg-surface-elevated border border-outline hover:border-outline-strong transition-colors duration-state-change flex flex-col justify-between gap-4">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-dark-surface text-on-dark-surface flex items-center justify-center shrink-0 font-title text-title-md">
+              {initials}
             </div>
 
-            <p className="text-sm text-[#5e6d55] mt-0.5">
-              {profile.title || 'Software & Web Developer'}
-            </p>
-
-            {/* Badges / Metrics Strip */}
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5e6d55] mt-1.5">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#14a800]">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                TOP RATED
-              </span>
-              <span>•</span>
-              <span className="font-semibold text-[#001e00]">{success}% Job Success</span>
-              <span>•</span>
-              <span className="flex items-center gap-1 text-[#001e00] font-medium">
-                <Star className="w-3.5 h-3.5 fill-[#14a800] text-[#14a800]" />
-                {rating.toFixed(1)} ({totalReviews})
-              </span>
-              <span>•</span>
-              <span>{formatCurrency(earned)} earned</span>
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Link
+                  href={`/freelancers/${profile.slug || profile.id}`}
+                  className="font-title text-title-lg text-on-surface hover:text-primary capitalize truncate"
+                >
+                  {displayName.replace('.', ' ')}
+                </Link>
+                <span className="font-label text-label-md text-primary inline-flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+                  KYB
+                </span>
+              </div>
+              <p className="font-body text-body-sm text-on-surface-muted mt-0.5">
+                {profile.title || 'Industrial Compliance & QA Specialist'}
+              </p>
+              <div className="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-muted mt-1.5 tabular-nums">
+                <span className="text-on-surface font-semibold">{success}% Job Success</span>
+                <span>·</span>
+                <span className="text-on-surface">{rating.toFixed(1)}★ ({totalReviews})</span>
+                <span>·</span>
+                <span>{formatCurrency(earned)} settled</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Rate & Bookmark */}
-        <div className="flex sm:flex-col items-end justify-between sm:justify-start w-full sm:w-auto shrink-0 gap-2">
-          <div className="text-right">
+          <div className="text-right shrink-0 tabular-nums">
             {hourlyRate > 0 ? (
-              <span className="text-lg font-bold text-[#001e00]">
-                {formatCurrency(hourlyRate)} <span className="text-xs text-[#5e6d55] font-normal">/hr</span>
+              <span className="font-title text-title-lg text-on-surface">
+                {formatCurrency(hourlyRate)} <span className="font-body text-body-sm text-on-surface-muted">/ hr</span>
               </span>
             ) : (
-              <span className="text-sm font-semibold text-[#14a800]">Fixed &amp; Hourly</span>
+              <span className="font-label text-label-md text-primary">Fixed &amp; Hourly</span>
             )}
           </div>
-          <button
-            type="button"
-            aria-label="Save talent"
-            className="w-8 h-8 rounded-full border border-[#e4ebe4] hover:border-[#14a800] hover:text-[#14a800] flex items-center justify-center transition-colors text-[#5e6d55]"
-          >
-            <Heart className="w-4 h-4" />
-          </button>
         </div>
-      </div>
 
-      {/* Bio Overview */}
-      <p className="text-sm text-[#001e00]/90 leading-relaxed line-clamp-2 font-normal">
-        {profile.description || 'Experienced developer specialized in building performant, scalable, production-ready solutions.'}
-      </p>
+        <p className="font-body text-body-md text-on-surface-muted leading-relaxed line-clamp-2">
+          {profile.description || 'Experienced specialist certified for industrial inspections, compliance auditing, and escrow deliverables.'}
+        </p>
 
-      {/* Skills & Action Buttons */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-[#e4ebe4]">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {profile.skills.slice(0, 5).map((s) => (
             <span
               key={s}
-              className="px-3 py-1 rounded-full bg-[#f2f7f2] hover:bg-[#e4ebe4] text-xs font-medium text-[#001e00] transition-colors"
+              className="px-2.5 py-0.5 rounded-sm bg-surface-secondary border border-outline font-label text-label-md text-on-surface"
             >
               {s}
             </span>
           ))}
         </div>
+      </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href={`/freelancers/${profile.slug || profile.id}`}
-            className="px-4 py-2 rounded-full border border-[#14a800] text-[#14a800] hover:bg-[#f2f7f2] font-medium text-xs transition-colors cursor-pointer"
-          >
-            View Profile
-          </Link>
-          <Link
-            href={`/freelancers/${profile.slug || profile.id}`}
-            className="px-5 py-2 rounded-full bg-[#14a800] hover:bg-[#108a00] text-white font-medium text-xs transition-colors cursor-pointer shadow-xs"
-          >
-            {isFreelancer ? 'View Dossier' : 'Invite to Job'}
-          </Link>
-        </div>
+      <div className="pt-4 border-t border-outline flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href={`/freelancers/${profile.slug || profile.id}`}
+          className="px-4 py-2 rounded-full border border-outline bg-surface-elevated hover:border-outline-strong font-label text-label-md text-on-surface transition-colors duration-state-change"
+        >
+          View Profile
+        </Link>
+        <Link
+          href={`/freelancers/${profile.slug || profile.id}`}
+          className="px-5 py-2 rounded-full bg-dark-surface hover:bg-primary text-on-dark-surface font-label text-label-md transition-colors duration-state-change"
+        >
+          {isFreelancer ? 'View Dossier' : 'Invite to Tender ↗'}
+        </Link>
       </div>
     </article>
   );

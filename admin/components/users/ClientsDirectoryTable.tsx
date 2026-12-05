@@ -79,7 +79,7 @@ export function ClientsDirectoryTable() {
                   <tr key={u.id} className="hover:bg-surface-container-low transition-colors">
                     <td className="py-3.5 px-5 font-bold text-on-surface">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#f2f7f2] border border-[#e4ebe4] text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-primary-tint border border-primary/20 text-primary flex items-center justify-center font-bold text-xs shrink-0">
                           <Building className="h-4 w-4" />
                         </div>
                         <div>
@@ -102,13 +102,13 @@ export function ClientsDirectoryTable() {
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-black text-primary">৳{Number(cp?.totalSpent || 0).toLocaleString()}</div>
-                      <div className="text-[10px] text-outline">Wallet: ৳{Number(u.walletBalance || 0).toLocaleString()}</div>
+                      <div className="font-black text-primary">${Number(cp?.totalSpent || 0).toLocaleString()}</div>
+                      <div className="text-[10px] text-outline">Wallet: ${Number(u.walletBalance || 0).toLocaleString()}</div>
                     </td>
                     <td className="py-3.5 px-4">
                       <span className={cn(
                         'text-xs font-semibold px-2 py-0.5 rounded-full',
-                        u.isBanned ? 'bg-red-50 text-red-600' : 'bg-[#eaf5ea] text-[#14a800]'
+                        u.isBanned ? 'bg-coral-tint text-coral-text' : 'bg-jade-tint text-jade-text'
                       )}>
                         {u.isBanned ? 'Suspended' : 'Active'}
                       </span>
@@ -117,7 +117,7 @@ export function ClientsDirectoryTable() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => setDossierUserId(u.id)}
-                          className="px-2.5 py-1 rounded-lg border border-outline-variant hover:border-primary hover:bg-[#eaf5ea] text-on-surface hover:text-primary text-xs font-bold cursor-pointer transition-colors flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-md border border-outline hover:border-primary hover:bg-primary-tint text-on-surface hover:text-primary text-xs font-bold cursor-pointer transition-colors flex items-center gap-1"
                         >
                           <Edit3 className="h-3 w-3" />
                           <span>Dossier</span>

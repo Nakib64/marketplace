@@ -66,7 +66,7 @@ export function CtaCmsEditor() {
         <button
           type="submit"
           disabled={updateMutation.isPending || isLoading}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0 disabled:opacity-50"
         >
           {updateMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           <span>Publish CTAs</span>

@@ -26,11 +26,11 @@ export class OrdersService {
   async getEscrowBankCoordinates() {
     const setting = await this.prisma.platformSetting.findUnique({ where: { id: 'default' } });
     return {
-      bankName: setting?.escrowBankName || process.env.COMPANY_ESCROW_BANK_NAME || 'BRAC Bank PLC',
-      branch: setting?.escrowBankBranch || process.env.COMPANY_ESCROW_BRANCH || 'Gulshan Corporate Branch, Dhaka',
+      bankName: setting?.escrowBankName || process.env.COMPANY_ESCROW_BANK_NAME || 'Column N.A. Commercial Escrow',
+      branch: setting?.escrowBankBranch || process.env.COMPANY_ESCROW_BRANCH || 'San Francisco Commercial Treasury, CA',
       accountName: setting?.escrowBankAccountName || process.env.COMPANY_ESCROW_ACCOUNT_NAME || 'Meridian Procurement Escrow Trust',
-      accountNumber: setting?.escrowBankAccountNumber || process.env.COMPANY_ESCROW_ACCOUNT_NO || '2051200489101',
-      routingNumber: setting?.escrowBankRoutingNumber || process.env.COMPANY_ESCROW_ROUTING_NO || '060261729',
+      accountNumber: setting?.escrowBankAccountNumber || process.env.COMPANY_ESCROW_ACCOUNT_NO || '400981204451',
+      routingNumber: setting?.escrowBankRoutingNumber || process.env.COMPANY_ESCROW_ROUTING_NO || '121145349',
     };
   }
 
@@ -54,16 +54,16 @@ export class OrdersService {
     return this.fulfillmentSub.approveInternalOrder(buyerOrgId, approverId, poId);
   }
 
-  initiateSslCommerz(buyerOrgId: string, email: string, poId: string) {
-    return this.fundingSub.initiateSslCommerz(buyerOrgId, email, poId);
+  initiateStripe(buyerOrgId: string, email: string, poId: string) {
+    return this.fundingSub.initiateStripe(buyerOrgId, email, poId);
   }
 
   submitDepositProof(buyerOrgId: string, userId: string, poId: string, dto: SubmitDepositProofDto) {
     return this.fundingSub.submitDepositProof(buyerOrgId, userId, poId, dto);
   }
 
-  async confirmSslCommerzTran(tranId: string) {
-    const po = await this.prisma.purchaseOrder.findUnique({ where: { sslcommerzTranId: tranId } });
+  async confirmStripeSession(tranId: string) {
+    const po = await this.prisma.purchaseOrder.findUnique({ where: { stripeSessionId: tranId } });
     if (!po) throw new NotFoundException('Transaction reference not found.');
     return this.fundingSub.fundOrderAtomically(po.id);
   }

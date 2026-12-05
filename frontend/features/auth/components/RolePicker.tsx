@@ -21,7 +21,7 @@ export function RolePicker({ selectedRole, onSelectRole }: RolePickerProps) {
       points: [
         'Secure milestone escrow vaults',
         'Direct deliverables inspection',
-        'SSLCommerz & cards payment',
+        'Stripe Checkout & corporate ACH escrow',
       ],
     },
     {
@@ -33,7 +33,7 @@ export function RolePicker({ selectedRole, onSelectRole }: RolePickerProps) {
       popular: true,
       points: [
         'Guaranteed escrow release on approval',
-        'Instant bKash & Nagad local payouts',
+        'Instant Stripe Connect & ACH USD payouts',
         'Non-retaliatory double-blind reviews',
       ],
     },

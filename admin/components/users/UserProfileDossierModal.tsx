@@ -214,12 +214,12 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-3xl max-h-[92vh] overflow-hidden rounded-2xl border border-outline-variant bg-white shadow-2xl flex flex-col animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/65 p-4">
+      <div className="w-full max-w-3xl max-h-[92vh] overflow-hidden rounded-md border border-outline bg-surface-elevated flex flex-col animate-in fade-in zoom-in-95 duration-150">
         {/* Top Header */}
-        <div className="flex items-center justify-between border-b border-outline-variant p-5 pb-4 shrink-0 bg-[#f9faf9]">
+        <div className="flex items-center justify-between border-b border-outline p-5 pb-4 shrink-0 bg-surface-secondary">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#eaf5ea] text-primary flex items-center justify-center font-bold text-sm">
+            <div className="w-10 h-10 rounded-md bg-primary-tint text-primary flex items-center justify-center font-bold text-sm">
               <User className="h-5 w-5" />
             </div>
             <div>
@@ -335,7 +335,7 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-on-surface mb-1.5">
-                        Wallet Balance (৳ BDT)
+                        Wallet Balance ($ USD)
                       </label>
                       <input
                         type="number"
@@ -403,7 +403,7 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="px-6 py-2 text-xs font-bold rounded-xl bg-primary hover:bg-[#108a00] text-white transition-colors flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                      className="px-6 py-2 text-xs font-bold rounded-md bg-primary hover:bg-primary-hover text-on-primary transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
                       <Save className="h-3.5 w-3.5" />
@@ -460,7 +460,7 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
 
                     <div>
                       <label className="block text-xs font-bold text-on-surface mb-1.5">
-                        Total Spent (৳ BDT)
+                        Total Spent ($ USD)
                       </label>
                       <input
                         type="number"
@@ -505,7 +505,7 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="px-6 py-2 text-xs font-bold rounded-xl bg-primary hover:bg-[#108a00] text-white transition-colors flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                      className="px-6 py-2 text-xs font-bold rounded-md bg-primary hover:bg-primary-hover text-on-primary transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
                       <Save className="h-3.5 w-3.5" />
@@ -534,7 +534,7 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
 
                     <div>
                       <label className="block text-xs font-bold text-on-surface mb-1.5">
-                        Hourly Rate (৳ BDT)
+                        Hourly Rate ($ USD)
                       </label>
                       <input
                         type="number"
@@ -629,7 +629,7 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
 
                     <div>
                       <label className="block text-[10px] uppercase font-bold text-outline mb-1">
-                        Total Earnings (৳)
+                        Total Earnings ($ USD)
                       </label>
                       <input
                         type="number"
@@ -688,7 +688,7 @@ export function UserProfileDossierModal({ userId, onClose, onSuccess }: Props) {
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="px-6 py-2 text-xs font-bold rounded-xl bg-primary hover:bg-[#108a00] text-white transition-colors flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                      className="px-6 py-2 text-xs font-bold rounded-md bg-primary hover:bg-primary-hover text-on-primary transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
                       <Save className="h-3.5 w-3.5" />

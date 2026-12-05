@@ -14,6 +14,13 @@ export class ChatService {
     private readonly messagingService: ChatMessagingService,
   ) {}
 
+  async authorizeAttachmentDownload(
+    actor: { id: string; userType?: 'USER' | 'ADMIN' },
+    filename: string,
+  ) {
+    return this.queryService.authorizeAttachmentDownload(actor, filename);
+  }
+
   async replyToProposal(clientId: string, proposalId: string, dto: ReplyProposalDto) {
     return this.proposalService.replyToProposal(clientId, proposalId, dto);
   }

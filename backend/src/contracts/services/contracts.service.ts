@@ -34,14 +34,14 @@ export class ContractsService {
   }
 
   /**
-   * Accepts a proposal, creates a contract or initiates SSLCommerz gateway.
+   * Accepts a proposal, creates a contract or initiates Stripe Checkout gateway.
    */
   async acceptProposal(clientId: string, proposalId: string) {
     return this.formationService.acceptProposal(clientId, proposalId);
   }
 
   /**
-   * Handles SSLCommerz payment success webhook & contract creation.
+   * Handles Stripe Checkout payment success webhook & contract creation.
    */
   async handlePaymentSuccess(payload: any) {
     return this.formationService.handlePaymentSuccess(payload);

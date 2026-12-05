@@ -1,25 +1,32 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { registerSchema, RegisterFormData } from '../schemas/authSchema';
 import { useAuthActions } from '../hooks/useAuthActions';
 import { UserRole } from '@/types/user';
-import { Button } from '@/components/ui/Button';
+import { cn } from '@/lib/utils';
 
 interface RegisterFormProps {
-  selectedRole: UserRole;
+  selectedRole: UserRole | 'BUYER' | 'SUPPLIER';
+  submitLabel?: string;
+  emailPlaceholder?: string;
 }
 
-export function RegisterForm({ selectedRole }: RegisterFormProps) {
+export function RegisterForm({
+  selectedRole,
+  submitLabel,
+  emailPlaceholder = 'sourcing@company.com.bd',
+}: RegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const { register: submitRegister, isRegistering } = useAuthActions();
 
   const {
     register,
     handleSubmit,
+    setValue,
     control,
     formState: { errors },
   } = useForm<RegisterFormData>({
@@ -31,6 +38,10 @@ export function RegisterForm({ selectedRole }: RegisterFormProps) {
       terms: false,
     },
   });
+
+  useEffect(() => {
+    setValue('role', selectedRole);
+  }, [selectedRole, setValue]);
 
   const passwordValue = useWatch({ control, name: 'password' }) || '';
 
@@ -54,89 +65,96 @@ export function RegisterForm({ selectedRole }: RegisterFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
-      {/* Email Input */}
-      <div>
-        <label className="block text-xs font-semibold text-on-surface mb-1.5" htmlFor="reg-email">
-          Email Address
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5 w-full">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="reg-email" className="font-label text-label-md text-on-surface">
+          Work Email
         </label>
-        <div className="relative flex items-center">
-          <Mail className="absolute left-3 w-4 h-4 text-outline pointer-events-none" />
-          <input
-            id="reg-email"
-            type="email"
-            placeholder="builder@marketplace.com"
-            className="w-full h-11 pl-10 pr-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline border border-outline-variant/60 focus:border-primary focus:outline-none text-sm transition-colors"
-            {...register('email')}
-          />
-        </div>
-        {errors.email && <p className="text-xs text-error mt-1">{errors.email.message}</p>}
+        <input
+          id="reg-email"
+          type="email"
+          placeholder={emailPlaceholder}
+          className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-0"
+          {...register('email')}
+        />
+        {errors.email && (
+          <p className="font-body text-body-sm text-error font-medium">{errors.email.message}</p>
+        )}
       </div>
 
-      {/* Password Input */}
-      <div>
-        <div className="flex items-center justify-between mb-1.5">
-          <label className="text-xs font-semibold text-on-surface" htmlFor="reg-password">
-            Account Password
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between">
+          <label htmlFor="reg-password" className="font-label text-label-md text-on-surface">
+            Password
           </label>
-          <span className="text-[10px]  text-outline">Min. 8 characters</span>
+          <span className="font-body text-body-sm text-on-surface-muted">Min. 8 characters</span>
         </div>
-        <div className="relative flex items-center">
-          <Lock className="absolute left-3 w-4 h-4 text-outline pointer-events-none" />
+        <div className="relative">
           <input
             id="reg-password"
             type={showPassword ? 'text' : 'password'}
-            placeholder="••••••••••••"
-            className="w-full h-11 pl-10 pr-10 rounded-lg bg-surface-container text-on-surface placeholder:text-outline border border-outline-variant/60 focus:border-primary focus:outline-none text-sm transition-colors"
+            placeholder="Minimum 8 characters"
+            className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 pr-11 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-0"
             {...register('password')}
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 text-outline hover:text-on-surface transition-colors"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface cursor-pointer"
           >
-            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+              {showPassword ? 'visibility_off' : 'visibility'}
+            </span>
           </button>
         </div>
-        {errors.password && <p className="text-xs text-error mt-1">{errors.password.message}</p>}
+        {errors.password && (
+          <p className="font-body text-body-sm text-error font-medium">{errors.password.message}</p>
+        )}
 
-        {/* 4-bar Entropy Meter from Stitch */}
-        <div className="grid grid-cols-4 gap-1.5 mt-2">
+        <div className="grid grid-cols-4 gap-1.5 mt-1">
           {[1, 2, 3, 4].map((bar) => (
             <div
               key={bar}
-              className={`h-1 rounded-full transition-all ${strength >= bar ? 'bg-primary' : 'bg-surface-container-highest'
-                }`}
+              className={cn(
+                'h-1 rounded-full transition-colors duration-state-change',
+                strength >= bar ? 'bg-primary' : 'bg-outline'
+              )}
             />
           ))}
         </div>
       </div>
 
-      {/* Terms Agreement */}
-      <div className="pt-1">
-        <label className="flex items-start gap-2.5 cursor-pointer select-none">
+      <div>
+        <label className="flex items-start gap-3 cursor-pointer select-none">
           <input
             type="checkbox"
-            className="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary/20 accent-primary"
+            className="mt-0.5 rounded border-outline-strong text-primary accent-primary"
             {...register('terms')}
           />
-          <span className="text-xs text-on-surface-variant leading-relaxed">
-            I agree to the platform terms of service, payment protection policy, and privacy policy.
+          <span className="font-body text-body-sm text-on-surface-muted">
+            I agree to MERIDIAN&apos;s Escrow Terms and KYB Compliance Charter.
           </span>
         </label>
-        {errors.terms && <p className="text-xs text-error mt-1">{errors.terms.message}</p>}
+        {errors.terms && (
+          <p className="font-body text-body-sm text-error font-medium mt-1">{errors.terms.message}</p>
+        )}
       </div>
 
-      {/* Submit Button */}
-      <Button
+      <button
         type="submit"
-        isLoading={isRegistering}
-        size="lg"
-        rightIcon={<ArrowRight className="w-4 h-4 text-surface" />}
-        className="w-full bg-primary hover:bg-primary-container text-surface font-semibold"
+        disabled={isRegistering}
+        className="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change inline-flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
       >
-        Create {selectedRole === 'CLIENT' ? 'Client' : 'Freelancer'} Account
-      </Button>
+        {isRegistering ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin text-current" />
+            <span className="font-label text-label-lg">Creating Account...</span>
+          </>
+        ) : (
+          <span className="font-label text-label-lg">{submitLabel || 'Create Account'} →</span>
+        )}
+      </button>
     </form>
   );
 }

@@ -9,64 +9,174 @@ import { mapCatalogProductToShowcase } from '../utils/tierPricing';
 import { ProductsFilterBar } from './ProductsFilterBar';
 import { ProductStudioCard } from './ProductStudioCard';
 
-export function ProductsCatalogView({ initialQuery, initialCategory }: { initialQuery?: string; initialCategory?: string }) {
+export function ProductsCatalogView({
+  initialQuery,
+  initialCategory,
+}: {
+  initialQuery?: string;
+  initialCategory?: string;
+}) {
   const [filters, setFilters] = useState<ProductSearchParams>({
-    q: initialQuery, category: initialCategory, sort: 'featured', page: 1, limit: 16,
+    q: initialQuery,
+    category: initialCategory,
+    sort: 'featured',
+    page: 1,
+    limit: 12,
   });
   const [inspected, setInspected] = useState<ShowcaseProduct | null>(null);
 
-  const { data: categories = [] } = usePublicCategories();
+  const { data: categories = [], isLoading: loadingCategories } = usePublicCategories();
   const { data, isLoading } = useProducts(filters);
-  const updateFilters = (patch: Partial<ProductSearchParams>) => setFilters((prev) => ({ ...prev, ...patch }));
+  const updateFilters = (patch: Partial<ProductSearchParams>) =>
+    setFilters((prev) => ({ ...prev, ...patch }));
   const items = data?.items || [];
   const pagination = data?.pagination;
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen py-12 md:py-16">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
-        <header className="space-y-3 border-b border-[#141413]/8 pb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8B6B43]">Verified Studio Catalog</p>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <h1 className="font-serif text-4xl md:text-5xl font-medium text-[#141413] tracking-tight">Factory-Direct B2B SKUs</h1>
-            {pagination && <p className="text-xs text-[#63615B] tabular-figures">Showing {items.length} of {pagination.total} active SKUs</p>}
+    <div className="bg-surface min-h-screen">
+      {/* Editorial Page Header */}
+      <section className="border-b border-outline bg-surface py-10 lg:py-12">
+        <div className="max-w-[1360px] mx-auto px-5 lg:px-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <p className="font-label text-label-sm uppercase text-coral-text">
+              VERIFIED STUDIO CATALOG
+            </p>
+            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Factory-Direct B2B SKUs
+            </h1>
+            <p className="font-body text-body-md text-on-surface-muted">
+              Browse audited manufacturer SKUs with fixed tiered MOQ pricing in USD, transparent
+              lead times, and escrow protection.
+            </p>
           </div>
-        </header>
-
-        <ProductsFilterBar filters={filters} categories={categories} onChange={updateFilters} />
-
-        {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {Array.from({ length: 8 }).map((_, idx) => (
-              <div key={idx} className="space-y-3">
-                <div className="aspect-[4/5] rounded-2xl bg-[#F4F3EF] animate-pulse" />
-                <div className="h-4 w-3/4 rounded bg-[#F4F3EF] animate-pulse" />
+          {isLoading ? (
+            <div className="flex items-center gap-6 shrink-0">
+              <div className="h-12 w-24 rounded-sm bg-surface-secondary animate-pulse" />
+            </div>
+          ) : (
+            pagination && (
+              <div className="flex items-center gap-6 shrink-0">
+                <div className="flex flex-col">
+                  <span className="font-headline text-headline-md text-on-surface tabular-nums">
+                    {pagination.total}
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface-muted">Active SKUs</span>
+                </div>
               </div>
-            ))}
-          </div>
-        ) : items.length === 0 ? (
-          <div className="rounded-3xl bg-[#F4F3EF] border border-[#141413]/8 p-12 text-center space-y-4">
-            <h2 className="font-serif text-2xl text-[#141413]">No matching catalog SKUs</h2>
-            <p className="text-xs text-[#63615B] max-w-md mx-auto">Adjust your search keyword, category filter, or Incoterms preference to browse all active factory lines.</p>
-            <button type="button" onClick={() => setFilters({ sort: 'featured', page: 1, limit: 16 })} className="rounded-full bg-[#141413] text-[#FAF9F6] px-6 py-2.5 text-xs font-medium cursor-pointer">
-              Reset Catalog Filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {items.map((product) => (
-              <ProductStudioCard key={product.id} product={product} onQuickInspect={(item) => setInspected(mapCatalogProductToShowcase(item))} />
-            ))}
-          </div>
-        )}
+            )
+          )}
+        </div>
+      </section>
 
-        {pagination && pagination.totalPages > 1 && (
-          <div className="flex items-center justify-center gap-3 pt-4">
-            <button type="button" disabled={pagination.page <= 1} onClick={() => updateFilters({ page: pagination.page - 1 })} className="rounded-full border border-[#141413]/15 px-4 py-2 text-xs font-medium disabled:opacity-40 cursor-pointer">Previous</button>
-            <span className="text-xs text-[#63615B] tabular-figures">Page {pagination.page} of {pagination.totalPages}</span>
-            <button type="button" disabled={pagination.page >= pagination.totalPages} onClick={() => updateFilters({ page: pagination.page + 1 })} className="rounded-full border border-[#141413]/15 px-4 py-2 text-xs font-medium disabled:opacity-40 cursor-pointer">Next</button>
+      {/* Asymmetric 12-Col Layout: Sticky Filter Rail (3 cols) + 3-Col Borderless Catalog (9 cols) */}
+      <section className="max-w-[1360px] mx-auto px-5 lg:px-10 py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left (3 cols): Sticky Editorial Filter Rail */}
+          <ProductsFilterBar
+            filters={filters}
+            categories={categories}
+            loadingCategories={loadingCategories}
+            totalCount={pagination?.total ?? items.length}
+            onChange={updateFilters}
+          />
+
+          {/* Right (9 cols): Sort Bar + 3-Col Borderless SKU Grid */}
+          <div className="lg:col-span-9 flex flex-col gap-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline">
+              <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
+                Showing {items.length} of {pagination?.total ?? items.length} verified SKUs
+              </p>
+              <div className="flex items-center gap-3">
+                <label
+                  htmlFor="catalog-sort"
+                  className="font-label text-label-sm uppercase text-on-surface-muted"
+                >
+                  SORT
+                </label>
+                <select
+                  id="catalog-sort"
+                  aria-label="Sort products"
+                  value={filters.sort || 'featured'}
+                  onChange={(e) =>
+                    updateFilters({
+                      sort: e.target.value as ProductSearchParams['sort'],
+                      page: 1,
+                    })
+                  }
+                  className="h-10 px-4 rounded-full bg-surface-elevated border border-outline text-body-sm font-medium text-on-surface focus:border-primary focus:outline-none focus:ring-0"
+                >
+                  <option value="featured">Featured SKUs</option>
+                  <option value="newest">Newest Arrivals</option>
+                  <option value="price_asc">Price: Low–High</option>
+                  <option value="price_desc">Price: High–Low</option>
+                </select>
+              </div>
+            </div>
+
+            {isLoading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div key={idx} className="space-y-3">
+                    <div className="aspect-[4/5] bg-surface-secondary animate-pulse" />
+                    <div className="h-4 w-3/4 bg-surface-secondary animate-pulse" />
+                  </div>
+                ))}
+              </div>
+            ) : items.length === 0 ? (
+              <div className="rounded-md bg-surface-secondary border border-outline p-12 text-center space-y-4">
+                <h2 className="font-headline text-headline-sm text-on-surface">
+                  No matching factory SKUs
+                </h2>
+                <p className="font-body text-body-sm text-on-surface-muted max-w-md mx-auto">
+                  Adjust your search keyword, category filter, or MOQ ceiling to browse all active
+                  factory lines.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setFilters({ sort: 'featured', page: 1, limit: 12 })}
+                  className="rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-primary-hover transition-colors cursor-pointer"
+                >
+                  Reset Catalog Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 items-start">
+                {items.map((product) => (
+                  <ProductStudioCard
+                    key={product.id}
+                    product={product}
+                    onQuickInspect={(item) => setInspected(mapCatalogProductToShowcase(item))}
+                  />
+                ))}
+              </div>
+            )}
+
+            {pagination && pagination.totalPages > 1 && (
+              <div className="flex items-center justify-center gap-3 pt-4 border-t border-outline">
+                <button
+                  type="button"
+                  disabled={pagination.page <= 1}
+                  onClick={() => updateFilters({ page: pagination.page - 1 })}
+                  className="rounded-full border border-outline-strong px-5 py-2 font-label text-label-md text-on-surface hover:border-on-surface disabled:opacity-40 cursor-pointer transition-colors"
+                >
+                  Previous
+                </button>
+                <span className="font-body text-body-sm text-on-surface-muted tabular-nums">
+                  Page {pagination.page} of {pagination.totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={pagination.page >= pagination.totalPages}
+                  onClick={() => updateFilters({ page: pagination.page + 1 })}
+                  className="rounded-full border border-outline-strong px-5 py-2 font-label text-label-md text-on-surface hover:border-on-surface disabled:opacity-40 cursor-pointer transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      </section>
 
       <ProductQuickInspectDrawer product={inspected} onClose={() => setInspected(null)} />
     </div>

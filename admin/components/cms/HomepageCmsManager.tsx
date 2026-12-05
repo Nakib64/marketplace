@@ -145,13 +145,13 @@ export function HomepageCmsManager() {
     setTestimonials([
       ...testimonials,
       {
-        author: 'New Customer',
-        role: 'Founder, Startup',
-        badge: 'Verified Client',
-        quote: 'Banglance provided immediate access to top talent.',
-        stat: '৳500K',
-        statLabel: 'Protected',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80',
+        author: 'New Corporate Partner',
+        role: 'VP Procurement, Industrial Corp',
+        badge: 'Verified Corporate Buyer',
+        quote: 'Meridian provided immediate access to audited manufacturers.',
+        stat: '$125,000',
+        statLabel: 'Protected USD',
+        avatar: '/images/studio/warehouse-inspection.jpg',
       },
     ]);
   };
@@ -194,7 +194,7 @@ export function HomepageCmsManager() {
         <button
           type="submit"
           disabled={updateMutation.isPending}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0 disabled:opacity-50"
         >
           {updateMutation.isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -289,7 +289,7 @@ export function HomepageCmsManager() {
                 type="text"
                 value={heroBadge}
                 onChange={(e) => setHeroBadge(e.target.value)}
-                placeholder="e.g. Banglance Marketplace • 100% Milestone Protection"
+                placeholder="e.g. Meridian B2B • Verified KYB & USD Milestone Escrow"
                 className="w-full rounded-xl border border-outline-variant bg-white px-3.5 py-2 text-sm text-on-surface focus:border-primary focus:outline-none transition-colors"
               />
             </div>
@@ -456,7 +456,7 @@ export function HomepageCmsManager() {
                       type="text"
                       value={m.value}
                       onChange={(e) => handleMetricChange(idx, 'value', e.target.value)}
-                      placeholder="e.g. ৳50M+, 99.4%"
+                      placeholder="e.g. $14.2M+, 99.4%"
                       className="w-full rounded-lg border border-outline-variant bg-white px-3 py-1.5 text-xs text-on-surface font-black"
                     />
                   </div>
@@ -570,12 +570,12 @@ export function HomepageCmsManager() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-outline mb-1">Highlight Stat (৳ / %)</label>
+                    <label className="block text-[11px] font-semibold text-outline mb-1">Highlight Stat ($ / %)</label>
                     <input
                       type="text"
                       value={t.stat}
                       onChange={(e) => handleTestimonialChange(idx, 'stat', e.target.value)}
-                      placeholder="e.g. ৳2.1M"
+                      placeholder="e.g. $210K"
                       className="w-full rounded-lg border border-outline-variant bg-white px-3 py-1.5 text-xs text-primary font-bold"
                     />
                   </div>

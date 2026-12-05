@@ -77,7 +77,7 @@ export const PortfolioProjectEditorView: React.FC<PortfolioProjectEditorViewProp
 
             <div className="flex items-center justify-between pt-2">
               <Link
-                href="/freelancer/profile/edit"
+                href="/dashboard/profile"
                 className="px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-xs font-semibold text-on-surface transition-colors"
               >
                 Cancel &amp; Discard
@@ -87,7 +87,7 @@ export const PortfolioProjectEditorView: React.FC<PortfolioProjectEditorViewProp
                 variant="primary"
                 size="md"
                 disabled={isSubmitting || images.some((i) => i.isUploading)}
-                className="font-bold px-6 shadow-lg cursor-pointer"
+                className="font-bold px-6 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

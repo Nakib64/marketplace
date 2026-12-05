@@ -28,8 +28,8 @@ export const ordersApi = {
   approveOrder: (poId: string) =>
     apiClient.post<PurchaseOrderItem>(`/orders/${poId}/approve`).then((r) => r.data),
 
-  initiateSslCommerz: (poId: string) =>
-    apiClient.post<{ gatewayUrl: string; tranId: string }>(`/orders/${poId}/pay/sslcommerz`).then((r) => r.data),
+  initiateStripe: (poId: string) =>
+    apiClient.post<{ gatewayUrl: string; tranId: string; sessionId: string }>(`/orders/${poId}/pay/stripe`).then((r) => r.data),
 
   submitDepositProof: (
     poId: string,

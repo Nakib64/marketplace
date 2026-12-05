@@ -13,53 +13,57 @@ export function ExecutiveKpis() {
 
   const kpis = [
     {
-      label: 'Gross Escrow Volume (GMV)',
-      value: treasury ? `৳${Number(treasury.grossVolume || 0).toLocaleString()}` : '৳0',
+      label: 'GROSS ESCROW VOLUME (GMV)',
+      value: treasury ? `$${Number(treasury.grossVolume || 0).toLocaleString()}` : '$0',
       change: '+14.2% this month',
       subtext: 'Cumulative contracts',
       icon: TrendingUp,
       progress: '78%',
+      accent: 'text-on-surface',
     },
     {
-      label: 'Platform Net Revenue (10%)',
-      value: treasury ? `৳${Number(treasury.netRevenue || 0).toLocaleString()}` : '৳0',
+      label: 'PLATFORM NET REVENUE (10%)',
+      value: treasury ? `$${Number(treasury.netRevenue || 0).toLocaleString()}` : '$0',
       change: 'Captured upon settlement',
       subtext: 'Auto commission',
       icon: DollarSign,
       progress: '62%',
+      accent: 'text-primary',
     },
     {
-      label: 'Active Escrow (TVL)',
-      value: treasury ? `৳${Number(treasury.activeEscrowTvl || 0).toLocaleString()}` : '৳0',
+      label: 'ACTIVE ESCROW (TVL)',
+      value: treasury ? `$${Number(treasury.activeEscrowTvl || 0).toLocaleString()}` : '$0',
       change: 'Protected in locked vaults',
       subtext: 'Active milestones',
       icon: Wallet,
       progress: '85%',
+      accent: 'text-jade-text',
     },
     {
-      label: 'Pending Payout Liability',
-      value: treasury ? `৳${Number(treasury.pendingWithdrawalLiability || 0).toLocaleString()}` : '৳0',
-      change: 'Awaiting MFS dispatch',
-      subtext: 'bKash & Nagad queue',
+      label: 'PENDING PAYOUT LIABILITY',
+      value: treasury ? `$${Number(treasury.pendingWithdrawalLiability || 0).toLocaleString()}` : '$0',
+      change: 'Awaiting Stripe / ACH',
+      subtext: 'Disbursement queue',
       icon: ShieldAlert,
       progress: '40%',
+      accent: 'text-coral-text',
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-figures">
       {kpis.map((kpi, idx) => {
         const Icon = kpi.icon;
         return (
           <div
             key={idx}
-            className="rounded-xl bg-white p-5 border border-outline-variant flex flex-col justify-between shadow-2xs hover:border-primary transition-all duration-200"
+            className="rounded-md bg-surface-elevated p-5 border border-outline flex flex-col justify-between hover:border-outline-strong transition-colors duration-150"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">
+              <span className="font-label text-label-sm uppercase text-on-surface-muted">
                 {kpi.label}
               </span>
-              <div className="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+              <div className="w-8 h-8 rounded-sm bg-surface-secondary flex items-center justify-center text-primary">
                 <Icon className="h-4 w-4" />
               </div>
             </div>
@@ -67,22 +71,19 @@ export function ExecutiveKpis() {
             <div className="mt-3">
               <div className="flex items-baseline gap-1">
                 {isLoading ? (
-                  <div className="h-8 w-28 animate-pulse rounded bg-surface-container" />
+                  <div className="h-8 w-28 animate-pulse rounded bg-surface-secondary" />
                 ) : (
-                  <>
-                    <span className="text-2xl font-bold text-on-surface">{kpi.value}</span>
-                    <span className="text-xs text-on-surface-variant font-medium">BDT</span>
-                  </>
+                  <span className={`font-headline text-headline-md ${kpi.accent}`}>{kpi.value}</span>
                 )}
               </div>
-              <div className="mt-1 flex items-center justify-between text-[11px]">
+              <div className="mt-1 flex items-center justify-between font-body text-body-sm">
                 <span className="text-primary font-semibold">{kpi.change}</span>
-                <span className="text-on-surface-variant">{kpi.subtext}</span>
+                <span className="text-on-surface-muted">{kpi.subtext}</span>
               </div>
             </div>
 
-            <div className="w-full bg-surface-container-highest h-1.5 rounded-full mt-3 overflow-hidden">
-              <div className="bg-primary h-full rounded-full transition-all duration-500" style={{ width: kpi.progress }} />
+            <div className="w-full bg-surface-secondary h-1.5 rounded-full mt-3 overflow-hidden">
+              <div className="bg-primary h-full rounded-full transition-all duration-300" style={{ width: kpi.progress }} />
             </div>
           </div>
         );

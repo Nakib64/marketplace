@@ -5,7 +5,7 @@ export const INITIAL_MESSAGES: WorkroomMessage[] = [];
 export const ACTIVE_ESCROW_CONTEXT: WorkroomEscrowContext = {
   milestoneTitle: '',
   lockedAmount: 0,
-  currency: 'BDT',
+  currency: 'USD',
   releasedAmount: 0,
   remainingAmount: 0,
   slaGraceRemaining: 'N/A',

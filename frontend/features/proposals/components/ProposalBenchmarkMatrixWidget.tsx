@@ -41,15 +41,15 @@ export const ProposalBenchmarkMatrixWidget: React.FC<ProposalBenchmarkMatrixWidg
         <div className="flex flex-col gap-1.5">
           <div className="flex justify-between items-center text-on-surface text-xs font-semibold">
             <span>Proposal Bid Range</span>
-            <span className="text-primary font-bold">৳{minBid.toLocaleString()} — ৳{maxBid.toLocaleString()}</span>
+            <span className="text-primary font-bold">${minBid.toLocaleString()} — ${maxBid.toLocaleString()}</span>
           </div>
           <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
             <div className="h-full bg-primary rounded-full transition-all" style={{ width: '100%' }} />
           </div>
           <div className="flex justify-between text-on-surface-variant text-[11px] pt-0.5">
-            <span>Lowest: ৳{minBid.toLocaleString()}</span>
-            <span>Avg: ৳{avgBid.toLocaleString()}</span>
-            <span>Highest: ৳{maxBid.toLocaleString()}</span>
+            <span>Lowest: ${minBid.toLocaleString()}</span>
+            <span>Avg: ${avgBid.toLocaleString()}</span>
+            <span>Highest: ${maxBid.toLocaleString()}</span>
           </div>
         </div>
 
@@ -63,7 +63,7 @@ export const ProposalBenchmarkMatrixWidget: React.FC<ProposalBenchmarkMatrixWidg
                 className="flex items-center justify-between p-2 rounded-xl bg-surface-container border border-outline-variant/20"
               >
                 <span className="text-xs font-semibold text-on-surface truncate">{p.freelancerName}</span>
-                <span className="text-xs font-bold text-primary shrink-0">৳{p.bidAmount.toLocaleString()} BDT</span>
+                <span className="text-xs font-bold text-primary shrink-0">${p.bidAmount.toLocaleString()} USD</span>
               </div>
             ))}
           </div>

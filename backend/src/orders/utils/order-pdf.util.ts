@@ -36,13 +36,13 @@ export function buildOrderDocumentPdf(data: OrderPdfData): Buffer {
     '------------------------------------------------------------------------',
     ...data.lines.slice(0, 20).map(
       (l, idx) =>
-        `${idx + 1}. ${l.itemName.slice(0, 32)} | ${l.quantity} ${l.unitOfMeasure} x BDT ${l.unitPrice.toFixed(2)} = BDT ${l.lineTotal.toFixed(2)}`,
+        `${idx + 1}. ${l.itemName.slice(0, 32)} | ${l.quantity} ${l.unitOfMeasure} x USD $${l.unitPrice.toFixed(2)} = USD $${l.lineTotal.toFixed(2)}`,
     ),
     '------------------------------------------------------------------------',
-    `Subtotal: BDT ${data.subtotal.toFixed(2)}`,
-    `Shipping / Freight: BDT ${data.shippingCost.toFixed(2)}`,
-    `VAT / Tax: BDT ${data.vatAmount.toFixed(2)}`,
-    `TOTAL ORDER VALUE: BDT ${data.totalAmount.toFixed(2)}`,
+    `Subtotal: USD $${data.subtotal.toFixed(2)}`,
+    `Shipping / Freight: USD $${data.shippingCost.toFixed(2)}`,
+    `VAT / Tax: USD $${data.vatAmount.toFixed(2)}`,
+    `TOTAL ORDER VALUE: USD $${data.totalAmount.toFixed(2)}`,
   ];
 
   const stream = ['BT', '/F1 10 Tf', '44 760 Td', '15 TL', ...rows.map((r) => `(${escapePdf(r)}) Tj T*`), 'ET'].join('\n');

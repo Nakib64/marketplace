@@ -1,6 +1,6 @@
 import type { Incoterms } from '@/features/products/types/product.types';
 
-export type OrderPaymentMethod = 'SSLCOMMERZ' | 'BANK_EFT_PROOF';
+export type OrderPaymentMethod = 'STRIPE' | 'BANK_EFT_PROOF';
 export type OrderStatus =
   | 'PENDING_INTERNAL_APPROVAL'
   | 'AWAITING_FUNDING'
@@ -16,7 +16,7 @@ export type MilestoneTrigger = 'ADVANCE' | 'ON_DISPATCH' | 'ON_GRN';
 export type MilestoneStatus = 'LOCKED' | 'ELIGIBLE' | 'RELEASED' | 'REFUNDED';
 export type GrnDecision = 'ACCEPTED' | 'PARTIAL' | 'REJECTED';
 export type DepositProofStatus = 'PENDING' | 'VERIFIED' | 'REJECTED';
-export type WithdrawalMethod = 'BKASH' | 'NAGAD' | 'BANK_EFT' | 'RTGS' | 'CORPORATE_CHEQUE';
+export type WithdrawalMethod = 'STRIPE_CONNECT' | 'ACH' | 'WIRE_TRANSFER' | 'CORPORATE_CHEQUE';
 
 export interface PoLineItem {
   id: string;

@@ -26,34 +26,33 @@ export function CreateOrganizationPrompt() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-xl rounded-2xl border border-[#141413]/10 bg-white p-7 space-y-5"
+      className="max-w-xl rounded-md border border-outline bg-surface-elevated p-7 flex flex-col gap-5"
     >
-      <div className="space-y-1.5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8B6B43]">
-          Company Setup
-        </p>
-        <h2 className="font-serif text-2xl font-medium text-[#141413]">
+      <div className="flex flex-col gap-1.5">
+        <p className="font-label text-label-sm uppercase text-coral-text">COMPANY SETUP</p>
+        <h2 className="font-headline text-headline-md text-on-surface">
           Create your Organization Workspace
         </h2>
-        <p className="text-xs text-[#63615B]">
+        <p className="font-body text-body-sm text-on-surface-muted">
           Register your company entity to invite procurement officers, verify KYB documents, and settle corporate payouts.
         </p>
       </div>
 
-      <Input label="Legal Registered Name" value={legalName} onChange={(e) => setLegalName(e.target.value)} required />
+      <Input label="Legal Registered Name *" value={legalName} onChange={(e) => setLegalName(e.target.value)} required />
       <Input label="Trading / Storefront Name" value={tradeName} onChange={(e) => setTradeName(e.target.value)} />
       <Input label="City" value={city} onChange={(e) => setCity(e.target.value)} placeholder="Dhaka, Gazipur, Chattogram..." />
 
-      <div className="space-y-1.5">
-        <label className="block text-xs font-medium text-[#141413]">Organization Role</label>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="org-type" className="font-label text-label-md text-on-surface">Organization Role</label>
         <select
+          id="org-type"
           value={type}
           onChange={(e) => setType(e.target.value as OrgType)}
-          className="w-full rounded-xl border border-[#141413]/14 bg-white px-3.5 py-2.5 text-sm text-[#141413]"
+          className="h-11 px-3.5 rounded-sm border border-outline bg-surface text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-0"
         >
           <option value="BUYER">Buyer (Corporate Procurement)</option>
           <option value="SUPPLIER">Supplier (Manufacturer / Exporter)</option>
-          <option value="BOTH">Both Buyer & Supplier</option>
+          <option value="BOTH">Both Buyer &amp; Supplier</option>
         </select>
       </div>
 

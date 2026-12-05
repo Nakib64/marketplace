@@ -71,6 +71,39 @@ describe('Categories & Skills Sub-Services', () => {
       ).rejects.toThrow(ConflictException);
     });
 
+    it('should aggregate product counts, min MOQ, and lowest price for public categories', async () => {
+      prismaMock.category.findMany.mockResolvedValue([
+        {
+          id: 'cat-1',
+          name: 'Packaging & Corrugated',
+          slug: 'packaging',
+          description: 'Export cartons',
+          headline: 'Export Cartons & Mailers',
+          imageUrl: '/images/studio/kraft-cartons.jpg',
+          specs: ['350 GSM Kraft'],
+          displayOrder: 1,
+          isActive: true,
+          subCategories: [],
+          _count: { catalogProducts: 2, rfqs: 1 },
+          catalogProducts: [
+            {
+              moq: 500,
+              unitOfMeasure: 'pc',
+              images: [{ imageUrl: '/images/studio/kraft-cartons.jpg' }],
+              priceTiers: [{ unitPrice: 0.41 }],
+            },
+          ],
+        },
+      ]);
+
+      const categories = await categoriesService.getCategories(false);
+      expect(categories).toHaveLength(1);
+      expect(categories[0].startingPriceUsd).toBe(0.41);
+      expect(categories[0].unit).toBe('pc');
+      expect(categories[0].minMoq).toBe(500);
+      expect(categories[0]._count.catalogProducts).toBe(2);
+    });
+
     it('should add a sub-category under an existing category', async () => {
       prismaMock.category.findUnique.mockResolvedValue({ id: 'cat-1', name: 'Web Dev' });
       prismaMock.subCategory.create.mockResolvedValue({

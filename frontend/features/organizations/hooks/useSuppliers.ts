@@ -3,7 +3,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { suppliersApi } from '../api/suppliersApi';
 
-export function useSuppliers(params: { q?: string; city?: string; kybOnly?: boolean; page?: number }) {
+export function useSuppliers(params: {
+  q?: string;
+  city?: string;
+  kybOnly?: boolean;
+  page?: number;
+  limit?: number;
+}) {
   return useQuery({
     queryKey: ['suppliers', params],
     queryFn: () => suppliersApi.search(params),

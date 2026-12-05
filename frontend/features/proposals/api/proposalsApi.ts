@@ -11,7 +11,7 @@ export const proposalsApi = {
   },
 
   /**
-   * Client accepts proposal and initiates escrow smart contract co-signing / SSLCommerz gateway
+   * Client accepts proposal and initiates escrow smart contract co-signing / Stripe Checkout gateway
    */
   async acceptProposal(proposalId: string): Promise<AcceptProposalResponse> {
     const { data } = await apiClient.post<AcceptProposalResponse>(

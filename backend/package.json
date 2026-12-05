@@ -27,6 +27,7 @@
     "prisma:seed": "tsx prisma/seed.ts",
     "prisma:seed-catalog": "tsx prisma/seed-catalog.ts",
     "prisma:seed-rfqs": "tsx prisma/seed-rfqs.ts",
+    "prisma:seed-realistic": "tsx prisma/seed-realistic-b2b.ts",
     "prisma:backfill-orgs": "tsx prisma/backfill-organizations.ts"
   },
   "dependencies": {

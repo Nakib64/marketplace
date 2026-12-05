@@ -3,6 +3,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api/apiClient';
 
+export interface HomepageLiveStats {
+  totalActiveSkus: number;
+  verifiedSuppliersCount: number;
+  openRfqsCount: number;
+  completedOrdersCount: number;
+  totalEscrowVolumeUsd: number;
+}
+
 export interface HomepageCmsData {
   id: string;
   heroBadge: string;
@@ -35,6 +43,7 @@ export interface HomepageCmsData {
   clientCtaText: string;
   talentCtaTitle: string;
   talentCtaText: string;
+  liveStats?: HomepageLiveStats;
 }
 
 export function useHomepageCms() {
@@ -44,7 +53,7 @@ export function useHomepageCms() {
       const { data } = await apiClient.get<HomepageCmsData>('/cms/homepage');
       return data;
     },
-    staleTime: 1000 * 60 * 5, // 5 minutes cache
+    staleTime: 1000 * 60 * 5,
     refetchOnWindowFocus: false,
   });
 }

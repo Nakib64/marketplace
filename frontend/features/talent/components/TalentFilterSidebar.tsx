@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { SlidersHorizontal, RotateCcw } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { FreelancerSearchParams } from '../types/talentTypes';
 
 interface TalentFilterSidebarProps {
@@ -11,19 +11,19 @@ interface TalentFilterSidebarProps {
 }
 
 const RATE_BRACKETS = [
-  { label: '< ৳500', min: undefined, max: 500 },
-  { label: '৳500 - ৳1,500', min: 500, max: 1500 },
-  { label: '৳1,500 - ৳3,000', min: 1500, max: 3000 },
-  { label: '৳3,000+', min: 3000, max: undefined },
+  { label: '< $25/hr', min: undefined, max: 25 },
+  { label: '$25 - $60/hr', min: 25, max: 60 },
+  { label: '$60 - $120/hr', min: 60, max: 120 },
+  { label: '$120+/hr', min: 120, max: undefined },
 ];
 
 const SPECIALIZATIONS = [
-  'Fullstack Web',
-  'UI/UX Design',
-  'Mobile Apps',
-  'Backend & APIs',
-  'AI & Data',
-  'Cybersecurity',
+  'Packaging Engineering',
+  'AQL 2.5 QC Inspection',
+  'OEKO-TEX Compliance',
+  'Metallurgy & CNC',
+  'Supply Chain ERP',
+  'Customs & Freight',
 ];
 
 export function TalentFilterSidebar({
@@ -36,39 +36,39 @@ export function TalentFilterSidebar({
   const currentMax = currentParams.maxRate;
 
   return (
-    <aside className="w-full lg:w-72 shrink-0 flex flex-col gap-6 p-6 rounded-2xl bg-white border border-[#e4ebe4] shadow-xs sticky top-28">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#e4ebe4]">
+    <aside className="w-full lg:w-72 shrink-0 flex flex-col gap-6 p-6 rounded-md bg-surface-elevated border border-outline lg:sticky lg:top-24">
+      <div className="flex items-center justify-between pb-3 border-b border-outline">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-[#14a800]" />
-          <h3 className="text-sm font-semibold text-[#001e00]">Filter Talent</h3>
+          <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">tune</span>
+          <h3 className="font-title text-title-md text-on-surface">Filter Specialists</h3>
         </div>
         <button
+          type="button"
           onClick={onReset}
-          className="text-xs text-[#14a800] hover:underline flex items-center gap-1 cursor-pointer"
+          className="font-label text-label-md text-primary hover:underline cursor-pointer"
         >
-          <RotateCcw className="w-3 h-3" />
-          <span>Reset</span>
+          Reset
         </button>
       </div>
 
-      {/* Specialization List */}
       <div className="flex flex-col gap-2.5">
-        <label className="text-xs font-semibold text-[#5e6d55] uppercase tracking-wider">
+        <span className="font-label text-label-sm uppercase text-on-surface-muted">
           Specialization
-        </label>
-        <div className="space-y-1">
+        </span>
+        <div className="flex flex-col gap-1">
           {SPECIALIZATIONS.map((spec) => {
             const isSelected = currentSkill === spec;
             return (
               <button
                 key={spec}
+                type="button"
                 onClick={() => onFilterChange({ skills: isSelected ? undefined : spec })}
-                className={`w-full text-left px-3 py-2 rounded-xl text-xs transition-colors flex items-center justify-between cursor-pointer ${
+                className={cn(
+                  'w-full text-left px-3 py-2 rounded-sm font-label text-label-md transition-colors flex items-center justify-between cursor-pointer',
                   isSelected
-                    ? 'bg-[#f2f7f2] text-[#14a800] font-semibold'
-                    : 'text-[#001e00] hover:bg-[#f2f7f2]'
-                }`}
+                    ? 'bg-dark-surface text-on-dark-surface'
+                    : 'text-on-surface hover:bg-surface-secondary'
+                )}
               >
                 <span>{spec}</span>
               </button>
@@ -77,15 +77,14 @@ export function TalentFilterSidebar({
         </div>
       </div>
 
-      {/* Hourly Rate (BDT/hr) */}
-      <div className="flex flex-col gap-3 pt-3 border-t border-[#e4ebe4]">
+      <div className="flex flex-col gap-3 pt-4 border-t border-outline">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-[#5e6d55] uppercase tracking-wider">
+          <span className="font-label text-label-sm uppercase text-on-surface-muted">
             Hourly Rate
-          </label>
-          <span className="text-xs text-[#14a800] font-semibold">
+          </span>
+          <span className="font-label text-label-md text-primary tabular-nums">
             {currentMin || currentMax
-              ? `৳${currentMin || 0} - ৳${currentMax || 5000}+`
+              ? `$${currentMin || 0} - $${currentMax || 250}+`
               : 'Any rate'}
           </span>
         </div>
@@ -96,17 +95,19 @@ export function TalentFilterSidebar({
             return (
               <button
                 key={bracket.label}
+                type="button"
                 onClick={() =>
                   onFilterChange({
                     minRate: isMatch ? undefined : bracket.min,
                     maxRate: isMatch ? undefined : bracket.max,
                   })
                 }
-                className={`py-2 px-2.5 rounded-full border text-xs text-center transition-colors cursor-pointer ${
+                className={cn(
+                  'py-2 px-2.5 rounded-full border font-label text-label-md text-center transition-colors cursor-pointer tabular-nums',
                   isMatch
-                    ? 'bg-[#14a800] border-[#14a800] text-white font-medium'
-                    : 'bg-[#f2f7f2] border-transparent text-[#001e00] hover:bg-[#e4ebe4]'
-                }`}
+                    ? 'bg-primary border-primary text-on-primary'
+                    : 'bg-surface-secondary border-outline text-on-surface hover:border-outline-strong'
+                )}
               >
                 {bracket.label}
               </button>
@@ -115,19 +116,18 @@ export function TalentFilterSidebar({
         </div>
       </div>
 
-      {/* Trust & Verification */}
-      <div className="flex flex-col gap-3 pt-3 border-t border-[#e4ebe4]">
-        <label className="text-xs font-semibold text-[#5e6d55] uppercase tracking-wider">
+      <div className="flex flex-col gap-3 pt-4 border-t border-outline">
+        <span className="font-label text-label-sm uppercase text-on-surface-muted">
           Trust &amp; Reliability
-        </label>
-        <div className="space-y-2 text-xs text-[#001e00]">
+        </span>
+        <div className="space-y-2 font-body text-body-sm text-on-surface">
           <label className="flex items-center gap-2.5 cursor-pointer">
-            <input type="checkbox" defaultChecked className="accent-[#14a800] w-4 h-4 rounded cursor-pointer" />
-            <span>Identity Verified</span>
+            <input type="checkbox" defaultChecked className="accent-primary w-4 h-4 rounded cursor-pointer" />
+            <span>KYB &amp; Identity Verified</span>
           </label>
           <label className="flex items-center gap-2.5 cursor-pointer">
-            <input type="checkbox" defaultChecked className="accent-[#14a800] w-4 h-4 rounded cursor-pointer" />
-            <span>Top Rated &amp; Rising Talent</span>
+            <input type="checkbox" defaultChecked className="accent-primary w-4 h-4 rounded cursor-pointer" />
+            <span>Top Rated Auditors</span>
           </label>
         </div>
       </div>

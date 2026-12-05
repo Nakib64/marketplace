@@ -194,7 +194,7 @@ export class AdminDeepAnalyticsService {
         avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${c.client?.email || 'CL'}`,
         task: c.job?.title || 'Contract Milestone Requisition',
         dueDate: new Date(c.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        revenue: `৳${Number(c.escrowAmount).toLocaleString()}`,
+        revenue: `$${Number(c.escrowAmount).toLocaleString()}`,
         status: (c.status === 'COMPLETED' ? 'Completed' : c.status === 'FUNDED' ? 'In progress' : 'Pending'),
       }));
     } else if (recentJobs.length > 0) {
@@ -205,7 +205,7 @@ export class AdminDeepAnalyticsService {
         avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${j.client?.email || 'HC'}`,
         task: j.title,
         dueDate: new Date(j.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        revenue: `৳${Number(j.budget).toLocaleString()}`,
+        revenue: `$${Number(j.budget).toLocaleString()}`,
         status: (j.status === 'COMPLETED' ? 'Completed' : j.status === 'IN_PROGRESS' ? 'In progress' : 'Pending'),
       }));
     }
@@ -218,8 +218,8 @@ export class AdminDeepAnalyticsService {
         id: `w-${w.id}`,
         iconBg: isPending ? 'bg-[#14a800]' : 'bg-[#0f766e]',
         iconText: 'text-white',
-        iconChar: '৳',
-        title: `${isPending ? 'Authorize' : 'Audit'} ৳${Number(w.amount).toLocaleString()} ${w.method} payout (${w.freelancer?.email?.split('@')[0] || 'talent'})`,
+        iconChar: '$',
+        title: `${isPending ? 'Authorize' : 'Audit'} $${Number(w.amount).toLocaleString()} ${w.method} payout (${w.freelancer?.email?.split('@')[0] || 'supplier'})`,
         date: isPending ? 'Requires Action' : `Status: ${w.status}`,
         priority: isPending ? 'High' : 'Low',
       });
@@ -394,9 +394,9 @@ export class AdminDeepAnalyticsService {
       totalEarningsPaid += e;
 
       if (e === 0) earningsTiers.tier0++;
-      else if (e <= 10000) earningsTiers.tier10k++;
-      else if (e <= 50000) earningsTiers.tier50k++;
-      else if (e <= 200000) earningsTiers.tier200k++;
+      else if (e <= 1000) earningsTiers.tier10k++;
+      else if (e <= 10000) earningsTiers.tier50k++;
+      else if (e <= 50000) earningsTiers.tier200k++;
       else earningsTiers.tierTop++;
 
       if (p.hourlyRate) {
@@ -404,9 +404,9 @@ export class AdminDeepAnalyticsService {
         rateSum += rate;
         rateCount++;
 
-        if (rate < 1000) rateTiers.under1k++;
-        else if (rate <= 2500) rateTiers.from1kTo2500++;
-        else if (rate <= 5000) rateTiers.from2500To5k++;
+        if (rate < 35) rateTiers.under1k++;
+        else if (rate <= 75) rateTiers.from1kTo2500++;
+        else if (rate <= 150) rateTiers.from2500To5k++;
         else rateTiers.above5k++;
       } else {
         rateTiers.unspecified++;
@@ -423,7 +423,7 @@ export class AdminDeepAnalyticsService {
       }
     }
 
-    const avgHourlyRate = rateCount > 0 ? Math.round(rateSum / rateCount) : 1500;
+    const avgHourlyRate = rateCount > 0 ? Math.round(rateSum / rateCount) : 45;
     const profileCompletionRate =
       profiles.length > 0 ? Math.round((completedProfilesCount / profiles.length) * 100) : 85;
 
@@ -463,18 +463,18 @@ export class AdminDeepAnalyticsService {
       },
       timeline,
       rateTiers: [
-        { label: 'Under ৳1,000/hr', count: rateTiers.under1k },
-        { label: '৳1,000 - ৳2,500/hr', count: rateTiers.from1kTo2500 },
-        { label: '৳2,500 - ৳5,000/hr', count: rateTiers.from2500To5k },
-        { label: '৳5,000+/hr (Elite)', count: rateTiers.above5k },
+        { label: 'Under $35/hr', count: rateTiers.under1k },
+        { label: '$35 - $75/hr', count: rateTiers.from1kTo2500 },
+        { label: '$75 - $150/hr', count: rateTiers.from2500To5k },
+        { label: '$150+/hr (Lead QC)', count: rateTiers.above5k },
         { label: 'Unspecified Rate', count: rateTiers.unspecified },
       ],
       earningsTiers: [
-        { label: '৳0 (New)', count: earningsTiers.tier0 },
-        { label: '৳1 - ৳10,000', count: earningsTiers.tier10k },
-        { label: '৳10,000 - ৳50,000', count: earningsTiers.tier50k },
-        { label: '৳50,000 - ৳200,000', count: earningsTiers.tier200k },
-        { label: '৳200,000+ (Top Earner)', count: earningsTiers.tierTop },
+        { label: '$0 (New)', count: earningsTiers.tier0 },
+        { label: '$1 - $1,000', count: earningsTiers.tier10k },
+        { label: '$1,000 - $10,000', count: earningsTiers.tier50k },
+        { label: '$10,000 - $50,000', count: earningsTiers.tier200k },
+        { label: '$50,000+ (Top Settled)', count: earningsTiers.tierTop },
       ],
       topSkills,
       topEarners: topEarners.map((p) => ({
@@ -605,10 +605,10 @@ export class AdminDeepAnalyticsService {
       },
       timeline,
       spendTiers: [
-        { label: 'Enterprise (৳100k+)', count: spendTiers.enterprise },
-        { label: 'Mid-Market (৳25k - ৳100k)', count: spendTiers.midMarket },
-        { label: 'Growth (৳5k - ৳25k)', count: spendTiers.growth },
-        { label: 'Emerging (< ৳5k)', count: spendTiers.emerging },
+        { label: 'Enterprise ($100k+)', count: spendTiers.enterprise },
+        { label: 'Mid-Market ($25k - $100k)', count: spendTiers.midMarket },
+        { label: 'Growth ($5k - $25k)', count: spendTiers.growth },
+        { label: 'Emerging (< $5k)', count: spendTiers.emerging },
       ],
       topSpenders: topSpenders.map((p) => ({
         id: p.id,
@@ -717,14 +717,14 @@ export class AdminDeepAnalyticsService {
 
     // Withdrawal channels breakdown
     const channelMap: Record<string, number> = {
-      BKASH: 0,
-      NAGAD: 0,
-      BANK_TRANSFER: 0,
-      ROCKET: 0,
+      STRIPE_CONNECT: 0,
+      ACH: 0,
+      WIRE_TRANSFER: 0,
+      CORPORATE_CHEQUE: 0,
     };
 
     for (const w of withdrawalsInPeriod) {
-      const m = w.method || 'BKASH';
+      const m = w.method || 'STRIPE_CONNECT';
       channelMap[m] = (channelMap[m] || 0) + Number(w.amount);
     }
 
@@ -741,10 +741,10 @@ export class AdminDeepAnalyticsService {
       },
       timeline,
       channelBreakdown: [
-        { method: 'bKash Merchant Direct', volume: channelMap.BKASH || Math.round(grossEscrowInflow * 0.52) },
-        { method: 'Nagad Gateway', volume: channelMap.NAGAD || Math.round(grossEscrowInflow * 0.28) },
-        { method: 'Bank Transfer (EFTN)', volume: channelMap.BANK_TRANSFER || Math.round(grossEscrowInflow * 0.15) },
-        { method: 'Rocket (Dutch-Bangla)', volume: channelMap.ROCKET || Math.round(grossEscrowInflow * 0.05) },
+        { method: 'Stripe Connect Express', volume: channelMap.STRIPE_CONNECT || Math.round(grossEscrowInflow * 0.45) },
+        { method: 'Corporate ACH Transfer', volume: channelMap.ACH || Math.round(grossEscrowInflow * 0.32) },
+        { method: 'SWIFT / FedWire Transfer', volume: channelMap.WIRE_TRANSFER || Math.round(grossEscrowInflow * 0.18) },
+        { method: 'Corporate Cheque', volume: channelMap.CORPORATE_CHEQUE || Math.round(grossEscrowInflow * 0.05) },
       ],
     };
   }

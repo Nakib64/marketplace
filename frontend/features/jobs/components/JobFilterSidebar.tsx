@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Filter, RotateCcw } from 'lucide-react';
 import { JobSearchParams } from '../types/jobsTypes';
+import { cn } from '@/lib/utils';
 
 interface JobFilterSidebarProps {
   currentParams: JobSearchParams;
@@ -15,11 +15,11 @@ export function JobFilterSidebar({ currentParams, onUpdate, onClear }: JobFilter
   const [maxBudget, setMaxBudget] = useState(currentParams.maxBudget || '');
 
   const categories = [
-    { label: 'Development & IT', slug: 'development', count: '2,110' },
-    { label: 'Design & Creative', slug: 'design', count: '890' },
-    { label: 'Mobile Applications', slug: 'mobile', count: '1,420' },
-    { label: 'AI & Data Science', slug: 'ai', count: '740' },
-    { label: 'Security & Audit', slug: 'security', count: '530' },
+    { label: 'Packaging & Corrugated', slug: 'packaging', count: '420' },
+    { label: 'Textiles & RMG Trim', slug: 'textiles', count: '580' },
+    { label: 'Industrial Hardware', slug: 'hardware', count: '390' },
+    { label: 'Logistics & QC Audit', slug: 'logistics-qc', count: '185' },
+    { label: 'Safety Equipment & PPE', slug: 'safety-ppe', count: '140' },
   ];
 
   const applyBudget = (min?: number, max?: number) => {
@@ -27,48 +27,50 @@ export function JobFilterSidebar({ currentParams, onUpdate, onClear }: JobFilter
   };
 
   return (
-    <aside className="w-full lg:w-[280px] shrink-0 bg-white rounded-2xl p-6 border border-[#e4ebe4] flex flex-col gap-6 shadow-xs">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#e4ebe4]">
+    <aside className="w-full lg:w-[280px] shrink-0 bg-surface-elevated rounded-md p-6 border border-outline flex flex-col gap-6 lg:sticky lg:top-24">
+      <div className="flex items-center justify-between pb-3 border-b border-outline">
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-[#14a800]" />
-          <h3 className="text-sm font-semibold text-[#001e00]">Filter By</h3>
+          <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">tune</span>
+          <h3 className="font-title text-title-md text-on-surface">Filter Tenders</h3>
         </div>
         <button
+          type="button"
           onClick={onClear}
-          className="text-xs text-[#14a800] hover:underline flex items-center gap-1 cursor-pointer"
+          className="font-label text-label-md text-primary hover:underline cursor-pointer"
         >
-          <RotateCcw className="w-3 h-3" />
-          <span>Clear All</span>
+          Clear All
         </button>
       </div>
 
       {/* Categories */}
       <div className="flex flex-col gap-2.5">
-        <span className="text-xs uppercase tracking-wider text-[#5e6d55] font-semibold">
-          Category
-        </span>
-        <div className="flex flex-col gap-2.5 text-xs">
+        <span className="font-label text-label-sm uppercase text-on-surface-muted">Category</span>
+        <div className="flex flex-col gap-2.5">
           {categories.map((cat) => {
             const isSelected = currentParams.category === cat.slug;
             return (
               <label
                 key={cat.slug}
                 onClick={() => onUpdate({ category: isSelected ? undefined : cat.slug })}
-                className="flex items-center justify-between cursor-pointer group select-none"
+                className="flex items-center justify-between cursor-pointer select-none"
               >
                 <div className="flex items-center gap-2.5">
                   <input
                     type="checkbox"
                     checked={isSelected}
                     readOnly
-                    className="accent-[#14a800] w-4 h-4 rounded cursor-pointer"
+                    className="accent-primary w-4 h-4 rounded cursor-pointer"
                   />
-                  <span className={`transition-colors ${isSelected ? 'text-[#14a800] font-semibold' : 'text-[#001e00] group-hover:text-[#14a800]'}`}>
+                  <span
+                    className={cn(
+                      'font-body text-body-sm transition-colors',
+                      isSelected ? 'text-primary font-semibold' : 'text-on-surface'
+                    )}
+                  >
                     {cat.label}
                   </span>
                 </div>
-                <span className="text-xs text-[#5e6d55]">{cat.count}</span>
+                <span className="font-body text-body-sm text-on-surface-muted tabular-nums">{cat.count}</span>
               </label>
             );
           })}
@@ -76,49 +78,48 @@ export function JobFilterSidebar({ currentParams, onUpdate, onClear }: JobFilter
       </div>
 
       {/* Budget Range */}
-      <div className="flex flex-col gap-3 pt-3 border-t border-[#e4ebe4]">
-        <div className="flex items-center justify-between text-xs">
-          <span className="uppercase text-xs text-[#5e6d55] font-semibold">Budget Range</span>
-          <span className="text-[#14a800] font-semibold">BDT (৳)</span>
+      <div className="flex flex-col gap-3 pt-4 border-t border-outline">
+        <div className="flex items-center justify-between">
+          <span className="font-label text-label-sm uppercase text-on-surface-muted">Budget Range</span>
+          <span className="font-label text-label-md text-primary">USD ($)</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <div className="flex items-center bg-[#f2f7f2] px-3 py-2 rounded-xl border border-[#e4ebe4]">
-            <span className="text-xs text-[#5e6d55] mr-1">৳</span>
+          <div className="flex items-center bg-surface-secondary px-3 py-2 rounded-sm border border-outline">
+            <span className="font-body text-body-sm text-on-surface-muted mr-1">$</span>
             <input
               type="number"
               placeholder="Min"
               value={minBudget}
               onChange={(e) => setMinBudget(e.target.value)}
               onBlur={() => onUpdate({ minBudget: minBudget ? Number(minBudget) : undefined })}
-              className="bg-transparent text-xs text-[#001e00] w-full focus:outline-none"
+              className="bg-transparent font-body text-body-sm text-on-surface w-full focus:outline-none tabular-nums"
             />
           </div>
-          <div className="flex items-center bg-[#f2f7f2] px-3 py-2 rounded-xl border border-[#e4ebe4]">
-            <span className="text-xs text-[#5e6d55] mr-1">৳</span>
+          <div className="flex items-center bg-surface-secondary px-3 py-2 rounded-sm border border-outline">
+            <span className="font-body text-body-sm text-on-surface-muted mr-1">$</span>
             <input
               type="number"
               placeholder="Max"
               value={maxBudget}
               onChange={(e) => setMaxBudget(e.target.value)}
               onBlur={() => onUpdate({ maxBudget: maxBudget ? Number(maxBudget) : undefined })}
-              className="bg-transparent text-xs text-[#001e00] w-full focus:outline-none"
+              className="bg-transparent font-body text-body-sm text-on-surface w-full focus:outline-none tabular-nums"
             />
           </div>
         </div>
 
-        {/* Quick Budget Brackets */}
         <div className="flex flex-wrap gap-1.5 pt-1">
           {[
-            { label: '৳5k-৳20k', min: 5000, max: 20000 },
-            { label: '৳20k-৳50k', min: 20000, max: 50000 },
-            { label: '৳50k-৳150k', min: 50000, max: 150000 },
-            { label: '৳150k+', min: 150000, max: undefined },
+            { label: '$250-$1k', min: 250, max: 1000 },
+            { label: '$1k-$2.5k', min: 1000, max: 2500 },
+            { label: '$2.5k-$10k', min: 2500, max: 10000 },
+            { label: '$10k+', min: 10000, max: undefined },
           ].map((b) => (
             <button
               key={b.label}
               type="button"
               onClick={() => applyBudget(b.min, b.max)}
-              className="text-xs px-2.5 py-1 bg-[#f2f7f2] hover:bg-[#e4ebe4] rounded-full text-[#001e00] transition-colors cursor-pointer"
+              className="font-label text-label-md px-3 py-1 bg-surface-secondary border border-outline hover:border-outline-strong rounded-full text-on-surface transition-colors cursor-pointer tabular-nums"
             >
               {b.label}
             </button>

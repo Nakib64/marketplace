@@ -115,11 +115,6 @@ export class AuthController {
     return this.authService.logout(userId);
   }
 
-  @Get('me')
-  async getProfile(@CurrentUser() user: any) {
-    return user;
-  }
-
   @Public()
   @RateLimit({ limit: 5, ttlSeconds: 60 })
   @Post('verify-email')

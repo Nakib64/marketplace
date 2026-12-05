@@ -40,7 +40,7 @@ export const FreelancerLedgerActivity: React.FC = () => {
                 </span>
               </div>
               <span className="text-xs font-bold text-primary shrink-0">
-                ${Number(c.escrowAmount || c.amount || 0).toLocaleString()} {c.currency || 'BDT'}
+                ${Number(c.escrowAmount || c.amount || 0).toLocaleString()} {c.currency || 'USD'}
               </span>
             </div>
           ))}

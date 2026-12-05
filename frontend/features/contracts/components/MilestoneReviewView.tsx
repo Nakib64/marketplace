@@ -91,7 +91,7 @@ export const MilestoneReviewView: React.FC<MilestoneReviewViewProps> = ({ contra
         <p className="text-sm text-on-surface-variant max-w-md mb-6">
           The requested milestone review could not be found or has already been completed.
         </p>
-        <Link href="/wallet">
+        <Link href="/dashboard/wallet">
           <Button variant="primary" className="flex items-center gap-2">
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Escrow Vaults</span>
@@ -102,7 +102,7 @@ export const MilestoneReviewView: React.FC<MilestoneReviewViewProps> = ({ contra
   }
 
   const amount = contract.amount ?? 0;
-  const currency = contract.currency ?? 'BDT';
+  const currency = contract.currency ?? 'USD';
 
   return (
     <main className="min-h-screen bg-surface px-4 py-8 sm:px-6 lg:px-8">

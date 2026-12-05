@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN Admin — B2B Catalog &amp; RFQ Oversight</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex flex-col w-[248px] shrink-0 bg-dark-surface text-on-dark-surface min-h-[1024px] sticky top-0 z-40 py-5 px-3 gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <a href="../admin-dashboard/AdminDashboard.html" class="px-3 flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#254EDB"></rect><path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle></svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase">MERIDIAN</span>
+      </a>
+      <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded-sm text-on-dark-muted hover:text-on-dark-surface flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-md" class="font-label text-label-md">Executive Dashboard</span></a>
+        <a href="../admin-catalog-rfqs/AdminCatalogRfqs.html" class="px-3 py-2 rounded-sm bg-primary text-on-primary flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span><span data-design-text-token="label-md" class="font-label text-label-md">Catalog &amp; RFQs</span></a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 px-6 bg-surface-elevated border-b border-outline flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-title text-title-md">B2B Catalog SKUs &amp; RFQ Oversight</span>
+      </header>
+
+      <main class="p-6 lg:p-8 flex flex-col gap-6 max-w-[1200px]">
+        <section class="rounded-md bg-surface-elevated border border-outline overflow-x-auto">
+          <div class="p-4 border-b border-outline"><h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm">Catalog SKUs Moderation</h1></div>
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-outline bg-surface-secondary text-on-surface-muted">
+                <th class="p-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">SKU &amp; Product</span></th>
+                <th class="p-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Manufacturer</span></th>
+                <th class="p-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">MOQ / Base Price</span></th>
+                <th class="p-4 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Moderation</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline tabular-nums">
+              <tr>
+                <td class="p-4"><span data-design-text-token="title-md" class="font-title text-title-md">5-Ply Export Kraft Master Carton</span></td>
+                <td class="p-4"><span data-design-text-token="body-sm" class="font-body text-body-sm">Bengal Corrugated Mills</span></td>
+                <td class="p-4"><span data-design-text-token="body-sm" class="font-body text-body-sm">500 pcs · ৳42</span></td>
+                <td class="p-4 text-right"><button type="button" class="px-3 py-1 rounded-full border border-outline text-coral-text"><span data-design-text-token="label-md" class="font-label text-label-md">Archive SKU</span></button></td>
+              </tr>
+              <tr>
+                <td class="p-4"><span data-design-text-token="title-md" class="font-title text-title-md">SS316L Flange Hex Bolts</span></td>
+                <td class="p-4"><span data-design-text-token="body-sm" class="font-body text-body-sm">Chattogram Fasteners &amp; Steel</span></td>
+                <td class="p-4"><span data-design-text-token="body-sm" class="font-body text-body-sm">2,000 pcs · ৳16</span></td>
+                <td class="p-4 text-right"><button type="button" class="px-3 py-1 rounded-full border border-outline text-coral-text"><span data-design-text-token="label-md" class="font-label text-label-md">Archive SKU</span></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="rounded-md bg-surface-elevated border border-outline overflow-x-auto">
+          <div class="p-4 border-b border-outline"><h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm">Active Sealed RFQs Oversight</h2></div>
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-outline bg-surface-secondary text-on-surface-muted">
+                <th class="p-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">RFQ # &amp; Title</span></th>
+                <th class="p-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Buyer</span></th>
+                <th class="p-4"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Quotes</span></th>
+                <th class="p-4 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Action</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline tabular-nums">
+              <tr>
+                <td class="p-4"><span data-design-text-token="title-md" class="font-title text-title-md">RFQ-2026-0418 · Q4 Export Packaging</span></td>
+                <td class="p-4"><span data-design-text-token="body-sm" class="font-body text-body-sm">Apex Apparel Ltd.</span></td>
+                <td class="p-4"><span data-design-text-token="body-sm" class="font-body text-body-sm">5 Sealed</span></td>
+                <td class="p-4 text-right"><button type="button" class="px-3 py-1 rounded-full border border-outline text-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Inspect Audit</span></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

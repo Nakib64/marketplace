@@ -51,7 +51,7 @@ function mapBackendProposal(raw: RawProposal): ProposalItem {
     bio: profile?.description || 'Experienced specialist with verified platform track record.',
     fitScore: profile?.rating ? Math.round(profile.rating * 20) : 95,
     bidAmount: amount,
-    currency: 'BDT',
+    currency: 'USD',
     budgetComparison: 'Competitive bid',
     durationWeeks: 3,
     deliveryDate: new Date(Date.now() + 21 * 24 * 3600 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
@@ -62,8 +62,8 @@ function mapBackendProposal(raw: RawProposal): ProposalItem {
     isShortlisted: raw.status === 'ACCEPTED',
     credentials: [],
     milestones: [
-      { step: 'M1', title: 'Initial Milestone Sprint', durationDays: 7, amount: Math.round(amount * 0.4), currency: 'BDT' },
-      { step: 'M2', title: 'Final Delivery & Acceptance', durationDays: 14, amount: Math.round(amount * 0.6), currency: 'BDT' },
+      { step: 'M1', title: 'Initial Milestone Sprint', durationDays: 7, amount: Math.round(amount * 0.4), currency: 'USD' },
+      { step: 'M2', title: 'Final Delivery & Acceptance', durationDays: 14, amount: Math.round(amount * 0.6), currency: 'USD' },
     ],
     createdAt: raw.createdAt,
     status: (raw.status as ProposalItem['status']) || 'PENDING',
@@ -90,14 +90,14 @@ export const ProposalEvaluationView: React.FC<{ jobId: string }> = ({ jobId }) =
     try {
       const res = await proposalsApi.acceptProposal(proposalId);
       if (res.paymentRequired && res.gatewayUrl) {
-        toast.info('Redirecting to SSLCommerz Secure Payment Gateway...');
+        toast.info('Redirecting to Stripe USD Secure Checkout...');
         window.location.href = res.gatewayUrl;
       } else if (res.contract) {
         toast.success('Proposal accepted! Protected payment funded from wallet balance.');
-        router.push(`/contracts/${res.contract.id}`);
+        router.push(`/dashboard/contracts/${res.contract.id}`);
       } else {
         toast.success('Proposal accepted successfully!');
-        router.push('/client/jobs');
+        router.push('/dashboard/jobs');
       }
     } catch (err: unknown) {
       let msg = 'Failed to accept proposal. Please ensure you have sufficient balance or gateway access.';

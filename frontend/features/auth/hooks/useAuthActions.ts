@@ -18,11 +18,15 @@ export function useAuthActions() {
     onSuccess: (res) => {
       setAuth(res.user as User, res.accessToken, res.refreshToken);
       toast.success('Signed in successfully!');
-      if (res.user.role === 'CLIENT') {
-        router.push('/client/jobs');
-      } else {
-        router.push('/jobs');
-      }
+      const rawRedirect =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('redirect')
+          : null;
+      const safeRedirect =
+        rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+          ? rawRedirect
+          : '/dashboard';
+      router.push(safeRedirect);
     },
     onError: (error: AxiosError<{ message?: string | string[] }>) => {
       const msg = error.response?.data?.message;
@@ -49,14 +53,7 @@ export function useAuthActions() {
     onSuccess: (res) => {
       updateUser({ isEmailVerified: true });
       toast.success(res.message || 'Email verified successfully!');
-      const currentRole = useAuthStore.getState().user?.role;
-      if (currentRole === 'CLIENT') {
-        router.push('/client/jobs');
-      } else if (currentRole === 'FREELANCER') {
-        router.push('/jobs');
-      } else {
-        router.push('/');
-      }
+      router.push('/dashboard');
     },
     onError: (error: AxiosError<{ message?: string | string[] }>) => {
       const msg = error.response?.data?.message;

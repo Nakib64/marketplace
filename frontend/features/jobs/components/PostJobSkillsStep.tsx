@@ -13,9 +13,9 @@ interface PostJobSkillsStepProps {
 
 
 const SENIORITY_LEVELS = [
-  { level: 'Entry Level', range: '৳5,000 - ৳20,000', desc: 'Basic features, bug fixes, scripts' },
-  { level: 'Intermediate', range: '৳20,000 - ৳60,000', desc: 'Full features, API integrations, testing' },
-  { level: 'Expert / Senior', range: '৳60,000 - ৳200,000+', desc: 'Complex systems, architecture, leadership' },
+  { level: 'Standard Lot', range: '$500 - $2,500', desc: 'CAD dielines, lab dips, and AQL inspection' },
+  { level: 'Production Audit', range: '$2,500 - $10,000', desc: 'Factory audit, tooling QA, multi-container QC' },
+  { level: 'Enterprise Retainer', range: '$10,000 - $50,000+', desc: 'Dedicated sourcing compliance & turnkey inspection' },
 ];
 
 export function PostJobSkillsStep({ form }: PostJobSkillsStepProps) {
@@ -146,7 +146,7 @@ export function PostJobSkillsStep({ form }: PostJobSkillsStepProps) {
 
           {/* Autocomplete Dropdown */}
           {isInputFocused && autocompleteSuggestions.length > 0 && (
-            <div className="absolute left-0 right-0 top-full mt-1.5 bg-surface-container-high border border-outline-variant/40 rounded-xl shadow-xl z-20 overflow-hidden py-1">
+            <div className="absolute left-0 right-0 top-full mt-1.5 bg-surface-elevated border border-outline rounded-md z-20 overflow-hidden py-1">
               <div className="px-3 py-1 text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">
                 Matching Skills
               </div>

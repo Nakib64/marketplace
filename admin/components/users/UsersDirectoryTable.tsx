@@ -102,7 +102,7 @@ export function UsersDirectoryTable() {
                       <span className="text-outline">No</span>
                     )}
                   </td>
-                  <td className="py-3.5 px-4 font-bold text-on-surface">৳{Number(u.walletBalance || 0).toLocaleString()}</td>
+                  <td className="py-3.5 px-4 font-bold text-on-surface">${Number(u.walletBalance || 0).toLocaleString()}</td>
                   <td className="py-3.5 px-4">
                     <span className={cn(
                       'text-xs font-semibold',
@@ -115,7 +115,7 @@ export function UsersDirectoryTable() {
                     <div className="flex items-center justify-end gap-1.5">
                       <button
                         onClick={() => setDossierUserId(u.id)}
-                        className="px-2.5 py-1 rounded-lg border border-outline-variant hover:border-primary hover:bg-[#eaf5ea] text-on-surface hover:text-primary text-xs font-bold cursor-pointer transition-colors flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-md border border-outline hover:border-primary hover:bg-primary-tint text-on-surface hover:text-primary text-xs font-bold cursor-pointer transition-colors flex items-center gap-1"
                       >
                         <Edit3 className="h-3 w-3" />
                         <span>Dossier</span>

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
+import { BRAND } from '@/lib/brand';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://banglance.saasfactry.com';
+const siteUrl = BRAND.siteUrl;
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,33 +10,18 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: [
           '/',
-          '/jobs',
-          '/jobs/*',
-          '/freelancers',
-          '/freelancers/*',
+          '/catalog',
+          '/catalog/*',
+          '/collections',
+          '/suppliers',
+          '/suppliers/*',
+          '/rfqs',
+          '/rfqs/*',
+          '/escrow',
           '/login',
           '/register',
         ],
-        disallow: [
-          '/client',
-          '/client/*',
-          '/freelancer',
-          '/freelancer/*',
-          '/messages',
-          '/messages/*',
-          '/wallet',
-          '/wallet/*',
-          '/contracts',
-          '/contracts/*',
-          '/disputes',
-          '/disputes/*',
-          '/settings',
-          '/settings/*',
-          '/transactions',
-          '/transactions/*',
-          '/jobs/*/apply',
-          '/api/*',
-        ],
+        disallow: ['/dashboard', '/dashboard/*', '/api/*'],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

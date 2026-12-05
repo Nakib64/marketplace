@@ -119,7 +119,7 @@ export function CategoriesManager() {
         </div>
         <button
           onClick={handleOpenAddCategory}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0"
         >
           <Plus className="h-4 w-4" />
           <span>New Category</span>
@@ -165,7 +165,7 @@ export function CategoriesManager() {
           </p>
           <button
             onClick={handleOpenAddCategory}
-            className="px-4 py-2 rounded-xl bg-primary hover:bg-[#108a00] text-white text-xs font-bold cursor-pointer"
+            className="px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary text-xs font-bold cursor-pointer transition-colors"
           >
             Create Category
           </button>
@@ -198,19 +198,19 @@ export function CategoriesManager() {
                         <ChevronRight className="h-4 w-4" />
                       )}
                     </button>
-                    <div className="w-8 h-8 rounded-xl bg-[#eaf5ea] text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-primary-tint text-primary flex items-center justify-center font-bold text-xs shrink-0">
                       <FolderTree className="h-4 w-4" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-sm font-bold text-on-surface">{cat.name}</h3>
-                        <span className="text-[11px] text-outline font-medium">/{cat.slug}</span>
+                        <span className="text-[11px] text-on-surface-muted font-medium">/{cat.slug}</span>
                         {cat.isActive ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#14a800] bg-[#eaf5ea] px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-jade-text bg-jade-tint px-2 py-0.5 rounded-full">
                             <CheckCircle2 className="h-3 w-3" /> Active
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-coral-text bg-coral-tint px-2 py-0.5 rounded-full">
                             <XCircle className="h-3 w-3" /> Inactive
                           </span>
                         )}

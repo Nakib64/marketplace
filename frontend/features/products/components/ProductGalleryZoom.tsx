@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { ZoomIn } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ProductImageItem } from '../types/product.types';
 import { resolveMediaUrl } from '../utils/tierPricing';
@@ -31,12 +30,12 @@ export function ProductGalleryZoom({ productId, title, images }: ProductGalleryZ
   };
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
       <div
         onClick={() => setZoomed((z) => !z)}
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setZoomed(false)}
-        className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#F4F3EF] border border-[#141413]/8 cursor-zoom-in"
+        className="relative aspect-[4/5] w-full bg-surface-secondary overflow-hidden cursor-zoom-in group border border-outline"
       >
         <Image
           src={mainSrc}
@@ -49,14 +48,17 @@ export function ProductGalleryZoom({ productId, title, images }: ProductGalleryZ
           style={{ transformOrigin: origin }}
           className={cn(
             'object-cover transition-transform duration-300 ease-out',
-            zoomed ? 'scale-150' : 'scale-100'
+            zoomed ? 'scale-150' : 'scale-100 group-hover:scale-[1.03]'
           )}
         />
-        <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-[#FAF9F6]/90 px-3 py-1.5 text-[11px] font-medium text-[#141413] border border-[#141413]/10">
-          <ZoomIn className="w-3.5 h-3.5" /> {zoomed ? 'Reset' : 'Click to Zoom'}
+        <span className="absolute bottom-4 right-4 rounded-full bg-dark-surface text-on-dark-surface px-3.5 py-1.5 inline-flex items-center gap-1.5 font-label text-label-md">
+          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            zoom_in
+          </span>
+          <span>{zoomed ? 'Reset Zoom' : 'Click to Zoom'}</span>
         </span>
         {active && (
-          <span className="absolute top-4 left-4 rounded-full bg-[#141413]/80 text-[#FAF9F6] px-3 py-1 text-[10px] tracking-[0.14em] uppercase font-medium">
+          <span className="absolute top-4 left-4 rounded-full bg-dark-surface text-on-dark-surface px-3 py-1 font-label text-label-sm uppercase">
             {active.angleTag}
           </span>
         )}
@@ -70,10 +72,8 @@ export function ProductGalleryZoom({ productId, title, images }: ProductGalleryZ
               type="button"
               onClick={() => setSelected({ id: productId, idx })}
               className={cn(
-                'relative aspect-square overflow-hidden rounded-xl border transition-all cursor-pointer bg-[#F4F3EF]',
-                idx === safeIdx
-                  ? 'border-[#141413] ring-2 ring-[#141413]/15'
-                  : 'border-[#141413]/10 opacity-75 hover:opacity-100'
+                'relative aspect-[4/3] bg-surface-secondary overflow-hidden border-2 cursor-pointer transition-colors',
+                idx === safeIdx ? 'border-primary' : 'border-transparent hover:border-outline-strong'
               )}
             >
               <Image
@@ -83,9 +83,6 @@ export function ProductGalleryZoom({ productId, title, images }: ProductGalleryZ
                 sizes="120px"
                 className="object-cover"
               />
-              <span className="absolute bottom-1 left-1 rounded bg-[#141413]/75 px-1.5 py-0.5 text-[9px] text-[#FAF9F6] uppercase">
-                {img.angleTag}
-              </span>
             </button>
           ))}
         </div>

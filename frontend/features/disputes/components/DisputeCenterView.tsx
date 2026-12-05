@@ -49,52 +49,59 @@ export const DisputeCenterView: React.FC<DisputeCenterViewProps> = ({ disputeId 
   }, [disputeId]);
 
   return (
-    <main className="min-h-screen bg-surface px-4 py-8 sm:px-6 lg:px-8">
+    <div className="flex flex-col gap-6">
       {toastMessage && (
-        <div className="fixed top-20 right-6 z-50 flex items-center gap-2 bg-surface-container-high border border-primary/40 px-4 py-2.5 rounded-lg shadow-xl text-xs text-on-surface animate-fade-in">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+        <div className="fixed top-20 right-6 z-50 flex items-center gap-2 bg-dark-surface text-on-dark-surface border border-dark-outline px-4 py-2.5 rounded-full font-label text-label-md">
+          <span className="material-symbols-outlined text-jade text-[18px]" aria-hidden="true">verified</span>
           <span>{toastMessage}</span>
         </div>
       )}
 
-      <div className="mx-auto max-w-[1440px]">
-        <DisputeHeaderBanner onInitiateDispute={() => setIsNewDisputeModalOpen(true)} />
-        <DisputeKpiGrid metrics={metrics} />
+      <DisputeHeaderBanner onInitiateDispute={() => setIsNewDisputeModalOpen(true)} />
+      <DisputeKpiGrid metrics={metrics} />
 
-        {caseDetail ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-8 flex flex-col gap-6">
-              <DisputeCaseDossierCard caseDetail={caseDetail} />
-              <DisputeLifecycleStepper currentStep={caseDetail.lifecycleStep} />
-              <DisputeEvidenceVault
-                evidences={caseDetail.evidences}
-                onSubmitEvidence={() => setIsEvidenceModalOpen(true)}
-              />
-              <DisputeJurorCommitStatus jurors={caseDetail.jurors} />
-            </div>
+      {caseDetail ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-8 flex flex-col gap-6">
+            <DisputeCaseDossierCard caseDetail={caseDetail} />
+            <DisputeLifecycleStepper currentStep={caseDetail.lifecycleStep} />
+            <DisputeEvidenceVault
+              evidences={caseDetail.evidences}
+              onSubmitEvidence={() => setIsEvidenceModalOpen(true)}
+            />
+            <DisputeJurorCommitStatus jurors={caseDetail.jurors} />
+          </div>
 
-            <div className="lg:col-span-4 sticky top-20">
-              <DisputeEconomicsSidebar
-                caseDetail={caseDetail}
-                onProposeSettlement={async () => {
-                  await disputesApi.proposeSettlement(caseDetail.id, 50);
-                  showToast('Mutual 50/50 settlement proposed to counterparty.');
-                }}
-              />
-            </div>
+          <div className="lg:col-span-4 sticky top-8">
+            <DisputeEconomicsSidebar
+              caseDetail={caseDetail}
+              onProposeSettlement={async () => {
+                await disputesApi.proposeSettlement(caseDetail.id, 50);
+                showToast('Mutual 50/50 settlement proposed to counterparty.');
+              }}
+            />
           </div>
-        ) : !isLoading ? (
-          <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-12 text-center flex flex-col items-center justify-center my-6">
-            <div className="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-4 text-primary">
-              <ShieldAlert className="w-7 h-7" />
-            </div>
-            <h3 className="text-lg font-bold text-on-surface mb-2">No Active Disputes</h3>
-            <p className="text-xs text-on-surface-variant max-w-md">
-              All contracts are in good standing. If an issue arises with milestone requirements or deliverables, a dispute can be initiated directly from the contract review workspace.
-            </p>
+        </div>
+      ) : isLoading ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-4">
+          <div className="lg:col-span-8 space-y-6">
+            <div className="h-44 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+            <div className="h-28 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+            <div className="h-52 rounded-md bg-surface-secondary border border-outline animate-pulse" />
           </div>
-        ) : null}
-      </div>
+          <div className="lg:col-span-4 h-72 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+        </div>
+      ) : (
+        <div className="bg-surface-elevated border border-outline rounded-md p-12 text-center flex flex-col items-center justify-center my-4">
+          <div className="w-14 h-14 rounded-full bg-surface-secondary border border-outline flex items-center justify-center mb-4 text-primary">
+            <ShieldAlert className="w-7 h-7" />
+          </div>
+          <h3 className="font-headline text-headline-sm text-on-surface mb-2">No Active Disputes</h3>
+          <p className="font-body text-body-md text-on-surface-muted max-w-md">
+            All contracts and purchase orders are in good standing. If an issue arises with deliverables or tolerances, initiate an arbitration dossier here.
+          </p>
+        </div>
+      )}
 
       {caseDetail && (
         <SubmitEvidenceModal
@@ -134,6 +141,6 @@ export const DisputeCenterView: React.FC<DisputeCenterViewProps> = ({ disputeId 
           showToast(`Arbitration case initiated for contract ${data.contractAddress}`);
         }}
       />
-    </main>
+    </div>
   );
 };

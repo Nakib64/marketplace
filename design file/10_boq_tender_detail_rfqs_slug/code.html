@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — RFQ-2026-0418 BOQ Tender Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Solid Matte Top Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 h-[76px] bg-surface border-b border-outline">
+    <div class="max-w-[1360px] mx-auto h-full px-5 lg:px-10 flex items-center justify-between gap-6">
+      <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3 shrink-0">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+          <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest text-on-surface uppercase">MERIDIAN</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8 h-full">
+        <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Catalog</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#collections" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Collections</a>
+        <a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Suppliers</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary h-full inline-flex items-center">Open RFQs</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#escrow-flow" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Escrow Flow</a>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <a href="../auth-login/Login.html" data-design-text-token="label-lg" class="hidden sm:inline-block font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sign In</a>
+        <button id="open-quote-nav" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Proforma Quote</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-[76px]">
+    <!-- Breadcrumb -->
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-10 py-5 border-b border-outline">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-body-sm text-on-surface-muted">
+        <a href="../rfqs-directory/RfqsDirectory.html" class="hover:text-on-surface transition-colors duration-state-change">Open RFQs</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-on-surface font-medium tabular-nums">RFQ-2026-0418</span>
+      </nav>
+    </div>
+
+    <!-- Asymmetric 12-Col Tender Dossier -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left (8 cols): Tender Header, BOQ Table, Clarifications Q&A -->
+        <div class="lg:col-span-8 flex flex-col gap-12">
+          <div class="flex flex-col gap-4 pb-8 border-b border-outline">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full border border-outline-strong text-on-surface tabular-nums">RFQ-2026-0418</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">OPEN</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-secondary text-on-surface-muted">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                Sealed Bid
+              </span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Q2 Export Garment Master Cartons &amp; LDPE Poly Mailers
+            </h1>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-3">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted block">BUYER ORG</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Savoy Knitwear Ltd.</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted block">DELIVERY CITY</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Gazipur (DDP)</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted block">BID DEADLINE</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-coral-text tabular-nums">12 May 2026</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted block">TARGET VALUE</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">৳12,33,500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bordered BOQ Table -->
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-4">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bill of Quantities (BOQ)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">4 Line Items · BDT (৳)</span>
+            </div>
+
+            <div class="overflow-x-auto border border-outline rounded-md bg-surface-elevated">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-secondary">
+                    <th data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted py-3.5 px-4">Line Item / Spec</th>
+                    <th data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted py-3.5 px-4 whitespace-nowrap">SKU</th>
+                    <th data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted py-3.5 px-4 text-right whitespace-nowrap">Quantity</th>
+                    <th data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted py-3.5 px-4 text-right whitespace-nowrap">Target Unit</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr>
+                    <td class="py-4 px-4">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Double-Wall Kraft Shipping Cartons (600×400×400mm)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">32 ECT · 5-Ply BC-Flute · 2-color flexo print</p>
+                    </td>
+                    <td data-design-text-token="label-md" class="py-4 px-4 font-label text-label-md text-on-surface-muted tabular-nums whitespace-nowrap">MRD-PKG-104</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">12,000 pcs</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">৳42 / pc</td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 px-4">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tamper-Evident Poly Mailers (14×18 inch)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">65 Micron Recycled LDPE · Dual adhesive strip</p>
+                    </td>
+                    <td data-design-text-token="label-md" class="py-4 px-4 font-label text-label-md text-on-surface-muted tabular-nums whitespace-nowrap">MRD-PKG-209</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">25,000 pcs</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">৳12 / pc</td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 px-4">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">7-Ply Heavy Export Pallet Liners</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">44 ECT · Moisture-barrier starch adhesive</p>
+                    </td>
+                    <td data-design-text-token="label-md" class="py-4 px-4 font-label text-label-md text-on-surface-muted tabular-nums whitespace-nowrap">MRD-PKG-118</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">1,500 sheets</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">৳105 / sheet</td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 px-4">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">BOPP Acrylic Carton Sealing Tape (48mm × 100m)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">50 Micron · Clear high-tack export grade</p>
+                    </td>
+                    <td data-design-text-token="label-md" class="py-4 px-4 font-label text-label-md text-on-surface-muted tabular-nums whitespace-nowrap">MRD-PKG-301</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">4,000 rolls</td>
+                    <td data-design-text-token="title-md" class="py-4 px-4 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap">৳68 / roll</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Public Clarifications Q&A -->
+          <div class="flex flex-col gap-4">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Public Clarifications Q&amp;A</h2>
+            <div class="border border-outline rounded-md bg-surface-elevated divide-y divide-outline">
+              <div class="p-6 flex flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Q · FLEXOGRAPHIC PLATE COST · 06 MAY 2026</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Should die-cut &amp; flexo printing plate charges be amortized into the unit price or billed separately?</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  <strong class="text-on-surface">Buyer Response:</strong> Please amortize plate charges into the per-unit carton price for the 12,000-pc batch. Vector artwork (.AI) will be released upon PO escrow funding.
+                </p>
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Q · STAGGERED DELIVERY · 08 MAY 2026</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Can the 12,000 cartons be delivered in two equal lots of 6,000 pcs?</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  <strong class="text-on-surface">Buyer Response:</strong> Yes. Lot 1 (6,000 pcs) due within 10 business days of PO; Lot 2 due 14 days later. Escrow settles per signed GRN lot.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (4 cols): Sticky Bid Readiness & Escrow Summary Panel -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-[104px] bg-dark-surface text-on-dark-surface p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-2 border-b border-dark-outline pb-5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral">SEALED BIDDING DESK</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-dark-surface">Submit Proforma Quote</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">
+              Your unit pricing, freight, and VAT remain encrypted until 12 May 2026.
+            </p>
+          </div>
+
+          <dl class="divide-y divide-dark-outline border-b border-dark-outline">
+            <div class="py-3 flex justify-between gap-4">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Competing Bids</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-dark-surface tabular-nums">6 KYB Mills</dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Escrow Rail</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-dark-surface">100% PO Funded</dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Inspection</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-dark-surface">AQL 2.5 GRN</dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Tax Compliance</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-dark-surface">VAT Mushak 6.3</dd>
+            </div>
+          </dl>
+
+          <button id="open-quote-cta" type="button" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Proforma Quote ↗</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Slide-Over QuoteSubmissionDrawer -->
+  <div id="quote-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="quote-drawer-title">
+    <div id="quote-backdrop" class="absolute inset-0 bg-dark-surface/60"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-surface-elevated border-l border-outline p-7 flex flex-col justify-between gap-6 overflow-y-auto">
+      <form id="quote-form" class="flex flex-col gap-6">
+        <div class="flex items-start justify-between gap-4 border-b border-outline pb-4">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">SEALED BID SUBMISSION</span>
+            <h2 id="quote-drawer-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Proforma Quote — RFQ-2026-0418</h2>
+          </div>
+          <button id="close-quote-btn" type="button" aria-label="Close Quote Drawer" class="w-9 h-9 rounded-full border border-outline flex items-center justify-center hover:bg-surface-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">PER-LINE UNIT PRICES (৳ BDT)</span>
+          <div class="divide-y divide-outline border border-outline rounded-sm bg-surface">
+            <div class="p-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kraft Cartons (12,000 pcs)</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MRD-PKG-104</span>
+              </div>
+              <input type="number" required value="41" min="1" aria-label="Unit price for Kraft Cartons" class="w-28 h-10 px-3 rounded-sm border border-outline text-right font-title text-title-md tabular-nums focus:border-primary focus:ring-0">
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Poly Mailers (25,000 pcs)</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MRD-PKG-209</span>
+              </div>
+              <input type="number" required value="12" min="1" aria-label="Unit price for Poly Mailers" class="w-28 h-10 px-3 rounded-sm border border-outline text-right font-title text-title-md tabular-nums focus:border-primary focus:ring-0">
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pallet Liners (1,500 sheets)</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MRD-PKG-118</span>
+              </div>
+              <input type="number" required value="104" min="1" aria-label="Unit price for Pallet Liners" class="w-28 h-10 px-3 rounded-sm border border-outline text-right font-title text-title-md tabular-nums focus:border-primary focus:ring-0">
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-4">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">BOPP Tape (4,000 rolls)</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MRD-PKG-301</span>
+              </div>
+              <input type="number" required value="66" min="1" aria-label="Unit price for BOPP Tape" class="w-28 h-10 px-3 rounded-sm border border-outline text-right font-title text-title-md tabular-nums focus:border-primary focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="freight-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Shipping / Freight (৳)</label>
+            <input id="freight-input" type="number" value="18500" min="0" class="h-11 px-3 rounded-sm border border-outline text-body-sm tabular-nums focus:border-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="vat-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">VAT (%)</label>
+            <input id="vat-input" type="number" value="15" min="0" max="100" class="h-11 px-3 rounded-sm border border-outline text-body-sm tabular-nums focus:border-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="leadtime-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Lead Time (Days)</label>
+            <input id="leadtime-input" type="number" value="10" min="1" class="h-11 px-3 rounded-sm border border-outline text-body-sm tabular-nums focus:border-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="valid-until-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Quote Valid Until</label>
+            <input id="valid-until-input" type="date" value="2026-05-26" class="h-11 px-3 rounded-sm border border-outline text-body-sm tabular-nums focus:border-primary focus:ring-0">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="quote-notes" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Compliance &amp; Delivery Notes</label>
+          <textarea id="quote-notes" rows="3" placeholder="Confirm Mushak 6.3 VAT challan issuance and AQL 2.5 lot delivery schedule..." class="p-3 rounded-sm border border-outline text-body-sm focus:border-primary focus:ring-0"></textarea>
+        </div>
+
+        <div id="quote-success" class="hidden rounded-sm bg-surface-secondary border border-outline p-4 text-on-surface">
+          <span data-design-text-token="label-md" class="font-label text-label-md block">Sealed Proforma Quote Submitted</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Your bid is cryptographically sealed until 12 May 2026.</span>
+        </div>
+
+        <button type="submit" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Proforma Quote</span>
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('quote-drawer');
+      var openNav = document.getElementById('open-quote-nav');
+      var openCta = document.getElementById('open-quote-cta');
+      var closeBtn = document.getElementById('close-quote-btn');
+      var backdrop = document.getElementById('quote-backdrop');
+      var form = document.getElementById('quote-form');
+      var success = document.getElementById('quote-success');
+
+      function openDrawer() { drawer.classList.remove('hidden'); }
+      function closeDrawer() { drawer.classList.add('hidden'); }
+
+      openNav.addEventListener('click', openDrawer);
+      openCta.addEventListener('click', openDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        success.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

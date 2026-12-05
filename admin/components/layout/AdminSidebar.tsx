@@ -84,17 +84,17 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     id: 'jobs',
-    label: 'Job Moderation',
+    label: 'Catalog & Sourcing',
     icon: Briefcase,
     baseHref: '/jobs',
     items: [
-      { label: 'All Job Postings', href: '/jobs', icon: Briefcase },
-      { label: 'Dev & Engineering', href: '/jobs/development', icon: Terminal },
-      { label: 'Design & Creative', href: '/jobs/design', icon: Paintbrush },
-      { label: 'AI & Data Science', href: '/jobs/ai', icon: Brain },
-      { label: 'Flagged & Reports', href: '/jobs/flagged', icon: AlertTriangle },
       { label: 'Product Catalog SKUs', href: '/catalog', icon: Layers },
       { label: 'B2B RFQs & Quotes', href: '/rfqs', icon: FileText },
+      { label: 'All Inspection Scopes', href: '/jobs', icon: Briefcase },
+      { label: 'Packaging & Corrugated', href: '/jobs/packaging', icon: Layers },
+      { label: 'Textiles & RMG Trim', href: '/jobs/textiles', icon: Tag },
+      { label: 'Industrial Hardware', href: '/jobs/hardware', icon: Sliders },
+      { label: 'Flagged & Reports', href: '/jobs/flagged', icon: AlertTriangle },
     ],
   },
   {
@@ -110,15 +110,15 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     id: 'skills',
-    label: 'Skills Directory',
+    label: 'Compliance Specs',
     icon: Tag,
     baseHref: '/skills',
     items: [
-      { label: 'All Skill Tags', href: '/skills', icon: Tag },
-      { label: 'Tech & Engineering', href: '/skills/tech', icon: Terminal },
-      { label: 'Design & Creative', href: '/skills/design', icon: Paintbrush },
-      { label: 'AI & Machine Learning', href: '/skills/ai', icon: Brain },
-      { label: 'Business & Writing', href: '/skills/business', icon: BadgeCheck },
+      { label: 'All Industrial Specs', href: '/skills', icon: Tag },
+      { label: 'Packaging & CAD', href: '/skills/packaging', icon: Layers },
+      { label: 'Textiles & OEKO-TEX', href: '/skills/textiles', icon: BadgeCheck },
+      { label: 'QA & ISO Compliance', href: '/skills/compliance', icon: ShieldCheck },
+      { label: 'Logistics & ERP', href: '/skills/logistics', icon: BarChart3 },
     ],
   },
   {
@@ -236,74 +236,77 @@ export function AdminSidebar() {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        'flex-shrink-0 border-r border-outline-variant bg-white flex flex-col justify-between select-none transition-all duration-300 ease-in-out z-30 h-full',
-        isHovered ? 'w-[296px] shadow-xl' : 'w-[76px]'
+        'flex-shrink-0 border-r border-dark-outline bg-dark-surface text-on-dark-surface flex flex-col justify-between select-none transition-all duration-150 ease-out z-30 h-full',
+        isHovered ? 'w-[280px]' : 'w-[76px]'
       )}
     >
       {/* Brand Header */}
       <div
         className={cn(
-          'h-16 border-b border-outline-variant flex items-center shrink-0 transition-all duration-300',
-          isHovered ? 'px-6 gap-3' : 'px-0 justify-center'
+          'h-16 border-b border-dark-outline flex items-center shrink-0 transition-all duration-150',
+          isHovered ? 'px-5 gap-3' : 'px-0 justify-center'
         )}
       >
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-[#00b377] flex items-center justify-center font-bold text-white text-base shadow-[0_0_15px_-3px_rgba(20,168,0,0.35)] shrink-0">
-          B
+        <div className="w-8 h-8 rounded-[8px] bg-primary flex items-center justify-center shrink-0">
+          <svg width="18" height="18" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="15" cy="21" r="2" fill="#E85D3F" />
+          </svg>
         </div>
         <div
           className={cn(
-            'overflow-hidden transition-all duration-300 whitespace-nowrap min-w-0',
-            isHovered ? 'opacity-100 max-w-[210px]' : 'opacity-0 max-w-0 pointer-events-none'
+            'overflow-hidden transition-all duration-150 whitespace-nowrap min-w-0',
+            isHovered ? 'opacity-100 max-w-[200px]' : 'opacity-0 max-w-0 pointer-events-none'
           )}
         >
-          <span className="text-lg font-bold tracking-tight text-on-surface leading-tight block truncate">
-            bang<span className="text-primary font-black">lance</span>
+          <span className="font-headline text-headline-sm tracking-widest uppercase text-on-dark-surface leading-tight block truncate">
+            MERIDIAN OPS
           </span>
-          <span className="text-xs uppercase font-bold text-on-surface-variant tracking-wider block truncate">
-            Admin Gateway
+          <span className="font-label text-label-sm text-on-dark-muted block truncate">
+            Admin Command Center
           </span>
         </div>
       </div>
 
       {/* Navigation List (Scrollable) */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
-        <nav className={cn('space-y-1.5 transition-all duration-300', isHovered ? 'p-3.5' : 'p-2.5')}>
+        <nav className={cn('space-y-1.5 transition-all duration-150', isHovered ? 'p-3' : 'p-2.5')}>
           {/* Dashboard Direct Link */}
           <Link
             href="/dashboard"
-            title={!isHovered ? 'Dashboard' : undefined}
+            title={!isHovered ? 'Executive Dashboard' : undefined}
             className={cn(
-              'flex items-center rounded-xl text-sm transition-all duration-300 cursor-pointer font-bold',
-              isHovered ? 'gap-3 px-3.5 py-2.5 justify-start' : 'px-0 py-2.5 justify-center',
+              'flex items-center rounded-sm font-label text-label-md transition-colors duration-150 cursor-pointer',
+              isHovered ? 'gap-3 px-3 py-2.5 justify-start' : 'px-0 py-2.5 justify-center',
               pathname === '/dashboard'
-                ? 'bg-surface-container-high text-primary shadow-2xs'
-                : 'text-on-surface hover:bg-surface-container'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-dark-muted hover:text-on-dark-surface hover:bg-dark-surface-elevated'
             )}
           >
-            <LayoutDashboard className={cn('h-4.5 w-4.5 shrink-0', pathname === '/dashboard' ? 'text-primary' : 'text-on-surface-variant')} />
+            <LayoutDashboard className={cn('h-4.5 w-4.5 shrink-0', pathname === '/dashboard' ? 'text-on-primary' : 'text-on-dark-muted')} />
             <span
               className={cn(
-                'overflow-hidden whitespace-nowrap transition-all duration-300 truncate',
-                isHovered ? 'opacity-100 max-w-[210px]' : 'opacity-0 max-w-0 pointer-events-none'
+                'overflow-hidden whitespace-nowrap transition-all duration-150 truncate',
+                isHovered ? 'opacity-100 max-w-[200px]' : 'opacity-0 max-w-0 pointer-events-none'
               )}
             >
-              Dashboard
+              Executive Dashboard
             </span>
           </Link>
 
           {/* Section Divider */}
           <div
             className={cn(
-              'overflow-hidden transition-all duration-300 whitespace-nowrap',
-              isHovered ? 'pt-2.5 pb-1 px-3 opacity-100 max-h-10' : 'opacity-0 max-h-0 pointer-events-none'
+              'overflow-hidden transition-all duration-150 whitespace-nowrap',
+              isHovered ? 'pt-3 pb-1 px-3 opacity-100 max-h-10' : 'opacity-0 max-h-0 pointer-events-none'
             )}
           >
-            <span className="text-xs uppercase font-bold tracking-wider text-outline">
-              Platform Sections
+            <span className="font-label text-label-sm uppercase text-on-dark-muted">
+              Platform Governance
             </span>
           </div>
 
-          {!isHovered && <hr className="my-2 border-outline-variant/60" />}
+          {!isHovered && <hr className="my-2 border-dark-outline" />}
 
           {/* Group Dropdowns */}
           {NAV_GROUPS.map((group) => {
@@ -323,19 +326,19 @@ export function AdminSidebar() {
                   onClick={() => toggleGroup(group.id)}
                   title={!isHovered ? group.label : undefined}
                   className={cn(
-                    'w-full flex items-center rounded-xl text-sm transition-all duration-300 cursor-pointer font-bold',
-                    isHovered ? 'justify-between px-3.5 py-2.5' : 'justify-center px-0 py-2.5',
+                    'w-full flex items-center rounded-sm font-label text-label-md transition-colors duration-150 cursor-pointer',
+                    isHovered ? 'justify-between px-3 py-2.5' : 'justify-center px-0 py-2.5',
                     isGroupActive
-                      ? 'text-primary bg-[#eaf5ea]/50'
-                      : 'text-on-surface hover:bg-surface-container'
+                      ? 'bg-dark-surface-elevated text-on-dark-surface'
+                      : 'text-on-dark-muted hover:text-on-dark-surface hover:bg-dark-surface-elevated'
                   )}
                 >
                   <div className={cn('flex items-center min-w-0', isHovered ? 'gap-3' : 'justify-center')}>
-                    <GroupIcon className={cn('h-4.5 w-4.5 shrink-0', isGroupActive ? 'text-primary' : 'text-on-surface-variant')} />
+                    <GroupIcon className={cn('h-4.5 w-4.5 shrink-0', isGroupActive ? 'text-primary' : 'text-on-dark-muted')} />
                     <span
                       className={cn(
-                        'overflow-hidden whitespace-nowrap transition-all duration-300 truncate text-left',
-                        isHovered ? 'opacity-100 max-w-[185px]' : 'opacity-0 max-w-0 pointer-events-none'
+                        'overflow-hidden whitespace-nowrap transition-all duration-150 truncate text-left',
+                        isHovered ? 'opacity-100 max-w-[180px]' : 'opacity-0 max-w-0 pointer-events-none'
                       )}
                     >
                       {group.label}
@@ -343,24 +346,24 @@ export function AdminSidebar() {
                   </div>
                   <div
                     className={cn(
-                      'overflow-hidden transition-all duration-300 shrink-0',
+                      'overflow-hidden transition-all duration-150 shrink-0',
                       isHovered ? 'opacity-100 max-w-[30px]' : 'opacity-0 max-w-0 pointer-events-none'
                     )}
                   >
                     {isOpen ? (
-                      <ChevronDown className="h-4 w-4 text-outline" />
+                      <ChevronDown className="h-4 w-4 text-on-dark-muted" />
                     ) : (
-                      <ChevronRight className="h-4 w-4 text-outline" />
+                      <ChevronRight className="h-4 w-4 text-on-dark-muted" />
                     )}
                   </div>
                 </button>
 
-                {/* Submenu Items with smooth height & opacity transition */}
+                {/* Submenu Items */}
                 <div
                   className={cn(
-                    'overflow-hidden transition-all duration-300 ease-in-out border-l-2 ml-5',
+                    'overflow-hidden transition-all duration-150 border-l ml-4',
                     isHovered && isOpen
-                      ? 'max-h-96 opacity-100 pl-4 pr-1 py-1 space-y-1 border-outline-variant/70'
+                      ? 'max-h-96 opacity-100 pl-3 pr-1 py-1 space-y-1 border-dark-outline'
                       : 'max-h-0 opacity-0 py-0 pl-0 pr-0 border-transparent pointer-events-none'
                   )}
                 >
@@ -373,18 +376,18 @@ export function AdminSidebar() {
                         key={subItem.href}
                         href={subItem.href}
                         className={cn(
-                          'flex items-center justify-between px-3 py-2 rounded-xl text-[13px] transition-colors cursor-pointer',
+                          'flex items-center justify-between px-3 py-2 rounded-sm font-label text-label-md transition-colors duration-150 cursor-pointer',
                           isSubActive
-                            ? 'bg-primary text-white font-bold shadow-2xs'
-                            : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-semibold'
+                            ? 'bg-primary text-on-primary'
+                            : 'text-on-dark-muted hover:text-on-dark-surface hover:bg-dark-surface-elevated'
                         )}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          {SubIcon && <SubIcon className={cn('h-4 w-4 shrink-0', isSubActive ? 'text-white' : 'text-outline')} />}
+                          {SubIcon && <SubIcon className={cn('h-3.5 w-3.5 shrink-0', isSubActive ? 'text-on-primary' : 'text-on-dark-muted')} />}
                           <span className="truncate">{subItem.label}</span>
                         </div>
                         {subItem.badge && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface-container font-bold shrink-0">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-dark-surface border border-dark-outline shrink-0">
                             {subItem.badge}
                           </span>
                         )}
@@ -399,10 +402,10 @@ export function AdminSidebar() {
       </div>
 
       {/* Admin Profile & Logout Footer */}
-      <div className="p-3 border-t border-outline-variant/60 shrink-0 bg-white">
+      <div className="p-3 border-t border-dark-outline shrink-0 bg-dark-surface">
         <div
           className={cn(
-            'flex items-center transition-all duration-300',
+            'flex items-center transition-all duration-150',
             isHovered ? 'justify-between gap-3 px-1' : 'flex-col gap-2 justify-center'
           )}
         >
@@ -411,20 +414,19 @@ export function AdminSidebar() {
             title={!isHovered ? (admin?.name || 'Administrator') : undefined}
             className={cn('flex items-center min-w-0', isHovered ? 'gap-2.5 flex-1' : 'justify-center')}
           >
-            <div className="h-9 w-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-sm shrink-0 shadow-2xs">
+            <div className="h-9 w-9 rounded-full bg-primary flex items-center justify-center text-on-primary font-label text-label-md shrink-0">
               {admin?.name?.charAt(0).toUpperCase() || 'A'}
             </div>
             <div
               className={cn(
-                'flex flex-col min-w-0 overflow-hidden transition-all duration-300',
-                isHovered ? 'opacity-100 max-w-[155px]' : 'opacity-0 max-w-0 pointer-events-none'
+                'flex flex-col min-w-0 overflow-hidden transition-all duration-150',
+                isHovered ? 'opacity-100 max-w-[140px]' : 'opacity-0 max-w-0 pointer-events-none'
               )}
             >
-              <span className="text-xs font-bold text-on-surface truncate leading-tight">
+              <span className="font-title text-title-md text-on-dark-surface truncate leading-tight">
                 {admin?.name || 'Administrator'}
               </span>
-              <span className="text-[10px] font-semibold text-primary flex items-center gap-1 uppercase tracking-wider truncate">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+              <span className="font-label text-label-sm text-coral truncate">
                 {admin?.role || 'SUPER_ADMIN'}
               </span>
             </div>
@@ -436,15 +438,15 @@ export function AdminSidebar() {
             onClick={handleLogout}
             title="Terminate Admin Session"
             className={cn(
-              'rounded-xl text-on-surface-variant hover:text-error hover:bg-error-container transition-all duration-150 cursor-pointer flex items-center justify-center shrink-0 group',
-              isHovered ? 'p-2 gap-1.5 px-2.5 bg-surface-container/60' : 'p-2'
+              'rounded-full text-on-dark-muted hover:text-coral hover:bg-dark-surface-elevated transition-colors duration-150 cursor-pointer flex items-center justify-center shrink-0',
+              isHovered ? 'p-2 px-3 gap-1.5 border border-dark-outline' : 'p-2'
             )}
           >
-            <LogOut className="h-4 w-4 shrink-0 text-on-surface-variant group-hover:text-error transition-colors" />
+            <LogOut className="h-4 w-4 shrink-0" />
             <span
               className={cn(
-                'text-xs font-bold text-on-surface-variant group-hover:text-error transition-all duration-300 overflow-hidden whitespace-nowrap',
-                isHovered ? 'opacity-100 max-w-[70px]' : 'opacity-0 max-w-0 pointer-events-none'
+                'font-label text-label-md transition-all duration-150 overflow-hidden whitespace-nowrap',
+                isHovered ? 'opacity-100 max-w-[60px]' : 'opacity-0 max-w-0 pointer-events-none'
               )}
             >
               Logout

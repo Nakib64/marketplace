@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Open B2B Tenders &amp; BOQ RFQs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Solid Matte Top Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 h-[76px] bg-surface border-b border-outline">
+    <div class="max-w-[1360px] mx-auto h-full px-5 lg:px-10 flex items-center justify-between gap-6">
+      <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3 shrink-0">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+          <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest text-on-surface uppercase">MERIDIAN</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8 h-full">
+        <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Catalog</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#collections" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Collections</a>
+        <a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Suppliers</a>
+        <a href="RfqsDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary h-full inline-flex items-center">Open RFQs</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#escrow-flow" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Escrow Flow</a>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <a href="../product-detail/ProductDetail.html" aria-label="Open RFQ Basket (3 items)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-coral text-on-coral tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md">3</span>
+          </span>
+        </a>
+        <a href="../auth-login/Login.html" data-design-text-token="label-lg" class="hidden sm:inline-block font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sign In</a>
+        <a href="../rfq-detail/RfqDetail.html" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Post RFQ ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-[76px]">
+    <!-- Editorial Header + Tender Pipeline Strip -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 pt-12 pb-8 border-b border-outline">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">SEALED BIDDING PROCUREMENT</p>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Multi-Line BOQ RFQs
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+            Active corporate tenders seeking blind proforma quotes in BDT (৳). Competing bids remain cryptographically sealed until tender close.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-6 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">18</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Open Tenders</span>
+          </div>
+          <div class="w-px h-10 bg-outline"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">৳4.2 Cr</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Escrow Pipeline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Procurement Tender Board: Sticky Filter Rail (3 cols) + Tender Ledger (9 cols) -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left (3 cols): Sticky Filter Rail -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-[104px] flex flex-col gap-6 border-t border-outline pt-6">
+          <div class="flex flex-col gap-2">
+            <label for="rfq-search" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SEARCH TENDERS</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="rfq-search" type="search" placeholder="Tender #, item, or city..." class="w-full h-11 pl-10 pr-3 rounded-sm bg-surface-elevated border border-outline text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-4 border-t border-outline">
+            <label for="rfq-cat" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SECTOR CATEGORY</label>
+            <select id="rfq-cat" class="w-full h-10 px-3 rounded-sm bg-surface-elevated border border-outline text-body-sm font-medium text-on-surface focus:border-primary focus:ring-0">
+              <option value="all">All Categories</option>
+              <option value="packaging">Packaging &amp; Corrugated</option>
+              <option value="textiles">Textiles &amp; RMG Trim</option>
+              <option value="hardware">Industrial Hardware</option>
+              <option value="workspace">Corporate Workspace</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-4 border-t border-outline">
+            <label for="rfq-city" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DELIVERY CITY</label>
+            <select id="rfq-city" class="w-full h-10 px-3 rounded-sm bg-surface-elevated border border-outline text-body-sm font-medium text-on-surface focus:border-primary focus:ring-0">
+              <option value="all">All Cities</option>
+              <option value="dhaka">Dhaka</option>
+              <option value="gazipur">Gazipur</option>
+              <option value="chittagong">Chittagong</option>
+            </select>
+          </div>
+
+          <div class="pt-4 border-t border-outline">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Verified Buyer Only</span>
+              <input id="verified-buyer-cb" type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-primary">
+            </label>
+          </div>
+        </aside>
+
+        <!-- Right (9 cols): Editorial Tender Ledger -->
+        <div class="lg:col-span-9 flex flex-col gap-6">
+          <div class="flex items-center justify-between gap-4 pb-4 border-b border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ACTIVE SEALED TENDERS</span>
+            <select id="rfq-sort" aria-label="Sort RFQs" class="h-10 px-4 rounded-full bg-surface-elevated border border-outline text-body-sm font-medium text-on-surface focus:border-primary focus:ring-0">
+              <option value="soonest">Deadline: Soonest</option>
+              <option value="quotes">Most Quotes</option>
+            </select>
+          </div>
+
+          <div id="rfq-list" class="divide-y divide-outline border-b border-outline">
+
+            <article class="rfq-row py-8 flex flex-col xl:flex-row xl:items-center justify-between gap-6" data-category="packaging" data-city="gazipur" data-text="rfq-2026-0418 export garment master cartons poly mailers gazipur ddp">
+              <div class="flex flex-col gap-2.5 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full border border-outline-strong text-on-surface tabular-nums">RFQ-2026-0418</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">OPEN</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-secondary text-on-surface-muted">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                    Sealed Bid
+                  </span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Q2 Export Garment Master Cartons &amp; LDPE Poly Mailers</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Delivery: Gazipur · Incoterms: DDP Factory Gate · Savoy Knitwear Ltd.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-6 shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ITEMS</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">4 Lines</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">QUOTES</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">6 Bids</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DEADLINE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-coral-text tabular-nums">12 May 2026</span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="rounded-full bg-dark-surface text-on-dark-surface px-5 py-2.5 hover:bg-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Inspect BOQ ↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="rfq-row py-8 flex flex-col xl:flex-row xl:items-center justify-between gap-6" data-category="hardware" data-city="chittagong" data-text="rfq-2026-0421 ss316 pipe flanges valves industrial chittagong exw">
+              <div class="flex flex-col gap-2.5 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full border border-outline-strong text-on-surface tabular-nums">RFQ-2026-0421</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">OPEN</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-secondary text-on-surface-muted">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                    Sealed Bid
+                  </span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">SS316 Forged Pipe Flanges &amp; M8 Alloy Fasteners</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Delivery: Chittagong · Incoterms: FOB / DDP · Karnaphuli Marine Eng.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-6 shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ITEMS</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">7 Lines</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">QUOTES</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">3 Bids</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DEADLINE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">16 May 2026</span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="rounded-full bg-dark-surface text-on-dark-surface px-5 py-2.5 hover:bg-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Inspect BOQ ↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="rfq-row py-8 flex flex-col xl:flex-row xl:items-center justify-between gap-6" data-category="textiles" data-city="dhaka" data-text="rfq-2026-0425 combed cotton twill fabric woven labels dhaka">
+              <div class="flex flex-col gap-2.5 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full border border-outline-strong text-on-surface tabular-nums">RFQ-2026-0425</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">OPEN</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-secondary text-on-surface-muted">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                    Sealed Bid
+                  </span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">280 GSM Combed Cotton Twill &amp; Damask Care Labels</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Delivery: Dhaka · Incoterms: EXW / DDP · Apparel Sourcing House
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-6 shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ITEMS</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">5 Lines</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">QUOTES</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">9 Bids</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DEADLINE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">19 May 2026</span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="rounded-full bg-dark-surface text-on-dark-surface px-5 py-2.5 hover:bg-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Inspect BOQ ↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="rfq-row py-8 flex flex-col xl:flex-row xl:items-center justify-between gap-6" data-category="workspace" data-city="dhaka" data-text="rfq-2026-0430 ergonomic mesh chairs acoustic workstations dhaka banani">
+              <div class="flex flex-col gap-2.5 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full border border-outline-strong text-on-surface tabular-nums">RFQ-2026-0430</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">OPEN</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-secondary text-on-surface-muted">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                    Sealed Bid
+                  </span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">120 Ergonomic Task Chairs &amp; Acoustic Desks (Banani HQ)</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Delivery: Dhaka · Incoterms: DDP + On-Site Assembly · Banani Fintech HQ
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-6 shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ITEMS</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">3 Lines</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">QUOTES</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">4 Bids</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DEADLINE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">24 May 2026</span>
+                </div>
+                <a href="../rfq-detail/RfqDetail.html" class="rounded-full bg-dark-surface text-on-dark-surface px-5 py-2.5 hover:bg-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Inspect BOQ ↗</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Anchor Footer -->
+  <footer class="bg-dark-surface text-on-dark-surface border-t border-dark-outline">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-10 py-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">© 2026 MERIDIAN Trade Technologies Ltd. Currency: BDT (৳).</p>
+      <div class="flex items-center gap-6">
+        <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface">Catalog</a>
+        <a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface">Suppliers</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var search = document.getElementById('rfq-search');
+      var catSel = document.getElementById('rfq-cat');
+      var citySel = document.getElementById('rfq-city');
+      var rows = document.querySelectorAll('.rfq-row');
+
+      function applyRfqFilters() {
+        var q = search.value.trim().toLowerCase();
+        var cat = catSel.value;
+        var city = citySel.value;
+        rows.forEach(function (row) {
+          var ok = (cat === 'all' || row.getAttribute('data-category') === cat) &&
+                   (city === 'all' || row.getAttribute('data-city') === city) &&
+                   (!q || row.getAttribute('data-text').indexOf(q) !== -1);
+          row.classList.toggle('hidden', !ok);
+        });
+      }
+
+      search.addEventListener('input', applyRfqFilters);
+      catSel.addEventListener('change', applyRfqFilters);
+      citySel.addEventListener('change', applyRfqFilters);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { OrgMembershipSummary, User } from '@/types/user';
+import { resolveAccountType, type OrgMembershipSummary, type User } from '@/types/user';
 
 interface AuthState {
   user: User | null;
@@ -27,23 +27,31 @@ export const useAuthStore = create<AuthState>()(
       activeOrgId: null,
       isAuthenticated: false,
 
-      setAuth: (user, accessToken, refreshToken) =>
+      setAuth: (user, accessToken, refreshToken) => {
+        const normalizedUser: User = {
+          ...user,
+          accountType: resolveAccountType(user),
+        };
         set({
-          user,
+          user: normalizedUser,
           accessToken: accessToken || null,
           refreshToken: refreshToken || null,
           activeOrgId:
             user.activeOrganizationId || user.memberships?.[0]?.organizationId || null,
           isAuthenticated: true,
-        }),
+        });
+      },
 
       setAccessToken: (accessToken) => set({ accessToken }),
       setActiveOrgId: (activeOrgId) => set({ activeOrgId }),
 
       updateUser: (partial) =>
-        set((state) => ({
-          user: state.user ? { ...state.user, ...partial } : null,
-        })),
+        set((state) => {
+          if (!state.user) return { user: null };
+          const nextUser = { ...state.user, ...partial };
+          nextUser.accountType = resolveAccountType(nextUser);
+          return { user: nextUser };
+        }),
 
       getActiveMembership: () => {
         const { user, activeOrgId } = get();

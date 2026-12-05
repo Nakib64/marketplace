@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Plus, Trash2 } from 'lucide-react';
 
 export interface SpecPair {
   key: string;
@@ -15,55 +14,57 @@ interface SpecificationsEditorProps {
 
 export function SpecificationsEditor({ specs, onChange }: SpecificationsEditorProps) {
   return (
-    <div className="space-y-3 rounded-2xl bg-white border border-[#141413]/10 p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="font-serif text-xl font-medium text-[#141413]">Technical Specifications</h2>
-          <p className="text-xs text-[#63615B]">Key-value technical attributes displayed in the buyer spec table.</p>
+    <section className="p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
+          <h2 className="font-headline text-headline-sm text-on-surface">4. Technical Specifications</h2>
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Key-value attributes shown in the buyer SKU spec table.
+          </p>
         </div>
         <button
           type="button"
           onClick={() => onChange([...specs, { key: '', value: '' }])}
-          className="inline-flex items-center gap-1 rounded-full border border-[#141413]/20 px-3 py-1.5 text-xs font-medium text-[#141413] cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-full border border-outline bg-surface-elevated px-3.5 py-1.5 font-label text-label-md text-on-surface hover:border-outline-strong cursor-pointer shrink-0"
         >
-          <Plus className="w-3.5 h-3.5" /> Add Spec
+          + Add Spec
         </button>
       </div>
 
-      <div className="space-y-2">
+      <div className="flex flex-col gap-3">
         {specs.map((row, idx) => (
           <div key={idx} className="flex gap-2 items-center">
             <input
               type="text"
-              placeholder="e.g. Board Weight"
+              placeholder="Board Grade"
               value={row.key}
               onChange={(e) =>
                 onChange(specs.map((item, i) => (i === idx ? { ...item, key: e.target.value } : item)))
               }
-              className="flex-1 rounded-xl border border-[#141413]/14 bg-[#FAF9F6] px-3 py-2 text-xs"
+              className="flex-1 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
             />
             <input
               type="text"
-              placeholder="e.g. 5-Ply BC Flute 180 GSM"
+              placeholder="BC Double Wall 5-Ply"
               value={row.value}
               onChange={(e) =>
                 onChange(specs.map((item, i) => (i === idx ? { ...item, value: e.target.value } : item)))
               }
-              className="flex-1 rounded-xl border border-[#141413]/14 bg-[#FAF9F6] px-3 py-2 text-xs"
+              className="flex-1 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
             />
             {specs.length > 1 && (
               <button
                 type="button"
                 onClick={() => onChange(specs.filter((_, i) => i !== idx))}
-                className="p-2 text-[#A63428] cursor-pointer"
+                className="p-2 text-on-surface-muted hover:text-coral-text cursor-pointer"
                 aria-label="Remove specification"
               >
-                <Trash2 className="w-4 h-4" />
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
               </button>
             )}
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

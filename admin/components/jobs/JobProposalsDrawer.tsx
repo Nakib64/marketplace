@@ -50,18 +50,18 @@ export function JobProposalsDrawer({ isOpen, job, onClose }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/50 backdrop-blur-xs">
-      <div className="w-full max-w-xl h-full bg-white border-l border-outline-variant shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-end bg-dark-surface/65">
+      <div className="w-full max-w-xl h-full bg-surface-elevated border-l border-outline flex flex-col animate-in slide-in-from-right duration-200">
         {/* Header */}
-        <div className="p-5 border-b border-outline-variant flex items-center justify-between shrink-0">
+        <div className="p-5 border-b border-outline flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#eaf5ea] text-primary flex items-center justify-center font-bold text-xs">
+            <div className="w-9 h-9 rounded-md bg-primary-tint text-primary flex items-center justify-center font-bold text-xs">
               <FileText className="h-5 w-5" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-on-surface line-clamp-1">Proposals: {job.title}</h3>
               <p className="text-[11px] text-on-surface-variant">
-                Budget: ৳{Number(job.budget).toLocaleString()} • {proposals.length} submissions
+                Budget: ${Number(job.budget).toLocaleString()} • {proposals.length} submissions
               </p>
             </div>
           </div>
@@ -99,7 +99,7 @@ export function JobProposalsDrawer({ isOpen, job, onClose }: Props) {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#f2f7f2] border border-[#e4ebe4] flex items-center justify-center text-primary font-bold text-xs">
+                      <div className="w-8 h-8 rounded-full bg-primary-tint border border-primary/20 flex items-center justify-center text-primary font-bold text-xs">
                         <User className="h-4 w-4" />
                       </div>
                       <div>
@@ -112,19 +112,19 @@ export function JobProposalsDrawer({ isOpen, job, onClose }: Props) {
 
                     <div className="text-right">
                       <span className="text-sm font-black text-primary">
-                        ৳{Number(prop.bidAmount).toLocaleString()}
+                        ${Number(prop.bidAmount).toLocaleString()}
                       </span>
                       <div className="mt-0.5">
                         {prop.status === 'ACCEPTED' ? (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#14a800] bg-[#eaf5ea] px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[9px] font-bold text-jade-text bg-jade-tint px-2 py-0.5 rounded-full">
                             <CheckCircle2 className="h-2.5 w-2.5" /> Accepted
                           </span>
                         ) : prop.status === 'REJECTED' ? (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[9px] font-bold text-coral-text bg-coral-tint px-2 py-0.5 rounded-full">
                             <XCircle className="h-2.5 w-2.5" /> Rejected
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[9px] font-bold text-saffron-text bg-saffron-tint px-2 py-0.5 rounded-full">
                             <Clock className="h-2.5 w-2.5" /> Pending
                           </span>
                         )}
@@ -150,7 +150,7 @@ export function JobProposalsDrawer({ isOpen, job, onClose }: Props) {
                           type="button"
                           disabled={isUpdating}
                           onClick={() => handleUpdateStatus(prop.id, 'ACCEPTED')}
-                          className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#eaf5ea] text-primary hover:bg-primary hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+                          className="px-2.5 py-1 text-[11px] font-bold rounded-md bg-jade-tint text-jade-text hover:bg-jade hover:text-white transition-colors cursor-pointer disabled:opacity-50"
                         >
                           Accept
                         </button>

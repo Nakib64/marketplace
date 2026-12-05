@@ -92,7 +92,7 @@ export const PortfolioImageCard: React.FC<PortfolioImageCardProps> = ({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={item.imageUrl} alt={`Portfolio ${index + 1}`} className="w-full h-full object-cover" />
             {!isCover && (
-              <button type="button" onClick={() => onSetCover(index)} className="absolute bottom-2 left-2 bg-surface-container-lowest/90 backdrop-blur-xs text-on-surface hover:text-primary hover:border-primary border border-outline-variant/40 rounded-md px-2 py-1 text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 shadow-md cursor-pointer">
+              <button type="button" onClick={() => onSetCover(index)} className="absolute bottom-2 left-2 bg-surface-elevated text-on-surface hover:text-primary hover:border-primary border border-outline rounded-full px-2.5 py-1 text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 cursor-pointer">
                 <Star className="w-3 h-3 text-primary" />
                 <span>Set as Cover</span>
               </button>

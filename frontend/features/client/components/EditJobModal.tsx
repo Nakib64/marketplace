@@ -80,7 +80,7 @@ export const EditJobModal: React.FC<EditJobModalProps> = ({
       return;
     }
     if (!budget || Number(budget) <= 0) {
-      toast.error('Please enter a valid budget in BDT (৳)');
+      toast.error('Please enter a valid budget in USD ($)');
       return;
     }
 
@@ -93,9 +93,9 @@ export const EditJobModal: React.FC<EditJobModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/65">
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface-container-low border border-outline-variant/40 rounded-2xl p-6 shadow-2xl flex flex-col gap-6 text-on-surface"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface-elevated border border-outline rounded-md p-6 flex flex-col gap-6 text-on-surface"
         role="dialog"
         aria-modal="true"
       >
@@ -131,9 +131,9 @@ export const EditJobModal: React.FC<EditJobModalProps> = ({
 
           {/* Budget */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-on-surface">Total Budget (৳ BDT)</label>
+            <label className="text-xs font-semibold text-on-surface">Total Budget ($ USD)</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm font-medium">৳</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm font-medium">$</span>
               <input
                 type="number"
                 value={budget}
@@ -144,7 +144,7 @@ export const EditJobModal: React.FC<EditJobModalProps> = ({
                 className="w-full pl-8 pr-16 py-2.5 rounded-xl bg-surface-container border border-outline-variant/30 text-on-surface text-sm focus:outline-none focus:border-primary transition-colors"
                 required
               />
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-xs font-semibold">BDT</span>
+              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-xs font-semibold">USD</span>
             </div>
           </div>
 

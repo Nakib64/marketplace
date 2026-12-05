@@ -14,7 +14,7 @@ import { ContractsService } from './services/contracts.service.js';
 describe('ContractsService', () => {
   let contractsService: ContractsService;
   let prismaMock: any;
-  let sslCommerzMock: any;
+  let stripeMock: any;
 
   beforeEach(() => {
     prismaMock = {
@@ -62,10 +62,11 @@ describe('ContractsService', () => {
       $transaction: vi.fn((cb) => cb(prismaMock)),
     };
 
-    sslCommerzMock = {
+    stripeMock = {
       initPayment: vi.fn().mockResolvedValue({
-        gatewayUrl: 'https://sandbox.sslcommerz.com/gwprocess/v4/api.php?tran_id=123',
+        gatewayUrl: 'https://checkout.stripe.com/pay/cs_test_123',
         tranId: '123',
+        sessionId: '123',
       }),
       validatePayload: vi.fn().mockReturnValue(true),
     };
@@ -85,7 +86,7 @@ describe('ContractsService', () => {
 
     (globalThis as any).redisMockInstance = redisMock;
 
-    const formationService = new ContractFormationSubService(prismaMock, sslCommerzMock, redisMock as any);
+    const formationService = new ContractFormationSubService(prismaMock, stripeMock, redisMock as any);
     const lifecycleService = new ContractLifecycleSubService(prismaMock);
     const queryService = new ContractQuerySubService(prismaMock);
     contractsService = new ContractsService(formationService, lifecycleService, queryService);
@@ -314,14 +315,14 @@ describe('ContractsService', () => {
 
   describe('handlePaymentSuccess', () => {
     it('should reject invalid payment signatures', async () => {
-      sslCommerzMock.validatePayload.mockReturnValue(false);
+      stripeMock.validatePayload.mockReturnValue(false);
       const res = await contractsService.handlePaymentSuccess({ tran_id: 'bad-tran' });
       expect(res.success).toBe(false);
       expect(res.status).toBe('FAILED');
     });
 
     it('should create contract and update job and proposal when intent exists', async () => {
-      sslCommerzMock.validatePayload.mockReturnValue(true);
+      stripeMock.validatePayload.mockReturnValue(true);
       const tranId = 'TRAN_VALID_123';
 
       await (globalThis as any).redisMockInstance.set(

@@ -15,7 +15,12 @@ interface RfqClarificationsPanelProps {
   canAsk: boolean;
 }
 
-export function RfqClarificationsPanel({ rfqId, rfqSlug, clarifications, canAsk }: RfqClarificationsPanelProps) {
+export function RfqClarificationsPanel({
+  rfqId,
+  rfqSlug,
+  clarifications,
+  canAsk,
+}: RfqClarificationsPanelProps) {
   const queryClient = useQueryClient();
   const [question, setQuestion] = useState('');
 
@@ -33,31 +38,42 @@ export function RfqClarificationsPanel({ rfqId, rfqSlug, clarifications, canAsk 
   };
 
   return (
-    <div className="rounded-2xl bg-white border border-[#141413]/10 p-6 space-y-4">
-      <h2 className="font-serif text-xl font-medium text-[#141413]">Tender Q&A Clarifications</h2>
-      {clarifications.length ? (
-        <div className="space-y-3">
-          {clarifications.map((c) => (
-            <div key={c.id} className="rounded-xl bg-[#FAF9F6] p-4 space-y-1.5 text-xs">
-              <p className="font-medium text-[#141413]">
-                Q ({c.supplierOrg.tradeName || c.supplierOrg.legalName}): {c.question}
-              </p>
-              {c.answer && <p className="text-[#1B3B32]">A: {c.answer}</p>}
+    <div className="flex flex-col gap-4">
+      <h2 className="font-headline text-headline-md text-on-surface">
+        Public Clarifications Q&amp;A
+      </h2>
+      <div className="border border-outline rounded-md bg-surface-elevated divide-y divide-outline">
+        {clarifications.length ? (
+          clarifications.map((c) => (
+            <div key={c.id} className="p-6 flex flex-col gap-2">
+              <span className="font-label text-label-sm uppercase text-on-surface-muted">
+                Q · {(c.supplierOrg.tradeName || c.supplierOrg.legalName).toUpperCase()}
+              </span>
+              <p className="font-title text-title-md text-on-surface">{c.question}</p>
+              {c.answer && (
+                <p className="font-body text-body-sm text-on-surface-muted">
+                  <strong className="text-jade-text">Buyer Response:</strong> {c.answer}
+                </p>
+              )}
             </div>
-          ))}
-        </div>
-      ) : (
-        <p className="text-xs text-[#63615B]">No supplier clarifications posted yet.</p>
-      )}
+          ))
+        ) : (
+          <div className="p-6 font-body text-body-sm text-on-surface-muted">
+            No supplier clarifications posted yet.
+          </div>
+        )}
+      </div>
       {canAsk && (
         <form onSubmit={handleAsk} className="flex gap-2">
           <input
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask specification, tolerance, or delivery question..."
-            className="flex-1 rounded-full border border-[#141413]/14 px-4 py-2 text-xs"
+            className="flex-1 rounded-full border border-outline-strong bg-surface-elevated px-4 py-2.5 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none"
           />
-          <Button type="submit" size="sm" leftIcon={<Send className="w-3.5 h-3.5" />}>Ask</Button>
+          <Button type="submit" size="sm" leftIcon={<Send className="w-3.5 h-3.5" />}>
+            Ask
+          </Button>
         </form>
       )}
     </div>

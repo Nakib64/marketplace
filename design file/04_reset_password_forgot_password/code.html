@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Password — MERIDIAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left (5 cols): Live 3-Stage Recovery Timeline -->
+    <section class="hidden lg:flex lg:col-span-5 bg-dark-surface text-on-dark-surface relative overflow-hidden flex-col justify-between p-12">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp15H64-RnO2Sn30Fs-kqtk7QaIoxc7iGjXJnxN2fFlfWZye8HK8PqwSO3Fo-BtVJ9auv0wiCVPyEl-oEJxQDqZtWiX2gukMdJvA0LX5W5EV9tSEohg-UoPxdsY8zE3YvqeDOW5LLEF5QrwC6-3MgiZtLAuAkOAHv6-6r3Xrhv2v8H2SA6eyBMf1uonHFoLiJU2LwIL9rMIPexJORuHDFPsPAe4wAwivKiSYECvYX87IaGpeCYTLuY0zE" alt="Precision Industrial Facility" class="absolute inset-0 w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/85 to-dark-surface/75"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+            <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase text-on-dark-surface">MERIDIAN</span>
+        </a>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-8 my-auto py-10">
+        <div class="flex flex-col gap-2">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral">CREDENTIAL RECOVERY</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-surface text-balance">
+            Three-stage verified password reset.
+          </h2>
+        </div>
+
+        <div class="border-y border-dark-outline divide-y divide-dark-outline">
+          <div id="rail-step-1" class="py-4 pl-4 border-l-2 border-coral flex items-start gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-coral tabular-nums pt-0.5">01</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-dark-surface">Request Reset Code</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Dispatch a 6-character token to your corporate inbox.</p>
+            </div>
+          </div>
+          <div id="rail-step-2" class="py-4 pl-4 border-l-2 border-transparent flex items-start gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-dark-muted tabular-nums pt-0.5">02</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-dark-muted">Verify Token &amp; Set Password</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Confirm code X8K2N9 and choose a 10+ character key.</p>
+            </div>
+          </div>
+          <div id="rail-step-3" class="py-4 pl-4 border-l-2 border-transparent flex items-start gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-dark-muted tabular-nums pt-0.5">03</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-dark-muted">Access Restored</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Return to your procurement desk immediately.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-sm" class="relative z-10 font-body text-body-sm text-on-dark-muted">
+        Active escrow POs remain locked and unaffected during reset.
+      </p>
+    </section>
+
+    <!-- Right (7 cols): Multi-Step Recovery Canvas -->
+    <section class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-surface">
+      <header class="flex items-center justify-between gap-4">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-2.5 lg:hidden">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+            <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm tracking-widest uppercase text-on-surface">MERIDIAN</span>
+        </a>
+        <a href="../auth-login/Login.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface ml-auto">← Back to Sign In</a>
+      </header>
+
+      <div class="w-full max-w-md mx-auto py-12 flex flex-col gap-8">
+        <!-- Step Switcher -->
+        <div class="flex flex-wrap items-center gap-3 border-b border-outline pb-4">
+          <button type="button" data-step="1" class="fp-step-btn font-label text-label-md text-primary tabular-nums">01 Email</button>
+          <span class="text-outline-strong">/</span>
+          <button type="button" data-step="2" class="fp-step-btn font-label text-label-md text-on-surface-muted tabular-nums">02 Code &amp; Password</button>
+          <span class="text-outline-strong">/</span>
+          <button type="button" data-step="3" class="fp-step-btn font-label text-label-md text-on-surface-muted tabular-nums">03 Confirmed</button>
+        </div>
+
+        <!-- Step 1 -->
+        <section id="fp-step-1" class="fp-panel flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">STEP 01 · EMAIL REQUEST</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Reset your password</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Enter your registered corporate email to receive a 6-character reset code.</p>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="fp-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email</label>
+            <input id="fp-email" type="email" value="procurement@savoyknit.com.bd" class="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+          <button type="button" id="fp-next-1" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Reset Code →</span>
+          </button>
+        </section>
+
+        <!-- Step 2 -->
+        <section id="fp-step-2" class="fp-panel hidden flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">STEP 02 · VERIFY &amp; UPDATE</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Enter reset code</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Enter the 6-character code and set your new password.</p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="fp-code" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reset Code</label>
+              <input id="fp-code" type="text" maxlength="6" value="X8K2N9" class="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-title-md font-title uppercase tracking-widest text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="fp-pw" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">New Password</label>
+              <input id="fp-pw" type="password" placeholder="Minimum 10 characters" class="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="fp-pw-confirm" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confirm New Password</label>
+              <input id="fp-pw-confirm" type="password" placeholder="Repeat new password" class="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+          </div>
+          <button type="button" id="fp-next-2" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Update Password →</span>
+          </button>
+        </section>
+
+        <!-- Step 3 -->
+        <section id="fp-step-3" class="fp-panel hidden flex flex-col gap-6">
+          <div class="flex flex-col gap-3">
+            <span class="w-12 h-12 rounded-full bg-surface-secondary border border-outline text-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Password Changed Successfully</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Your corporate credentials have been updated. You can now sign in with your new password.</p>
+          </div>
+          <a href="../auth-login/Login.html" class="w-full text-center rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Return to Sign In →</span>
+          </a>
+        </section>
+      </div>
+
+      <footer class="flex items-center justify-between text-body-sm text-on-surface-muted">
+        <span>© 2026 MERIDIAN Trade Technologies Ltd.</span>
+        <a href="../auth-register/Register.html" class="hover:text-on-surface">Create Account</a>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var panels = [document.getElementById('fp-step-1'), document.getElementById('fp-step-2'), document.getElementById('fp-step-3')];
+      var rails = [document.getElementById('rail-step-1'), document.getElementById('rail-step-2'), document.getElementById('rail-step-3')];
+      var btns = document.querySelectorAll('.fp-step-btn');
+
+      function showStep(n) {
+        panels.forEach(function (p, i) { p.classList.toggle('hidden', i !== n - 1); });
+        btns.forEach(function (b, i) {
+          b.className = i === n - 1
+            ? 'fp-step-btn font-label text-label-md text-primary tabular-nums'
+            : 'fp-step-btn font-label text-label-md text-on-surface-muted tabular-nums';
+        });
+        rails.forEach(function (r, i) {
+          var active = i === n - 1;
+          r.className = active
+            ? 'py-4 pl-4 border-l-2 border-coral flex items-start gap-4'
+            : 'py-4 pl-4 border-l-2 border-transparent flex items-start gap-4';
+          r.querySelector('span').className = active
+            ? 'font-label text-label-md text-coral tabular-nums pt-0.5'
+            : 'font-label text-label-md text-on-dark-muted tabular-nums pt-0.5';
+          r.querySelector('p').className = active
+            ? 'font-title text-title-md text-on-dark-surface'
+            : 'font-title text-title-md text-on-dark-muted';
+        });
+      }
+
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () { showStep(parseInt(b.getAttribute('data-step'), 10)); });
+      });
+      document.getElementById('fp-next-1').addEventListener('click', function () { showStep(2); });
+      document.getElementById('fp-next-2').addEventListener('click', function () { showStep(3); });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Plus, Trash2, FileSpreadsheet } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { rfqsApi } from '../api/rfqsApi';
 import type { RfqLineItemPayload } from '../types/rfq.types';
@@ -16,6 +15,11 @@ export function BoqLineItemsEditor({ items, onChange }: BoqLineItemsEditorProps)
 
   const updateRow = (idx: number, patch: Partial<Omit<RfqLineItemPayload, 'id'>>) =>
     onChange(items.map((row, i) => (i === idx ? { ...row, ...patch } : row)));
+
+  const targetTotal = useMemo(
+    () => items.reduce((sum, row) => sum + (Number(row.quantity) || 0) * (Number(row.targetUnitPrice) || 0), 0),
+    [items]
+  );
 
   const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -36,64 +40,131 @@ export function BoqLineItemsEditor({ items, onChange }: BoqLineItemsEditorProps)
   };
 
   return (
-    <div className="space-y-4 rounded-2xl bg-white border border-[#141413]/10 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-serif text-xl font-medium text-[#141413]">Bill of Quantities (BOQ)</h2>
-          <p className="text-xs text-[#63615B]">List SKUs, quantities, specs, and optional target rates.</p>
+    <section className="p-6 lg:p-8 rounded-md bg-surface-elevated border border-outline flex flex-col gap-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline pb-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="font-headline text-headline-sm text-on-surface">2. Bill of Quantities (BOQ) Line Items</h2>
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Add individual line items or bulk import from an ERP CSV sheet.
+          </p>
         </div>
-        <div className="flex items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 rounded-full border border-[#141413]/20 px-3.5 py-1.5 text-xs font-medium text-[#141413] hover:bg-[#F4F3EF] cursor-pointer">
-            <FileSpreadsheet className="w-3.5 h-3.5 text-[#8B6B43]" />
-            {importing ? 'Importing...' : 'Import CSV'}
-            <input type="file" accept=".csv,text/csv" onChange={handleCsvUpload} className="hidden" />
-          </label>
-          <button
-            type="button"
-            onClick={() => onChange([...items, { itemName: '', quantity: 100, unitOfMeasure: 'pcs' }])}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#141413] text-[#FAF9F6] px-3.5 py-1.5 text-xs font-medium cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" /> Add Line
-          </button>
-        </div>
+        <label className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong shrink-0 cursor-pointer transition-colors duration-state-change">
+          <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">upload_file</span>
+          <span className="font-label text-label-md">{importing ? 'Importing CSV...' : 'Import CSV BOQ'}</span>
+          <input type="file" accept=".csv,text/csv" onChange={handleCsvUpload} className="hidden" />
+        </label>
       </div>
 
-      <div className="space-y-3">
-        {items.map((row, idx) => (
-          <div key={idx} className="grid grid-cols-12 gap-2.5 items-end bg-[#FAF9F6] p-3.5 rounded-xl border border-[#141413]/8">
-            <div className="col-span-12 md:col-span-4 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">Item / Material Name *</label>
-              <input required value={row.itemName} onChange={(e) => updateRow(idx, { itemName: e.target.value })} placeholder="5-Ply Export Kraft Carton" className="w-full rounded-lg border border-[#141413]/14 bg-white px-3 py-2 text-xs" />
-            </div>
-            <div className="col-span-6 md:col-span-2 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">SKU / Part No.</label>
-              <input value={row.skuOrPartNo || ''} onChange={(e) => updateRow(idx, { skuOrPartNo: e.target.value })} placeholder="Optional" className="w-full rounded-lg border border-[#141413]/14 bg-white px-3 py-2 text-xs" />
-            </div>
-            <div className="col-span-6 md:col-span-2 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">Quantity *</label>
-              <input type="number" min={1} required value={row.quantity} onChange={(e) => updateRow(idx, { quantity: Number(e.target.value) || 1 })} className="w-full rounded-lg border border-[#141413]/14 bg-white px-3 py-2 text-xs tabular-figures" />
-            </div>
-            <div className="col-span-5 md:col-span-2 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">Unit *</label>
-              <input required value={row.unitOfMeasure} onChange={(e) => updateRow(idx, { unitOfMeasure: e.target.value })} placeholder="pcs / kg" className="w-full rounded-lg border border-[#141413]/14 bg-white px-3 py-2 text-xs" />
-            </div>
-            <div className="col-span-5 md:col-span-1 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">Target ৳</label>
-              <input type="number" min={0} step="0.01" value={row.targetUnitPrice ?? ''} onChange={(e) => updateRow(idx, { targetUnitPrice: e.target.value ? Number(e.target.value) : undefined })} className="w-full rounded-lg border border-[#141413]/14 bg-white px-2 py-2 text-xs tabular-figures" />
-            </div>
-            <div className="col-span-2 md:col-span-1 flex justify-end pb-1">
-              {items.length > 1 && (
-                <button type="button" onClick={() => onChange(items.filter((_, i) => i !== idx))} aria-label="Remove line item" className="p-2 text-[#A63428] cursor-pointer">
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-            <div className="col-span-12 space-y-1">
-              <input value={row.specifications || ''} onChange={(e) => updateRow(idx, { specifications: e.target.value })} placeholder="Technical specifications, tolerance, dimensions, packaging standard..." className="w-full rounded-lg border border-[#141413]/10 bg-white px-3 py-1.5 text-xs text-[#63615B]" />
-            </div>
-          </div>
-        ))}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse min-w-[820px]">
+          <thead>
+            <tr className="border-b border-outline text-on-surface-muted">
+              <th className="py-3 pr-3"><span className="font-label text-label-sm uppercase">Item Name *</span></th>
+              <th className="py-3 px-3 whitespace-nowrap"><span className="font-label text-label-sm uppercase">SKU / Part No</span></th>
+              <th className="py-3 px-3 whitespace-nowrap"><span className="font-label text-label-sm uppercase">Quantity *</span></th>
+              <th className="py-3 px-3 whitespace-nowrap"><span className="font-label text-label-sm uppercase">UOM *</span></th>
+              <th className="py-3 px-3"><span className="font-label text-label-sm uppercase">Technical Specs</span></th>
+              <th className="py-3 px-3 whitespace-nowrap"><span className="font-label text-label-sm uppercase">Target Unit ($ USD)</span></th>
+              <th className="py-3 pl-3 text-right"><span className="font-label text-label-sm uppercase">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-outline">
+            {items.map((row, idx) => (
+              <tr key={idx}>
+                <td className="py-3 pr-3">
+                  <input
+                    type="text"
+                    required
+                    value={row.itemName}
+                    onChange={(e) => updateRow(idx, { itemName: e.target.value })}
+                    placeholder="5-Ply Export Kraft Master Carton"
+                    className="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </td>
+                <td className="py-3 px-3">
+                  <input
+                    type="text"
+                    value={row.skuOrPartNo || ''}
+                    onChange={(e) => updateRow(idx, { skuOrPartNo: e.target.value })}
+                    placeholder="KRF-604040"
+                    className="w-28 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </td>
+                <td className="py-3 px-3">
+                  <input
+                    type="number"
+                    min={1}
+                    required
+                    value={row.quantity}
+                    onChange={(e) => updateRow(idx, { quantity: Number(e.target.value) || 1 })}
+                    className="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </td>
+                <td className="py-3 px-3">
+                  <input
+                    type="text"
+                    required
+                    value={row.unitOfMeasure}
+                    onChange={(e) => updateRow(idx, { unitOfMeasure: e.target.value })}
+                    placeholder="PCS"
+                    className="w-20 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </td>
+                <td className="py-3 px-3">
+                  <input
+                    type="text"
+                    value={row.specifications || ''}
+                    onChange={(e) => updateRow(idx, { specifications: e.target.value })}
+                    placeholder="150 GSM Kraftliner, ECT 44 lb/in"
+                    className="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </td>
+                <td className="py-3 px-3">
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    value={row.targetUnitPrice ?? ''}
+                    onChange={(e) =>
+                      updateRow(idx, { targetUnitPrice: e.target.value ? Number(e.target.value) : undefined })
+                    }
+                    placeholder="0.00"
+                    className="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </td>
+                <td className="py-3 pl-3 text-right">
+                  {items.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => onChange(items.filter((_, i) => i !== idx))}
+                      aria-label="Remove line item"
+                      className="w-9 h-9 rounded-sm border border-outline text-on-surface-muted hover:text-coral-text hover:border-coral inline-flex items-center justify-center transition-colors duration-state-change cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-outline">
+        <button
+          type="button"
+          onClick={() => onChange([...items, { itemName: '', quantity: 100, unitOfMeasure: 'pcs' }])}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-outline text-on-surface hover:border-outline-strong transition-colors duration-state-change cursor-pointer"
+        >
+          <span className="font-label text-label-md">+ Add Line Item</span>
+        </button>
+        <span className="font-body text-body-sm text-on-surface-muted tabular-nums">
+          Target Total:{' '}
+          <strong className="font-title text-title-md text-on-surface">
+            ${targetTotal.toLocaleString()}
+          </strong>
+        </span>
+      </div>
+    </section>
   );
 }

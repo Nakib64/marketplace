@@ -51,7 +51,7 @@ export function B2bPolicyForm() {
           <h2 className="text-sm font-bold text-on-surface flex items-center gap-2">
             <ShieldCheck className="h-4.5 w-4.5 text-primary" /> Live B2B Order, Milestone &amp; Escrow Engine Configuration
           </h2>
-          <p className="text-xs text-on-surface-variant">Immediately controls Purchase Orders, SSLCommerz vs. EFT routing, payout gates, and Trust Bank coordinates.</p>
+          <p className="text-xs text-on-surface-variant">Immediately controls Purchase Orders, Stripe vs. Corporate ACH/Wire routing, payout gates, and Trust Bank coordinates.</p>
         </div>
         <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-primary text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
           <Save className="h-3.5 w-3.5" /> Save B2B Rules
@@ -62,11 +62,11 @@ export function B2bPolicyForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 pt-1">
         <label className="space-y-1">
-          <span className="font-semibold text-on-surface-variant">SSLCommerz Max Order (BDT)</span>
-          <input type="number" value={form.sslcommerzMaxLimit} onChange={(e) => patchForm((p) => ({ ...p, sslcommerzMaxLimit: Number(e.target.value) }))} className="w-full h-8 px-2.5 rounded-lg border border-outline-variant" />
+          <span className="font-semibold text-on-surface-variant">Stripe Max Order ($ USD)</span>
+          <input type="number" value={form.stripeMaxLimit} onChange={(e) => patchForm((p) => ({ ...p, stripeMaxLimit: Number(e.target.value) }))} className="w-full h-8 px-2.5 rounded-lg border border-outline-variant" />
         </label>
         <label className="space-y-1">
-          <span className="font-semibold text-on-surface-variant">4-Eyes Payout Threshold (BDT)</span>
+          <span className="font-semibold text-on-surface-variant">4-Eyes Payout Threshold ($ USD)</span>
           <input type="number" value={form.highValuePayoutThreshold} onChange={(e) => patchForm((p) => ({ ...p, highValuePayoutThreshold: Number(e.target.value) }))} className="w-full h-8 px-2.5 rounded-lg border border-outline-variant" />
         </label>
         <label className="space-y-1">

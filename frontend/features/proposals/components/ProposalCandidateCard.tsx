@@ -69,7 +69,7 @@ export const ProposalCandidateCard: React.FC<ProposalCandidateCardProps> = ({ pr
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-surface-container p-3.5 rounded-xl border border-outline-variant/20">
         <div>
           <div className="text-xs text-on-surface-variant">Total Bid</div>
-          <div className="text-base font-bold text-on-surface mt-0.5">৳{proposal.bidAmount.toLocaleString()} BDT</div>
+          <div className="text-base font-bold text-on-surface mt-0.5">${proposal.bidAmount.toLocaleString()} USD</div>
           <div className="text-[11px] text-primary font-medium mt-0.5">{proposal.budgetComparison}</div>
         </div>
         <div>
@@ -80,7 +80,7 @@ export const ProposalCandidateCard: React.FC<ProposalCandidateCardProps> = ({ pr
         <div>
           <div className="text-xs text-on-surface-variant">Milestones</div>
           <div className="text-base font-bold text-on-surface mt-0.5">{proposal.milestoneCount} Phases</div>
-          <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">Escrow Protected</div>
+          <div className="text-xs text-jade-text font-medium mt-0.5">Escrow Protected</div>
         </div>
         <div>
           <div className="text-xs text-on-surface-variant">Payment Safety</div>

@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email — MERIDIAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left (5 cols): Architectural Security Dispatch Panel -->
+    <section class="hidden lg:flex lg:col-span-5 bg-dark-surface text-on-dark-surface relative overflow-hidden flex-col justify-between p-12">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrbJkT1LjvX2pg1SgqWHD7z4ssV1s9cTDyszm0G7Rauna0W7-_4TqvruBSeyIX8puJVOv3PGgzENASFjQa_nEuJYToDOL0XXghkl3kI-BXjPu0Nfw82mldPV4m2EyrvGgwr8xpii7V2sua7wIslXGXlnY2ndUvx2BOrgWOSpNwKU5ZCdiIDTuUsGLc9OpcnalTbJuZ6suC50qy2sEupbn0UEjHzCFHN46OfgtFDOZlHeQw1XD9gVgityRGnYv_rJJeLA" alt="MERIDIAN Quality &amp; Security Protocol" class="absolute inset-0 w-full h-full object-cover opacity-30">
+      <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/80 to-dark-surface/65"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+            <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase text-on-dark-surface">MERIDIAN</span>
+        </a>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-6 my-auto py-10">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral">DOMAIN AUTHENTICATION</p>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-surface text-balance">
+          Every escrow desk starts with a verified corporate domain.
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-dark-muted">
+          One-time alphanumeric verification prevents unauthorized RFQ bidding and binds your organization’s KYB dossier.
+        </p>
+
+        <div class="border border-dark-outline bg-dark-surface-elevated/80 p-5 flex items-center justify-between gap-4">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-dark-muted block">TOKEN FORMAT</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-dark-surface tabular-nums">6-Char Alphanumeric · 15m TTL</span>
+          </div>
+          <span class="material-symbols-outlined text-[24px] text-coral" aria-hidden="true">verified_user</span>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-sm" class="relative z-10 font-body text-body-sm text-on-dark-muted">
+        Encrypted TLS 1.3 · Audit-logged verification
+      </p>
+    </section>
+
+    <!-- Right (7 cols): Segmented OTP Verification Canvas -->
+    <section class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-surface">
+      <header class="flex items-center justify-between gap-4">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-2.5 lg:hidden">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+            <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm tracking-widest uppercase text-on-surface">MERIDIAN</span>
+        </a>
+        <a href="../auth-register/Register.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">← Registration</a>
+        <a href="../auth-login/Login.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover">Sign In →</a>
+      </header>
+
+      <div class="w-full max-w-md mx-auto py-12 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">EMAIL VERIFICATION</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Verify your account</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Enter the 6-character alphanumeric verification code dispatched to your corporate inbox.</p>
+        </div>
+
+        <form class="flex flex-col gap-6" onsubmit="return false;">
+          <div class="flex flex-col gap-1.5">
+            <label for="verify-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Corporate Email</label>
+            <input id="verify-email" type="email" value="procurement@savoyknit.com.bd" required class="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="otp-0" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">6-Character Verification Code</label>
+            <div class="grid grid-cols-6 gap-2.5">
+              <input id="otp-0" type="text" maxlength="1" value="X" aria-label="Character 1" class="otp-box h-14 rounded-sm border border-outline-strong bg-surface-elevated text-center font-headline text-headline-md uppercase text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              <input id="otp-1" type="text" maxlength="1" value="8" aria-label="Character 2" class="otp-box h-14 rounded-sm border border-outline-strong bg-surface-elevated text-center font-headline text-headline-md uppercase text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              <input id="otp-2" type="text" maxlength="1" value="K" aria-label="Character 3" class="otp-box h-14 rounded-sm border border-outline-strong bg-surface-elevated text-center font-headline text-headline-md uppercase text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              <input id="otp-3" type="text" maxlength="1" value="2" aria-label="Character 4" class="otp-box h-14 rounded-sm border border-outline-strong bg-surface-elevated text-center font-headline text-headline-md uppercase text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              <input id="otp-4" type="text" maxlength="1" value="N" aria-label="Character 5" class="otp-box h-14 rounded-sm border border-outline-strong bg-surface-elevated text-center font-headline text-headline-md uppercase text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              <input id="otp-5" type="text" maxlength="1" value="9" aria-label="Character 6" class="otp-box h-14 rounded-sm border border-outline-strong bg-surface-elevated text-center font-headline text-headline-md uppercase text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="submit" id="verify-submit" class="flex-1 rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Verify Account →</span>
+            </button>
+            <button type="button" id="resend-code" class="rounded-full border border-outline-strong bg-transparent text-on-surface py-3.5 px-6 hover:border-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Resend Code</span>
+            </button>
+          </div>
+
+          <p id="verify-status" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-on-surface border border-outline bg-surface-secondary p-3.5 rounded-sm text-center"></p>
+        </form>
+      </div>
+
+      <footer class="flex items-center justify-between text-body-sm text-on-surface-muted">
+        <span>© 2026 MERIDIAN Trade Technologies Ltd.</span>
+        <a href="../auth-forgot-password/ForgotPassword.html" class="hover:text-on-surface">Reset Password</a>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var boxes = document.querySelectorAll('.otp-box');
+      boxes.forEach(function (box, idx) {
+        box.addEventListener('input', function () {
+          box.value = box.value.toUpperCase();
+          if (box.value && idx < boxes.length - 1) {
+            boxes[idx + 1].focus();
+          }
+        });
+      });
+
+      var status = document.getElementById('verify-status');
+      document.getElementById('resend-code').addEventListener('click', function () {
+        status.textContent = 'A fresh 6-character code has been dispatched to your corporate inbox.';
+        status.classList.remove('hidden');
+      });
+      document.getElementById('verify-submit').addEventListener('click', function () {
+        status.textContent = 'Corporate email verified. Proceeding to KYB desk.';
+        status.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

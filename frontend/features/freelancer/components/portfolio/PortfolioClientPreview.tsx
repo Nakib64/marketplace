@@ -43,11 +43,11 @@ export const PortfolioClientPreview: React.FC<PortfolioClientPreviewProps> = ({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={currentImage} alt="Preview" className="w-full h-full object-cover" />
                   {currentSubtitle && (
-                    <div className="absolute bottom-0 inset-x-0 bg-black/70 backdrop-blur-xs p-2.5 text-xs text-on-surface text-center">
+                    <div className="absolute bottom-0 inset-x-0 bg-dark-surface/90 p-2.5 text-xs text-on-dark-surface text-center">
                       {currentSubtitle}
                     </div>
                   )}
-                  <span className="absolute top-2.5 left-2.5 bg-black/70 text-white text-[11px] font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
+                  <span className="absolute top-2.5 left-2.5 bg-dark-surface text-on-dark-surface text-[11px] font-bold px-2.5 py-0.5 rounded-full tabular-nums">
                     {activeIndex + 1} / {images.length}
                   </span>
                 </div>

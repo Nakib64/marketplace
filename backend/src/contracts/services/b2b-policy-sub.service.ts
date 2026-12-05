@@ -20,7 +20,7 @@ export class B2bPolicySubService {
     }
     return {
       commissionTiers: Array.isArray(row.commissionTiers) && row.commissionTiers.length > 0 ? row.commissionTiers : DEFAULT_COMMISSION_BRACKETS,
-      sslcommerzMaxLimit: Number(row.sslcommerzMaxLimit),
+      stripeMaxLimit: Number(row.stripeMaxLimit),
       milestoneAdvancePercent: row.milestoneAdvancePercent,
       milestoneDispatchPercent: row.milestoneDispatchPercent,
       milestoneGrnPercent: row.milestoneGrnPercent,
@@ -48,7 +48,7 @@ export class B2bPolicySubService {
 
     const data = {
       commissionTiers: tiers as any,
-      sslcommerzMaxLimit: dto.sslcommerzMaxLimit,
+      stripeMaxLimit: dto.stripeMaxLimit,
       milestoneAdvancePercent: dto.milestoneAdvancePercent,
       milestoneDispatchPercent: dto.milestoneDispatchPercent,
       milestoneGrnPercent: dto.milestoneGrnPercent,

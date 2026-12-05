@@ -2,35 +2,42 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Factory, MapPin, ShieldCheck } from 'lucide-react';
+import Image from 'next/image';
+import { STUDIO_MEDIA } from '@/features/home/data/b2bShowcaseData';
 import type { CatalogOrganizationSummary } from '../types/product.types';
 
 export function ProductSupplierCard({ org }: { org: CatalogOrganizationSummary }) {
   return (
-    <div className="rounded-2xl bg-white border border-[#141413]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div className="space-y-1">
-        <p className="text-[11px] uppercase tracking-[0.14em] text-[#63615B]">Manufactured By</p>
-        <p className="font-serif text-xl font-medium text-[#141413] flex items-center gap-2">
-          {org.tradeName || org.legalName}
-          {org.kybStatus === 'VERIFIED' && <ShieldCheck className="w-4 h-4 text-[#1B3B32]" />}
-        </p>
-        <div className="flex flex-wrap gap-3 text-[11px] text-[#63615B]">
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-[#8B6B43]" />
-            {org.factoryAddress || org.city || 'Bangladesh'}
+    <div className="border border-outline rounded-md bg-surface-elevated p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex items-center gap-4">
+        <div className="relative w-16 h-16 bg-surface-secondary shrink-0 overflow-hidden">
+          <Image
+            src={STUDIO_MEDIA.corrugatorMill}
+            alt={org.tradeName || org.legalName}
+            fill
+            sizes="64px"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col gap-0.5">
+          <span className="font-label text-label-sm uppercase text-on-surface-muted">
+            {org.kybStatus === 'VERIFIED' ? 'KYB AUDITED MANUFACTURER' : 'SUPPLIER PARTNER'}
           </span>
-          {org.annualCapacity && (
-            <span className="inline-flex items-center gap-1">
-              <Factory className="w-3.5 h-3.5 text-[#8B6B43]" /> {org.annualCapacity}
-            </span>
-          )}
+          <h3 className="font-title text-title-md text-on-surface">
+            {org.tradeName || org.legalName}
+          </h3>
+          <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
+            {org.factoryAddress || org.city || 'Bangladesh'}
+            {org.totalOrders ? ` · ${org.totalOrders} POs` : ''} ·{' '}
+            {org.onTimeDeliveryRate.toFixed(1)}% On-Time
+          </p>
         </div>
       </div>
       <Link
         href={`/suppliers/${org.slug}`}
-        className="w-fit inline-flex items-center gap-1.5 rounded-full border border-[#141413]/15 px-4 py-2 text-xs font-medium text-[#141413] hover:bg-[#F4F3EF]"
+        className="rounded-full border border-outline-strong px-4 py-2 text-on-surface hover:border-on-surface transition-colors duration-state-change shrink-0 text-center font-label text-label-md"
       >
-        Supplier Showroom <ArrowUpRight className="w-3.5 h-3.5" />
+        Visit Showroom ↗
       </Link>
     </div>
   );

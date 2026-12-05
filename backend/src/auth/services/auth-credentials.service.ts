@@ -16,6 +16,7 @@ import { LoginDto } from '../dto/login.dto.js';
 import { RegisterDto } from '../dto/register.dto.js';
 import { ForgotPasswordDto } from '../dto/forgot-password.dto.js';
 import { ResetPasswordDto } from '../dto/reset-password.dto.js';
+import { normalizeCustomerRole, resolveAccountType } from '../utils/account-type.util.js';
 
 // Unambiguous 30-character uppercase alphabet (excluding confusing characters: 0, O, 1, I)
 const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -72,8 +73,9 @@ export class AuthCredentialsService {
       throw new ConflictException('An account with this email address already exists.');
     }
 
-    if (dto.role !== Role.CLIENT && dto.role !== Role.FREELANCER) {
-      throw new ConflictException('Invalid role. Only CLIENT and FREELANCER registrations are permitted.');
+    const normalizedRole = normalizeCustomerRole(dto.role);
+    if (!normalizedRole) {
+      throw new ConflictException('Invalid role. Only BUYER/CLIENT and SUPPLIER/FREELANCER registrations are permitted.');
     }
 
     const hashedPassword = await bcrypt.hash(dto.password, 10);
@@ -83,7 +85,7 @@ export class AuthCredentialsService {
         data: {
           email: normalizedEmail,
           passwordHash: hashedPassword,
-          role: dto.role,
+          role: normalizedRole,
         },
         select: {
           id: true,
@@ -98,11 +100,11 @@ export class AuthCredentialsService {
       const randomSuffix = Math.random().toString(36).substring(2, 6);
       const profileSlug = `${emailPrefix}-${randomSuffix}`;
 
-      if (dto.role === Role.CLIENT) {
+      if (normalizedRole === Role.CLIENT) {
         await tx.clientProfile.create({
           data: { userId: user.id, slug: profileSlug },
         });
-      } else if (dto.role === Role.FREELANCER) {
+      } else if (normalizedRole === Role.FREELANCER) {
         await tx.freelancerProfile.create({
           data: { userId: user.id, slug: profileSlug },
         });
@@ -113,7 +115,7 @@ export class AuthCredentialsService {
         const org = await tx.organization.create({
           data: {
             slug: profileSlug,
-            type: dto.role === Role.CLIENT ? OrgType.BUYER : OrgType.SUPPLIER,
+            type: normalizedRole === Role.CLIENT ? OrgType.BUYER : OrgType.SUPPLIER,
             legalName: defaultOrgName,
             tradeName: defaultOrgName,
           },
@@ -487,9 +489,12 @@ export class AuthCredentialsService {
     });
     if (!user) throw new UnauthorizedException('User session not found.');
     const memberships = await this.getOrgMemberships(user.id);
+    const activeOrgId = user.activeOrganizationId || memberships[0]?.organizationId || null;
+    const activeMembership = memberships.find((m) => m.organizationId === activeOrgId) || memberships[0];
     return {
       ...user,
-      activeOrganizationId: user.activeOrganizationId || memberships[0]?.organizationId || null,
+      accountType: resolveAccountType(user.role, activeMembership?.orgType),
+      activeOrganizationId: activeOrgId,
       memberships,
     };
   }

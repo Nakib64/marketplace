@@ -33,18 +33,22 @@ export const WorkroomMessageComposer: React.FC<WorkroomMessageComposerProps> = (
   };
 
   return (
-    <div className="p-4 bg-surface-container-lowest border-t border-outline-variant/30 shrink-0">
-      <form
-        onSubmit={handleSend}
-        className="flex items-end gap-2 p-2 rounded-2xl bg-surface-container border border-outline-variant/30 focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/20 transition-all"
-      >
+    <div className="p-4 border-t border-outline bg-surface-elevated flex flex-col gap-2.5 shrink-0">
+      <div className="px-3 py-1.5 rounded-sm bg-saffron-tint text-saffron-text">
+        <span className="font-body text-body-sm">
+          Anti-Circumvention Notice: Keep all PO amendments and payments inside MERIDIAN escrow to preserve protection.
+        </span>
+      </div>
+
+      <form onSubmit={handleSend} className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => toast.info('File attachment dialog opened')}
-          className="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0"
+          className="h-11 w-11 rounded-full border border-outline bg-surface text-on-surface-muted hover:text-on-surface flex items-center justify-center shrink-0 cursor-pointer"
           title="Attach file"
+          aria-label="Attach file"
         >
-          <span className="material-symbols-outlined text-[20px]">attach_file</span>
+          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">attach_file</span>
         </button>
 
         <textarea
@@ -52,17 +56,16 @@ export const WorkroomMessageComposer: React.FC<WorkroomMessageComposerProps> = (
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Type a message... (Press Enter to send)"
-          className="w-full bg-transparent text-on-surface placeholder:text-on-surface-variant text-xs sm:text-sm resize-none focus:outline-none py-2 px-1 max-h-32 min-h-[38px] leading-relaxed"
+          placeholder="Write a message inside escrow workroom..."
+          className="flex-1 min-h-[44px] max-h-28 px-4 py-2.5 rounded-full bg-surface border border-outline text-body-sm text-on-surface placeholder:text-on-surface-muted resize-none focus:outline-none focus:border-primary"
         />
 
         <button
           type="submit"
           disabled={isSending || !text.trim()}
-          className="p-2.5 rounded-xl bg-primary hover:bg-primary-container disabled:opacity-40 text-on-primary font-bold transition-all shrink-0 flex items-center justify-center shadow-sm"
-          title="Send"
+          className="h-11 px-6 rounded-full bg-primary hover:bg-primary-hover disabled:opacity-45 text-on-primary font-label text-label-lg transition-colors duration-state-change shrink-0 cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[18px]">send</span>
+          Send
         </button>
       </form>
     </div>

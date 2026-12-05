@@ -36,8 +36,8 @@ export function PayoutRejectModal({ withdrawal, onClose, onSuccess }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-md rounded-2xl border border-outline-variant bg-white p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/65 p-4">
+      <div className="w-full max-w-md rounded-md border border-outline bg-surface-elevated p-6 animate-in fade-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
           <div className="flex items-center gap-2 text-error">
             <AlertCircle className="h-5 w-5" />
@@ -50,7 +50,7 @@ export function PayoutRejectModal({ withdrawal, onClose, onSuccess }: Props) {
 
         <form onSubmit={handleReject}>
           <div className="mb-4 bg-error-container/60 border border-error/20 p-3.5 rounded-xl text-xs text-error font-medium">
-            Rejecting will automatically reverse the locked ৳{withdrawal.amount.toLocaleString()} BDT balance back into the freelancer&apos;s wallet immediately.
+            Rejecting will automatically reverse the locked ${withdrawal.amount.toLocaleString()} USD balance back into the recipient&apos;s wallet immediately.
           </div>
 
           <div className="mb-5">
@@ -58,7 +58,7 @@ export function PayoutRejectModal({ withdrawal, onClose, onSuccess }: Props) {
             <textarea
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="e.g., MFS mobile number not registered or KYC account name mismatch."
+              placeholder="e.g., Stripe Connect ID invalid or ACH account name mismatch."
               rows={3}
               required
               className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-3 text-xs text-on-surface placeholder:text-outline focus:border-error focus:outline-none transition-colors"

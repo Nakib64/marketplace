@@ -13,43 +13,18 @@ import {
 import { cn } from '@/lib/utils';
 
 const SETTINGS_TABS = [
-  {
-    label: 'General & Circuit Breakers',
-    href: '/settings',
-    icon: Sliders,
-    badge: 'Kill Switches',
-  },
-  {
-    label: 'Security & Access (SSO/MFA)',
-    href: '/settings/security',
-    icon: ShieldCheck,
-    badge: 'Enterprise',
-  },
-  {
-    label: 'Escrow & Gateways',
-    href: '/settings/billing',
-    icon: WalletCards,
-    badge: 'bKash/SSL',
-  },
-  {
-    label: 'KYC & Compliance',
-    href: '/settings/compliance',
-    icon: FileCheck,
-    badge: 'AML/Tax',
-  },
-  {
-    label: 'Webhooks & Alerts',
-    href: '/settings/notifications',
-    icon: Bell,
-    badge: 'Events',
-  },
+  { label: 'General & Circuit Breakers', href: '/settings', icon: Sliders },
+  { label: 'Security & Access (SSO/MFA)', href: '/settings/security', icon: ShieldCheck },
+  { label: 'Escrow & Gateways', href: '/settings/billing', icon: WalletCards },
+  { label: 'KYC & Compliance', href: '/settings/compliance', icon: FileCheck },
+  { label: 'Webhooks & Alerts', href: '/settings/notifications', icon: Bell },
 ];
 
 export function EnterpriseSettingsSubNav() {
   const pathname = usePathname();
 
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-outline-variant/80 scrollbar-none select-none">
+    <div className="flex items-center gap-2 overflow-x-auto pb-3 border-b border-outline scrollbar-none select-none">
       {SETTINGS_TABS.map((tab) => {
         const Icon = tab.icon;
         const isActive = pathname === tab.href;
@@ -59,26 +34,14 @@ export function EnterpriseSettingsSubNav() {
             key={tab.href}
             href={tab.href}
             className={cn(
-              'flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer shrink-0',
+              'flex items-center gap-2 px-4 py-2 rounded-full font-label text-label-md transition-colors whitespace-nowrap cursor-pointer shrink-0 border',
               isActive
-                ? 'bg-primary text-white shadow-xs'
-                : 'bg-white hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/60'
+                ? 'bg-dark-surface text-on-dark-surface border-dark-surface'
+                : 'bg-surface-elevated hover:border-outline-strong text-on-surface-muted hover:text-on-surface border-outline'
             )}
           >
-            <Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-white' : 'text-outline')} />
+            <Icon className={cn('h-3.5 w-3.5 shrink-0', isActive ? 'text-on-dark-surface' : 'text-primary')} />
             <span>{tab.label}</span>
-            {tab.badge && (
-              <span
-                className={cn(
-                  'text-[10px] px-2 py-0.5 rounded-full font-bold',
-                  isActive
-                    ? 'bg-white/20 text-white'
-                    : 'bg-surface-container text-outline'
-                )}
-              >
-                {tab.badge}
-              </span>
-            )}
           </Link>
         );
       })}

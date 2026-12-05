@@ -34,8 +34,8 @@ export function AdminRfqsModerationView() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-outline-variant bg-white shadow-2xs overflow-hidden">
-        <div className="flex items-center justify-between p-4 border-b border-outline-variant">
+      <div className="rounded-md border border-outline bg-surface-elevated overflow-hidden">
+        <div className="flex items-center justify-between p-4 border-b border-outline">
           <div className="flex items-center gap-2">
             {[
               { label: 'All RFQs', val: false },
@@ -44,49 +44,56 @@ export function AdminRfqsModerationView() {
               <button
                 key={t.label}
                 onClick={() => setFlaggedOnly(t.val)}
-                className={cn('px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer', flaggedOnly === t.val ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant')}
+                className={cn(
+                  'px-3.5 py-1.5 rounded-full font-label text-label-md cursor-pointer transition-colors',
+                  flaggedOnly === t.val
+                    ? 'bg-dark-surface text-on-dark-surface'
+                    : 'bg-surface-secondary text-on-surface-muted border border-outline',
+                )}
               >
                 {t.label}
               </button>
             ))}
           </div>
-          <button onClick={() => refetch()} className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary cursor-pointer">
+          <button onClick={() => refetch()} className="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted hover:text-primary cursor-pointer">
             <RefreshCw className="h-3.5 w-3.5" /> Refresh
           </button>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-surface-container text-on-surface-variant uppercase text-[11px] font-semibold border-b border-outline-variant">
+          <table className="w-full text-left border-collapse">
+            <thead className="bg-surface-secondary text-on-surface-muted border-b border-outline">
               <tr>
-                <th className="py-3 px-4">RFQ # &amp; Title</th>
-                <th className="py-3 px-4">Buyer Organization</th>
-                <th className="py-3 px-4">Items / Quotes</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Moderation</th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">RFQ # &amp; Title</span></th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">Buyer Organization</span></th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">Items / Quotes</span></th>
+                <th className="p-4"><span className="font-label text-label-sm uppercase">Status</span></th>
+                <th className="p-4 text-right"><span className="font-label text-label-sm uppercase">Moderation</span></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-outline-variant/60">
+            <tbody className="divide-y divide-outline tabular-figures">
               {isLoading ? (
-                <tr><td colSpan={5} className="py-8 text-center text-outline">Loading B2B RFQs...</td></tr>
+                <tr><td colSpan={5} className="py-8 text-center font-body text-body-sm text-on-surface-muted">Loading B2B RFQs...</td></tr>
               ) : rfqs.length === 0 ? (
-                <tr><td colSpan={5} className="py-8 text-center text-outline">No matching RFQs found.</td></tr>
+                <tr><td colSpan={5} className="py-8 text-center font-body text-body-sm text-on-surface-muted">No matching RFQs found.</td></tr>
               ) : (
                 rfqs.map((r) => (
-                  <tr key={r.id} className="hover:bg-surface-container-low">
-                    <td className="py-3 px-4">
-                      <p className="font-bold text-on-surface">{r.title}</p>
-                      <span className="text-[10px] text-outline">{r.rfqNumber}</span>
+                  <tr key={r.id} className="hover:bg-surface-secondary/50">
+                    <td className="p-4">
+                      <p className="font-title text-title-md text-on-surface">{r.title}</p>
+                      <span className="font-body text-body-sm text-on-surface-muted">{r.rfqNumber}</span>
                     </td>
-                    <td className="py-3 px-4 font-semibold">
+                    <td className="p-4 font-title text-title-md text-on-surface">
                       {r.buyerOrg.tradeName || r.buyerOrg.legalName}
-                      <span className="block text-[10px] text-on-surface-variant">{r.buyerOrg.kybStatus}</span>
+                      <span className="block font-body text-body-sm text-on-surface-muted">{r.buyerOrg.kybStatus}</span>
                     </td>
-                    <td className="py-3 px-4 text-on-surface-variant">
+                    <td className="p-4 font-body text-body-sm text-on-surface-muted">
                       {r._count?.lineItems ?? 0} lines · {r._count?.quotes ?? 0} quotes
                     </td>
-                    <td className="py-3 px-4 font-bold">
-                      <span className={r.isFlagged ? 'text-error' : 'text-emerald-700'}>{r.isFlagged ? 'FLAGGED' : r.status}</span>
+                    <td className="p-4 font-label text-label-md">
+                      <span className={cn('px-2.5 py-0.5 rounded-full', r.isFlagged ? 'bg-coral-tint text-coral-text' : 'bg-jade-tint text-jade-text')}>
+                        {r.isFlagged ? 'FLAGGED' : r.status}
+                      </span>
                     </td>
                     <td className="py-3 px-4 text-right">
                       <button
@@ -116,7 +123,7 @@ export function AdminRfqsModerationView() {
           {flaggedQuotes.map((q) => (
             <div key={q.id} className="flex items-center justify-between text-xs border-t border-outline-variant/50 pt-2">
               <span>{q.quoteNumber} · {q.supplierOrg.tradeName || q.supplierOrg.legalName} on {q.rfq.rfqNumber}</span>
-              <span className="font-bold text-primary">৳{Number(q.totalAmount).toLocaleString()}</span>
+              <span className="font-bold text-primary">${Number(q.totalAmount).toLocaleString()}</span>
             </div>
           ))}
         </div>

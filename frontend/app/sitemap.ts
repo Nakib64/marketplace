@@ -1,77 +1,63 @@
 import { MetadataRoute } from 'next';
-import { jobsApi } from '@/features/jobs/api/jobsApi';
-import { talentApi } from '@/features/talent/api/talentApi';
+import { suppliersApi } from '@/features/organizations/api/suppliersApi';
+import { productsApi } from '@/features/products/api/productsApi';
+import { rfqsApi } from '@/features/rfqs/api/rfqsApi';
+import { BRAND } from '@/lib/brand';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://banglance.saasfactry.com';
+const siteUrl = BRAND.siteUrl;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  // High-priority static marketing & discovery pages
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${siteUrl}`,
-      lastModified: now,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${siteUrl}/jobs`,
-      lastModified: now,
-      changeFrequency: 'hourly',
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/freelancers`,
-      lastModified: now,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/login`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${siteUrl}/register`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
+    { url: `${siteUrl}`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    { url: `${siteUrl}/catalog`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${siteUrl}/collections`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${siteUrl}/suppliers`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${siteUrl}/rfqs`, lastModified: now, changeFrequency: 'hourly', priority: 0.9 },
+    { url: `${siteUrl}/escrow`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/login`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${siteUrl}/register`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
   ];
 
-  // Dynamically index open job postings
-  let jobRoutes: MetadataRoute.Sitemap = [];
+  let productRoutes: MetadataRoute.Sitemap = [];
   try {
-    const jobsRes = await jobsApi.searchJobs({ limit: 100 });
-    if (jobsRes?.data && Array.isArray(jobsRes.data)) {
-      jobRoutes = jobsRes.data.map((job) => ({
-        url: `${siteUrl}/jobs/${job.slug || job.id}`,
-        lastModified: job.updatedAt ? new Date(job.updatedAt) : now,
-        changeFrequency: 'daily',
-        priority: 0.8,
-      }));
-    }
+    const res = await productsApi.search({ limit: 100 });
+    productRoutes = (res?.items || []).map((p) => ({
+      url: `${siteUrl}/catalog/${p.slug}`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.8,
+    }));
   } catch {
     // Graceful fallback during offline build
   }
 
-  // Dynamically index public talent profiles
-  let talentRoutes: MetadataRoute.Sitemap = [];
+  let supplierRoutes: MetadataRoute.Sitemap = [];
   try {
-    const talentRes = await talentApi.searchFreelancers({ limit: 100 });
-    if (talentRes?.data && Array.isArray(talentRes.data)) {
-      talentRoutes = talentRes.data.map((talent) => ({
-        url: `${siteUrl}/freelancers/${talent.id}`,
-        lastModified: now,
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      }));
-    }
+    const res = await suppliersApi.search({});
+    supplierRoutes = (res?.items || []).map((s) => ({
+      url: `${siteUrl}/suppliers/${s.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    }));
   } catch {
     // Graceful fallback during offline build
   }
 
-  return [...staticRoutes, ...jobRoutes, ...talentRoutes];
+  let rfqRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const res = await rfqsApi.searchPublic({ limit: 50 });
+    rfqRoutes = (res?.items || []).map((r) => ({
+      url: `${siteUrl}/rfqs/${r.slug || r.id}`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.8,
+    }));
+  } catch {
+    // Graceful fallback during offline build
+  }
+
+  return [...staticRoutes, ...productRoutes, ...supplierRoutes, ...rfqRoutes];
 }

@@ -20,10 +20,17 @@ export function TalentDirectoryView() {
 
   return (
     <div className="max-w-[1280px] w-full mx-auto px-4 md:px-8 py-8 flex flex-col gap-8">
-      {/* Top Omnisearch Bar */}
+      <div className="flex flex-col gap-2 pb-5 border-b border-outline">
+        <p className="font-label text-label-sm uppercase text-coral-text">
+          VETTED QA AUDITORS &amp; INDUSTRIAL ENGINEERS
+        </p>
+        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+          Verified Specialists Directory
+        </h1>
+      </div>
+
       <TalentSearchBar currentParams={currentParams} onSearch={updateFilters} />
 
-      {/* Main Two-Column Layout */}
       <div className="flex flex-col lg:flex-row items-start gap-8 w-full">
         <TalentFilterSidebar
           currentParams={currentParams}

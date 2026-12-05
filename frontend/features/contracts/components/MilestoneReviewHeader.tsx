@@ -16,7 +16,7 @@ export const MilestoneReviewHeader: React.FC<MilestoneReviewHeaderProps> = ({
   contractId,
   contractAddress = '0x71c8...39A1',
   amount = 3500,
-  currency = 'BDT',
+  currency = 'USD',
   graceHoursRemaining = '36h 14m Remaining',
 }) => {
   return (
@@ -24,9 +24,9 @@ export const MilestoneReviewHeader: React.FC<MilestoneReviewHeaderProps> = ({
       {/* Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap text-on-surface-variant">
-          <Link href="/client/jobs" className="hover:text-on-surface transition-colors">Workspace</Link>
+          <Link href="/dashboard" className="hover:text-on-surface transition-colors">Workspace</Link>
           <span>/</span>
-          <Link href={`/contracts/${contractId}`} className="hover:text-on-surface transition-colors">Contract</Link>
+          <Link href={`/dashboard/contracts/${contractId}`} className="hover:text-on-surface transition-colors">Contract</Link>
           <span>/</span>
           <span className="text-primary font-medium">Milestone Review</span>
         </nav>
@@ -61,8 +61,8 @@ export const MilestoneReviewHeader: React.FC<MilestoneReviewHeaderProps> = ({
           <div>
             <span className="text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold block">Protected Payment</span>
             <div className="flex items-baseline gap-1 ">
-              <span className="text-2xl font-bold text-on-surface">৳{amount.toLocaleString()}</span>
-              <span className="text-xs font-bold text-primary">{currency === 'USDC' ? 'BDT' : currency}</span>
+              <span className="text-2xl font-bold text-on-surface">${amount.toLocaleString()}</span>
+              <span className="text-xs font-bold text-primary">{currency === 'USDC' ? 'USD' : currency}</span>
             </div>
           </div>
           <span className="inline-flex items-center gap-1 text-[11px] text-primary font-medium">

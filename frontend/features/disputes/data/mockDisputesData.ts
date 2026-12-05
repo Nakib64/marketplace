@@ -22,7 +22,7 @@ export const DEFAULT_DISPUTE_CASE: DisputeCaseDetail = {
   contractorName: '',
   contractorAddress: '',
   claimedValue: 0,
-  currency: 'BDT',
+  currency: 'USD',
   frozenVaultAddress: '',
   status: 'EVIDENCE',
   lifecycleStep: 1,

@@ -25,7 +25,7 @@ export const PortfolioEditorHeader: React.FC<PortfolioEditorHeaderProps> = ({
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline-variant/30">
       <div className="flex items-center gap-3">
         <Link
-          href="/freelancer/profile/edit"
+          href="/dashboard/profile"
           className="p-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-on-surface-variant hover:text-on-surface transition-colors"
           title="Back to Profile"
         >

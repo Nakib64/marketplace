@@ -13,34 +13,36 @@ export const ZkStateCommitmentBanner: React.FC<ZkStateCommitmentBannerProps> = (
   onVerifyProof,
 }) => {
   return (
-    <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-5 rounded-xl bg-surface-container-low border border-outline-variant/30 mt-6 shadow-sm">
+    <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-5 rounded-md bg-surface-elevated border border-outline">
       <div className="flex items-start gap-3.5">
-        <div className="p-2.5 rounded-lg bg-surface-container-high text-primary shrink-0 border border-outline-variant/20">
-          <span className="material-symbols-outlined text-[22px]">account_tree</span>
+        <div className="p-2.5 rounded-sm bg-surface-secondary text-primary shrink-0 border border-outline">
+          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">account_tree</span>
         </div>
-        <div className="flex flex-col gap-1 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-on-surface">Zero-Knowledge State Commitment</span>
-            <span className="px-2 py-0.5 rounded bg-surface-container-high text-primary  text-[10px] font-semibold">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="font-title text-title-md text-on-surface">Zero-Knowledge State Commitment</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-jade-tint font-label text-label-md text-jade-text">
               Sepolia L1 Anchored
             </span>
           </div>
-          <p className="text-on-surface-variant leading-relaxed">
-            Current Merkle Root: <span className=" text-on-surface font-semibold bg-surface-container px-1.5 py-0.5 rounded select-all border border-outline-variant/20">{merkleRoot}</span>. Batch proofs guarantee cryptographic immutability across all historical accounting logs.
+          <p className="font-body text-body-sm text-on-surface-muted leading-relaxed">
+            Current Merkle Root:{' '}
+            <span className="font-label text-on-surface bg-surface-secondary px-1.5 py-0.5 rounded-sm select-all border border-outline tabular-nums">
+              {merkleRoot}
+            </span>
+            . Batch proofs guarantee cryptographic immutability across all historical accounting logs.
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 w-full lg:w-auto justify-end shrink-0 text-xs">
-        <button
-          type="button"
-          onClick={onVerifyProof || (() => toast.success(`State root ${merkleRoot} verified on Sepolia L1 contract.`))}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-semibold transition-all border border-outline-variant/30 shadow-sm"
-        >
-          <span className="material-symbols-outlined text-[16px] text-primary">security_update_good</span>
-          <span>Verify On-Chain Proof</span>
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onVerifyProof || (() => toast.success(`State root ${merkleRoot} verified on Sepolia L1 contract.`))}
+        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-secondary hover:bg-dark-surface hover:text-on-dark-surface text-on-surface font-label text-label-md border border-outline transition-colors duration-state-change shrink-0 cursor-pointer"
+      >
+        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">security_update_good</span>
+        <span>Verify On-Chain Proof</span>
+      </button>
     </div>
   );
 };

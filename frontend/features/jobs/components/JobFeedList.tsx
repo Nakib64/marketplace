@@ -30,7 +30,7 @@ export function JobFeedList({
     return (
       <div className="flex-1 flex flex-col gap-4">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-44 rounded-2xl bg-white border border-[#e4ebe4] animate-pulse" />
+          <div key={i} className="h-44 rounded-md bg-surface-secondary border border-outline animate-pulse" />
         ))}
       </div>
     );
@@ -41,8 +41,8 @@ export function JobFeedList({
       <div className="flex-1">
         <EmptyState
           icon={Briefcase}
-          title="No Open Jobs Found"
-          description="We couldn't find any job postings matching your current search criteria. Try adjusting your filters or search keywords."
+          title="No Open Service Tenders Found"
+          description="We couldn't find any service tenders matching your current criteria. Try adjusting filters or search terms."
           actionLabel="Clear All Filters"
           onAction={onClearFilters}
         />
@@ -52,23 +52,20 @@ export function JobFeedList({
 
   return (
     <div className="flex-1 flex flex-col gap-4">
-      {/* Feed Control Header */}
-      <div className="flex items-center justify-between bg-white rounded-2xl px-6 py-4 border border-[#e4ebe4] text-xs shadow-xs">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-[#001e00] text-sm">{total} jobs found</span>
-          <span className="text-[#5e6d55]">•</span>
-          <span className="text-[#14a800] font-medium">Page {page} of {totalPages}</span>
+      <div className="flex items-center justify-between bg-surface-elevated rounded-md px-5 py-3.5 border border-outline">
+        <div className="flex items-center gap-2 tabular-nums">
+          <span className="font-title text-title-md text-on-surface">{total} active tenders</span>
+          <span className="text-on-surface-muted">·</span>
+          <span className="font-label text-label-md text-primary">Page {page} of {totalPages}</span>
         </div>
       </div>
 
-      {/* Jobs Cards Feed */}
       <div className="flex flex-col gap-4">
         {jobs.map((job) => (
           <JobCard key={job.id} job={job} />
         ))}
       </div>
 
-      {/* Pagination Bar */}
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 pt-6">
           <Button
@@ -81,11 +78,9 @@ export function JobFeedList({
           >
             Previous
           </Button>
-
-          <span className="px-4 text-xs font-medium text-[#5e6d55]">
+          <span className="px-4 font-label text-label-md text-on-surface-muted tabular-nums">
             {page} / {totalPages}
           </span>
-
           <Button
             variant="outline"
             size="sm"

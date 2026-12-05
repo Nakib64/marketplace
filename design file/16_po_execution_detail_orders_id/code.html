@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — PO Execution Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="lg:hidden h-16 px-4 bg-surface-elevated border-b border-outline flex items-center justify-between sticky top-0 z-30">
+      <a href="../workspace-orders/OrdersLedger.html" class="inline-flex items-center gap-2 text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">PO-2026-8812</span>
+      </a>
+    </header>
+
+    <aside class="hidden lg:flex flex-col justify-between w-[76px] hover:w-[256px] group/sidebar shrink-0 bg-surface-elevated border-r border-outline min-h-[1024px] sticky top-0 z-40 transition-[width] duration-state-change overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 py-5">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="px-5 flex items-center gap-3 whitespace-nowrap">
+          <svg width="32" height="32" viewBox="0 0 30 30" fill="none" class="shrink-0" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#254EDB"></rect><path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle></svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase text-on-surface opacity-0 group-hover/sidebar:opacity-100">MERIDIAN</span>
+        </a>
+        <nav aria-label="Workspace Navigation" class="flex flex-col gap-5 px-3">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 py-1 opacity-0 group-hover/sidebar:opacity-100 whitespace-nowrap">Workspace</span>
+            <a href="../workspace-buyer-rfqs/BuyerRfqs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">request_quote</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Buyer RFQs</span>
+            </a>
+            <a href="../workspace-orders/OrdersLedger.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-dark-surface text-on-dark-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Purchase Orders</span>
+            </a>
+            <a href="../workspace-messages/MessagesWorkrooms.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">chat_bubble</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Messages</span>
+            </a>
+            <a href="../workspace-disputes/DisputesArbitration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">gavel</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Arbitration</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline">
+        <a href="../auth-login/Login.html" class="flex items-center gap-3 px-3 py-2 rounded-sm text-coral-text hover:bg-coral-tint whitespace-nowrap">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 px-5 lg:px-10 py-8 lg:py-10">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+        <!-- Header -->
+        <div class="flex flex-col gap-4 pb-6 border-b border-outline">
+          <a href="../workspace-orders/OrdersLedger.html" class="inline-flex items-center gap-1.5 text-on-surface-muted hover:text-on-surface w-fit">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Back to Purchase Orders</span>
+          </a>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-sm bg-surface-secondary border border-outline tabular-nums">PO-2026-8812</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-surface-secondary text-primary">Dispatched</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-surface-secondary text-on-surface-muted">DDP Gazipur</span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Bengal Corrugated Mills — Q4 Master Cartons
+              </h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button type="button" class="px-4 py-2 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong"><span data-design-text-token="label-md" class="font-label text-label-md">PO PDF</span></button>
+              <button type="button" class="px-4 py-2 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong"><span data-design-text-token="label-md" class="font-label text-label-md">VAT Invoice PDF</span></button>
+              <a href="../workspace-order-review/OrderReview.html" class="px-5 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover"><span data-design-text-token="label-md" class="font-label text-label-md">Approve PO / Rate</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Escrow Milestone Stepper -->
+        <section class="p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-4">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ESCROW RELEASE MILESTONES</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-sm bg-jade-tint border border-outline flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-jade-text">1. Advance Release (30%)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">৳349,710 · Released 14 Nov</span>
+              </div>
+              <span class="material-symbols-outlined text-[22px] text-jade-text" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="p-4 rounded-sm bg-jade-tint border border-outline flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-jade-text">2. On Dispatch (40%)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">৳466,280 · Challan Verified</span>
+              </div>
+              <span class="material-symbols-outlined text-[22px] text-jade-text" aria-hidden="true">local_shipping</span>
+            </div>
+            <div class="p-4 rounded-sm bg-surface-secondary border border-primary flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">3. On GRN Acceptance (30%)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">৳349,710 · Pending Inspection</span>
+              </div>
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">fact_check</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Line Items + Financial Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-4 overflow-x-auto">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Contracted Line Items</h2>
+            <table class="w-full text-left border-collapse min-w-[520px]">
+              <thead>
+                <tr class="border-b border-outline text-on-surface-muted">
+                  <th class="py-2.5 pr-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">SKU &amp; Item</span></th>
+                  <th class="py-2.5 px-3 whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Qty</span></th>
+                  <th class="py-2.5 px-3 whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Unit Price</span></th>
+                  <th class="py-2.5 pl-3 text-right whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Line Total</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline tabular-nums">
+                <tr>
+                  <td class="py-3 pr-3"><span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">5-Ply Kraft Master Cartons</span></td>
+                  <td class="py-3 px-3"><span data-design-text-token="body-sm" class="font-body text-body-sm">12,000 pcs</span></td>
+                  <td class="py-3 px-3"><span data-design-text-token="body-sm" class="font-body text-body-sm">৳45.00</span></td>
+                  <td class="py-3 pl-3 text-right"><span data-design-text-token="title-md" class="font-title text-title-md">৳540,000</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3"><span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Biodegradable Poly Mailers</span></td>
+                  <td class="py-3 px-3"><span data-design-text-token="body-sm" class="font-body text-body-sm">40,000 pcs</span></td>
+                  <td class="py-3 px-3"><span data-design-text-token="body-sm" class="font-body text-body-sm">৳6.20</span></td>
+                  <td class="py-3 pl-3 text-right"><span data-design-text-token="title-md" class="font-title text-title-md">৳248,000</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3"><span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tamper-Evident BOPP Tape</span></td>
+                  <td class="py-3 px-3"><span data-design-text-token="body-sm" class="font-body text-body-sm">3,000 rolls</span></td>
+                  <td class="py-3 px-3"><span data-design-text-token="body-sm" class="font-body text-body-sm">৳70.00</span></td>
+                  <td class="py-3 pl-3 text-right"><span data-design-text-token="title-md" class="font-title text-title-md">৳210,000</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-4 p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-4">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Financial Breakdown</h2>
+            <div class="flex flex-col gap-2.5 tabular-nums">
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Subtotal</span><span data-design-text-token="body-md" class="font-body text-body-md">৳998,000</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">VAT (15% Mushak)</span><span data-design-text-token="body-md" class="font-body text-body-md">৳149,700</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">DDP Freight</span><span data-design-text-token="body-md" class="font-body text-body-md">৳18,000</span></div>
+              <div class="flex justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Platform Fee (Waived Pro)</span><span data-design-text-token="body-md" class="font-body text-body-md">৳0</span></div>
+              <div class="pt-3 border-t border-outline flex justify-between items-baseline">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Escrow</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">৳1,165,700</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Execution Panels (Interactive Tabs: GRN Inspection / Shipment Dispatch / Bank Transfer Proof) -->
+        <section class="p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-2 border-b border-outline pb-4" role="tablist" aria-label="PO Execution Forms">
+            <button type="button" role="tab" aria-selected="true" data-panel="grn" class="exec-tab px-4 py-2 rounded-full bg-dark-surface text-on-dark-surface"><span data-design-text-token="label-md" class="font-label text-label-md">GRN Inspection Form</span></button>
+            <button type="button" role="tab" aria-selected="false" data-panel="dispatch" class="exec-tab px-4 py-2 rounded-full bg-surface-secondary text-on-surface-muted hover:text-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Shipment Dispatch Form</span></button>
+            <button type="button" role="tab" aria-selected="false" data-panel="funding" class="exec-tab px-4 py-2 rounded-full bg-surface-secondary text-on-surface-muted hover:text-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Escrow Funding &amp; EFT Proof</span></button>
+          </div>
+
+          <!-- Panel 1: GRN Inspection -->
+          <div id="panel-grn" class="exec-panel grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="grn-challan" data-design-text-token="label-md" class="font-label text-label-md">Challan / Waybill Reference</label>
+              <input id="grn-challan" type="text" value="CH-2026-9941" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="grn-accepted" data-design-text-token="label-md" class="font-label text-label-md">Accepted Quantity (%)</label>
+              <input id="grn-accepted" type="number" value="100" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="grn-notes" data-design-text-token="label-md" class="font-label text-label-md">QC Inspector Notes</label>
+              <input id="grn-notes" type="text" placeholder="Burst strength &amp; moisture check passed" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm">
+            </div>
+            <div class="md:col-span-3 flex justify-end">
+              <button type="button" class="px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover"><span data-design-text-token="label-lg" class="font-label text-label-lg">Accept GRN &amp; Release Final 30%</span></button>
+            </div>
+          </div>
+
+          <!-- Panel 2: Shipment Dispatch -->
+          <div id="panel-dispatch" class="exec-panel hidden grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="ship-carrier" data-design-text-token="label-md" class="font-label text-label-md">Logistics Carrier</label>
+              <input id="ship-carrier" type="text" value="Steadfast Freight &amp; Covered Van" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="ship-vehicle" data-design-text-token="label-md" class="font-label text-label-md">Vehicle / Tracking No.</label>
+              <input id="ship-vehicle" type="text" value="DHAKA-METRO-U-11-4829" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="ship-eta" data-design-text-token="label-md" class="font-label text-label-md">Estimated Arrival</label>
+              <input id="ship-eta" type="date" value="2026-11-24" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums">
+            </div>
+            <div class="md:col-span-3 flex justify-end">
+              <button type="button" class="px-6 py-2.5 rounded-full bg-dark-surface text-on-dark-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Log Dispatch &amp; Upload Challan</span></button>
+            </div>
+          </div>
+
+          <!-- Panel 3: Bank Transfer Proof -->
+          <div id="panel-funding" class="exec-panel hidden grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="eft-ref" data-design-text-token="label-md" class="font-label text-label-md">BEFTN / RTGS Reference</label>
+              <input id="eft-ref" type="text" value="RTGS-BRAC-8829104" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="eft-bank" data-design-text-token="label-md" class="font-label text-label-md">Originating Bank</label>
+              <input id="eft-bank" type="text" value="BRAC Bank PLC — Gulshan Corporate" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="eft-amount" data-design-text-token="label-md" class="font-label text-label-md">Deposited Amount (৳)</label>
+              <input id="eft-amount" type="text" value="1,165,700" class="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums">
+            </div>
+            <div class="md:col-span-3 flex flex-wrap justify-end gap-3">
+              <button type="button" class="px-5 py-2.5 rounded-full border border-outline bg-surface-elevated text-on-surface"><span data-design-text-token="label-lg" class="font-label text-label-lg">Pay Online via SSLCommerz</span></button>
+              <button type="button" class="px-6 py-2.5 rounded-full bg-primary text-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Submit EFT Deposit Proof</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Timeline Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-md bg-surface-elevated border border-outline flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DEPOSIT PROOFS</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">RTGS Verified · ৳1,165,700</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">12 Nov 2026 · BRAC Bank</span>
+          </div>
+          <div class="p-5 rounded-md bg-surface-elevated border border-outline flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SHIPMENTS</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">2 Covered Vans Dispatched</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Challan #CH-2026-9941</span>
+          </div>
+          <div class="p-5 rounded-md bg-surface-elevated border border-outline flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">GOODS RECEIPT NOTES</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1 GRN Awaiting Sign-Off</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gazipur Gate 3</span>
+          </div>
+          <div class="p-5 rounded-md bg-surface-elevated border border-outline flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MUSHAK 6.3 INVOICES</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">INV-2026-4410 Issued</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">15% VAT Compliant</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.exec-tab');
+      var panels = document.querySelectorAll('.exec-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-panel');
+          tabs.forEach(function (t) {
+            var sel = t === tab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.className = sel
+              ? 'exec-tab px-4 py-2 rounded-full bg-dark-surface text-on-dark-surface'
+              : 'exec-tab px-4 py-2 rounded-full bg-surface-secondary text-on-surface-muted hover:text-on-surface';
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('hidden', p.id !== 'panel-' + target);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

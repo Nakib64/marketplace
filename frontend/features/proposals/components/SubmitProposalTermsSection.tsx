@@ -40,11 +40,11 @@ export const SubmitProposalTermsSection: React.FC<SubmitProposalTermsSectionProp
             <span>Proposed Total Compensation</span>
             <span className="text-[11px] text-primary flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              {bidAmount === targetBudget ? 'Matching Target Budget' : `${bidAmount < targetBudget ? '-' : '+'}৳${Math.abs(bidAmount - targetBudget).toLocaleString()} vs. budget`}
+              {bidAmount === targetBudget ? 'Matching Target Budget' : `${bidAmount < targetBudget ? '-' : '+'}$${Math.abs(bidAmount - targetBudget).toLocaleString()} vs. budget`}
             </span>
           </label>
           <div className="relative flex items-center">
-            <span className="absolute left-3 text-lg text-on-surface-variant font-bold">৳</span>
+            <span className="absolute left-3 text-lg text-on-surface-variant font-bold">$</span>
             <input
               type="number"
               value={bidAmount || ''}
@@ -53,7 +53,7 @@ export const SubmitProposalTermsSection: React.FC<SubmitProposalTermsSectionProp
             />
             <div className="absolute right-2 flex items-center gap-1 bg-surface-container-high px-2 py-0.5 rounded text-xs text-on-surface">
               <span className="w-2 h-2 rounded-full bg-primary" />
-              <span>BDT</span>
+              <span>USD</span>
             </div>
           </div>
         </div>

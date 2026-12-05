@@ -1,0 +1,543 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Verified B2B Catalog &amp; MOQ Tiers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Solid Matte Top Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 h-[76px] bg-surface border-b border-outline">
+    <div class="max-w-[1360px] mx-auto h-full px-5 lg:px-10 flex items-center justify-between gap-6">
+      <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3 shrink-0">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+          <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest text-on-surface uppercase">MERIDIAN</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8 h-full">
+        <a href="ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary h-full inline-flex items-center">Catalog</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#collections" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Collections</a>
+        <a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Suppliers</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Open RFQs</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#escrow-flow" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Escrow Flow</a>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <a href="../product-detail/ProductDetail.html" aria-label="Open RFQ Basket (3 items)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-coral text-on-coral tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md">3</span>
+          </span>
+        </a>
+        <a href="../auth-login/Login.html" data-design-text-token="label-lg" class="hidden sm:inline-block font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sign In</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Post RFQ ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-[76px]">
+    <!-- Editorial Page Header -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 pt-12 pb-8 border-b border-outline">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">VERIFIED B2B PROCUREMENT CATALOG</p>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Factory-Direct B2B SKUs
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+            Direct mill inventory with transparent BDT (৳) volume tiers and escrow-protected Purchase Orders.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-6 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">148</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Active Mill SKUs</span>
+          </div>
+          <div class="w-px h-10 bg-outline"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">98.7%</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Avg. On-Time GRN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric 12-Col Layout: Sticky Filter Rail (3 cols) + 3-Col Borderless Catalog (9 cols) -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left (3 cols): Sticky Editorial Filter Rail -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-[104px] flex flex-col gap-6 border-t border-outline pt-6">
+          <div class="flex flex-col gap-2">
+            <label for="catalog-search" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SEARCH CATALOG</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="catalog-search" type="search" placeholder="SKU, material, or mill..." class="w-full h-11 pl-10 pr-3 rounded-sm bg-surface-elevated border border-outline text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-4 border-t border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">CATEGORIES</span>
+            <div class="flex flex-col gap-1" role="tablist" aria-label="SKU categories">
+              <button type="button" role="tab" aria-selected="true" data-category="all" class="cat-pill text-left py-2 px-3 rounded-sm bg-dark-surface text-on-dark-surface">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All Categories (8)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="packaging" class="cat-pill text-left py-2 px-3 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Packaging &amp; Corrugated</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="textiles" class="cat-pill text-left py-2 px-3 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Textiles &amp; RMG Trim</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="hardware" class="cat-pill text-left py-2 px-3 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Industrial Hardware</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="workspace" class="cat-pill text-left py-2 px-3 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Corporate Workspace</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-4 pt-4 border-t border-outline">
+            <div class="flex flex-col gap-1.5">
+              <label for="max-price" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MAX UNIT PRICE (৳)</label>
+              <input id="max-price" type="number" min="1" placeholder="e.g. 500" class="w-full h-10 px-3 rounded-sm bg-surface-elevated border border-outline text-body-sm tabular-nums focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="max-moq" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MAX MOQ (UNITS)</label>
+              <input id="max-moq" type="number" min="1" placeholder="e.g. 1000" class="w-full h-10 px-3 rounded-sm bg-surface-elevated border border-outline text-body-sm tabular-nums focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-outline flex flex-col gap-3">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">KYB Audited Only</span>
+              <input id="kyb-checkbox" type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-primary">
+            </label>
+          </div>
+        </aside>
+
+        <!-- Right (9 cols): Sort Bar + 3-Col Borderless SKU Grid -->
+        <div class="lg:col-span-9 flex flex-col gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline">
+            <p id="results-count" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+              Showing 7 of 8 verified SKUs
+            </p>
+            <div class="flex items-center gap-3">
+              <label for="catalog-sort" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SORT</label>
+              <select id="catalog-sort" class="h-10 px-4 rounded-full bg-surface-elevated border border-outline text-body-sm font-medium text-on-surface focus:border-primary focus:ring-0">
+                <option value="featured">Featured</option>
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price: Low–High</option>
+                <option value="price-desc">Price: High–Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3-Column Borderless SKU Grid -->
+          <div id="sku-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 items-start">
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="packaging" data-price="48" data-moq="500" data-kyb="true" data-order="1" data-text="double-wall kraft shipping cartons 32 ect 5-ply bengal corrugated mills mrd-pkg-104">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw3KWBIc_LGxPKXZqFQPb-ln5YNLX-nf9G72l1qPi7I2Zv3L_iUMb-B3kj1b4sWq23UYD3STi_WJa-5uCQYqtiDq1_WRJhQR_jt3_PQPIDlAMQSA6me8VU1IVqbNF0w2NG21nHIBxiJyNv3rduWqWYA5eYJ39V5vKU_3bbKKqeYFiK44MmYkwXTFyD2ie-xH5xKQDzL4ZGehUOKCtsdNNOqrbs3XGbWawkWB2OA4l-JjwrI9LScdh7P-QumpY" alt="Double-Wall Kraft Shipping Cartons" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-PKG-104</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">KYB Audited</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Double-Wall Kraft Cartons</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">32 ECT · 5-Ply Export Corrugated</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳48 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ pc</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 500</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="packaging" data-price="14" data-moq="2000" data-kyb="true" data-order="2" data-text="tamper-evident poly mailers 65 micron recycled ldpe dhaka poly mrd-pkg-209">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4kixRECHiz3Ixh4R3TkC5U3VW_VbRC0qyv3cQOcVQlU5_gJ0HLY3tpVD8NWsgIByTmVugf2VbwlTlCD8WcyOa0LTsriXFSiqeLFHFUQL4_R0DNdQ9qyRv2pvzOEMlW0mLgbrI9Lv9prVP-t8_JuqJaR1951_8MIWNSnQxLBBKutO0poSVU1RY40FPJ_Z2Ey8LhRbZpcP0u9cn7yXf_AFSw7s-AGzo1q3oPNUisCSiXUu2ENTi5MAOuwrf" alt="Tamper-Evident Poly Mailers" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-PKG-209</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">KYB Audited</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tamper-Evident Poly Mailers</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">65 Micron · Dual Adhesive Seal</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳14 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ pc</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 2,000</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="textiles" data-price="320" data-moq="300" data-kyb="true" data-order="3" data-text="combed ring-spun cotton twill fabric 280 gsm narayanganj fine twill mrd-tex-312">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjMe2zgBwsyfG9PHiN3XmSp-zCOJsaieuuDd4mc4QJDpzh38iF9sD5Ejbk1EGkLRr5te9dApKtWTjRuGoZm9LnHdqhLZFhWXDhuKDEei_QWFfcCbhJi_HHB4QmsR79Vqac8GmDo69-vwDibFegJzUUGk0y3PpIaSW1UEnmB-2-Dm_0TBnBmq8xl1_spOoM5Gzg6xg5E39dztesV1TiQBatmIw-glB16WTS6_Bo0cQzk-GHr-mBRsfaAWaOpg" alt="Combed Ring-Spun Cotton Twill" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-TEX-312</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">KYB Audited</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ring-Spun Cotton Twill</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">280 GSM · OEKO-TEX Standard 100</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳320 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ yd</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 300</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="textiles" data-price="7" data-moq="5000" data-kyb="true" data-order="4" data-text="high-density damask woven labels rmg trim care label mrd-tex-418">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmAt6b9utwa58jSd02ACDBqeQvMNI6r0xj-ZA8jqQ_ZI0-yDcr5CZ7vc10SSJDQq4mf8vf7LGySp_FzBBGxUTcrX-kAsgKDe_H1gX7byDOuAzxtwQ19xOYbhxZ5Bpj3Wzs1c1iUVdjT4dPyMRk6HuCvpI1J80oB4ecisCakSVsLPfmlYKNF9_qyg-IGPP_IHrMmlMOBusxuacjgyVQI9doPQM6zykTgVirvW5AU4bvvXZpNZZsWJNkXKw" alt="High-Density Damask Woven Labels" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-TEX-418</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">KYB Audited</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Damask Woven Brand Labels</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">100 Denier · Ultrasonic Edge Cut</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳7 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ pc</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 5,000</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="hardware" data-price="1450" data-moq="40" data-kyb="true" data-order="5" data-text="ss316 stainless steel industrial pipe flange delta precision alloy mrd-hdw-501">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA60LzHefm2lH5k2F4FpeiXkN5uMwADv2AIXCnsneJh-ftsHhacIPY_RqBRRedFpgda1KBInq1bgy3CdGmrWXiBIcpKyB18BEcoZtKEkot6dcaI8IKKzwlpD21064zRBuqB53RJHICO9pWIFPyp0ujDxmCGhpcfmMj8jSvq8_85syNWcE42bMUvSefF23N6Vl81zpm1JE5FwVnDqXUOOBDM6wWxhCWfzZajegd060udWjfc6F7xlHKI56A" alt="SS316 Stainless Pipe Flange" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-HDW-501</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">KYB Audited</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SS316 Forged Pipe Flange</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">ANSI B16.5 · Class 150 Raised Face</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳1,450 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ pc</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 40</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="hardware" data-price="95" data-moq="1000" data-kyb="true" data-order="6" data-text="anodized aluminum hex fasteners m8 cnc machined delta precision mrd-hdw-522">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtHZfqKyE-j_s9DPhLVWjtLk2Mv1cSHEzJX61x_lKhNJx_O26zWAg8wqtEpl7AEwDI8uAFM2AEc88OOeSqYOMXGMNaxndNRvUeX0r35Qp4w21Uh9ElRfohp_wmvuVFScRh6ulCx8geQ5ZJlD4n8ETdjlIIFR3qCPSkOy-VeCzDmX-xaTK2a8KAZcIZrlj3IGwNRiI2HXm3GLT1_nwqPrfI4FlXsCzlxcuDPVuYOWwTl-QUaEjUUWukQ5S3tt_aNUQmQg" alt="Anodized Aluminum Precision Fasteners" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-HDW-522</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">KYB Audited</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CNC Anodized Hex Fasteners</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">6061-T6 Alloy · M8 ISO Tolerance</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳95 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ set</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 1,000</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="workspace" data-price="16800" data-moq="15" data-kyb="true" data-order="7" data-text="ergonomic mesh task chair corporate office seating dhaka studio mrd-wks-604">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD33RsaeLDE-a2z1ZBl2I0sfNqGjG6W1TsED-7YmPVPpmmKmhTXczPn2pomHp_8387ERh_enSm2aXZ0l94AenZtbAw7hG7GexNkH9dIKNrt1Eip6frwlqfWcecyoDtJ_xPf_duOl2MUO91PW0NE_b2onq23WIdkiIn-b7Ae5ntcZ7jTR2sXF4qLqBk95rbzf8q3nrjufR9L-lE1-TsnNenIv0uX1MNFKZRIMXtIpf4635tVrWD5fbBnPAOnzMKx" alt="Ergonomic Mesh Task Chair" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-WKS-604</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">KYB Audited</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ergonomic Mesh Task Chair</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">BIFMA Class-4 · Synchro-Tilt Base</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳16,800 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ unit</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 15</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="sku-item flex flex-col gap-3.5 group" data-category="workspace" data-price="24500" data-moq="10" data-kyb="false" data-order="8" data-text="acoustic modular workstation desk steel frame corporate workspace mrd-wks-619">
+              <a href="../product-detail/ProductDetail.html" class="block aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwQWKhwHrTaCOPrT92RvyhgemZr11s963ZXT85K8LasTOCa8455FsgBDysWUFvGK6lWf5Z3qGmGnjtPWlITn73lL14kEe7QCyPandN3KrZZBTPoRte19J4iK6V_J9nEPP7tfCXe_sPy_uAEgFjLk3qVK5_VCCrD_1gugNSMm0XQAuuWP6StLrjszWk_o0tsh9RqOxQ1UDLGLkI-Fk10NZaqW16m1N-vaLKcsRAIWUiwqM64SI86th-DVRAHf_1dg" alt="Modular Acoustic Workstation" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+              </a>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">MRD-WKS-619</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Audit Pending</span>
+                </div>
+                <a href="../product-detail/ProductDetail.html" class="hover:text-primary transition-colors duration-state-change">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Modular Acoustic Workstation</h2>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Powder-Coated Steel · PET Felt Baffle</p>
+                <div class="pt-2 mt-1 border-t border-outline flex items-baseline justify-between gap-2 tabular-nums">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">৳24,500 <span class="font-body text-body-sm text-on-surface-muted font-normal">/ unit</span></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">MOQ 10</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden py-20 text-center border border-outline rounded-md bg-surface-elevated">
+            <div class="max-w-md mx-auto flex flex-col items-center gap-4 px-6">
+              <span class="material-symbols-outlined text-[36px] text-on-surface-muted" aria-hidden="true">inventory_2</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No matching factory SKUs</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Adjust your unit price ceiling, MOQ threshold, or category filter to view verified mill inventory.
+              </p>
+              <button id="reset-filters-btn" type="button" class="mt-2 rounded-full bg-dark-surface text-on-dark-surface px-6 py-2.5 hover:bg-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pagination Bar -->
+          <nav aria-label="Catalog pagination" class="mt-6 pt-8 border-t border-outline flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Page 1 of 3 · 148 Verified SKUs</span>
+            <div class="flex items-center gap-2">
+              <button type="button" disabled class="rounded-full border border-outline bg-surface-secondary px-4 py-2 text-on-surface-muted cursor-not-allowed">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Previous</span>
+              </button>
+              <button type="button" aria-current="page" class="w-9 h-9 rounded-full bg-dark-surface text-on-dark-surface inline-flex items-center justify-center tabular-nums">
+                <span data-design-text-token="label-md" class="font-label text-label-md">1</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded-full border border-outline text-on-surface hover:border-on-surface inline-flex items-center justify-center tabular-nums transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">2</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded-full border border-outline text-on-surface hover:border-on-surface inline-flex items-center justify-center tabular-nums transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">3</span>
+              </button>
+              <button type="button" class="rounded-full border border-outline px-4 py-2 text-on-surface hover:border-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Next</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Anchor Footer -->
+  <footer class="bg-dark-surface text-on-dark-surface border-t border-dark-outline">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-10 py-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">© 2026 MERIDIAN Trade Technologies Ltd. Currency: BDT (৳).</p>
+      <div class="flex items-center gap-6">
+        <a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface">Suppliers</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface">Open RFQs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('catalog-search');
+      var maxPriceInput = document.getElementById('max-price');
+      var maxMoqInput = document.getElementById('max-moq');
+      var kybCheckbox = document.getElementById('kyb-checkbox');
+      var sortSelect = document.getElementById('catalog-sort');
+      var catPills = document.querySelectorAll('.cat-pill');
+      var grid = document.getElementById('sku-grid');
+      var items = Array.prototype.slice.call(document.querySelectorAll('.sku-item'));
+      var emptyState = document.getElementById('empty-state');
+      var resultsCount = document.getElementById('results-count');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var activeCat = 'all';
+
+      function applyFilters() {
+        var q = searchInput.value.trim().toLowerCase();
+        var maxP = maxPriceInput.value ? parseFloat(maxPriceInput.value) : Infinity;
+        var maxM = maxMoqInput.value ? parseInt(maxMoqInput.value, 10) : Infinity;
+        var kybOnly = kybCheckbox.checked;
+        var sortVal = sortSelect.value;
+
+        var sorted = items.slice().sort(function (a, b) {
+          var pa = parseFloat(a.getAttribute('data-price'));
+          var pb = parseFloat(b.getAttribute('data-price'));
+          var oa = parseInt(a.getAttribute('data-order'), 10);
+          var ob = parseInt(b.getAttribute('data-order'), 10);
+          if (sortVal === 'price-asc') return pa - pb;
+          if (sortVal === 'price-desc') return pb - pa;
+          if (sortVal === 'newest') return ob - oa;
+          return oa - ob;
+        });
+
+        var visible = 0;
+        sorted.forEach(function (el) {
+          grid.appendChild(el);
+          var cat = el.getAttribute('data-category');
+          var price = parseFloat(el.getAttribute('data-price'));
+          var moq = parseInt(el.getAttribute('data-moq'), 10);
+          var kyb = el.getAttribute('data-kyb') === 'true';
+          var text = el.getAttribute('data-text');
+
+          var match = (activeCat === 'all' || cat === activeCat) &&
+                      (!q || text.indexOf(q) !== -1) &&
+                      (price <= maxP) &&
+                      (moq <= maxM) &&
+                      (!kybOnly || kyb);
+
+          el.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+
+        resultsCount.textContent = 'Showing ' + visible + ' of ' + items.length + ' verified SKUs';
+        emptyState.classList.toggle('hidden', visible !== 0);
+      }
+
+      catPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCat = pill.getAttribute('data-category');
+          catPills.forEach(function (p) {
+            p.setAttribute('aria-selected', 'false');
+            p.className = 'cat-pill text-left py-2 px-3 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary transition-colors duration-state-change';
+          });
+          pill.setAttribute('aria-selected', 'true');
+          pill.className = 'cat-pill text-left py-2 px-3 rounded-sm bg-dark-surface text-on-dark-surface';
+          applyFilters();
+        });
+      });
+
+      [searchInput, maxPriceInput, maxMoqInput].forEach(function (inp) { inp.addEventListener('input', applyFilters); });
+      kybCheckbox.addEventListener('change', applyFilters);
+      sortSelect.addEventListener('change', applyFilters);
+
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        maxPriceInput.value = '';
+        maxMoqInput.value = '';
+        kybCheckbox.checked = false;
+        activeCat = 'all';
+        catPills[0].click();
+      });
+
+      applyFilters();
+    })();
+  </script>
+
+
+</body></html>

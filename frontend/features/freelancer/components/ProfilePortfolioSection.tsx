@@ -51,7 +51,7 @@ export const ProfilePortfolioSection: React.FC<ProfilePortfolioSectionProps> = (
         </div>
 
         <Link
-          href="/freelancer/profile/portfolio/new"
+          href="/dashboard/profile/portfolio/new"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-xs font-bold shadow-md transition-all cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -70,7 +70,7 @@ export const ProfilePortfolioSection: React.FC<ProfilePortfolioSectionProps> = (
             Adding projects increases your profile strength and helps clients evaluate your engineering and design expertise.
           </p>
           <Link
-            href="/freelancer/profile/portfolio/new"
+            href="/dashboard/profile/portfolio/new"
             className="inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-xs font-semibold text-primary transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -100,7 +100,7 @@ export const ProfilePortfolioSection: React.FC<ProfilePortfolioSectionProps> = (
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       {imageCount > 1 && (
-                        <span className="absolute bottom-2 right-2 bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
+                        <span className="absolute bottom-2 right-2 bg-dark-surface text-on-dark-surface text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center gap-1 border border-dark-outline">
                           <Layers className="w-3 h-3 text-primary" />
                           <span>{imageCount} screenshots</span>
                         </span>
@@ -140,7 +140,7 @@ export const ProfilePortfolioSection: React.FC<ProfilePortfolioSectionProps> = (
 
                   <div className="flex items-center gap-1">
                     <Link
-                      href={`/freelancer/profile/portfolio/${item.id}`}
+                      href={`/dashboard/profile/portfolio/${item.id}`}
                       className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer"
                       title="Edit project & rearrange screenshots"
                     >

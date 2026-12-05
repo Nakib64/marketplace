@@ -52,7 +52,7 @@ export function AdminGovernanceView() {
             </button>
           </div>
           {chainResult && (
-            <p className={`text-xs font-semibold ${chainResult.valid ? 'text-emerald-700' : 'text-error'}`}>
+            <p className={`text-xs font-semibold ${chainResult.valid ? 'text-jade-text' : 'text-error'}`}>
               {chainResult.valid ? `Valid (${chainResult.checkedCount} entries) · Tip ${chainResult.latestHash?.slice(0, 14)}...` : `Broken at ${chainResult.brokenLogId}`}
             </p>
           )}
@@ -98,7 +98,7 @@ export function AdminGovernanceView() {
                 <tr key={r.id}>
                   <td className="py-3 px-4 font-bold">{r.actionType} <span className="block text-[10px] font-normal text-outline">{r.targetType}: {r.targetId}</span></td>
                   <td className="py-3 px-4">{r.makerAdmin.email}</td>
-                  <td className="py-3 px-4 font-bold text-primary">{r.amount ? `৳${Number(r.amount).toLocaleString()}` : '—'}</td>
+                  <td className="py-3 px-4 font-bold text-primary">{r.amount ? `$${Number(r.amount).toLocaleString()}` : '—'}</td>
                   <td className="py-3 px-4 font-bold">{r.status}</td>
                   <td className="py-3 px-4 text-right">
                     {r.status === 'PENDING' ? (

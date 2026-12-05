@@ -89,8 +89,8 @@ export function JobEditModal({ isOpen, job, onClose, onSuccess }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-outline-variant bg-white p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/65 p-4">
+      <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-md border border-outline bg-surface-elevated p-6 animate-in fade-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
           <div className="flex items-center gap-2 text-primary">
             <Briefcase className="h-5 w-5" />
@@ -137,10 +137,10 @@ export function JobEditModal({ isOpen, job, onClose, onSuccess }: Props) {
 
             <div>
               <label className="block text-xs font-bold text-on-surface mb-1.5">
-                Escrow Budget (৳ BDT)
+                Escrow Budget ($ USD)
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-2 text-outline font-bold text-xs">৳</span>
+                <span className="absolute left-3.5 top-2 text-outline font-bold text-xs">$</span>
                 <input
                   type="number"
                   min="1"
@@ -242,7 +242,7 @@ export function JobEditModal({ isOpen, job, onClose, onSuccess }: Props) {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="px-5 py-2 text-xs font-bold rounded-xl bg-primary hover:bg-[#108a00] text-white transition-colors flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                className="px-5 py-2 text-xs font-bold rounded-md bg-primary hover:bg-primary-hover text-on-primary transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
                 Save Job Changes

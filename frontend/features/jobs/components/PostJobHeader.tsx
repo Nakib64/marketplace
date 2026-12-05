@@ -7,11 +7,11 @@ export function PostJobHeader() {
     <div className="flex flex-col gap-4">
       {/* Breadcrumbs */}
       <nav className="flex items-center gap-1.5 text-xs text-on-surface-variant ">
-        <Link href="/client/jobs" className="hover:text-primary transition-colors">
+        <Link href="/dashboard/jobs" className="hover:text-primary transition-colors">
           Client Workspace
         </Link>
         <ChevronRight className="w-3 h-3 text-outline-variant shrink-0" />
-        <Link href="/client/jobs" className="hover:text-primary transition-colors">
+        <Link href="/dashboard/jobs" className="hover:text-primary transition-colors">
           Job RFPs
         </Link>
         <ChevronRight className="w-3 h-3 text-outline-variant shrink-0" />

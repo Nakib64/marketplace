@@ -38,7 +38,7 @@ export const ClientDashboardBanner: React.FC = () => {
           <span>Add Funds</span>
         </button>
         <Link
-          href="/client/jobs/new"
+          href="/dashboard/jobs/new"
           className="px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm"
         >
           <span className="material-symbols-outlined text-[18px]">add</span>

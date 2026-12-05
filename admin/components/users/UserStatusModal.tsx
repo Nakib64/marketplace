@@ -39,8 +39,8 @@ export function UserStatusModal({ user, targetBannedState, onClose, onSuccess }:
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="w-full max-w-md rounded-2xl border border-outline-variant bg-white p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/65 p-4">
+      <div className="w-full max-w-md rounded-md border border-outline bg-surface-elevated p-6 animate-in fade-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between border-b border-outline-variant pb-3 mb-4">
           <div className="flex items-center gap-2">
             {targetBannedState ? (

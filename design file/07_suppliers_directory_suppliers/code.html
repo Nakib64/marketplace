@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Verified Suppliers &amp; Manufacturers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Solid Matte Top Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 h-[76px] bg-surface border-b border-outline">
+    <div class="max-w-[1360px] mx-auto h-full px-5 lg:px-10 flex items-center justify-between gap-6">
+      <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3 shrink-0">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+          <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest text-on-surface uppercase">MERIDIAN</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8 h-full">
+        <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Catalog</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#collections" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Collections</a>
+        <a href="SuppliersDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary h-full inline-flex items-center">Suppliers</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Open RFQs</a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html#escrow-flow" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Escrow Flow</a>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <a href="../product-detail/ProductDetail.html" aria-label="Open RFQ Basket (3 items)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-coral text-on-coral tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md">3</span>
+          </span>
+        </a>
+        <a href="../auth-login/Login.html" data-design-text-token="label-lg" class="hidden sm:inline-block font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sign In</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Post RFQ ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-[76px]">
+    <!-- Editorial Header -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 pt-12 pb-8 border-b border-outline">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">KYB AUDITED INDUSTRIAL NETWORK</p>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Verified Suppliers &amp; Manufacturers
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+            Every factory storefront is audited against RJSC incorporation, Trade License, e-TIN, and VAT/BIN before accepting escrow Purchase Orders.
+          </p>
+        </div>
+        <div class="flex items-center gap-6 shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">42</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Audited Mills</span>
+          </div>
+          <div class="w-px h-10 bg-outline"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4 Hubs</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Dhaka · Gazipur · Narayanganj · Savar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Audited Mill Asymmetric Spotlight (7/5) -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 py-10 border-b border-outline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <a href="../supplier-showroom/SupplierShowroom.html" class="lg:col-span-7 block aspect-[16/9] bg-surface-secondary overflow-hidden group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCq2G1nje13xDSsMQ9Fj_5miEixSBRpjE1wHfKMs_PMvTpOXmXaBdiytfqS48erNuZgVmYKu4Eo8vvnMds41bGNzSckuKte_9tXAXV8Kr_nLb30npC9Se41OFOkc8X9yFiS5AdoaJL_gCeUcj7SnWIfbmGGZroMDJgk9QvhFXDvNR3FAMGjNPTzKbHZvggEjzUUh2LoQE-O9xeXDpoF0NBQm_hoHgOgb-pwMjpjdQMLiPAK9ULaQnvHU5oWZg" alt="Bengal Corrugated Mills Ltd." class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-state-change">
+        </a>
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">FEATURED PARTNER · GAZIPUR</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Bengal Corrugated Mills Ltd.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            18,000 MT annual export carton capacity with automated 5-ply &amp; 7-ply corrugation lines and 99.1% on-time GRN pass rate.
+          </p>
+          <div class="grid grid-cols-3 gap-4 py-4 border-y border-outline tabular-nums">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted block">ON-TIME</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">99.1%</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted block">COMPLETED</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">312 POs</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted block">SKUs</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">24 Active</span>
+            </div>
+          </div>
+          <a href="../supplier-showroom/SupplierShowroom.html" class="self-start rounded-full bg-dark-surface text-on-dark-surface px-6 py-3 hover:bg-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Mill Showroom ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & City Filter Bar -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 py-6 border-b border-outline">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="relative w-full md:max-w-md">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="supplier-search" type="search" placeholder="Search factory name, specialty, or Incoterms..." aria-label="Search suppliers" class="w-full h-11 pl-11 pr-4 rounded-full bg-surface-elevated border border-outline text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter by manufacturing city">
+          <button type="button" role="tab" aria-selected="true" data-city="all" class="city-pill rounded-full bg-dark-surface text-on-dark-surface px-4 py-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All Cities</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-city="dhaka" class="city-pill rounded-full border border-outline-strong text-on-surface-muted px-4 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Dhaka</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-city="gazipur" class="city-pill rounded-full border border-outline-strong text-on-surface-muted px-4 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Gazipur</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-city="narayanganj" class="city-pill rounded-full border border-outline-strong text-on-surface-muted px-4 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Narayanganj</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-city="savar" class="city-pill rounded-full border border-outline-strong text-on-surface-muted px-4 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Savar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Architectural Mill Index -->
+    <section class="max-w-[1360px] mx-auto px-5 lg:px-10 py-12">
+      <div id="supplier-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 items-start">
+
+        <article class="supplier-card flex flex-col gap-4 group" data-city="narayanganj" data-text="narayanganj fine twill trim textiles woven fabric rmg exw ddp dhaka">
+          <a href="../supplier-showroom/SupplierShowroom.html" class="block aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQ9FtnEMGMqeOA8sxeoMl_MPTZPgWLgiZ0x8G-ih1Gcfa2kGTtIJ0szTIDGXLWRN5CW4f6xnFUNeuXu075LqshAbMAJPyQTL5iNBJdPtOR0DFP8gGmuYA4exUl_-m67wLxyaModgb8kTPLO-Yd0ZKIYIiCoqH2S6zqCOfAkJzft_2OTSQPYhqBUVtzz8WxEqMHyzfR5AbEZFKwHmQpZmxKoxC65qUOhk9aj8-Jt4NXRxfOi5nAFT-IFQ" alt="Narayanganj Fine Twill &amp; Trim" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+          </a>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">NARAYANGANJ · KYB AUDITED</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">98.6% On-Time</span>
+            </div>
+            <a href="../supplier-showroom/SupplierShowroom.html" class="hover:text-primary transition-colors duration-state-change">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Narayanganj Fine Twill &amp; Trim</h3>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">OEKO-TEX Standard 100 combed cotton twill &amp; damask woven labels · EXW, DDP Dhaka · 19 Active SKUs</p>
+          </div>
+        </article>
+
+        <article class="supplier-card flex flex-col gap-4 group" data-city="savar" data-text="delta precision alloy works savar industrial hardware stainless fasteners cnc exw">
+          <a href="../supplier-showroom/SupplierShowroom.html" class="block aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp15H64-RnO2Sn30Fs-kqtk7QaIoxc7iGjXJnxN2fFlfWZye8HK8PqwSO3Fo-BtVJ9auv0wiCVPyEl-oEJxQDqZtWiX2gukMdJvA0LX5W5EV9tSEohg-UoPxdsY8zE3YvqeDOW5LLEF5QrwC6-3MgiZtLAuAkOAHv6-6r3Xrhv2v8H2SA6eyBMf1uonHFoLiJU2LwIL9rMIPexJORuHDFPsPAe4wAwivKiSYECvYX87IaGpeCYTLuY0zE" alt="Delta Precision Alloy Works" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+          </a>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SAVAR · KYB AUDITED</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">98.9% On-Time</span>
+            </div>
+            <a href="../supplier-showroom/SupplierShowroom.html" class="hover:text-primary transition-colors duration-state-change">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Delta Precision Alloy Works</h3>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">CNC-machined SS316 pipe flanges &amp; anodized 6061-T6 fasteners · EXW, DDP Nationwide · 31 Active SKUs</p>
+          </div>
+        </article>
+
+        <article class="supplier-card flex flex-col gap-4 group" data-city="dhaka" data-text="dhaka workspace ergonomics furniture office chairs desks ddp dhaka">
+          <a href="../supplier-showroom/SupplierShowroom.html" class="block aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwQWKhwHrTaCOPrT92RvyhgemZr11s963ZXT85K8LasTOCa8455FsgBDysWUFvGK6lWf5Z3qGmGnjtPWlITn73lL14kEe7QCyPandN3KrZZBTPoRte19J4iK6V_J9nEPP7tfCXe_sPy_uAEgFjLk3qVK5_VCCrD_1gugNSMm0XQAuuWP6StLrjszWk_o0tsh9RqOxQ1UDLGLkI-Fk10NZaqW16m1N-vaLKcsRAIWUiwqM64SI86th-DVRAHf_1dg" alt="Dhaka Workspace Ergonomics" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+          </a>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DHAKA · KYB AUDITED</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">97.8% On-Time</span>
+            </div>
+            <a href="../supplier-showroom/SupplierShowroom.html" class="hover:text-primary transition-colors duration-state-change">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Dhaka Workspace Ergonomics</h3>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">BIFMA Class-4 ergonomic seating &amp; acoustic workstations · DDP Dhaka &amp; Chittagong · 16 Active SKUs</p>
+          </div>
+        </article>
+
+        <article class="supplier-card flex flex-col gap-4 group" data-city="gazipur" data-text="padma polymer packaging gazipur poly mailers ldpe stretch film exw">
+          <a href="../supplier-showroom/SupplierShowroom.html" class="block aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCrznxaUnT2gWyoChC6rwZkWJvFljFkswlxT9pL69XmPwxzUUz85GDBp2gU1iFQSZd_kWgxFsAP5L8qaY-GSg0c9kzhlJecPKrVG2tOdBh-oUGellg-3K6GWbb1PgeTQ8TUddyMGGLWxdTBSlNAyL2PrRng-8taxkXqQfHsitdxTbzKLQLnwJJB07b9g9PKYcQI4qP8IVNY5I60KCGRAsvEfY4OI0yPmB-k_WTLU3HCfE5aA2a2dpZGpnycyvu" alt="Padma Polymer Packaging" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-state-change">
+          </a>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">GAZIPUR · KYB AUDITED</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">99.4% On-Time</span>
+            </div>
+            <a href="../supplier-showroom/SupplierShowroom.html" class="hover:text-primary transition-colors duration-state-change">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Padma Polymer Packaging</h3>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">65-micron recycled LDPE poly mailers &amp; stretch wrap · EXW, FOB Dhaka · 22 Active SKUs</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Anchor Footer -->
+  <footer class="bg-dark-surface text-on-dark-surface border-t border-dark-outline">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-10 py-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">© 2026 MERIDIAN Trade Technologies Ltd. Currency: BDT (৳).</p>
+      <div class="flex items-center gap-6">
+        <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface">Catalog</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface">Open RFQs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var search = document.getElementById('supplier-search');
+      var pills = document.querySelectorAll('.city-pill');
+      var cards = document.querySelectorAll('.supplier-card');
+      var activeCity = 'all';
+
+      function filterSuppliers() {
+        var q = search.value.trim().toLowerCase();
+        cards.forEach(function (card) {
+          var city = card.getAttribute('data-city');
+          var txt = card.getAttribute('data-text');
+          var ok = (activeCity === 'all' || city === activeCity) && (!q || txt.indexOf(q) !== -1);
+          card.classList.toggle('hidden', !ok);
+        });
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCity = pill.getAttribute('data-city');
+          pills.forEach(function (p) {
+            p.setAttribute('aria-selected', 'false');
+            p.className = 'city-pill rounded-full border border-outline-strong text-on-surface-muted px-4 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change';
+          });
+          pill.setAttribute('aria-selected', 'true');
+          pill.className = 'city-pill rounded-full bg-dark-surface text-on-dark-surface px-4 py-2';
+          filterSuppliers();
+        });
+      });
+
+      search.addEventListener('input', filterSuppliers);
+    })();
+  </script>
+
+
+</body></html>

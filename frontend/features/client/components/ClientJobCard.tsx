@@ -34,31 +34,31 @@ export const ClientJobCard: React.FC<ClientJobCardProps> = ({ job, onRefresh }) 
   const getStatusBadge = () => {
     if (isOpen) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label text-label-md bg-jade-tint text-jade-text">
+          <span className="w-1.5 h-1.5 rounded-full bg-jade"></span>
           <span>Open · Hiring</span>
         </span>
       );
     }
     if (isInProgress) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label text-label-md bg-surface-secondary text-primary border border-primary/25">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
           <span>In Progress</span>
         </span>
       );
     }
     if (isCompleted) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label text-label-md bg-jade-tint text-jade-text">
+          <span className="w-1.5 h-1.5 rounded-full bg-jade"></span>
           <span>Completed</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface-variant border border-outline-variant/30">
-        <span className="w-1.5 h-1.5 rounded-full bg-on-surface-variant/60"></span>
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label text-label-md bg-surface-secondary text-on-surface-muted border border-outline">
+        <span className="w-1.5 h-1.5 rounded-full bg-on-surface-muted"></span>
         <span>Canceled</span>
       </span>
     );
@@ -66,7 +66,7 @@ export const ClientJobCard: React.FC<ClientJobCardProps> = ({ job, onRefresh }) 
 
   return (
     <>
-      <div className="bg-surface-container-low border border-outline-variant/30 hover:border-outline-variant/60 rounded-2xl p-5 lg:p-6 shadow-sm flex flex-col gap-4 transition-all duration-200 group">
+      <div className="bg-surface-elevated border border-outline hover:border-outline-strong rounded-md p-6 flex flex-col gap-4 transition-colors duration-state-change group">
         {/* Moderation Warning if Flagged */}
         {job.isFlagged && (
           <div className="p-3 rounded-xl bg-error/10 border border-error/20 flex items-start gap-2.5 text-xs text-error">
@@ -106,11 +106,11 @@ export const ClientJobCard: React.FC<ClientJobCardProps> = ({ job, onRefresh }) 
           </div>
 
           <div className="flex sm:flex-col items-start sm:items-end justify-between sm:justify-start gap-0.5 shrink-0">
-            <span className="text-xl font-extrabold text-on-surface">
-              ৳{job.budget?.toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">BDT</span>
+            <span className="font-headline text-headline-sm text-on-surface tabular-nums">
+              ${job.budget?.toLocaleString()} <span className="font-body text-body-sm text-on-surface-muted">USD</span>
             </span>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-              <span className="material-symbols-outlined text-[13px]">lock</span>
+            <span className="font-label text-label-md text-jade-text flex items-center gap-1">
+              <span className="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
               Fixed Escrow
             </span>
           </div>
@@ -166,8 +166,8 @@ export const ClientJobCard: React.FC<ClientJobCardProps> = ({ job, onRefresh }) 
               <span className="material-symbols-outlined text-[18px]">verified_user</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xs font-bold text-on-surface">Protected Escrow</span>
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">100% Guaranteed</span>
+              <span className="font-title text-title-md text-on-surface">Protected Escrow</span>
+              <span className="font-label text-label-md text-jade-text">100% Guaranteed</span>
             </div>
           </div>
         </div>
@@ -211,7 +211,7 @@ export const ClientJobCard: React.FC<ClientJobCardProps> = ({ job, onRefresh }) 
                 <button
                   type="button"
                   onClick={() => setIsCancelOpen(true)}
-                  className="px-3 py-1.5 rounded-lg bg-warning/10 hover:bg-warning/20 text-amber-600 dark:text-amber-400 text-xs font-medium transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-full bg-saffron-tint text-saffron-text font-label text-label-md transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[15px]">cancel</span>
                   <span>Cancel</span>
@@ -232,7 +232,7 @@ export const ClientJobCard: React.FC<ClientJobCardProps> = ({ job, onRefresh }) 
             )}
 
             <Link
-              href={`/client/jobs/${job.id}/proposals`}
+              href={`/dashboard/jobs/${job.id}/proposals`}
               className="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm"
             >
               <span>Review Proposals ({proposalCount})</span>

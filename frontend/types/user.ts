@@ -1,4 +1,5 @@
 export type UserRole = 'CLIENT' | 'FREELANCER';
+export type AccountType = 'BUYER' | 'SUPPLIER' | 'BOTH';
 export type OrgType = 'BUYER' | 'SUPPLIER' | 'BOTH';
 export type OrgRole =
   | 'ORG_OWNER'
@@ -45,6 +46,7 @@ export interface User {
   email: string;
   name?: string;
   role: UserRole;
+  accountType?: AccountType;
   isEmailVerified: boolean;
   avatarUrl?: string;
   activeOrganizationId?: string | null;
@@ -53,6 +55,23 @@ export interface User {
   freelancerProfile?: FreelancerProfile | null;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export function resolveAccountType(user?: Partial<User> | null): AccountType {
+  if (
+    user?.accountType === 'BUYER' ||
+    user?.accountType === 'SUPPLIER' ||
+    user?.accountType === 'BOTH'
+  ) {
+    return user.accountType;
+  }
+  const activeMembership =
+    user?.memberships?.find((m) => m.organizationId === user.activeOrganizationId) ||
+    user?.memberships?.[0];
+  if (activeMembership?.orgType) {
+    return activeMembership.orgType;
+  }
+  return user?.role === 'CLIENT' ? 'BUYER' : 'SUPPLIER';
 }
 
 export interface AuthTokens {

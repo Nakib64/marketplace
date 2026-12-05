@@ -49,7 +49,7 @@ export function StudioImageFrame({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-2xl bg-[#F4F3EF] border border-[#141413]/8',
+        'relative overflow-hidden bg-surface-secondary border border-outline',
         aspectClass,
         className
       )}
@@ -60,7 +60,7 @@ export function StudioImageFrame({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
       />
       {children}
     </div>

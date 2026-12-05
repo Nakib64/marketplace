@@ -2,15 +2,20 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, Loader2, Zap, Building2, UserCheck, Sparkles } from 'lucide-react';
+import { Loader2, Building2, UserCheck, Zap } from 'lucide-react';
 import { loginSchema, LoginFormData } from '../schemas/authSchema';
 import { useAuthActions } from '../hooks/useAuthActions';
 import { BrandThemeLogo } from '@/components/ui/BrandThemeLogo';
+import { BRAND } from '@/lib/brand';
+import { STUDIO_MEDIA } from '@/features/home/data/b2bShowcaseData';
+import { cn } from '@/lib/utils';
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
+  const [deskType, setDeskType] = useState<'buyer' | 'supplier'>('buyer');
   const { login, isLoggingIn } = useAuthActions();
 
   const {
@@ -37,7 +42,8 @@ export function LoginForm() {
     });
   };
 
-  const handleDemoLogin = (demoEmail: string, demoPassword: string) => {
+  const handleDemoLogin = (demoEmail: string, demoPassword: string, roleDesk: 'buyer' | 'supplier') => {
+    setDeskType(roleDesk);
     setValue('email', demoEmail, { shouldValidate: true });
     setValue('password', demoPassword, { shouldValidate: true });
     login({
@@ -47,195 +53,307 @@ export function LoginForm() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-white">
-      {/* Top Header Banner */}
-      <div className="relative bg-gradient-to-r from-[#14a800] to-[#108a00] text-white pt-8 pb-12 px-6 sm:px-8 text-center rounded-t-3xl md:rounded-tr-none">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-          Welcome Back !
-        </h2>
-        <p className="text-xs sm:text-sm text-emerald-50/90 mt-1 font-normal">
-          Sign in to continue to Banglance
-        </p>
+    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen bg-surface">
+      {/* Left (6 cols): Full-Bleed Architectural Photography & Live Escrow Ledger */}
+      <section className="hidden lg:flex lg:col-span-6 bg-dark-surface text-on-dark-surface relative overflow-hidden flex-col justify-between p-12">
+        <Image
+          src={STUDIO_MEDIA.kraftCartons}
+          alt="MERIDIAN Export Packaging Warehouse"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-dark-surface/60" />
 
-        {/* Overlapping Floating Brand Circular Emblem */}
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-1/2 z-10">
-          <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white shadow-md border-2 border-emerald-100 flex items-center justify-center p-2.5 transition-transform hover:scale-105">
-            <BrandThemeLogo className="w-9 h-9 sm:w-10 sm:h-10" />
+        {/* Top Brand Bar */}
+        <div className="relative z-10 flex items-center justify-between">
+          <Link href="/" className="inline-flex items-center gap-3">
+            <BrandThemeLogo className="w-[30px] h-[30px]" />
+            <span className="font-headline text-headline-sm tracking-widest uppercase text-on-dark-surface">
+              {BRAND.name}
+            </span>
+          </Link>
+          <span className="font-label text-label-sm uppercase px-3 py-1 rounded-full border border-dark-outline text-on-dark-muted">
+            USD ($) ESCROW DESK
+          </span>
+        </div>
+
+        {/* Center Editorial Statement */}
+        <div className="relative z-10 flex flex-col gap-6 max-w-lg my-auto py-12">
+          <p className="font-label text-label-sm uppercase text-on-dark-muted">
+            INSTITUTIONAL B2B PROCUREMENT
+          </p>
+          <h2 className="font-display text-display-lg text-on-dark-surface text-balance">
+            Source at scale. Settle on inspection.
+          </h2>
+          <p className="font-body text-body-lg text-on-dark-muted">
+            Access sealed BOQ tenders, KYB-audited partner factories, and ring-fenced USD escrow
+            Purchase Orders from one unified trade desk.
+          </p>
+        </div>
+
+        {/* Bottom Telemetry Strip */}
+        <div className="relative z-10 grid grid-cols-3 gap-6 pt-8 border-t border-dark-outline">
+          <div>
+            <span className="font-headline text-headline-md text-on-dark-surface tabular-nums block">
+              $14.2M+
+            </span>
+            <span className="font-body text-body-sm text-on-dark-muted">Settled via Escrow</span>
+          </div>
+          <div>
+            <span className="font-headline text-headline-md text-on-dark-surface tabular-nums block">
+              42 Mills
+            </span>
+            <span className="font-body text-body-sm text-on-dark-muted">KYB &amp; BIN Audited</span>
+          </div>
+          <div>
+            <span className="font-headline text-headline-md text-on-dark-surface tabular-nums block">
+              98.7%
+            </span>
+            <span className="font-body text-body-sm text-on-dark-muted">On-Time GRN Pass</span>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Form Body */}
-      <div className="pt-12 pb-8 px-6 sm:px-10 flex-1 flex flex-col justify-between">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* Username / Email Field */}
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="login-username">
-              Username
-            </label>
-            <input
-              id="login-username"
-              type="text"
-              placeholder="Username"
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#14a800] focus:ring-1 focus:ring-[#14a800] transition-colors bg-white"
-              {...register('email')}
-            />
-            {errors.email && <p className="text-xs text-red-500 mt-1 font-medium">{errors.email.message}</p>}
+      {/* Right (6 cols): Structured Sign In Canvas */}
+      <section className="lg:col-span-6 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-surface">
+        <header className="flex items-center justify-between gap-4">
+          <Link href="/" className="inline-flex items-center gap-2.5 lg:hidden">
+            <BrandThemeLogo className="w-7 h-7" />
+            <span className="font-headline text-headline-sm tracking-widest uppercase text-on-surface">
+              {BRAND.name}
+            </span>
+          </Link>
+          <Link
+            href="/"
+            className="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change"
+          >
+            ← Storefront
+          </Link>
+          <Link
+            href="/register"
+            className="font-label text-label-md text-primary hover:text-primary-hover"
+          >
+            Create Account →
+          </Link>
+        </header>
+
+        <div className="w-full max-w-md mx-auto py-8 flex flex-col gap-7">
+          <div className="flex flex-col gap-2">
+            <p className="font-label text-label-sm uppercase text-coral-text">CORPORATE ACCESS</p>
+            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Sign in to your desk
+            </h1>
+            <p className="font-body text-body-md text-on-surface-muted">
+              Authenticate into your buyer procurement desk or verified supplier showroom.
+            </p>
           </div>
 
-          {/* Password Field */}
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="login-password">
-              Password
-            </label>
-            <div className="relative">
+          {/* Desk Switcher Preview */}
+          <div
+            className="grid grid-cols-2 p-1 rounded-full bg-surface-secondary border border-outline"
+            role="tablist"
+            aria-label="Workspace type"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={deskType === 'buyer'}
+              onClick={() => setDeskType('buyer')}
+              className={cn(
+                'rounded-full py-2 px-4 transition-colors duration-state-change cursor-pointer',
+                deskType === 'buyer'
+                  ? 'bg-surface-elevated text-on-surface border border-outline'
+                  : 'bg-transparent text-on-surface-muted hover:text-on-surface'
+              )}
+            >
+              <span className="font-label text-label-md">Buyer Desk</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={deskType === 'supplier'}
+              onClick={() => setDeskType('supplier')}
+              className={cn(
+                'rounded-full py-2 px-4 transition-colors duration-state-change cursor-pointer',
+                deskType === 'supplier'
+                  ? 'bg-surface-elevated text-on-surface border border-outline'
+                  : 'bg-transparent text-on-surface-muted hover:text-on-surface'
+              )}
+            >
+              <span className="font-label text-label-md">Supplier Mill</span>
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="login-email" className="font-label text-label-md text-on-surface">
+                Work Email or Username
+              </label>
               <input
-                id="login-password"
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Password"
-                className="w-full h-11 pl-3.5 pr-10 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#14a800] focus:ring-1 focus:ring-[#14a800] transition-colors bg-white"
-                {...register('password')}
+                id="login-email"
+                type="text"
+                placeholder={
+                  deskType === 'buyer'
+                    ? 'procurement@savoyknit.com.bd'
+                    : 'exports@bengalcorrugated.com.bd'
+                }
+                className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-0"
+                {...register('email')}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              {errors.email && (
+                <p className="font-body text-body-sm text-error font-medium">{errors.email.message}</p>
+              )}
             </div>
-            {errors.password && <p className="text-xs text-red-500 mt-1 font-medium">{errors.password.message}</p>}
-          </div>
 
-          {/* Controls Row: Toggle on left, Submit button on right (desktop) */}
-          <div className="pt-2">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              {/* Remember Me Pill Toggle */}
-              <label className="flex items-center gap-2.5 cursor-pointer select-none">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <label htmlFor="login-password" className="font-label text-label-md text-on-surface">
+                  Password
+                </label>
+                <Link
+                  href="/forgot-password"
+                  className="font-label text-label-md text-primary hover:text-primary-hover"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
+              <div className="relative">
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 pr-11 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-0"
+                  {...register('password')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                    {showPassword ? 'visibility_off' : 'visibility'}
+                  </span>
+                </button>
+              </div>
+              {errors.password && (
+                <p className="font-body text-body-sm text-error font-medium">
+                  {errors.password.message}
+                </p>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between">
+              <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
                 <button
                   type="button"
                   role="switch"
                   aria-checked={Boolean(remember)}
                   onClick={() => setValue('remember', !remember)}
-                  className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    remember ? 'bg-[#14a800]' : 'bg-slate-200'
-                  }`}
+                  className={cn(
+                    'relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-state-change cursor-pointer',
+                    remember ? 'bg-primary' : 'bg-outline-strong'
+                  )}
                 >
                   <span
-                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+                    className={cn(
+                      'inline-block h-4 w-4 rounded-full bg-surface-elevated transition-transform duration-state-change',
                       remember ? 'translate-x-4' : 'translate-x-0'
-                    }`}
+                    )}
                   />
                 </button>
-                <span className="text-xs text-slate-600 font-medium">keep me logged in</span>
+                <span className="font-body text-body-sm text-on-surface-muted">Keep me signed in</span>
               </label>
+            </div>
 
-              {/* Login Button */}
+            <button
+              type="submit"
+              disabled={isLoggingIn}
+              className="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change inline-flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            >
+              {isLoggingIn ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-current" />
+                  <span className="font-label text-label-lg">Signing in...</span>
+                </>
+              ) : (
+                <span className="font-label text-label-lg">Sign In to {BRAND.name} →</span>
+              )}
+            </button>
+          </form>
+
+          {/* 1-Click Demo Credentials (Preserved for instant sandbox login) */}
+          <div className="pt-5 border-t border-outline space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="font-label text-label-sm uppercase text-on-surface-muted inline-flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-saffron" /> Demo Desk Access
+              </span>
+              <span className="font-label text-label-md px-2.5 py-0.5 rounded-full bg-jade-tint text-jade-text">
+                1-Click Sign In
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
-                type="submit"
+                type="button"
                 disabled={isLoggingIn}
-                className="w-full sm:w-auto sm:min-w-[130px] h-10 px-6 rounded-lg bg-[#14a800] hover:bg-[#108a00] text-white text-sm font-medium shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                onClick={() => handleDemoLogin('nafiz2282@gmail.com', 'Password@123', 'buyer')}
+                className="flex flex-col items-start p-3 rounded-sm border border-outline bg-surface-secondary hover:border-primary transition-colors text-left cursor-pointer disabled:opacity-50"
               >
-                {isLoggingIn ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <span>Login</span>
-                )}
+                <div className="flex items-center justify-between w-full mb-1">
+                  <span className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface">
+                    <Building2 className="w-3.5 h-3.5 text-primary" /> Buyer Desk
+                  </span>
+                  <span className="font-label text-label-md text-primary">Sign In →</span>
+                </div>
+                <p className="font-body text-body-sm text-on-surface-muted truncate w-full">
+                  nafiz2282@gmail.com
+                </p>
+              </button>
+
+              <button
+                type="button"
+                disabled={isLoggingIn}
+                onClick={() => handleDemoLogin('nafizuddowla01@gmail.com', 'Password@123', 'supplier')}
+                className="flex flex-col items-start p-3 rounded-sm border border-outline bg-surface-secondary hover:border-primary transition-colors text-left cursor-pointer disabled:opacity-50"
+              >
+                <div className="flex items-center justify-between w-full mb-1">
+                  <span className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface">
+                    <UserCheck className="w-3.5 h-3.5 text-jade" /> Supplier / Talent
+                  </span>
+                  <span className="font-label text-label-md text-primary">Sign In →</span>
+                </div>
+                <p className="font-body text-body-sm text-on-surface-muted truncate w-full">
+                  nafizuddowla01@gmail.com
+                </p>
               </button>
             </div>
+          </div>
 
-            {/* Forgot Password Link */}
-            <div className="text-center sm:text-right mt-2.5">
-              <Link
-                href="/forgot-password"
-                className="text-xs text-slate-400 hover:text-[#14a800] transition-colors cursor-pointer"
-              >
-                Forgot Password ?
-              </Link>
+          {/* Settlement Rails Footer Note */}
+          <div className="pt-5 border-t border-outline flex flex-col gap-2">
+            <span className="font-label text-label-sm uppercase text-on-surface-muted">
+              SUPPORTED SETTLEMENT RAILS
+            </span>
+            <div className="flex flex-wrap items-center gap-3 font-body text-body-sm text-on-surface">
+              <span>Corporate ACH / Wire</span>
+              <span className="text-outline-strong">·</span>
+              <span>Stripe USD Escrow</span>
+              <span className="text-outline-strong">·</span>
+              <span>Commercial VAT Invoice</span>
             </div>
           </div>
-        </form>
-
-        {/* Demo Credentials Quick Access Section */}
-        <div className="mt-5 pt-4 border-t border-slate-100">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-              Demo Credentials (1-Click Login)
-            </span>
-            <span className="text-[10px] text-emerald-700 bg-emerald-50 font-semibold px-2 py-0.5 rounded-full border border-emerald-200/60">
-              Instant Access
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {/* Client Demo Account */}
-            <button
-              type="button"
-              disabled={isLoggingIn}
-              onClick={() => handleDemoLogin('nafiz2282@gmail.com', 'Password@123')}
-              className="group relative flex flex-col items-start p-2.5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-emerald-50/60 hover:border-emerald-300 transition-all duration-150 text-left cursor-pointer hover:shadow-sm disabled:opacity-50"
-            >
-              <div className="flex items-center justify-between w-full mb-1">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-800 group-hover:text-emerald-700">
-                  <Building2 className="w-3.5 h-3.5 text-emerald-600" />
-                  Client Demo
-                </span>
-                <span className="text-[10px] font-semibold text-emerald-700 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                  1-Click →
-                </span>
-              </div>
-              <p className="text-[11px] font-mono text-slate-700 font-medium truncate w-full">
-                nafiz2282@gmail.com
-              </p>
-              <p className="text-[10px] text-slate-400 font-mono mt-0.5">
-                Pass: <span className="text-slate-600 font-semibold">Password@123</span>
-              </p>
-            </button>
-
-            {/* Freelancer Demo Account */}
-            <button
-              type="button"
-              disabled={isLoggingIn}
-              onClick={() => handleDemoLogin('nafizuddowla01@gmail.com', 'Password@123')}
-              className="group relative flex flex-col items-start p-2.5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-emerald-50/60 hover:border-emerald-300 transition-all duration-150 text-left cursor-pointer hover:shadow-sm disabled:opacity-50"
-            >
-              <div className="flex items-center justify-between w-full mb-1">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-800 group-hover:text-emerald-700">
-                  <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  Freelancer Demo
-                </span>
-                <span className="text-[10px] font-semibold text-emerald-700 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                  1-Click →
-                </span>
-              </div>
-              <p className="text-[11px] font-mono text-slate-700 font-medium truncate w-full">
-                nafizuddowla01@gmail.com
-              </p>
-              <p className="text-[10px] text-slate-400 font-mono mt-0.5">
-                Pass: <span className="text-slate-600 font-semibold">Password@123</span>
-              </p>
-            </button>
-          </div>
         </div>
 
-        {/* Bottom Prompts & Copyright */}
-        <div className="pt-6">
-          <div className="text-center text-xs text-slate-600">
-            Don&apos;t have an account ?{' '}
-            <Link href="/register" className="font-semibold text-[#14a800] hover:underline">
-              Signup now
-            </Link>
-          </div>
-          <p className="text-[11px] text-slate-400 text-center mt-2.5">
-            © 2026 Banglance
-          </p>
-        </div>
-      </div>
+        <footer className="flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+          <span>© {new Date().getFullYear()} {BRAND.legalName}</span>
+          <Link href="/verify-email" className="hover:text-on-surface">
+            Verify Email
+          </Link>
+        </footer>
+      </section>
     </div>
   );
 }

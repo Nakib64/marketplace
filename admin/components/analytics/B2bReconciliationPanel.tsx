@@ -14,22 +14,44 @@ export function B2bReconciliationPanel() {
   if (!data) return null;
 
   const cards = [
-    { label: 'B2B Purchase Order GMV', value: `৳${data.b2bGmv.toLocaleString()}`, sub: `Fees realized: ৳${data.b2bPlatformFees.toLocaleString()}`, icon: Building2 },
-    { label: 'Active PO Escrow Held', value: `৳${data.activePoEscrowHeld.toLocaleString()}`, sub: `Bank verified inflows: ৳${data.verifiedBankInflows.toLocaleString()}`, icon: ShieldCheck },
-    { label: 'Org Corporate Wallets', value: `৳${data.organizationWalletTotal.toLocaleString()}`, sub: `Pending payouts: ৳${data.pendingWithdrawalLiabilities.toLocaleString()}`, icon: Wallet },
-    { label: 'Compliance & Catalog Health', value: `${data.verifiedOrgsCount} Verified Orgs`, sub: `${data.pendingKybCount} KYB pending · ${data.pendingProofsCount} slips · ${data.activeSkusCount} SKUs · ${data.openRfqsCount} RFQs`, icon: Package },
+    {
+      label: 'B2B Purchase Order GMV',
+      value: `$${data.b2bGmv.toLocaleString()}`,
+      sub: `Fees realized: $${data.b2bPlatformFees.toLocaleString()}`,
+      icon: Building2,
+    },
+    {
+      label: 'Active PO Escrow Held',
+      value: `$${data.activePoEscrowHeld.toLocaleString()}`,
+      sub: `Bank verified inflows: $${data.verifiedBankInflows.toLocaleString()}`,
+      icon: ShieldCheck,
+    },
+    {
+      label: 'Org Corporate Wallets',
+      value: `$${data.organizationWalletTotal.toLocaleString()}`,
+      sub: `Pending payouts: $${data.pendingWithdrawalLiabilities.toLocaleString()}`,
+      icon: Wallet,
+    },
+    {
+      label: 'Compliance & Catalog Health',
+      value: `${data.verifiedOrgsCount} Verified Orgs`,
+      sub: `${data.pendingKybCount} KYB pending · ${data.pendingProofsCount} slips · ${data.activeSkusCount} SKUs · ${data.openRfqsCount} RFQs`,
+      icon: Package,
+    },
   ];
 
   return (
-    <div className="bg-white rounded-[22px] p-6 border border-[#eaecf0] shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/60 pb-3">
+    <div className="bg-surface-elevated rounded-md p-6 border border-outline space-y-5 tabular-figures">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline pb-4">
         <div className="flex items-center gap-2">
           <FileCheck2 className="h-4.5 w-4.5 text-primary" />
-          <h3 className="text-sm font-bold text-[#111827]">B2B Corporate Treasury &amp; Escrow Reconciliation</h3>
+          <h3 className="font-headline text-headline-sm text-on-surface">
+            B2B Escrow Reconciliation Panel
+          </h3>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span className="inline-flex items-center gap-1 font-label text-label-md px-3 py-1 rounded-full bg-jade-tint text-jade-text">
           <CheckCircle2 className="h-3.5 w-3.5" />
-          Ledger Variance: ৳{data.ledgerVariance.toLocaleString()}
+          Ledger Variance: ${data.ledgerVariance.toLocaleString()}
         </span>
       </div>
 
@@ -37,13 +59,13 @@ export function B2bReconciliationPanel() {
         {cards.map((c) => {
           const Icon = c.icon;
           return (
-            <div key={c.label} className="rounded-xl border border-outline-variant/70 bg-surface-container-low p-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-on-surface-variant">
+            <div key={c.label} className="rounded-sm border border-outline bg-surface-secondary p-4 space-y-1.5">
+              <div className="flex items-center justify-between font-label text-label-sm uppercase text-on-surface-muted">
                 <span>{c.label}</span>
                 <Icon className="h-4 w-4 text-primary" />
               </div>
-              <p className="text-lg font-black text-on-surface">{c.value}</p>
-              <p className="text-[11px] text-on-surface-variant">{c.sub}</p>
+              <p className="font-headline text-headline-sm text-on-surface">{c.value}</p>
+              <p className="font-body text-body-sm text-on-surface-muted">{c.sub}</p>
             </div>
           );
         })}

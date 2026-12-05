@@ -4,7 +4,7 @@ import { contractsApi } from '@/features/contracts/api/contractsApi';
 
 export interface WithdrawalPayload {
   amount: number;
-  method: 'BKASH' | 'NAGAD';
+  method: 'STRIPE_CONNECT' | 'ACH' | 'WIRE_TRANSFER' | 'CORPORATE_CHEQUE';
   accountNumber: string;
 }
 
@@ -45,7 +45,7 @@ export const walletApi = {
   },
 
   /**
-   * Request withdrawal via bKash or Nagad
+   * Request USD withdrawal via Stripe Connect Express or ACH
    */
   async requestWithdrawal(payload: WithdrawalPayload): Promise<{ message: string; withdrawal: Record<string, unknown> }> {
     const { data } = await apiClient.post<{ message: string; withdrawal: Record<string, unknown> }>('/wallet/withdraw', payload);
@@ -118,7 +118,7 @@ export const walletApi = {
             vaultAddress: c.contractAddress || (c.id ? `0x${c.id.replace(/-/g, '').slice(0, 4)}...${c.id.replace(/-/g, '').slice(-4)}` : '0x0000...0000'),
             escrowHash: `0x${c.id.replace(/-/g, '').slice(-8)}`,
             totalLocked: amount,
-            currency: c.currency || 'BDT',
+            currency: c.currency || 'USD',
             status,
             statusBadgeText,
             milestoneCompletedText: isCompleted ? '1 / 1 Completed' : '0 / 1 Pending',
@@ -128,7 +128,7 @@ export const walletApi = {
             multisigProgressPct: isCompleted ? 100 : (isPending ? 50 : 25),
             multisigDetailText: isCompleted ? 'Multi-Sig Settled' : 'Awaiting Hirer Sign-off',
             slaGraceRemainingText: isPending ? '36h Grace Period' : undefined,
-            network: 'Banglance Escrow Vault',
+            network: 'Meridian USD Escrow Vault',
           };
         });
       }

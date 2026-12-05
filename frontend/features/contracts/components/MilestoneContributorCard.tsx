@@ -18,7 +18,7 @@ interface MilestoneContributorCardProps {
 export const MilestoneContributorCard: React.FC<MilestoneContributorCardProps> = ({
   scopeTitle = 'Project Deliverable Scope',
   amount = 0,
-  currency = 'BDT',
+  currency = 'USD',
   contributorName = 'Freelancer',
   contributorEns,
   contributorRole = 'Verified Freelancer',

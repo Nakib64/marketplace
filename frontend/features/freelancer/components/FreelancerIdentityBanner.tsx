@@ -62,7 +62,7 @@ export const FreelancerIdentityBanner: React.FC = () => {
 
         {activeInProgressContract ? (
           <Link
-            href={`/contracts/${activeInProgressContract.id}`}
+            href={`/dashboard/contracts/${activeInProgressContract.id}`}
             className="flex-1 lg:flex-initial px-4 py-2 bg-primary hover:bg-primary-container text-on-primary text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
           >
             <span className="material-symbols-outlined text-[16px]">upload_file</span>
@@ -70,7 +70,7 @@ export const FreelancerIdentityBanner: React.FC = () => {
           </Link>
         ) : (
           <Link
-            href="/contracts"
+            href="/dashboard/contracts"
             className="flex-1 lg:flex-initial px-4 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 border border-outline-variant/30"
           >
             <span className="material-symbols-outlined text-[16px] text-primary">folder_open</span>

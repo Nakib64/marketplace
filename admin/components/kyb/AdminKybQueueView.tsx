@@ -26,17 +26,17 @@ export function AdminKybQueueView() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-outline-variant bg-white p-4 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-outline bg-surface-elevated p-4">
         <div className="flex flex-wrap items-center gap-2">
           {TABS.map((t) => (
             <button
               key={t.value}
               onClick={() => setFilter(t.value)}
               className={cn(
-                'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer',
+                'px-4 py-2 rounded-full font-label text-label-md transition-colors cursor-pointer',
                 filter === t.value
-                  ? 'bg-primary text-white shadow-2xs'
-                  : 'text-on-surface-variant hover:text-on-surface bg-surface-container',
+                  ? 'bg-dark-surface text-on-dark-surface'
+                  : 'text-on-surface-muted hover:text-on-surface bg-surface-secondary border border-outline',
               )}
             >
               {t.label}
@@ -45,22 +45,22 @@ export function AdminKybQueueView() {
         </div>
         <button
           onClick={() => refetch()}
-          className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary cursor-pointer"
+          className="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted hover:text-primary cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" /> Refresh Queue
         </button>
       </div>
 
       {isLoading ? (
-        <div className="rounded-2xl border border-outline-variant bg-white p-10 text-center text-xs text-outline">
+        <div className="rounded-md border border-outline bg-surface-elevated p-10 text-center font-body text-body-sm text-on-surface-muted">
           Loading organization KYB dossiers...
         </div>
       ) : orgs.length === 0 ? (
-        <div className="rounded-2xl border border-outline-variant bg-white p-10 text-center text-xs text-outline">
+        <div className="rounded-md border border-outline bg-surface-elevated p-10 text-center font-body text-body-sm text-on-surface-muted">
           No organizations found for status {filter}.
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-4">
           {orgs.map((org) => (
             <KybOrgCard key={org.id} org={org} onUpdated={() => refetch()} />
           ))}

@@ -4,7 +4,6 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { useAdminAuthStore } from '@/stores/useAdminAuthStore';
 import { adminAuthApi } from '@/lib/api/adminApi';
-import { LogOut, Activity } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function AdminTopBar() {
@@ -24,28 +23,26 @@ export function AdminTopBar() {
   };
 
   return (
-    <header className="h-16 border-b border-outline-variant bg-white/90 backdrop-blur-md px-6 flex items-center justify-between">
-      <div />
+    <header className="h-16 px-6 bg-surface-elevated border-b border-outline flex items-center justify-between shrink-0">
+      <div className="flex items-center gap-2">
+        <span className="font-title text-title-md text-on-surface">MERIDIAN Ops Console</span>
+      </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         {admin && (
-          <div className="flex items-center gap-3 pl-3 border-l border-outline-variant">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-xs">
-                {admin.name?.charAt(0).toUpperCase() || 'A'}
-              </div>
-              <div>
-                <span className="text-xs font-bold text-on-surface block leading-tight">{admin.name}</span>
-                <span className="text-[10px] font-semibold text-on-surface-variant block uppercase tracking-wider">{admin.role}</span>
-              </div>
-            </div>
-
+          <div className="flex items-center gap-3">
+            <span className="font-label text-label-md px-2.5 py-0.5 rounded-full bg-surface-secondary text-primary uppercase">
+              {admin.role || 'SUPER_ADMIN'}
+            </span>
+            <span className="font-body text-body-sm text-on-surface hidden sm:inline">
+              {admin.name}
+            </span>
             <button
+              type="button"
               onClick={handleLogout}
-              title="Terminate Admin Session"
-              className="p-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full border border-outline font-label text-label-md text-coral-text hover:border-coral transition-colors duration-150 cursor-pointer"
             >
-              <LogOut className="h-4 w-4" />
+              Logout
             </button>
           </div>
         )}

@@ -1,79 +1,229 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Search } from 'lucide-react';
-import { FadeReveal } from '@/components/motion/MotionPrimitives';
 import { useHomepageCms } from '@/features/home/hooks/useHomepageCms';
-import { HeroVisualMosaic } from './HeroVisualMosaic';
-
-const DEFAULT_HEADLINE = 'Source at Scale. Pay with Certainty.';
-const DEFAULT_SUBTITLE =
-  'Verified industrial SKUs, tiered MOQ pricing, and escrow-backed Purchase Orders released only upon Goods Receipt Inspection.';
+import { useProducts } from '@/features/products/hooks/useProducts';
+import { resolveMediaUrl } from '@/features/products/utils/tierPricing';
+import { cn, formatCurrency } from '@/lib/utils';
 
 export function HeroSection() {
   const router = useRouter();
   const [query, setQuery] = useState('');
-  const { data: cms } = useHomepageCms();
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-  const isLegacyCopy = (text?: string) =>
-    !text || /banglance|freelance|how work should work/i.test(text);
+  const { data: cms, isLoading: loadingCms } = useHomepageCms();
+  const { data: featuredData, isLoading: loadingProducts } = useProducts({
+    featured: true,
+    limit: 3,
+  });
 
-  const headline = isLegacyCopy(cms?.heroTitle) ? DEFAULT_HEADLINE : cms!.heroTitle;
-  const subtitle = isLegacyCopy(cms?.heroSubtitle) ? DEFAULT_SUBTITLE : cms!.heroSubtitle;
+  const slides = useMemo(() => {
+    const products = featuredData?.items || [];
+    return products.map((product) => {
+      const studioImg =
+        product.images.find((img) => img.angleTag === 'STUDIO') || product.images[0];
+      return {
+        id: product.id,
+        slug: product.slug,
+        badge: `${product.incoterms} · ${product.organization.city || 'AUDITED MILL'}`.toUpperCase(),
+        sku: product.title,
+        meta: `${formatCurrency(product.startingPrice)} / ${product.unitOfMeasure} · MOQ ${product.moq.toLocaleString()}`,
+        imageUrl: resolveMediaUrl(studioImg?.url),
+      };
+    });
+  }, [featuredData]);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
+  const activeIndex = slides.length > 0 ? currentSlide % slides.length : 0;
+  const active = slides[activeIndex];
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = query.trim();
-    router.push(trimmed ? `/products?q=${encodeURIComponent(trimmed)}` : '/products');
+    router.push(trimmed ? `/catalog?q=${encodeURIComponent(trimmed)}` : '/catalog');
   };
 
   return (
-    <section className="bg-[#FAF9F6] pt-10 pb-16 md:pt-16 md:pb-24">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        <FadeReveal className="lg:col-span-6 space-y-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8B6B43]">
-            KYB Verified B2B Procurement
-          </p>
+    <section
+      aria-label="Featured procurement showcase"
+      className="relative w-full bg-dark-surface text-on-dark-surface overflow-hidden border-b border-dark-outline"
+    >
+      {/* Background slides from DB featured products */}
+      <div className="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+        {loadingProducts ? (
+          <div className="w-full h-full bg-dark-surface-elevated animate-pulse" />
+        ) : (
+          slides.map((slide, idx) => (
+            <Image
+              key={slide.id}
+              src={slide.imageUrl}
+              alt={slide.sku}
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className={cn(
+                'object-cover transition-opacity duration-700',
+                idx === activeIndex ? 'opacity-100 hero-slide-active' : 'opacity-0'
+              )}
+            />
+          ))
+        )}
+      </div>
+      <div className="absolute inset-0 z-10 bg-dark-surface/85" />
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[60px] font-medium leading-[1.03] tracking-[-0.02em] text-[#141413]">
-            {headline}
-          </h1>
+      <div className="relative z-20 max-w-[1360px] mx-auto px-5 lg:px-10 py-16 lg:py-24 flex flex-col justify-between gap-12 min-h-[580px]">
+        <div className="max-w-2xl flex flex-col items-start gap-6">
+          {loadingCms ? (
+            <div className="space-y-4 w-full">
+              <div className="h-4 w-64 rounded bg-dark-surface-elevated animate-pulse" />
+              <div className="h-14 w-full max-w-xl rounded bg-dark-surface-elevated animate-pulse" />
+              <div className="h-10 w-5/6 rounded bg-dark-surface-elevated animate-pulse" />
+            </div>
+          ) : (
+            <>
+              <span className="font-label text-label-sm uppercase text-coral-tint tracking-widest">
+                {cms?.heroBadge || 'MERIDIAN B2B · VERIFIED KYB & USD MILESTONE ESCROW'}
+              </span>
 
-          <p className="text-base text-[#63615B] leading-relaxed max-w-lg">{subtitle}</p>
+              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-dark-surface text-balance">
+                {cms?.heroTitle || 'Wholesale trade backed by escrow'}
+              </h1>
+
+              <p className="font-body text-body-lg text-on-dark-muted max-w-xl text-pretty transition-opacity duration-500">
+                {cms?.heroSubtitle ||
+                  'Source bulk apparel inputs, industrial packaging, precision hardware, and workplace gear from KYB-verified global manufacturers with GRN-protected USD settlement.'}
+              </p>
+            </>
+          )}
 
           <form
+            role="search"
             onSubmit={handleSearch}
-            className="flex items-center gap-2 rounded-full bg-white border border-[#141413]/12 p-1.5 pl-5 max-w-xl shadow-[0_8px_30px_rgba(20,20,19,0.04)] focus-within:border-[#141413]/40 transition-colors"
+            className="w-full max-w-xl flex items-center gap-2 rounded-full bg-surface-elevated border border-outline-strong p-1.5 pl-5 focus-within:border-primary transition-colors duration-state-change"
           >
-            <Search className="w-4 h-4 text-[#63615B] shrink-0" />
+            <span className="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">
+              search
+            </span>
             <input
-              type="text"
+              type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search industrial SKUs"
               placeholder="Search SKUs, kraft cartons, SS316 hardware..."
-              className="w-full bg-transparent text-sm text-[#141413] placeholder:text-[#9D9A92] focus:outline-none"
+              className="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none px-2 py-2"
             />
             <button
               type="submit"
-              className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F6] text-xs font-medium tracking-wide hover:bg-[#262523] transition-colors cursor-pointer"
+              className="shrink-0 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 hover:bg-primary-hover transition-colors duration-state-change cursor-pointer"
             >
-              Browse SKUs <ArrowRight className="w-3.5 h-3.5" />
+              <span className="font-label text-label-lg">Browse SKUs ↗</span>
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center gap-6 pt-1 text-xs font-medium text-[#141413]">
-            <Link href="/products" className="underline underline-offset-4 decoration-[#8B6B43] hover:text-[#8B6B43]">
-              Explore Curated Catalog
+          <div className="flex flex-wrap items-center gap-6 pt-1">
+            <Link
+              href={cms?.heroPrimaryCtaLink || '/catalog'}
+              className="font-label text-label-lg text-on-dark-surface underline decoration-on-dark-muted underline-offset-4 hover:decoration-on-dark-surface transition-colors duration-state-change"
+            >
+              {cms?.heroPrimaryCtaText || 'Explore Curated Catalog'}
             </Link>
-            <Link href="/client/jobs/new" className="text-[#63615B] hover:text-[#141413] transition-colors">
-              Post a Sealed RFQ Tender →
+            <Link
+              href={cms?.heroSecondaryCtaLink || '/dashboard/rfqs/new'}
+              className="font-label text-label-lg text-coral-tint hover:text-on-dark-surface transition-colors duration-state-change"
+            >
+              {cms?.heroSecondaryCtaText || 'Post a Sealed RFQ Tender'} →
             </Link>
           </div>
-        </FadeReveal>
+        </div>
 
-        <HeroVisualMosaic />
+        {/* Bottom Slider Bar fed by live DB featured SKUs */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-5 border-t border-dark-outline">
+          {loadingProducts || !active ? (
+            <div className="flex items-center gap-4">
+              <div className="h-8 w-36 rounded-full bg-dark-surface-elevated animate-pulse" />
+              <div className="space-y-2">
+                <div className="h-4 w-48 rounded bg-dark-surface-elevated animate-pulse" />
+                <div className="h-3 w-32 rounded bg-dark-surface-elevated animate-pulse" />
+              </div>
+            </div>
+          ) : (
+            <Link href={`/catalog/${active.slug}`} className="flex flex-wrap items-center gap-4 group">
+              <span className="rounded-full bg-dark-surface-elevated border border-dark-outline px-3.5 py-1.5 text-on-dark-surface">
+                <span className="font-label text-label-md">{active.badge}</span>
+              </span>
+              <div className="flex flex-col">
+                <span className="font-title text-title-md text-on-dark-surface group-hover:text-coral-tint transition-colors">
+                  {active.sku}
+                </span>
+                <span className="font-label text-label-md text-on-dark-muted tabular-nums">
+                  {active.meta}
+                </span>
+              </div>
+            </Link>
+          )}
+
+          {slides.length > 1 && (
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
+                {slides.map((s, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="tab"
+                      aria-label={`Slide ${idx + 1}`}
+                      aria-selected={isSelected}
+                      onClick={() => setCurrentSlide(idx)}
+                      className={cn(
+                        'relative h-1.5 rounded-full bg-dark-outline overflow-hidden transition-all duration-state-change cursor-pointer',
+                        isSelected ? 'w-12' : 'w-6 hover:bg-on-dark-muted'
+                      )}
+                    >
+                      <span
+                        key={isSelected ? `active-${activeIndex}` : `idle-${idx}`}
+                        className={cn(
+                          'absolute inset-0 bg-primary rounded-full',
+                          isSelected ? 'hero-progress-fill' : 'scale-x-0'
+                        )}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                aria-label="Previous slide"
+                onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+                className="w-10 h-10 rounded-full bg-dark-surface-elevated border border-dark-outline text-on-dark-surface inline-flex items-center justify-center hover:border-on-dark-surface transition-colors duration-state-change cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  arrow_back
+                </span>
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
+                className="w-10 h-10 rounded-full bg-dark-surface-elevated border border-dark-outline text-on-dark-surface inline-flex items-center justify-center hover:border-on-dark-surface transition-colors duration-state-change cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

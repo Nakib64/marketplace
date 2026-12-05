@@ -50,13 +50,13 @@ export class OrgWalletSubService {
     }
 
     const isBankRail = (
-      [WithdrawalMethod.BANK_EFT, WithdrawalMethod.RTGS, WithdrawalMethod.CORPORATE_CHEQUE] as WithdrawalMethod[]
+      [WithdrawalMethod.ACH, WithdrawalMethod.WIRE_TRANSFER, WithdrawalMethod.CORPORATE_CHEQUE] as WithdrawalMethod[]
     ).includes(dto.method);
 
     let resolvedAccountNumber = dto.accountNumber?.trim() || '';
     if (isBankRail) {
       if (!dto.bankAccountId) {
-        throw new BadRequestException('Select a corporate bank account for BANK_EFT, RTGS, or cheque payouts.');
+        throw new BadRequestException('Select a corporate bank account for ACH, Wire Transfer, or cheque payouts.');
       }
       const bank = await this.prisma.bankAccount.findFirst({
         where: { id: dto.bankAccountId, organizationId: orgId },
@@ -66,8 +66,8 @@ export class OrgWalletSubService {
         throw new BadRequestException('Bank account must be KYB-verified before corporate disbursements.');
       }
       resolvedAccountNumber = `${bank.bankName} · ${bank.accountNumber}`;
-    } else if (!/^01[3-9]\d{8}$/.test(resolvedAccountNumber)) {
-      throw new BadRequestException('Enter a valid 11-digit Bangladeshi mobile number for BKASH/NAGAD payout.');
+    } else if (!resolvedAccountNumber || resolvedAccountNumber.length < 4) {
+      throw new BadRequestException('Enter a valid Stripe Connect account ID or corporate payout email for instant USD settlement.');
     }
 
     return this.prisma.$transaction(async (tx) => {

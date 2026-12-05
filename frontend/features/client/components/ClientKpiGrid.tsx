@@ -31,72 +31,68 @@ export const ClientKpiGrid: React.FC<ClientKpiGridProps> = ({ jobs = [] }) => {
   }, [jobs]);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      {/* KPI 1: Active Budget / Committed Funds */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
-        <div className="flex items-center justify-between text-on-surface-variant mb-3">
-          <span className="text-xs font-semibold uppercase tracking-wider">Active Escrow Budget</span>
-          <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px]">lock</span>
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums">
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between">
+        <div className="flex items-center justify-between text-on-surface-muted mb-3">
+          <span className="font-label text-label-sm uppercase">Active Escrow Budget</span>
+          <div className="w-8 h-8 rounded-sm bg-jade-tint text-jade-text flex items-center justify-center">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
           </div>
         </div>
         <div className="flex flex-col gap-1">
-          <div className="text-2xl font-extrabold text-on-surface tracking-tight">
-            ৳{stats.totalBudgetCommitted.toLocaleString()} <span className="text-on-surface-variant text-sm font-normal">BDT</span>
+          <div className="font-headline text-headline-md text-on-surface">
+            ${stats.totalBudgetCommitted.toLocaleString()}
           </div>
-          <div className="text-xs text-on-surface-variant pt-1">
-            Across {stats.activeJobs + stats.inProgressJobs} active listings &amp; contracts
+          <div className="font-body text-body-sm text-on-surface-muted pt-1">
+            Across {stats.activeJobs + stats.inProgressJobs} active listings
           </div>
         </div>
       </div>
 
-      {/* KPI 2: Active Job Listings */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
-        <div className="flex items-center justify-between text-on-surface-variant mb-3">
-          <span className="text-xs font-semibold uppercase tracking-wider">Active Job Posts</span>
-          <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px]">work</span>
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between">
+        <div className="flex items-center justify-between text-on-surface-muted mb-3">
+          <span className="font-label text-label-sm uppercase">Active Job Posts</span>
+          <div className="w-8 h-8 rounded-sm bg-surface-secondary text-primary flex items-center justify-center">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
           </div>
         </div>
         <div className="flex flex-col gap-1">
-          <div className="text-2xl font-extrabold text-on-surface tracking-tight">
-            {stats.activeJobs} <span className="text-sm text-on-surface-variant font-normal">Open Listings</span>
+          <div className="font-headline text-headline-md text-on-surface">
+            {stats.activeJobs} Open
           </div>
-          <div className="text-xs text-on-surface-variant pt-1">
-            Accepting candidate bids
+          <div className="font-body text-body-sm text-on-surface-muted pt-1">
+            Accepting specialist bids
           </div>
         </div>
       </div>
 
-      {/* KPI 3: Total Candidate Proposals */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
-        <div className="flex items-center justify-between text-on-surface-variant mb-3">
-          <span className="text-xs font-semibold uppercase tracking-wider">Candidate Proposals</span>
-          <div className="w-7 h-7 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px]">group</span>
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between">
+        <div className="flex items-center justify-between text-on-surface-muted mb-3">
+          <span className="font-label text-label-sm uppercase">Candidate Proposals</span>
+          <div className="w-8 h-8 rounded-sm bg-surface-secondary text-primary flex items-center justify-center">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
           </div>
         </div>
         <div className="flex flex-col gap-1">
-          <div className="text-2xl font-extrabold text-on-surface tracking-tight">
-            {stats.totalProposals} <span className="text-sm text-on-surface-variant font-normal">Bids Received</span>
+          <div className="font-headline text-headline-md text-primary">
+            {stats.totalProposals} Bids
           </div>
-          <div className="text-xs text-on-surface-variant pt-1">
-            Across all job RFPs
+          <div className="font-body text-body-sm text-on-surface-muted pt-1">
+            Across all tender posts
           </div>
         </div>
       </div>
 
-      {/* KPI 4: Total Postings & Completed */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
-        <div className="flex items-center justify-between text-on-surface-variant mb-3">
-          <span className="text-xs font-semibold uppercase tracking-wider">All-Time Postings</span>
-          <div className="w-7 h-7 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px]">verified</span>
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between">
+        <div className="flex items-center justify-between text-on-surface-muted mb-3">
+          <span className="font-label text-label-sm uppercase">All-Time Postings</span>
+          <div className="w-8 h-8 rounded-sm bg-surface-secondary text-on-surface flex items-center justify-center">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
           </div>
         </div>
         <div className="flex flex-col gap-1">
-          <div className="text-2xl font-extrabold text-on-surface tracking-tight">
-            {stats.totalJobs} <span className="text-sm text-on-surface-variant font-normal">Created</span>
+          <div className="font-headline text-headline-md text-on-surface">
+            {stats.totalJobs} Created
           </div>
           <div className="flex items-center justify-between pt-1">
             <span className="text-xs text-on-surface-variant">{stats.completedJobs} completed contracts</span>

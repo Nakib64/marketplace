@@ -5,7 +5,7 @@ import { IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-v
 export class RequestOrgWithdrawalDto {
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(500)
+  @Min(25)
   amount: number;
 
   @IsEnum(WithdrawalMethod)

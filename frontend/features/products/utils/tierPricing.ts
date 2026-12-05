@@ -1,12 +1,16 @@
 import type { ShowcaseProduct } from '@/features/home/data/b2bShowcaseData';
 import type { CatalogProductItem, PriceTierItem } from '../types/product.types';
 
-const FALLBACK_STUDIO_IMAGE =
-  'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=85';
+const FALLBACK_STUDIO_IMAGE = '/images/studio/kraft-cartons.jpg';
 
 export function resolveMediaUrl(rawUrl?: string | null): string {
   if (!rawUrl) return FALLBACK_STUDIO_IMAGE;
-  if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://') || rawUrl.startsWith('data:')) {
+  if (
+    rawUrl.startsWith('/images/') ||
+    rawUrl.startsWith('http://') ||
+    rawUrl.startsWith('https://') ||
+    rawUrl.startsWith('data:')
+  ) {
     return rawUrl;
   }
   const base = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '');

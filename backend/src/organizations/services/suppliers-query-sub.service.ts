@@ -46,7 +46,7 @@ export class SuppliersQuerySubService {
         : {}),
     };
 
-    const [items, total] = await Promise.all([
+    const [items, total, cityRows] = await Promise.all([
       this.prisma.organization.findMany({
         where,
         select: {
@@ -61,10 +61,17 @@ export class SuppliersQuerySubService {
         take: limit,
       }),
       this.prisma.organization.count({ where }),
+      this.prisma.organization.findMany({
+        where: { type: { in: [OrgType.SUPPLIER, OrgType.BOTH] }, city: { not: null } },
+        select: { city: true },
+        distinct: ['city'],
+        orderBy: { city: 'asc' },
+      }),
     ]);
 
     return {
       items,
+      cities: cityRows.map((c) => c.city).filter((c): c is string => Boolean(c)),
       pagination: { page, limit, total, totalPages: Math.ceil(total / limit) || 1 },
     };
   }

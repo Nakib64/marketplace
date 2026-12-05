@@ -1,31 +1,67 @@
 'use client';
 
 import React from 'react';
-import { FadeReveal } from '@/components/motion/MotionPrimitives';
-
-const METRICS = [
-  { value: '1,600+', label: 'Catalogued Industrial SKUs' },
-  { value: '100%', label: 'Escrow Purchase Protection' },
-  { value: '48h', label: 'Average Sealed Quote Turnaround' },
-  { value: '98.4%', label: 'Verified On-Time GRN Fulfillment' },
-];
+import { useHomepageCms } from '@/features/home/hooks/useHomepageCms';
+import { formatCurrency } from '@/lib/utils';
 
 export function ProcurementMetrics() {
-  return (
-    <section className="border-y border-[#141413]/8 bg-[#F4F3EF]/70">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-10 md:py-12">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
-          {METRICS.map((metric, idx) => (
-            <FadeReveal key={metric.label} delay={idx * 0.05} className="space-y-1.5">
-              <p className="font-serif text-3xl md:text-4xl font-medium text-[#141413] tabular-figures tracking-tight">
-                {metric.value}
-              </p>
-              <p className="text-xs uppercase tracking-[0.12em] text-[#63615B]">
-                {metric.label}
-              </p>
-            </FadeReveal>
+  const { data: cms, isLoading } = useHomepageCms();
+
+  const live = cms?.liveStats;
+  const items = live
+    ? [
+        { value: `${live.totalActiveSkus}`, label: 'Active Catalog SKUs' },
+        { value: `${live.verifiedSuppliersCount}`, label: 'KYB Audited Mills' },
+        { value: `${live.openRfqsCount}`, label: 'Open Sealed RFQs' },
+        { value: `${live.completedOrdersCount}`, label: 'Tracked Purchase Orders' },
+        { value: formatCurrency(live.totalEscrowVolumeUsd), label: 'USD Escrow PO Volume' },
+        ...(cms?.metrics?.slice(0, 2).map((m) => ({ value: m.value, label: m.label })) || []),
+      ]
+    : cms?.metrics?.map((m) => ({ value: m.value, label: m.label })) || [];
+
+  if (isLoading) {
+    return (
+      <section
+        aria-label="Loading procurement metrics"
+        className="bg-surface-secondary border-b border-outline py-5 px-5 lg:px-10"
+      >
+        <div className="max-w-[1360px] mx-auto flex items-center gap-8 overflow-hidden">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-5 w-40 rounded bg-surface-elevated animate-pulse shrink-0" />
           ))}
         </div>
+      </section>
+    );
+  }
+
+  if (items.length === 0) {
+    return null;
+  }
+
+  const renderTrack = (ariaHidden = false) => (
+    <div className="flex items-center gap-10 pr-10 shrink-0" aria-hidden={ariaHidden}>
+      {items.map((item) => (
+        <React.Fragment key={item.label}>
+          <div className="flex items-center gap-3">
+            <span className="font-title text-title-md text-on-surface tabular-nums">{item.value}</span>
+            <span className="font-body text-body-md text-on-surface-muted">{item.label}</span>
+          </div>
+          <span className="text-outline-strong" aria-hidden="true">
+            /
+          </span>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+
+  return (
+    <section
+      aria-label="Trusted procurement metrics marquee"
+      className="bg-surface-secondary border-b border-outline overflow-hidden py-5"
+    >
+      <div className="marquee-track items-center">
+        {renderTrack(false)}
+        {renderTrack(true)}
       </div>
     </section>
   );

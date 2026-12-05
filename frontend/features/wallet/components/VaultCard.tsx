@@ -44,7 +44,7 @@ export const VaultCard: React.FC<VaultCardProps> = ({ vault }) => {
 
         <div className="bg-surface-container p-2.5 rounded-lg text-left sm:text-right shrink-0 border border-outline-variant/20">
           <span className="text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold block">Total Budget</span>
-          <span className="text-base font-bold  text-on-surface">৳{vault.totalLocked.toLocaleString()}</span>
+          <span className="text-base font-bold  text-on-surface">${vault.totalLocked.toLocaleString()}</span>
           <span className="text-[10px] text-primary font-medium block">Protected Payment</span>
         </div>
       </div>
@@ -70,7 +70,7 @@ export const VaultCard: React.FC<VaultCardProps> = ({ vault }) => {
 
         <div className="flex items-center gap-2">
           <Link
-            href={`/contracts/${vault.id}`}
+            href={`/dashboard/contracts/${vault.id}`}
             className="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold transition-colors flex items-center gap-1 border border-outline-variant/30"
           >
             <span>View Details</span>
@@ -78,7 +78,7 @@ export const VaultCard: React.FC<VaultCardProps> = ({ vault }) => {
           </Link>
           {isActionRequired && (
             <Link
-              href={`/contracts/${vault.id}/review`}
+              href={`/dashboard/contracts/${vault.id}/review`}
               className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-bold transition-all flex items-center gap-1.5 shadow-sm"
             >
               <span className="material-symbols-outlined text-[15px]">check_circle</span>

@@ -80,7 +80,7 @@ export function PayoutQueueTable() {
                   </td>
                   <td className="py-3.5 px-4">
                     <span className="flex items-center gap-1 font-bold text-secondary">
-                      {w.method === 'BKASH' || w.method === 'NAGAD' ? (
+                      {w.method === 'STRIPE_CONNECT' ? (
                         <Smartphone className="h-3.5 w-3.5" />
                       ) : (
                         <Building2 className="h-3.5 w-3.5" />
@@ -100,7 +100,7 @@ export function PayoutQueueTable() {
                       w.accountNumber
                     )}
                   </td>
-                  <td className="py-3.5 px-4 font-bold text-primary">৳{w.amount.toLocaleString()}</td>
+                  <td className="py-3.5 px-4 font-bold text-primary">${w.amount.toLocaleString()}</td>
                   <td className="py-3.5 px-4">
                     <span className={cn(
                       'text-xs font-semibold',

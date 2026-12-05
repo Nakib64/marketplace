@@ -41,24 +41,24 @@ export function JobBudgetActionCard({
         </span>
       </div>
       <p className="text-xs text-on-surface-variant mb-6">
-        Protected by Banglance. Released upon client milestone approval.
+        Protected by Meridian USD Escrow. Released upon buyer approval.
       </p>
 
       {/* Action Buttons */}
       <div className="flex flex-col gap-3">
         {isOwner ? (
-          <Link href={`/client/jobs/${job.id}/proposals`} className="w-full">
+          <Link href={`/dashboard/jobs/${job.id}/proposals`} className="w-full">
             <Button
               variant="primary"
               size="lg"
-              className="w-full justify-center shadow-lg shadow-primary-container/20 font-semibold"
+              className="w-full justify-center font-semibold"
             >
               <Users className="w-4 h-4 mr-1.5" />
               <span>Review Proposals ({job._count?.proposals || 0})</span>
             </Button>
           </Link>
         ) : isClient ? (
-          <Link href="/client/jobs/new" className="w-full">
+          <Link href="/dashboard/jobs/new" className="w-full">
             <Button
               variant="secondary"
               size="lg"
@@ -68,11 +68,11 @@ export function JobBudgetActionCard({
             </Button>
           </Link>
         ) : (
-          <Link href={`/jobs/${job.slug || job.id}/apply`} className="w-full">
+          <Link href={`/dashboard/jobs/${job.slug || job.id}/apply`} className="w-full">
             <Button
               variant="primary"
               size="lg"
-              className="w-full justify-center shadow-lg shadow-primary-container/20 font-semibold"
+              className="w-full justify-center font-semibold"
             >
               <span>Submit a Proposal</span>
               <ArrowRight className="w-4 h-4 ml-1" />

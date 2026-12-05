@@ -31,57 +31,75 @@ export const SubmitEvidenceModal: React.FC<SubmitEvidenceModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-surface-container max-w-md w-full rounded-xl p-5 border border-outline-variant/40 shadow-2xl flex flex-col gap-4">
-        <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/65"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Submit Cryptographic Evidence"
+    >
+      <div className="bg-surface-elevated max-w-md w-full rounded-md p-6 border border-outline flex flex-col gap-5">
+        <div className="flex items-center justify-between pb-3 border-b border-outline">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary text-[20px]">folder_special</span>
-            <h3 className="text-sm font-bold text-on-surface">Submit Cryptographic Evidence</h3>
+            <span className="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">folder_special</span>
+            <h3 className="font-headline text-headline-sm text-on-surface">
+              Submit Cryptographic Evidence
+            </h3>
           </div>
-          <button type="button" onClick={onClose} className="text-on-surface-variant hover:text-on-surface">
-            <span className="material-symbols-outlined text-[18px]">close</span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3 text-xs">
-          <div className="flex flex-col gap-1">
-            <label className="font-semibold text-on-surface">Evidence Title / Artifact Description *</label>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="ev-title" className="font-label text-label-md text-on-surface">
+              Evidence Title / Lab Artifact *
+            </label>
             <input
+              id="ev-title"
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Invariant Fuzz Execution Log Output"
-              className="bg-surface-container-low border border-outline-variant/30 p-2.5 rounded-lg text-on-surface focus:outline-none focus:border-primary"
+              placeholder="e.g. SGS GSM & Burst Strength Test PDF"
+              className="h-11 bg-surface border border-outline px-3.5 rounded-sm text-body-sm text-on-surface focus:outline-none focus:border-primary"
             />
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label className="font-semibold text-on-surface">IPFS Content Identifier (CID) *</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="ev-cid" className="font-label text-label-md text-on-surface">
+              IPFS Content Identifier (CID) *
+            </label>
             <input
+              id="ev-cid"
               type="text"
               required
               value={ipfsCid}
               onChange={(e) => setIpfsCid(e.target.value)}
               placeholder="bafybeic..."
-              className="bg-surface-container-low border border-outline-variant/30 p-2.5 rounded-lg  text-on-surface focus:outline-none focus:border-primary"
+              className="h-11 bg-surface border border-outline px-3.5 rounded-sm text-body-sm text-on-surface tabular-nums focus:outline-none focus:border-primary"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2">
+          <div className="flex items-center justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-semibold"
+              className="px-4 py-2 rounded-full border border-outline font-label text-label-md text-on-surface cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-bold shadow-md"
+              className="px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md cursor-pointer disabled:opacity-50"
             >
-              {isSubmitting ? 'Pinning to Court...' : 'Anchor Evidence'}
+              {isSubmitting ? 'Pinning...' : 'Hash & Attach'}
             </button>
           </div>
         </form>

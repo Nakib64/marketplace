@@ -4,27 +4,28 @@ export interface NavItem {
 }
 
 export const PUBLIC_NAV: NavItem[] = [
-  { href: '/products', label: 'Catalog' },
-  { href: '/#categories', label: 'Collections' },
+  { href: '/catalog', label: 'Catalog' },
+  { href: '/collections', label: 'Collections' },
   { href: '/suppliers', label: 'Suppliers' },
   { href: '/rfqs', label: 'Open RFQs' },
-  { href: '/#workflow', label: 'Escrow Flow' },
+  { href: '/escrow', label: 'Escrow' },
 ];
 
 export const CLIENT_NAV: NavItem[] = [
-  { href: '/buyer/rfqs', label: 'Buyer RFQs' },
-  { href: '/products', label: 'Catalog' },
+  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/dashboard/rfqs', label: 'RFQs' },
+  { href: '/catalog', label: 'Catalog' },
+  { href: '/collections', label: 'Collections' },
   { href: '/rfqs', label: 'Open RFQs' },
-  { href: '/orders', label: 'Orders' },
-  { href: '/buyer/approvals', label: 'Approvals' },
-  { href: '/wallet', label: 'Escrow' },
+  { href: '/dashboard/orders', label: 'Orders' },
+  { href: '/escrow', label: 'Escrow' },
 ];
 
 export const VENDOR_NAV: NavItem[] = [
-  { href: '/freelancer/dashboard', label: 'Studio' },
-  { href: '/supplier/products', label: 'Catalog SKUs' },
+  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/dashboard/catalog', label: 'Catalog' },
   { href: '/rfqs', label: 'Open RFQs' },
-  { href: '/orders', label: 'Orders' },
-  { href: '/messages', label: 'Messages' },
-  { href: '/wallet', label: 'Payouts' },
+  { href: '/dashboard/orders', label: 'Orders' },
+  { href: '/dashboard/messages', label: 'Messages' },
+  { href: '/dashboard/wallet', label: 'Wallet' },
 ];

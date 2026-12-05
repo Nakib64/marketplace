@@ -3,7 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { LogOut, User as UserIcon } from 'lucide-react';
+import { authApi } from '@/features/auth/api/authApi';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { resolveAccountType } from '@/types/user';
 
 interface DashboardUserFooterProps {
   onLogout?: () => void;
@@ -12,19 +14,27 @@ interface DashboardUserFooterProps {
 export const DashboardUserFooter: React.FC<DashboardUserFooterProps> = ({ onLogout }) => {
   const { user, logout } = useAuthStore();
   const isVerified = user?.isEmailVerified;
-  const roleLabel = user?.role === 'CLIENT' ? 'Client' : 'Freelancer';
+  const accountType = resolveAccountType(user);
+  const roleLabel =
+    accountType === 'BUYER' ? 'Buyer' : accountType === 'BOTH' ? 'Buyer & Supplier' : 'Supplier';
   const displayName = user?.clientProfile?.companyName || user?.name || user?.email?.split('@')[0] || 'User';
 
-  const handleLogout = () => {
-    logout();
-    onLogout?.();
+  const handleLogout = async () => {
+    try {
+      await authApi.logout();
+    } catch {
+      // Ignore network errors when clearing session
+    } finally {
+      logout();
+      onLogout?.();
+    }
   };
 
   return (
     <div className="mt-auto p-3 border-t border-outline-variant/30 flex flex-col gap-2.5 bg-surface-container-low/50">
       <div className="flex items-center justify-between gap-2">
         <Link
-          href={user?.role === 'CLIENT' ? '/client/settings' : '/freelancer/profile/edit'}
+          href={accountType === 'BUYER' ? '/dashboard/settings/billing' : '/dashboard/settings/organization'}
           className="flex items-center gap-2.5 min-w-0 flex-1 group hover:opacity-90 transition-opacity"
         >
           <div className="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center shrink-0">
