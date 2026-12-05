@@ -21,14 +21,14 @@
 ## 2. What Will Be After Phase Complete (Target End State)
 
 * **Database RFQ & Quote Schema (`backend/prisma/schema.prisma`)**:
-  * `Rfq`: `id`, `rfqNumber` (`@unique`), `buyerOrgId`, `createdByUserId`, `slug`, `title`, `categoryId`, `subCategoryId`, `deliveryCity`, `deliveryAddress`, `incoterms`, `bidDeadline` (`DateTime`), `deliveryDeadline` (`DateTime`), `isSealedBid` (`Boolean`), `preferredPaymentTerms`, `attachmentUrls` (`String[]`), `status` (`DRAFT | OPEN | UNDER_REVIEW | AWARDED | CANCELED`).
+  * `Rfq`: `id`, `rfqNumber` (`@unique`), `buyerOrgId`, `createdByUserId`, `slug`, `title`, `categoryId`, `subCategoryId`, `visibility` (`BROADCAST | DIRECT_INVITE`), `invitedSupplierOrgIds` (`String[]`), `deliveryCity`, `deliveryAddress`, `incoterms`, `bidDeadline` (`DateTime`), `deliveryDeadline` (`DateTime`), `isSealedBid` (`Boolean`), `preferredPaymentTerms`, `attachmentUrls` (`String[]`), `status` (`DRAFT | OPEN | UNDER_REVIEW | AWARDED | CANCELED`).
   * `RfqLineItem`: `id`, `rfqId`, `productId?` (optional catalog SKU link), `itemName`, `skuOrPartNo`, `specifications`, `quantity`, `unitOfMeasure`, `targetUnitPrice?`, `referenceImageUrl?`.
-  * `Quote`: `id`, `rfqId`, `supplierOrgId`, `submittedByUserId`, `status` (`PENDING | SHORTLISTED | REVISED | ACCEPTED | REJECTED`), `shippingCost`, `vatPercent`, `vatAmount`, `subtotal`, `totalAmount`, `leadTimeDays`, `validUntil`, `notes`, `revisionNumber`, `isFlagged`, `flagReason`.
+  * `Quote`: `id`, `rfqId`, `supplierOrgId`, `submittedByUserId`, `proformaNumber` (`PI-YYYY-XXXX`), `status` (`PENDING | SHORTLISTED | REVISED | ACCEPTED | REJECTED`), `shippingCost`, `vatPercent`, `vatAmount`, `subtotal`, `totalAmount`, `leadTimeDays`, `validUntil`, `notes`, `revisionNumber`, `isFlagged`, `flagReason`.
   * `QuoteLineItem`: `id`, `quoteId`, `rfqLineItemId`, `unitPrice`, `moq`, `lineTotal`, `notes`.
 * **Backend Modules (`backend/src/rfqs/`, `backend/src/quotes/`)**:
-  * `RfqsModule`: Create/publish multi-line BOQ RFQs, import CSV line items, browse open tenders (`GET /rfqs`), close/cancel tenders, and **RFQ Clarification Q&A** integrated with `ChatModule`.
+  * `RfqsModule`: Create/publish Single (1-to-1 `DIRECT_INVITE`) or public `BROADCAST` multi-line BOQ RFQs, import CSV line items, browse open tenders (`GET /rfqs`), close/cancel tenders, and **RFQ Clarification Q&A** integrated with `ChatModule`.
   * `QuotesModule`:
-    * Suppliers submit itemized quotes pricing each `RfqLineItem` + freight + VAT + lead time (`POST /quotes`).
+    * Suppliers submit itemized quotes pricing each `RfqLineItem` + freight + VAT + lead time (`POST /quotes`) and export formal **Proforma Invoice PDFs** (`GET /quotes/:id/proforma-pdf`).
     * **Sealed Bid Protection**: Until `rfq.bidDeadline` passes (or status moves to `UNDER_REVIEW`), competing suppliers cannot see peer bids, and buyer sees bid count only unless configured as open-reverse bidding.
     * **Revision / Counter-Offer Flow**: Buyer can request a quote revision (`POST /quotes/:id/request-revision`), incrementing `revisionNumber` cleanly.
     * **Comparison Matrix API (`GET /rfqs/:id/compare`)**: Computes normalized landed cost per item, total freight + VAT, cheapest-per-line highlights, lead-time delta, and verified KYB / on-time delivery scorecards.

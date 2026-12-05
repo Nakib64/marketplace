@@ -1,25 +1,27 @@
 import type { Metadata } from 'next';
 import { HeroSection } from '@/features/home/components/HeroSection';
-import { CategoryGrid } from '@/features/home/components/CategoryGrid';
-import { FeaturedJobs } from '@/features/home/components/FeaturedJobs';
-import { EscrowExplainer } from '@/features/home/components/EscrowExplainer';
-import { Testimonials } from '@/features/home/components/Testimonials';
+import { ProcurementMetrics } from '@/features/home/components/ProcurementMetrics';
+import { CategoryLookbook } from '@/features/home/components/CategoryLookbook';
+import { CuratedCatalogGrid } from '@/features/home/components/CuratedCatalogGrid';
+import { InteractiveProcurementFlow } from '@/features/home/components/InteractiveProcurementFlow';
+import { SupplierSpotlight } from '@/features/home/components/SupplierSpotlight';
 import { BottomCTA } from '@/features/home/components/BottomCTA';
+import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: 'Banglance | Hire Top Talent & Find Freelance Work with Payment Protection',
-  description:
-    'Join Banglance, the premier freelance marketplace with 100% financial payment protection, SSLCommerz gateway, and automated local mobile payouts via bKash and Nagad.',
+  title: `${BRAND.name} | ${BRAND.tagline}`,
+  description: BRAND.description,
 };
 
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full min-h-screen">
       <HeroSection />
-      <CategoryGrid />
-      <FeaturedJobs />
-      <EscrowExplainer />
-      <Testimonials />
+      <ProcurementMetrics />
+      <CategoryLookbook />
+      <CuratedCatalogGrid />
+      <InteractiveProcurementFlow />
+      <SupplierSpotlight />
       <BottomCTA />
     </div>
   );

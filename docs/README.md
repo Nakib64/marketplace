@@ -12,6 +12,7 @@ Central documentation portal for the **Marketplace Platform**. The currently run
 | **2. Phase Playbooks (`phases/`)** | Chronological execution roadmap (Phases `00`–`06`: *What Is Now*, *Target State*, *How to Execute*) | [docs/phases/README.md](./phases/README.md) |
 | **3. Backend Specs (`backend/`)** | Implemented v1 server architecture, database topology, API contracts, SRE runbooks & build history | [docs/backend/README.md](./backend/README.md) |
 | **4. Frontend Specs (`frontend/`)** | European minimalist luxury UI/UX design system and Next.js 16 / React 19 coding standards | [docs/frontend/README.md](./frontend/README.md) |
+| **5. Release Changelog (`../CHANGELOG.md`)** | Chronological record of completed features, UI updates, and branch changes | [CHANGELOG.md](../CHANGELOG.md) |
 
 ---
 

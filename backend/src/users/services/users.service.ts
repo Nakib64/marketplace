@@ -16,8 +16,25 @@ export class UsersService {
         role: true,
         isEmailVerified: true,
         walletBalance: true,
+        activeOrganizationId: true,
         createdAt: true,
         updatedAt: true,
+        organizationMemberships: {
+          where: { isActive: true },
+          include: {
+            organization: {
+              select: {
+                id: true,
+                slug: true,
+                type: true,
+                legalName: true,
+                tradeName: true,
+                kybStatus: true,
+                logoUrl: true,
+              },
+            },
+          },
+        },
         clientProfile: true,
         freelancerProfile: {
           include: {

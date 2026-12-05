@@ -10,23 +10,23 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-[#f2f7f2] text-[#001e00] border-[#e4ebe4] hover:bg-[#e4ebe4]',
-  success: 'bg-[#eaf5ea] text-[#14a800] border-[#d5e0d5]',
-  warning: 'bg-[#fdf4e8] text-[#935200] border-[#f5dfc6]',
-  danger: 'bg-[#fdedec] text-[#bc2c1a] border-[#f8c8c5]',
-  info: 'bg-[#f2f7f2] text-[#13544e] border-[#e4ebe4]',
-  outline: 'bg-white text-[#5e6d55] border-[#d5e0d5]',
-  primary: 'bg-[#14a800]/10 text-[#14a800] border-[#14a800]/25',
+  default: 'bg-[#F4F3EF] text-[#141413] border-[#E8E4DB]',
+  success: 'bg-[#E9EFEA] text-[#1B3B32] border-[#C9DBD0]',
+  warning: 'bg-[#F3EDE4] text-[#8B6B43] border-[#E3D5C1]',
+  danger: 'bg-[#FBECEA] text-[#A63428] border-[#F0CBC6]',
+  info: 'bg-[#F4F3EF] text-[#1B3B32] border-[#E8E4DB]',
+  outline: 'bg-white text-[#63615B] border-[#141413]/12',
+  primary: 'bg-[#141413] text-[#FAF9F6] border-[#141413]',
 };
 
 const dotColors: Record<BadgeVariant, string> = {
-  default: 'bg-[#001e00]',
-  success: 'bg-[#14a800]',
-  warning: 'bg-[#935200]',
-  danger: 'bg-[#bc2c1a]',
-  info: 'bg-[#13544e]',
-  outline: 'bg-[#5e6d55]',
-  primary: 'bg-[#14a800]',
+  default: 'bg-[#141413]',
+  success: 'bg-[#1B3B32]',
+  warning: 'bg-[#8B6B43]',
+  danger: 'bg-[#A63428]',
+  info: 'bg-[#1B3B32]',
+  outline: 'bg-[#63615B]',
+  primary: 'bg-[#FAF9F6]',
 };
 
 export function Badge({
@@ -40,7 +40,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border backdrop-blur-sm select-none',
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide border select-none',
         variantStyles[variant],
         className
       )}
@@ -48,7 +48,7 @@ export function Badge({
     >
       {withDot && (
         <span
-          className={cn('w-1.5 h-1.5 rounded-full animate-pulse shrink-0', dotColors[variant])}
+          className={cn('w-1.5 h-1.5 rounded-full shrink-0', dotColors[variant])}
         />
       )}
       {icon && <span className="shrink-0">{icon}</span>}

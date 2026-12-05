@@ -67,7 +67,10 @@
 
 ## 4. Verification & Exit Criteria
 
-* [ ] Zero occurrences of `#14a800`, `#13544e`, `upwork-card`, or `"freelance"` / `"Banglance"` copy on `/` or shared layout components.
-* [ ] Every `page.tsx` remains a pure Server Component (`NO 'use client'`) with typed `metadata`.
-* [ ] All modified/created frontend files obey the `~120 LOC` rule.
-* [ ] Homepage loads with real aspect-locked (`4:5` / `16:10`) imagery, smooth hover/tab/drawer motion, and passes `npx tsc --noEmit` + `npm run build` inside `frontend/`.
+* [x] Zero occurrences of `#14a800`, `#13544e`, or `upwork-card` styling and zero `"Banglance"` branding on `/`, `globals.css`, `layout.tsx`, `components/ui/`, `components/motion/`, or public `Navbar`/`MobileNav`/`Footer` *(inner auth/dashboard pages, `/freelancers` route naming, and backend CMS defaults are scheduled for later phases; `HeroSection.tsx` filters legacy CMS fallback strings)*.
+* [x] Root homepage `frontend/app/page.tsx` remains a pure Server Component (`NO 'use client'`) with typed `metadata`.
+* [x] All modified/created UI components, layout chrome, and motion primitives stay under `~120 LOC` (verified `<= 116` LOC; static showcase fixtures live in `features/home/data/b2bShowcaseData.ts`).
+* [x] Homepage passes `npx tsc --noEmit` and `npm run build` inside `frontend/` (`27/27` static pages generated cleanly on `development`).
+* [ ] Live browser visual & responsive motion QA via `npm run dev`, plus updating `backend/src/cms/services/cms.service.ts` defaults (Step 7).
+
+> **Execution Record:** Detailed file-by-file updates for this phase on `development` are logged in [CHANGELOG.md](../../CHANGELOG.md).

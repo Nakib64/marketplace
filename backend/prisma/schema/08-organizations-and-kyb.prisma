@@ -1,0 +1,118 @@
+enum OrgType {
+  BUYER
+  SUPPLIER
+  BOTH
+}
+
+enum OrgRole {
+  ORG_OWNER
+  PROCUREMENT_OFFICER
+  FINANCE_APPROVER
+  SALES_MANAGER
+}
+
+enum KybStatus {
+  UNVERIFIED
+  PENDING_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+enum KybDocType {
+  TRADE_LICENSE
+  TIN
+  VAT_BIN
+  BANK_SOLVENCY
+  ISO_CERT
+  BSTI_CERT
+}
+
+enum KybDocStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model Organization {
+  id                 String    @id @default(uuid())
+  slug               String    @unique
+  type               OrgType   @default(BOTH)
+  legalName          String
+  tradeName          String?
+  tradeLicenseNo     String?
+  tinNumber          String?
+  binVatNumber       String?
+  kybStatus          KybStatus @default(UNVERIFIED)
+  kybRejectionReason String?
+  logoUrl            String?
+  bannerUrl          String?
+  factoryAddress     String?
+  city               String?
+  country            String?   @default("Bangladesh")
+  annualCapacity     String?
+  walletBalance      Decimal   @default(0.00) @db.Decimal(12, 2)
+  onTimeDeliveryRate Float     @default(100.0)
+  rating             Float     @default(0.0)
+  totalOrders        Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  activeUsers  User[]               @relation("ActiveOrganization")
+  members      OrganizationMember[]
+  kybDocuments KybDocument[]
+  bankAccounts BankAccount[]
+
+  @@index([kybStatus, createdAt])
+  @@index([type, kybStatus])
+}
+
+model OrganizationMember {
+  id             String       @id @default(uuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orgRole        OrgRole      @default(ORG_OWNER)
+  approvalLimit  Decimal?     @db.Decimal(12, 2)
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([organizationId, userId])
+  @@index([userId, isActive])
+}
+
+model KybDocument {
+  id                String       @id @default(uuid())
+  organizationId    String
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  docType           KybDocType
+  title             String
+  fileUrl           String
+  documentNumber    String?
+  expiresAt         DateTime?
+  status            KybDocStatus @default(PENDING)
+  rejectionReason   String?
+  reviewedByAdminId String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([organizationId, status])
+}
+
+model BankAccount {
+  id             String       @id @default(uuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  bankName       String
+  branchName     String
+  accountTitle   String
+  accountNumber  String
+  routingNumber  String
+  isVerified     Boolean      @default(false)
+  isDefault      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId, isDefault])
+}

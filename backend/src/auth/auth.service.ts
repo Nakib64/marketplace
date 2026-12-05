@@ -20,6 +20,7 @@ export class AuthService {
   async login(dto: LoginDto) {
     const user = await this.credentialsService.validateCredentials(dto);
     const tokens = await this.tokensService.generateTokens(user);
+    const memberships = await this.credentialsService.getOrgMemberships(user.id);
 
     return {
       ...tokens,
@@ -28,8 +29,15 @@ export class AuthService {
         email: user.email,
         role: user.role,
         isEmailVerified: user.isEmailVerified,
+        activeOrganizationId:
+          user.activeOrganizationId ?? memberships[0]?.organizationId ?? null,
+        memberships,
       },
     };
+  }
+
+  async getMe(userId: string) {
+    return this.credentialsService.getSessionProfile(userId);
   }
 
   async refreshToken(refreshToken: string) {

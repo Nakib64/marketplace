@@ -17,10 +17,32 @@ Full-stack marketplace platform engineered with **Next.js 16**, **NestJS 12**, *
 
 ## Quick Start (Local Development)
 
-1. **Prerequisites:** Node.js `v20+`, PostgreSQL, and Redis (optional in dev; falls back to memory).
+1. **Prerequisites:** Node.js `v24+` (or `v20+`), PostgreSQL, and Redis (optional in dev; falls back to memory).
 2. **Backend:** See [backend/README.md](./backend/README.md#quick-start) (`cd backend`, Prisma generate/push, `npm run start:dev`).
 3. **Consumer App:** See [frontend/README.md](./frontend/README.md#quick-start) (`cd frontend`, `npm run dev` on `:3000`).
 4. **Admin Console:** See [admin/README.md](./admin/README.md#quick-start) (`cd admin`, `npm run dev` on `:3001`).
+
+---
+
+## Quick Start (Docker Compose)
+
+All 5 services (`postgres`, `redis`, `backend`, `frontend`, `admin`) are orchestrated in [`compose.yaml`](./compose.yaml) with multi-stage `node:24-alpine` images, healthchecks, and persistent volumes (`pgdata`, `redisdata`, `uploads`):
+
+1. Ensure `backend/.env` exists (e.g., copy from [`backend/.env.example`](./backend/.env.example)).
+2. Build and start the full stack:
+   ```powershell
+   docker compose up -d --build
+   ```
+3. Initialize database tables & Row-Level Security on first boot:
+   ```powershell
+   docker compose exec backend npx prisma db push
+   Get-Content .\backend\prisma\sql\enable-rls.sql | docker compose exec -T postgres psql -U postgres -d marketplace_db
+   ```
+4. Exposed local ports:
+   * **Frontend:** `http://localhost:3000`
+   * **Admin:** `http://localhost:3001`
+   * **Backend API & Health:** `http://localhost:5000` / `http://localhost:5000/health`
+   * **PostgreSQL / Redis:** `localhost:5433` (maps to container `5432`) / `localhost:6379`
 
 ---
 
@@ -29,3 +51,4 @@ Full-stack marketplace platform engineered with **Next.js 16**, **NestJS 12**, *
 * **What the docs cover & how to navigate:** [docs/README.md](./docs/README.md)
 * **B2B transformation feature plans:** [docs/plans/README.md](./docs/plans/README.md)
 * **Step-by-step phase execution playbooks:** [docs/phases/README.md](./docs/phases/README.md)
+* **Release & branch changelog:** [CHANGELOG.md](./CHANGELOG.md)

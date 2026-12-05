@@ -1,188 +1,116 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Search, LayoutDashboard, PlusCircle, Briefcase } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Menu, X, LogOut, ArrowUpRight } from 'lucide-react';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { BrandThemeLogo } from '@/components/ui/BrandThemeLogo';
+import { BRAND } from '@/lib/brand';
 import { cn } from '@/lib/utils';
+import { PUBLIC_NAV, CLIENT_NAV, VENDOR_NAV } from './navLinks';
 
-export function Navbar() {
+export const Navbar: React.FC = () => {
   const pathname = usePathname();
-  const { user, isAuthenticated } = useAuthStore();
+  const router = useRouter();
+  const { user, isAuthenticated, logout } = useAuthStore();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const isClient = user?.role === 'CLIENT';
-  const isFreelancer = user?.role === 'FREELANCER';
+  const navItems = isAuthenticated
+    ? user?.role === 'CLIENT' ? CLIENT_NAV : VENDOR_NAV
+    : PUBLIC_NAV;
 
-  // Role-targeted navigation links
-  const clientNavLinks = [
-    { label: 'My Job Posts', href: '/client/jobs' },
-    { label: 'Find Talent', href: '/freelancers' },
-    { label: 'Messages', href: '/messages' },
-    { label: 'Activity', href: '/transactions' },
-    { label: 'Resolutions', href: '/disputes' },
-  ];
-
-  const freelancerNavLinks = [
-    { label: 'Find Work', href: '/jobs' },
-    { label: 'My Workspace', href: '/freelancer/dashboard' },
-    { label: 'Messages', href: '/messages' },
-    { label: 'Activity', href: '/transactions' },
-    { label: 'Resolutions', href: '/disputes' },
-  ];
-
-  const publicNavLinks = [
-    { label: 'Find Work', href: '/jobs' },
-    { label: 'Find Talent', href: '/freelancers' },
-  ];
-
-  const navLinks = isAuthenticated
-    ? isClient
-      ? clientNavLinks
-      : freelancerNavLinks
-    : publicNavLinks;
-
-  const dashboardHref = isClient ? '/client/jobs' : '/freelancer/dashboard';
-
-  const subCategories = [
-    { label: 'Development & IT', href: '/jobs?category=development' },
-    { label: 'AI Services', href: '/jobs?category=ai' },
-    { label: 'Design & Creative', href: '/jobs?category=design' },
-    { label: 'Sales & Marketing', href: '/jobs?category=marketing' },
-    { label: 'Writing & Translation', href: '/jobs?category=writing' },
-    { label: 'Admin & Customer Support', href: '/jobs?category=admin' },
-    { label: 'Finance & Accounting', href: '/jobs?category=finance' },
-    { label: 'Engineering & Architecture', href: '/jobs?category=engineering' },
-  ];
+  const handleLogout = () => {
+    logout();
+    setMenuOpen(false);
+    router.push('/');
+  };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#e4ebe4] transition-all shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
-      {/* Main Top Header */}
-      <div className="h-18 max-w-[1400px] mx-auto px-4 md:px-8 flex items-center justify-between gap-6">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-8 flex-shrink-0">
-          <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-2xl font-black tracking-tight text-[#001e00] flex items-center">
-              bang<span className="text-[#14a800]">lance</span>
-              <span className="w-2 h-2 rounded-full bg-[#14a800] ml-0.5 inline-block" />
-            </span>
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-40 h-16 md:h-20 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#141413]/8">
+      <div className="max-w-7xl mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-6">
+        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+          <BrandThemeLogo className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
+          <span className="font-serif text-xl md:text-[22px] font-medium tracking-[0.14em] uppercase text-[#141413]">
+            {BRAND.name}
+          </span>
+        </Link>
 
-          {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    'text-sm font-semibold transition-colors',
-                    isActive
-                      ? 'text-[#14a800]'
-                      : 'text-[#001e00] hover:text-[#14a800]'
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+          {navItems.map((item) => (
             <Link
-              href="/why-banglance"
-              className="text-sm font-semibold text-[#001e00] hover:text-[#14a800] transition-colors"
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'text-[13px] tracking-wide transition-colors duration-200',
+                pathname === item.href
+                  ? 'text-[#141413] font-medium underline underline-offset-8 decoration-[#8B6B43]'
+                  : 'text-[#63615B] hover:text-[#141413]'
+              )}
             >
-              Why Banglance
+              {item.label}
             </Link>
-            <Link
-              href="/enterprise"
-              className="text-sm font-semibold text-[#001e00] hover:text-[#14a800] transition-colors"
-            >
-              Enterprise
-            </Link>
-          </nav>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center gap-4 shrink-0">
+          {isAuthenticated ? (
+            <>
+              <span className="text-xs text-[#63615B] hidden xl:inline">{user?.name || user?.email}</span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#63615B] hover:text-[#141413] cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" /> Sign Out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="text-xs font-medium tracking-wide text-[#141413] hover:text-[#8B6B43]">
+                Sign In
+              </Link>
+              <Link
+                href="/client/jobs/new"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F6] text-xs font-medium tracking-wide hover:bg-[#262523] transition-colors"
+              >
+                Post RFQ <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </>
+          )}
         </div>
 
-        {/* Search & Actions */}
-        <div className="flex items-center gap-3 flex-shrink-0">
-          {/* Upwork-style Search Pill */}
-          <Link
-            href={isClient ? '/freelancers' : '/jobs'}
-            className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#d5e0d5] text-[#5e6d55] text-xs hover:border-[#14a800] transition-colors shadow-2xs"
-          >
-            <Search className="w-4 h-4 text-[#001e00]" />
-            <span className="text-[#5e6d55] pr-3 text-xs font-normal">
-              {isClient ? 'Search talent' : 'Search jobs'}
-            </span>
-            <span className="h-4 w-[1px] bg-[#d5e0d5]" />
-            <span className="text-[#001e00] font-semibold text-[11px] flex items-center gap-1">
-              {isClient ? 'Talent' : 'Projects'}
-            </span>
-          </Link>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Toggle menu"
+          className="lg:hidden p-2 rounded-full border border-[#141413]/12 text-[#141413] cursor-pointer"
+        >
+          {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+      </div>
 
-          {!isAuthenticated ? (
-            <div className="flex items-center gap-3">
-              <Link
-                href="/login"
-                className="text-sm font-semibold text-[#001e00] hover:text-[#14a800] px-3 py-2 transition-colors"
-              >
-                Log In
+      {menuOpen && (
+        <div className="lg:hidden bg-[#FAF9F6] border-b border-[#141413]/10 px-6 py-5 space-y-4">
+          <div className="flex flex-col gap-3">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="text-sm text-[#141413] py-1 border-b border-[#141413]/6">
+                {item.label}
               </Link>
-              <Link
-                href="/register"
-                className="px-5 py-2 rounded-full bg-[#14a800] hover:bg-[#108a00] text-white font-semibold text-sm transition-colors shadow-xs"
-              >
-                Sign Up
+            ))}
+          </div>
+          {!isAuthenticated && (
+            <div className="flex items-center gap-3 pt-2">
+              <Link href="/login" onClick={() => setMenuOpen(false)} className="text-sm font-medium text-[#141413]">
+                Sign In
               </Link>
-            </div>
-          ) : (
-            <div className="flex items-center gap-3">
-              {isClient && (
-                <Link
-                  href="/client/jobs/new"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#14a800] text-[#14a800] hover:bg-[#f2f7f2] text-xs font-semibold transition-colors"
-                >
-                  <PlusCircle className="w-3.5 h-3.5" />
-                  <span>Post a Job</span>
-                </Link>
-              )}
-
-              {isFreelancer && (
-                <Link
-                  href="/jobs"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f2f7f2] text-[#001e00] hover:bg-[#e4ebe4] text-xs font-medium transition-colors"
-                >
-                  <Briefcase className="w-3.5 h-3.5 text-[#14a800]" />
-                  <span>Find Work</span>
-                </Link>
-              )}
-
-              {/* Dedicated Dashboard Button */}
-              <Link
-                href={dashboardHref}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#14a800] hover:bg-[#108a00] text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
-              >
-                <LayoutDashboard className="w-3.5 h-3.5" />
-                <span>Dashboard</span>
+              <Link href="/client/jobs/new" onClick={() => setMenuOpen(false)} className="ml-auto px-4 py-2 rounded-full bg-[#141413] text-[#FAF9F6] text-xs font-medium">
+                Post RFQ
               </Link>
             </div>
           )}
         </div>
-      </div>
-
-      {/* Upwork Sub-Navbar Category Navigation Strip */}
-      <div className="hidden md:block border-t border-[#e4ebe4] bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 flex items-center gap-7 overflow-x-auto py-2 text-xs font-medium text-[#001e00] no-scrollbar">
-          {subCategories.map((sub) => (
-            <Link
-              key={sub.label}
-              href={sub.href}
-              className="whitespace-nowrap hover:text-[#14a800] transition-colors py-0.5"
-            >
-              {sub.label}
-            </Link>
-          ))}
-        </div>
-      </div>
+      )}
     </header>
   );
-}
+};

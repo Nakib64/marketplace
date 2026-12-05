@@ -14,11 +14,7 @@ export default function SettingsRedirectPage() {
       return;
     }
 
-    if (user?.role === 'FREELANCER') {
-      router.replace('/freelancer/profile/edit');
-    } else {
-      router.replace('/client/settings');
-    }
+    router.replace('/settings/organization');
   }, [isAuthenticated, user?.role, router]);
 
   return (
