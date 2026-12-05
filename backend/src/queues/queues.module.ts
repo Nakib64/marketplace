@@ -9,6 +9,7 @@ import { MessageQueueProcessor } from './processors/message-queue.processor.js';
 import { ProposalModerationSubService } from './processors/proposal-moderation-sub.service.js';
 import { ProposalNotificationSubService } from './processors/proposal-notification-sub.service.js';
 import { ProposalQueueProcessor } from './processors/proposal-queue.processor.js';
+import { QuoteModerationProcessor } from './processors/quote-moderation.processor.js';
 import { QueueWorkerRunnerService } from './services/queue-worker-runner.service.js';
 import { RedisQueueService } from './services/redis-queue.service.js';
 
@@ -28,6 +29,7 @@ import { RedisQueueService } from './services/redis-queue.service.js';
     RedisQueueService,
     ProposalQueueProcessor,
     MessageQueueProcessor,
+    QuoteModerationProcessor,
   ],
   exports: [
     QueueWorkerRunnerService,
@@ -38,6 +40,7 @@ import { RedisQueueService } from './services/redis-queue.service.js';
     RedisQueueService,
     ProposalQueueProcessor,
     MessageQueueProcessor,
+    QuoteModerationProcessor,
   ],
 })
 export class QueuesModule {}

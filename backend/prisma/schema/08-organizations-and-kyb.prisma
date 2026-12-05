@@ -59,9 +59,12 @@ model Organization {
 
   activeUsers     User[]               @relation("ActiveOrganization")
   members         OrganizationMember[]
-  kybDocuments    KybDocument[]
-  bankAccounts    BankAccount[]
-  catalogProducts CatalogProduct[]
+  kybDocuments      KybDocument[]
+  bankAccounts      BankAccount[]
+  catalogProducts   CatalogProduct[]
+  buyerRfqs         Rfq[]              @relation("BuyerRfqs")
+  supplierQuotes    Quote[]            @relation("SupplierQuotes")
+  rfqClarifications RfqClarification[] @relation("SupplierClarifications")
 
   @@index([kybStatus, createdAt])
   @@index([type, kybStatus])

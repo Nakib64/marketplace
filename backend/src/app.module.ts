@@ -29,6 +29,8 @@ import { MailModule } from './mail/mail.module.js';
 import { KybModule } from './kyb/kyb.module.js';
 import { OrganizationsModule } from './organizations/organizations.module.js';
 import { CatalogModule } from './catalog/catalog.module.js';
+import { RfqsModule } from './rfqs/rfqs.module.js';
+import { QuotesModule } from './quotes/quotes.module.js';
 
 @Module({
   imports: [
@@ -54,6 +56,8 @@ import { CatalogModule } from './catalog/catalog.module.js';
     OrganizationsModule,
     KybModule,
     CatalogModule,
+    RfqsModule,
+    QuotesModule,
   ],
   controllers: [AppController],
   providers: [

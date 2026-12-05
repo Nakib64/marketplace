@@ -9,6 +9,7 @@ model Category {
   subCategories   SubCategory[]
   jobs            Job[]
   catalogProducts CatalogProduct[]
+  rfqs            Rfq[]
 
   @@index([slug])
   @@index([isActive])
@@ -23,9 +24,10 @@ model SubCategory {
   description String?
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  updatedAt       DateTime         @updatedAt
   jobs            Job[]
   catalogProducts CatalogProduct[]
+  rfqs            Rfq[]
 
   @@unique([categoryId, name])
   @@unique([categoryId, slug])

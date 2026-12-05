@@ -9,6 +9,7 @@ export class RedisQueueService {
 
   public static readonly PROPOSALS_QUEUE = 'marketplace:queue:proposals';
   public static readonly MESSAGES_QUEUE = 'marketplace:queue:messages';
+  public static readonly QUOTES_QUEUE = 'marketplace:queue:quotes';
   public static readonly DLQ_PREFIX = 'marketplace:queue:dlq:';
 
   constructor(private readonly redis: RedisService) {}

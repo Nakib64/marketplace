@@ -77,7 +77,7 @@ export function ProductQuickInspectDrawer({ product, onClose }: ProductQuickInsp
 
         <div className="flex items-center gap-3 pt-2">
           <Link
-            href={`/client/jobs/new?sku=${encodeURIComponent(product.sku)}`}
+            href={`/buyer/rfqs/new?sku=${encodeURIComponent(product.sku)}&qty=${qty}`}
             onClick={onClose}
             className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] text-[#FAF9F6] py-3 px-5 text-xs font-medium tracking-wide hover:bg-[#262523] transition-colors"
           >

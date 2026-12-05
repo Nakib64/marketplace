@@ -6,6 +6,20 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ## [Unreleased]
 
+### Phase 4: Multi-Line BOQ RFQs, Sealed Bidding & Quote Comparison Matrix (Implemented on `development`)
+
+#### Added
+- **Prisma RFQ, Quote & Clarification Schema, RLS & Migration (`backend/prisma/`)**:
+  - Added [`10-rfqs-and-quotes.prisma`](backend/prisma/schema/10-rfqs-and-quotes.prisma) (`RfqVisibility`, `RfqStatus`, `QuoteStatus`, `Rfq`, `RfqLineItem`, `Quote`, `QuoteLineItem`, `RfqClarification`) with back-relations in `01`, `02`, `08`, and `09`.
+  - Added RLS policies in [`enable-rls.sql`](backend/prisma/sql/enable-rls.sql) and SQL migration [`20261205190000_add_rfqs_and_itemized_quotes/migration.sql`](backend/prisma/migrations/20261205190000_add_rfqs_and_itemized_quotes/migration.sql).
+- **Backend `RfqsModule`, `QuotesModule` & Moderation Queue (`backend/src/`)**:
+  - Built [`RfqsModule`](backend/src/rfqs/rfqs.module.ts) (`GET /rfqs`, `GET /rfqs/:slugOrId`, `POST /rfqs/:id/clarifications`, `GET/POST /buyer/rfqs`, `POST /buyer/rfqs/parse-csv`, `PATCH /buyer/rfqs/:id/status`).
+  - Built [`QuotesModule`](backend/src/quotes/quotes.module.ts) (`POST /quotes`, `GET /quotes/mine`, `GET /quotes/rfq/:rfqId/my`, `GET /quotes/:id/proforma-pdf`, `GET /buyer/rfqs/:rfqId/compare`, `POST .../request-revision`, `PATCH .../status`) with server-side Decimal pricing math, Sealed-Bid Redaction prior to `bidDeadline`, and pure Node PDF 1.4 Proforma Invoice generation.
+  - Added [`QuoteModerationProcessor`](backend/src/queues/processors/quote-moderation.processor.ts) scanning quote notes via `AntiCircumventionService` and flagging exact-total anomalies (`QUOTES_QUEUE`).
+- **Frontend RFQ Basket, BOQ Builder & Comparison Matrix (`frontend/`)**:
+  - Added persisted [`useRfqCartStore.ts`](frontend/stores/useRfqCartStore.ts), global `RfqBasketDrawer`, `RfqBasketButton` in `Navbar.tsx`, and `"Add to RFQ"` buttons across product cards and MOQ drawers.
+  - Added modular `<120 LOC` slice in `frontend/features/rfqs/` and Server Component pages `/rfqs`, `/rfqs/[slug]`, `/buyer/rfqs`, `/buyer/rfqs/new`, and `/buyer/rfqs/[id]/quotes`.
+
 ### Phase 3: Visual Media Pipeline & Image-First Product Catalog (Implemented on `development`)
 
 #### Added

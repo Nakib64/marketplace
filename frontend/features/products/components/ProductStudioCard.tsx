@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShieldCheck } from 'lucide-react';
+import { Plus, ShieldCheck } from 'lucide-react';
+import { useRfqCartStore } from '@/stores/useRfqCartStore';
 import type { CatalogProductItem } from '../types/product.types';
 import { resolveMediaUrl } from '../utils/tierPricing';
 
@@ -13,11 +14,19 @@ interface ProductStudioCardProps {
 }
 
 export function ProductStudioCard({ product, onQuickInspect }: ProductStudioCardProps) {
+  const addItem = useRfqCartStore((s) => s.addItem);
   const primaryImage =
     product.images.find((img) => img.angleTag === 'STUDIO') || product.images[0];
   const imgUrl = resolveMediaUrl(primaryImage?.url);
   const supplierName = product.organization.tradeName || product.organization.legalName;
   const isVerified = product.organization.kybStatus === 'VERIFIED';
+
+  const handleAddToBasket = () =>
+    addItem({
+      productId: product.id, slug: product.slug, sku: product.sku, title: product.title,
+      imageUrl: imgUrl, uom: product.unitOfMeasure, moq: product.moq, desiredQty: product.moq,
+      targetUnitPrice: product.startingPrice,
+    });
 
   return (
     <article className="group flex flex-col space-y-3">
@@ -40,15 +49,16 @@ export function ProductStudioCard({ product, onQuickInspect }: ProductStudioCard
           </span>
         )}
 
-        {onQuickInspect && (
-          <button
-            type="button"
-            onClick={() => onQuickInspect(product)}
-            className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#FAF9F6]/95 text-[11px] font-medium text-[#141413] shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus:opacity-100 transition-all duration-300 cursor-pointer"
-          >
-            Quick MOQ
+        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-within:opacity-100 transition-all duration-300">
+          {onQuickInspect ? (
+            <button type="button" onClick={() => onQuickInspect(product)} className="px-3 py-1.5 rounded-full bg-[#FAF9F6]/95 text-[11px] font-medium text-[#141413] shadow-sm cursor-pointer">
+              Quick MOQ
+            </button>
+          ) : <span />}
+          <button type="button" onClick={handleAddToBasket} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#141413]/90 text-[11px] font-medium text-[#FAF9F6] shadow-sm cursor-pointer">
+            <Plus className="w-3 h-3" /> Add to RFQ
           </button>
-        )}
+        </div>
       </div>
 
       <Link href={`/products/${product.slug}`} className="space-y-1 block">

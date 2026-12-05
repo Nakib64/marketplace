@@ -2,12 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ShieldCheck, PackageCheck } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, PackageCheck, Plus } from 'lucide-react';
+import { useRfqCartStore } from '@/stores/useRfqCartStore';
 import { cn } from '@/lib/utils';
 import type { CatalogProductItem } from '../types/product.types';
-import { computeTierOrderBreakdown } from '../utils/tierPricing';
+import { computeTierOrderBreakdown, resolveMediaUrl } from '../utils/tierPricing';
 
 export function MoqTierScrubber({ product }: { product: CatalogProductItem }) {
+  const addItem = useRfqCartStore((s) => s.addItem);
   const [selection, setSelection] = useState<{ id: string; qty: number }>({
     id: product.id,
     qty: product.moq,
@@ -98,11 +100,18 @@ export function MoqTierScrubber({ product }: { product: CatalogProductItem }) {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 pt-1">
-        <Link href={`/client/jobs/new?sku=${encodeURIComponent(product.sku)}&qty=${qty}`} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] text-[#FAF9F6] py-3 px-5 text-xs font-medium hover:bg-[#262523] transition-colors">
-          Request Formal Quote (RFQ) <ArrowUpRight className="w-4 h-4" />
+        <button
+          type="button"
+          onClick={() => addItem({ productId: product.id, slug: product.slug, sku: product.sku, title: product.title, imageUrl: resolveMediaUrl(product.images[0]?.url), uom: product.unitOfMeasure, moq: product.moq, desiredQty: qty, targetUnitPrice: breakdown.unitPrice })}
+          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#141413] bg-white text-[#141413] py-3 px-4 text-xs font-medium hover:bg-[#EAE7E0] transition-colors cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5" /> Add to RFQ Basket
+        </button>
+        <Link href={`/buyer/rfqs/new?sku=${encodeURIComponent(product.sku)}&qty=${qty}`} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] text-[#FAF9F6] py-3 px-5 text-xs font-medium hover:bg-[#262523] transition-colors">
+          Post Direct RFQ <ArrowUpRight className="w-4 h-4" />
         </Link>
         {product.sampleAvailable && product.samplePrice !== null && (
-          <Link href={`/client/jobs/new?sku=${encodeURIComponent(product.sku)}&sample=1`} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#141413]/20 bg-white text-[#141413] py-3 px-4 text-xs font-medium hover:bg-[#EAE7E0] transition-colors tabular-figures">
+          <Link href={`/buyer/rfqs/new?sku=${encodeURIComponent(product.sku)}&sample=1`} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#141413]/20 bg-white text-[#141413] py-3 px-4 text-xs font-medium hover:bg-[#EAE7E0] transition-colors tabular-figures">
             <PackageCheck className="w-3.5 h-3.5 text-[#8B6B43]" /> Sample ৳{product.samplePrice.toLocaleString()}
           </Link>
         )}
