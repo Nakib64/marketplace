@@ -6,7 +6,16 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ## [Unreleased]
 
-### Phase 4: Multi-Line BOQ RFQs, Sealed Bidding & Quote Comparison Matrix (Implemented on `development`)
+---
+
+## [0.3.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
+
+### Localhost & Infrastructure Hardening
+- Configured `migrations: { path: './prisma/migrations' }` in [`prisma.config.ts`](backend/prisma.config.ts) so Prisma 7 discovers and deploys `init_baseline`, `add_product_catalog`, and `add_rfqs_and_itemized_quotes` migrations cleanly.
+- Added `REDIS_TLS: "false"` and `REDIS_PASSWORD: ""` overrides to the `backend` service in [`compose.yaml`](compose.yaml) so containerized Redis connections stay healthy alongside host `.env` files.
+- Added [`seed-rfqs.ts`](backend/prisma/seed-rfqs.ts) (`npm run prisma:seed-rfqs`) to populate sample multi-line BOQ tenders alongside [`seed-catalog.ts`](backend/prisma/seed-catalog.ts).
+
+### Phase 4: Multi-Line BOQ RFQs, Sealed Bidding & Quote Comparison Matrix
 
 #### Added
 - **Prisma RFQ, Quote & Clarification Schema, RLS & Migration (`backend/prisma/`)**:
@@ -20,7 +29,7 @@ All notable workspace, architecture, security, and UI updates are recorded in th
   - Added persisted [`useRfqCartStore.ts`](frontend/stores/useRfqCartStore.ts), global `RfqBasketDrawer`, `RfqBasketButton` in `Navbar.tsx`, and `"Add to RFQ"` buttons across product cards and MOQ drawers.
   - Added modular `<120 LOC` slice in `frontend/features/rfqs/` and Server Component pages `/rfqs`, `/rfqs/[slug]`, `/buyer/rfqs`, `/buyer/rfqs/new`, and `/buyer/rfqs/[id]/quotes`.
 
-### Phase 3: Visual Media Pipeline & Image-First Product Catalog (Implemented on `development`)
+### Phase 3: Visual Media Pipeline & Image-First Product Catalog
 
 #### Added
 - **Prisma Catalog Schema, RLS, Migration & Seed (`backend/prisma/`)**:
