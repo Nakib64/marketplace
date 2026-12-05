@@ -57,3 +57,25 @@ export const adminGovernanceApi = {
   getCollusionRadar: () =>
     adminApiClient.get<{ collusionAlerts: Array<{ poId: string; poNumber: string; reason: string }>; overdueDispatchedCount: number }>('/admin/governance/collusion-radar').then((r) => r.data),
 };
+
+export interface B2bPolicyConfig {
+  commissionTiers: Array<{ maxAmount: number | null; ratePercent: number }>;
+  sslcommerzMaxLimit: number;
+  milestoneAdvancePercent: number;
+  milestoneDispatchPercent: number;
+  milestoneGrnPercent: number;
+  highValuePayoutThreshold: number;
+  escrowBankName: string;
+  escrowBankBranch: string;
+  escrowBankAccountName: string;
+  escrowBankAccountNumber: string;
+  escrowBankRoutingNumber: string;
+  requireKybBeforePayout: boolean;
+  disputeWindowDays: number;
+}
+
+export const adminB2bPolicyApi = {
+  get: () => adminApiClient.get<B2bPolicyConfig>('/admin/settings/b2b-policy').then((r) => r.data),
+  update: (payload: B2bPolicyConfig) =>
+    adminApiClient.patch<B2bPolicyConfig>('/admin/settings/b2b-policy', payload).then((r) => r.data),
+};

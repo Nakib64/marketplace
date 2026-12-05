@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { EnterpriseSettingsSubNav } from '@/components/settings/EnterpriseSettingsSubNav';
+import { B2bPolicyForm } from '@/components/settings/B2bPolicyForm';
 import { BillingGatewaysForm } from '@/components/settings/BillingGatewaysForm';
 import { WalletCards } from 'lucide-react';
 
@@ -24,6 +25,7 @@ export default function AdminBillingSettingsPage() {
       </div>
 
       <EnterpriseSettingsSubNav />
+      <B2bPolicyForm />
       <BillingGatewaysForm />
     </div>
   );

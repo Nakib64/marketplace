@@ -26,13 +26,7 @@ export class OrdersController {
 
   @Get('escrow-bank')
   getEscrowBankCoordinates() {
-    return {
-      bankName: process.env.COMPANY_ESCROW_BANK_NAME || 'BRAC Bank PLC',
-      branch: process.env.COMPANY_ESCROW_BRANCH || 'Gulshan Corporate Branch, Dhaka',
-      accountName: process.env.COMPANY_ESCROW_ACCOUNT_NAME || 'Meridian Procurement Escrow Trust',
-      accountNumber: process.env.COMPANY_ESCROW_ACCOUNT_NO || '2051200489101',
-      routingNumber: process.env.COMPANY_ESCROW_ROUTING_NO || '060261729',
-    };
+    return this.ordersService.getEscrowBankCoordinates();
   }
 
   @Get(':id')

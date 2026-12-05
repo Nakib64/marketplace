@@ -48,30 +48,36 @@ export function computePoFinancials(
   return { rate, platformFee, escrowAmount };
 }
 
-export function buildDefaultPoMilestones(escrowAmount: number) {
-  const advance = roundMoney(escrowAmount * 0.3);
-  const dispatch = roundMoney(escrowAmount * 0.4);
+export function buildDefaultPoMilestones(
+  escrowAmount: number,
+  splits: { advance: number; dispatch: number; grn: number } = { advance: 30, dispatch: 40, grn: 30 },
+) {
+  const advPct = Math.max(0, Math.min(100, splits.advance));
+  const dispPct = Math.max(0, Math.min(100 - advPct, splits.dispatch));
+  const grnPct = Math.max(0, 100 - advPct - dispPct);
+  const advance = roundMoney(escrowAmount * (advPct / 100));
+  const dispatch = roundMoney(escrowAmount * (dispPct / 100));
   const finalGrn = roundMoney(escrowAmount - advance - dispatch);
 
   return [
     {
       sequence: 1,
       title: 'Production Advance Release',
-      percentage: 30,
+      percentage: advPct,
       amount: advance,
       triggerType: MilestoneTrigger.ADVANCE,
     },
     {
       sequence: 2,
       title: 'Dispatch & Challan Verification',
-      percentage: 40,
+      percentage: dispPct,
       amount: dispatch,
       triggerType: MilestoneTrigger.ON_DISPATCH,
     },
     {
       sequence: 3,
       title: 'Final GRN Acceptance',
-      percentage: 30,
+      percentage: grnPct,
       amount: finalGrn,
       triggerType: MilestoneTrigger.ON_GRN,
     },

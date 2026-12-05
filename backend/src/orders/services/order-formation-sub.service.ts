@@ -43,7 +43,16 @@ export class OrderFormationSubService {
     const vatAmount = roundMoney(Number(quote.vatAmount));
     const { platformFee, escrowAmount } = computePoFinancials(subtotal, shippingCost, vatAmount, setting?.commissionTiers, discountBps);
     const status = await this.resolveInitialStatus(buyerOrgId, userId, escrowAmount);
-    const milestones = buildDefaultPoMilestones(escrowAmount);
+    const milestones = buildDefaultPoMilestones(
+      escrowAmount,
+      setting
+        ? {
+            advance: setting.milestoneAdvancePercent,
+            dispatch: setting.milestoneDispatchPercent,
+            grn: setting.milestoneGrnPercent,
+          }
+        : undefined,
+    );
 
     return this.prisma.$transaction(async (tx) => {
       const po = await tx.purchaseOrder.create({
@@ -88,7 +97,16 @@ export class OrderFormationSubService {
     const discountBps = await resolveSupplierDiscountBps(this.prisma, product.organizationId);
     const { platformFee, escrowAmount } = computePoFinancials(pricing.subtotal, 0, 0, setting?.commissionTiers, discountBps);
     const status = await this.resolveInitialStatus(buyerOrgId, userId, escrowAmount);
-    const milestones = buildDefaultPoMilestones(escrowAmount);
+    const milestones = buildDefaultPoMilestones(
+      escrowAmount,
+      setting
+        ? {
+            advance: setting.milestoneAdvancePercent,
+            dispatch: setting.milestoneDispatchPercent,
+            grn: setting.milestoneGrnPercent,
+          }
+        : undefined,
+    );
 
     return this.prisma.purchaseOrder.create({
       data: {

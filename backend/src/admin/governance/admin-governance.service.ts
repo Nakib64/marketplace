@@ -48,7 +48,8 @@ export class AdminGovernanceService {
   }
 
   async maybeQueueHighValuePayout(makerAdminId: string, withdrawalId: string) {
-    const threshold = Number(process.env.HIGH_VALUE_PAYOUT_THRESHOLD || 25000);
+    const setting = await (this.prisma.platformSetting as any)?.findUnique?.({ where: { id: 'default' } });
+    const threshold = Number(setting?.highValuePayoutThreshold ?? process.env.HIGH_VALUE_PAYOUT_THRESHOLD ?? 25000);
     const withdrawal = await this.prisma.withdrawal.findUnique({ where: { id: withdrawalId } });
     if (!withdrawal || withdrawal.status !== WithdrawalStatus.PENDING || Number(withdrawal.amount) <= threshold) {
       return null;
