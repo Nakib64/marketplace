@@ -8,6 +8,13 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ---
 
+## [0.2.1] — 2026-12-05 (Vercel Deployment Hotfix)
+
+### Fixed
+- Set `output: process.env.VERCEL ? undefined : 'standalone'` in [`frontend/next.config.ts`](frontend/next.config.ts) and [`admin/next.config.ts`](admin/next.config.ts) so Vercel deployments use native serverless tracing (resolving `ENOENT: .next/next-server.js.nft.json`) while Docker builds keep `standalone` output.
+
+---
+
 ## [0.2.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
 
 ### Release Pre-Merge Hardening & Hygiene
