@@ -23,6 +23,17 @@ export class OrdersService {
     return this.fulfillmentSub.listOrganizationOrders(orgId);
   }
 
+  async getEscrowBankCoordinates() {
+    const setting = await this.prisma.platformSetting.findUnique({ where: { id: 'default' } });
+    return {
+      bankName: setting?.escrowBankName || process.env.COMPANY_ESCROW_BANK_NAME || 'BRAC Bank PLC',
+      branch: setting?.escrowBankBranch || process.env.COMPANY_ESCROW_BRANCH || 'Gulshan Corporate Branch, Dhaka',
+      accountName: setting?.escrowBankAccountName || process.env.COMPANY_ESCROW_ACCOUNT_NAME || 'Meridian Procurement Escrow Trust',
+      accountNumber: setting?.escrowBankAccountNumber || process.env.COMPANY_ESCROW_ACCOUNT_NO || '2051200489101',
+      routingNumber: setting?.escrowBankRoutingNumber || process.env.COMPANY_ESCROW_ROUTING_NO || '060261729',
+    };
+  }
+
   listPendingApprovals(buyerOrgId: string) {
     return this.fulfillmentSub.listPendingApprovals(buyerOrgId);
   }

@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { adminSettingsApi } from '@/lib/api/adminApi';
 import { Percent, Save, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function PlatformFeeSetting() {
-  const [fee, setFee] = useState<number>(10);
+  const [draftFee, setDraftFee] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const { data, isLoading } = useQuery({
@@ -15,11 +15,7 @@ export function PlatformFeeSetting() {
     queryFn: () => adminSettingsApi.getPlatformFee(),
   });
 
-  useEffect(() => {
-    if (data?.platformFeePercentage !== undefined) {
-      setFee(data.platformFeePercentage);
-    }
-  }, [data]);
+  const fee = draftFee ?? data?.platformFeePercentage ?? 10;
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,8 +25,9 @@ export function PlatformFeeSetting() {
     try {
       await adminSettingsApi.updatePlatformFee(fee);
       toast.success(`Platform fee successfully updated to ${fee}%`);
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || 'Failed to update platform fee');
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      toast.error(msg || 'Failed to update platform fee');
     } finally {
       setIsSaving(false);
     }
@@ -45,7 +42,7 @@ export function PlatformFeeSetting() {
 
       <form onSubmit={handleSave} className="space-y-4 max-w-xl">
         <p className="text-xs text-on-surface-variant leading-relaxed">
-          The global commission percentage automatically deducted from the freelancer&apos;s escrow payment upon contract milestone release.
+          Legacy flat contract fee percentage. For B2B Purchase Order tiered commission brackets, milestone splits, and escrow bank coordinates, configure Live B2B Rules under Escrow &amp; Gateways (`/settings/billing`).
         </p>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant/60">
@@ -60,7 +57,7 @@ export function PlatformFeeSetting() {
               max="25"
               step="0.5"
               value={fee}
-              onChange={(e) => setFee(Number(e.target.value))}
+              onChange={(e) => setDraftFee(Number(e.target.value))}
               className="w-full accent-primary cursor-pointer"
             />
           </div>

@@ -5,7 +5,9 @@ import { Roles } from '../../auth/decorators/roles.decorator.js';
 import { AuditLoggerService } from '../../admin/audit/services/audit-logger.service.js';
 import { CircuitBreakerService } from '../../redis/circuit-breaker.service.js';
 import { ToggleCircuitBreakerDto } from '../dto/toggle-circuit-breaker.dto.js';
+import { UpdateB2bPolicyDto } from '../dto/b2b-policy.dto.js';
 import { UpdatePlatformFeeDto } from '../dto/update-platform-fee.dto.js';
+import { B2bPolicySubService } from '../services/b2b-policy-sub.service.js';
 import { ContractsService } from '../services/contracts.service.js';
 
 @Roles(Role.ADMIN)
@@ -13,6 +15,7 @@ import { ContractsService } from '../services/contracts.service.js';
 export class AdminSettingsController {
   constructor(
     private readonly contractsService: ContractsService,
+    private readonly b2bPolicy: B2bPolicySubService,
     private readonly auditLogger: AuditLoggerService,
     private readonly circuitBreaker: CircuitBreakerService,
   ) {}
@@ -86,6 +89,26 @@ export class AdminSettingsController {
       action: 'ENTERPRISE_SETTINGS_UPDATED',
       targetType: 'SETTING',
       details: 'Enterprise platform policies and configurations updated',
+    });
+    return updated;
+  }
+
+  @Get('b2b-policy')
+  getB2bPolicy() {
+    return this.b2bPolicy.getPolicy();
+  }
+
+  @Patch('b2b-policy')
+  async updateB2bPolicy(
+    @CurrentUser('id') adminId: string,
+    @Body() dto: UpdateB2bPolicyDto,
+  ) {
+    const updated = await this.b2bPolicy.updatePolicy(dto);
+    await this.auditLogger.logAction({
+      adminId,
+      action: 'B2B_POLICY_UPDATED',
+      targetType: 'SETTING',
+      details: `Updated B2B commission tiers, milestones (${dto.milestoneAdvancePercent}/${dto.milestoneDispatchPercent}/${dto.milestoneGrnPercent}), and escrow rules`,
     });
     return updated;
   }

@@ -40,6 +40,15 @@ export class OrgWalletSubService {
   }
 
   async requestOrganizationPayout(orgId: string, userId: string, dto: RequestOrgWithdrawalDto) {
+    const setting = await (this.prisma.platformSetting as any)?.findUnique?.({ where: { id: 'default' } });
+    const requireKyb = setting?.requireKybBeforePayout ?? true;
+    if (requireKyb && (this.prisma.organization as any)?.findUnique) {
+      const org = await this.prisma.organization.findUnique({ where: { id: orgId }, select: { kybStatus: true } });
+      if (org && org.kybStatus !== 'VERIFIED') {
+        throw new BadRequestException('Organization KYB must be VERIFIED before requesting corporate payouts.');
+      }
+    }
+
     const isBankRail = (
       [WithdrawalMethod.BANK_EFT, WithdrawalMethod.RTGS, WithdrawalMethod.CORPORATE_CHEQUE] as WithdrawalMethod[]
     ).includes(dto.method);
