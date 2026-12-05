@@ -6,6 +6,19 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ## [Unreleased]
 
+### Phase 5: Purchase Orders, Milestone Escrow, Shipments, GRN & Bank Rails (Implemented on `development`)
+
+#### Added
+- **Prisma PO, Milestone, Deposit Proof, Shipment, GRN, Invoice & Scorecard Schema (`backend/prisma/`)**:
+  - Added [`11-purchase-orders-grn-and-rails.prisma`](backend/prisma/schema/11-purchase-orders-grn-and-rails.prisma) (`OrderPaymentMethod`, `OrderStatus`, `MilestoneTrigger`, `MilestoneStatus`, `DepositProofStatus`, `GrnDecision`, `PurchaseOrder`, `PoLineItem`, `PoMilestone`, `EscrowDepositProof`, `Shipment`, `GoodsReceiptNote`, `Invoice`).
+  - Extended [`04-contracts-and-finance.prisma`](backend/prisma/schema/04-contracts-and-finance.prisma) (`BANK_EFT`, `RTGS`, `CORPORATE_CHEQUE`, `organizationId`, `bankAccountId`, `commissionTiers`, `sslcommerzMaxLimit`) and [`05-reviews.prisma`](backend/prisma/schema/05-reviews.prisma) (4-axis supplier scorecards on `PurchaseOrder`).
+  - Added RLS policies in [`enable-rls.sql`](backend/prisma/sql/enable-rls.sql) and SQL migration [`20261205213000_add_purchase_orders_grn_and_bank_rails/migration.sql`](backend/prisma/migrations/20261205213000_add_purchase_orders_grn_and_bank_rails/migration.sql).
+- **Backend `OrdersModule`, Org Wallet Rails & Vendor Scorecards (`backend/src/`)**:
+  - Built [`OrdersModule`](backend/src/orders/orders.module.ts) (`POST /orders/from-quote`, `POST /orders/direct`, `POST /orders/:id/approve`, `POST /orders/:id/pay/sslcommerz`, `POST /orders/:id/deposit-proof`, `POST /orders/:id/production`, `POST /orders/:id/shipments`, `POST /orders/:id/grn`, `GET /orders/:id/po-pdf`, `GET /orders/:id/invoice-pdf`, plus admin deposit-proof reconciliation).
+  - Extended [`WalletModule`](backend/src/wallet/wallet.module.ts) (`GET /wallet/organization`, `POST /wallet/organization/withdraw` enforcing verified `BankAccount` & atomic `gte` deductions) and [`ReviewsModule`](backend/src/reviews/reviews.module.ts) (`POST /reviews/order`, `GET /reviews/organization/:orgId`).
+- **Frontend Order Fulfillment, Approvals, Scorecards & Corporate Wallet (`frontend/`)**:
+  - Built modular `<120 LOC` components under `frontend/features/orders/` and pure Server Component routes at `/orders`, `/orders/[id]`, `/orders/[id]/review`, `/buyer/approvals`, and upgraded `/wallet` (`CorporateWalletView`), plus 1-click `"Issue PO"` wiring on `QuoteComparisonMatrixView`.
+
 ---
 
 ## [0.3.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)

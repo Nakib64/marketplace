@@ -183,10 +183,17 @@ export class WalletService {
         throw new ConflictException('Withdrawal request has already been processed.');
       }
 
-      await tx.user.update({
-        where: { id: withdrawal.freelancerId },
-        data: { walletBalance: { increment: withdrawal.amount } },
-      });
+      if (withdrawal.organizationId) {
+        await tx.organization.update({
+          where: { id: withdrawal.organizationId },
+          data: { walletBalance: { increment: withdrawal.amount } },
+        });
+      } else {
+        await tx.user.update({
+          where: { id: withdrawal.freelancerId },
+          data: { walletBalance: { increment: withdrawal.amount } },
+        });
+      }
 
       const updatedWithdrawal = await tx.withdrawal.findUnique({
         where: { id: withdrawalId },

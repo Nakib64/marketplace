@@ -425,6 +425,112 @@ CREATE POLICY rfq_clarification_access ON "RfqClarification" FOR ALL
     )
   );
 
+-- 12. Purchase Orders, Milestone Escrow, Shipments, GRN & Invoices
+ALTER TABLE "PurchaseOrder" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PurchaseOrder" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "PoLineItem" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PoLineItem" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "PoMilestone" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PoMilestone" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "EscrowDepositProof" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "EscrowDepositProof" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "Shipment" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Shipment" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "GoodsReceiptNote" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "GoodsReceiptNote" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "Invoice" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Invoice" FORCE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS po_participant_access ON "PurchaseOrder";
+CREATE POLICY po_participant_access ON "PurchaseOrder" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE (m."organizationId" = "PurchaseOrder"."buyerOrgId" OR m."organizationId" = "PurchaseOrder"."supplierOrgId")
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS po_line_participant ON "PoLineItem";
+CREATE POLICY po_line_participant ON "PoLineItem" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "PoLineItem"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS po_milestone_participant ON "PoMilestone";
+CREATE POLICY po_milestone_participant ON "PoMilestone" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "PoMilestone"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS deposit_proof_participant ON "EscrowDepositProof";
+CREATE POLICY deposit_proof_participant ON "EscrowDepositProof" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "EscrowDepositProof"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS shipment_participant ON "Shipment";
+CREATE POLICY shipment_participant ON "Shipment" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "Shipment"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS grn_participant ON "GoodsReceiptNote";
+CREATE POLICY grn_participant ON "GoodsReceiptNote" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "GoodsReceiptNote"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS invoice_participant ON "Invoice";
+CREATE POLICY invoice_participant ON "Invoice" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "Invoice"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
 DROP POLICY IF EXISTS attachment_participant_access ON "MessageAttachment";
 CREATE POLICY attachment_participant_access ON "MessageAttachment"
   USING (
@@ -635,6 +741,112 @@ CREATE POLICY rfq_clarification_access ON "RfqClarification" FOR ALL
       SELECT 1 FROM "Rfq" r
       JOIN "OrganizationMember" m ON (m."organizationId" = r."buyerOrgId" OR m."organizationId" = "RfqClarification"."supplierOrgId")
       WHERE r.id = "RfqClarification"."rfqId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+-- 12. Purchase Orders, Milestone Escrow, Shipments, GRN & Invoices
+ALTER TABLE "PurchaseOrder" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PurchaseOrder" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "PoLineItem" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PoLineItem" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "PoMilestone" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PoMilestone" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "EscrowDepositProof" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "EscrowDepositProof" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "Shipment" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Shipment" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "GoodsReceiptNote" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "GoodsReceiptNote" FORCE ROW LEVEL SECURITY;
+ALTER TABLE "Invoice" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Invoice" FORCE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS po_participant_access ON "PurchaseOrder";
+CREATE POLICY po_participant_access ON "PurchaseOrder" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE (m."organizationId" = "PurchaseOrder"."buyerOrgId" OR m."organizationId" = "PurchaseOrder"."supplierOrgId")
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS po_line_participant ON "PoLineItem";
+CREATE POLICY po_line_participant ON "PoLineItem" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "PoLineItem"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS po_milestone_participant ON "PoMilestone";
+CREATE POLICY po_milestone_participant ON "PoMilestone" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "PoMilestone"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS deposit_proof_participant ON "EscrowDepositProof";
+CREATE POLICY deposit_proof_participant ON "EscrowDepositProof" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "EscrowDepositProof"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS shipment_participant ON "Shipment";
+CREATE POLICY shipment_participant ON "Shipment" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "Shipment"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS grn_participant ON "GoodsReceiptNote";
+CREATE POLICY grn_participant ON "GoodsReceiptNote" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "GoodsReceiptNote"."poId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS invoice_participant ON "Invoice";
+CREATE POLICY invoice_participant ON "Invoice" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "PurchaseOrder" po
+      JOIN "OrganizationMember" m ON (m."organizationId" = po."buyerOrgId" OR m."organizationId" = po."supplierOrgId")
+      WHERE po.id = "Invoice"."poId"
         AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
         AND m."isActive" = true
     )

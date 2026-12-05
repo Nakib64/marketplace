@@ -1,0 +1,192 @@
+enum OrderPaymentMethod {
+  SSLCOMMERZ
+  BANK_EFT_PROOF
+}
+
+enum OrderStatus {
+  PENDING_INTERNAL_APPROVAL
+  AWAITING_FUNDING
+  FUNDED
+  IN_PRODUCTION
+  DISPATCHED
+  PARTIALLY_RECEIVED
+  COMPLETED
+  DISPUTED
+  REFUNDED
+}
+
+enum MilestoneTrigger {
+  ADVANCE
+  ON_DISPATCH
+  ON_GRN
+}
+
+enum MilestoneStatus {
+  LOCKED
+  ELIGIBLE
+  RELEASED
+  REFUNDED
+}
+
+enum DepositProofStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum GrnDecision {
+  ACCEPTED
+  PARTIAL
+  REJECTED
+}
+
+model PurchaseOrder {
+  id               String             @id @default(uuid())
+  poNumber         String             @unique
+  rfqId            String?
+  rfq              Rfq?               @relation(fields: [rfqId], references: [id], onDelete: SetNull)
+  quoteId          String?            @unique
+  quote            Quote?             @relation(fields: [quoteId], references: [id], onDelete: SetNull)
+  productId        String?
+  product          CatalogProduct?    @relation(fields: [productId], references: [id], onDelete: SetNull)
+  buyerOrgId       String
+  buyerOrg         Organization       @relation("BuyerOrders", fields: [buyerOrgId], references: [id], onDelete: Cascade)
+  supplierOrgId    String
+  supplierOrg      Organization       @relation("SupplierOrders", fields: [supplierOrgId], references: [id], onDelete: Cascade)
+  createdByUserId  String
+  createdByUser    User               @relation("CreatedPurchaseOrders", fields: [createdByUserId], references: [id], onDelete: Cascade)
+  approvedByUserId String?
+  approvedByUser   User?              @relation("ApprovedPurchaseOrders", fields: [approvedByUserId], references: [id], onDelete: SetNull)
+  subtotal         Decimal            @db.Decimal(12, 2)
+  vatAmount        Decimal            @default(0.00) @db.Decimal(12, 2)
+  shippingCost     Decimal            @default(0.00) @db.Decimal(12, 2)
+  platformFee      Decimal            @db.Decimal(12, 2)
+  escrowAmount     Decimal            @db.Decimal(12, 2)
+  releasedAmount   Decimal            @default(0.00) @db.Decimal(12, 2)
+  sslcommerzTranId String?            @unique
+  paymentMethod    OrderPaymentMethod @default(SSLCOMMERZ)
+  status           OrderStatus        @default(AWAITING_FUNDING)
+  incoterms        Incoterms          @default(EXW)
+  deliveryCity     String
+  deliveryAddress  String
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  lineItems     PoLineItem[]
+  milestones    PoMilestone[]
+  depositProofs EscrowDepositProof[]
+  shipments     Shipment[]
+  grns          GoodsReceiptNote[]
+  invoices      Invoice[]
+  reviews       Review[]
+
+  @@index([buyerOrgId, status])
+  @@index([supplierOrgId, status])
+  @@index([status, createdAt])
+}
+
+model PoLineItem {
+  id            String          @id @default(uuid())
+  poId          String
+  purchaseOrder PurchaseOrder   @relation(fields: [poId], references: [id], onDelete: Cascade)
+  productId     String?
+  product       CatalogProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  itemName      String
+  skuOrPartNo   String?
+  quantity      Int
+  unitOfMeasure String          @default("pcs")
+  unitPrice     Decimal         @db.Decimal(12, 2)
+  taxPercent    Decimal         @default(0.00) @db.Decimal(5, 2)
+  lineTotal     Decimal         @db.Decimal(12, 2)
+
+  @@index([poId])
+}
+
+model PoMilestone {
+  id            String           @id @default(uuid())
+  poId          String
+  purchaseOrder PurchaseOrder    @relation(fields: [poId], references: [id], onDelete: Cascade)
+  sequence      Int
+  title         String
+  percentage    Decimal          @db.Decimal(5, 2)
+  amount        Decimal          @db.Decimal(12, 2)
+  triggerType   MilestoneTrigger
+  status        MilestoneStatus  @default(LOCKED)
+  releasedAt    DateTime?
+
+  @@unique([poId, sequence])
+  @@index([poId, status])
+}
+
+model EscrowDepositProof {
+  id                String             @id @default(uuid())
+  poId              String
+  purchaseOrder     PurchaseOrder      @relation(fields: [poId], references: [id], onDelete: Cascade)
+  submittedByUserId String
+  submittedByUser   User               @relation("SubmittedDepositProofs", fields: [submittedByUserId], references: [id], onDelete: Cascade)
+  bankName          String
+  transactionRef    String
+  transferDate      DateTime
+  amount            Decimal            @db.Decimal(12, 2)
+  slipUrl           String
+  status            DepositProofStatus @default(PENDING)
+  verifiedByAdminId String?
+  rejectionReason   String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([poId, status])
+  @@index([status, createdAt])
+}
+
+model Shipment {
+  id               String             @id @default(uuid())
+  poId             String
+  purchaseOrder    PurchaseOrder      @relation(fields: [poId], references: [id], onDelete: Cascade)
+  carrierName      String
+  trackingNumber   String
+  vehicleOrWaybill String?
+  challanUrl       String?
+  dispatchedAt     DateTime           @default(now())
+  estimatedArrival DateTime?
+  packagePhotos    String[]           @default([])
+  createdAt        DateTime           @default(now())
+
+  grns GoodsReceiptNote[]
+
+  @@index([poId, dispatchedAt])
+}
+
+model GoodsReceiptNote {
+  id                String        @id @default(uuid())
+  poId              String
+  purchaseOrder     PurchaseOrder @relation(fields: [poId], references: [id], onDelete: Cascade)
+  shipmentId        String?
+  shipment          Shipment?     @relation(fields: [shipmentId], references: [id], onDelete: SetNull)
+  inspectedByUserId String
+  inspectedByUser   User          @relation("InspectedGrns", fields: [inspectedByUserId], references: [id], onDelete: Cascade)
+  acceptedQty       Int
+  rejectedQty       Int           @default(0)
+  notes             String?
+  inspectionPhotos  String[]      @default([])
+  decision          GrnDecision
+  createdAt         DateTime      @default(now())
+
+  @@index([poId, createdAt])
+}
+
+model Invoice {
+  id             String        @id @default(uuid())
+  poId           String
+  purchaseOrder  PurchaseOrder @relation(fields: [poId], references: [id], onDelete: Cascade)
+  invoiceNumber  String        @unique
+  buyerBinVat    String?
+  supplierBinVat String?
+  subtotal       Decimal       @db.Decimal(12, 2)
+  vatAmount      Decimal       @db.Decimal(12, 2)
+  totalAmount    Decimal       @db.Decimal(12, 2)
+  pdfUrl         String?
+  issuedAt       DateTime      @default(now())
+
+  @@index([poId])
+}
