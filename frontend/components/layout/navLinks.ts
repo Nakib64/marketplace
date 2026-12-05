@@ -6,7 +6,7 @@ export interface NavItem {
 export const PUBLIC_NAV: NavItem[] = [
   { href: '/#catalog', label: 'Catalog' },
   { href: '/#categories', label: 'Collections' },
-  { href: '/freelancers', label: 'Suppliers' },
+  { href: '/suppliers', label: 'Suppliers' },
   { href: '/jobs', label: 'Open RFQs' },
   { href: '/#workflow', label: 'Escrow Flow' },
 ];
@@ -14,7 +14,7 @@ export const PUBLIC_NAV: NavItem[] = [
 export const CLIENT_NAV: NavItem[] = [
   { href: '/client/jobs', label: 'Workspace' },
   { href: '/jobs', label: 'Open RFQs' },
-  { href: '/freelancers', label: 'Suppliers' },
+  { href: '/suppliers', label: 'Suppliers' },
   { href: '/contracts', label: 'Orders' },
   { href: '/wallet', label: 'Escrow' },
 ];

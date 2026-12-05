@@ -12,7 +12,9 @@ export type UploadFolder =
   | 'certificates'
   | 'avatars'
   | 'chat'
-  | 'media';
+  | 'media'
+  | 'kyb'
+  | 'organizations';
 
 export interface UploadResult {
   url: string;

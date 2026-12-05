@@ -35,11 +35,14 @@ model User {
   passwordHash    String
   role            Role
   isEmailVerified Boolean  @default(false)
-  isBanned        Boolean  @default(false)
-  walletBalance   Decimal  @default(0.00) @db.Decimal(12, 2)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  isBanned             Boolean       @default(false)
+  walletBalance        Decimal       @default(0.00) @db.Decimal(12, 2)
+  activeOrganizationId String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
 
+  activeOrganization      Organization?        @relation("ActiveOrganization", fields: [activeOrganizationId], references: [id], onDelete: SetNull)
+  organizationMemberships OrganizationMember[]
   clientProfile           ClientProfile?
   freelancerProfile       FreelancerProfile?
   postedJobs              Job[]              @relation("ClientJobs")

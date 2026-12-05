@@ -6,6 +6,23 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ## [Unreleased] — Branch: `development`
 
+### Phase 2: Multi-User Organizations, Team RBAC & KYB Foundation
+
+#### Added
+- **Database Schema & RLS (`backend/prisma/`)**:
+  - Added [`08-organizations-and-kyb.prisma`](backend/prisma/schema/08-organizations-and-kyb.prisma) (`Organization`, `OrganizationMember`, `KybDocument`, `BankAccount`, and `OrgType` / `OrgRole` / `KybStatus` / `KybDocType` / `KybDocStatus` enums) and linked `User.activeOrganizationId` in [`01-users-and-admin.prisma`](backend/prisma/schema/01-users-and-admin.prisma).
+  - Enabled PostgreSQL Row-Level Security policies on `Organization`, `OrganizationMember`, `KybDocument`, and `BankAccount` in [`enable-rls.sql`](backend/prisma/sql/enable-rls.sql).
+  - Added idempotent user-to-organization migration script [`backfill-organizations.ts`](backend/prisma/backfill-organizations.ts) (`npm run prisma:backfill-orgs`).
+- **Backend Modules (`backend/src/`)**:
+  - Added [`OrganizationsModule`](backend/src/organizations/organizations.module.ts) (`OrganizationsController`, `SuppliersController`, `OrgMemberGuard`, `KybVerifiedGuard`, `@OrgRoles()`, `@CurrentOrg()`, `OrgMembershipSubService`, `BankAccountsSubService`, `SuppliersQuerySubService`).
+  - Added [`KybModule`](backend/src/kyb/kyb.module.ts) (`POST /kyb/documents`, `GET /kyb/my-documents`, `DELETE /kyb/documents/:id`).
+  - Extended [`UploadModule`](backend/src/upload/upload.module.ts) with [`DocumentUploadService`](backend/src/upload/services/document-upload.service.ts) and `POST /upload/document` (`application/pdf` + images up to 15MB with binary magic-byte header validation).
+  - Extended auth session & registration payloads (`GET /auth/me`, `POST /auth/login`, `POST /auth/register`, `GET /users/me`) to return & initialize organization memberships cleanly.
+  - Added Vitest unit tests covering `OrganizationsModule`, `OrgMemberGuard`/`KybVerifiedGuard`, `KybService`, and `DocumentUploadService` (`35` files, `217` tests passing).
+- **Consumer Frontend Portals (`frontend/`)**:
+  - Updated [`useAuthStore.ts`](frontend/stores/useAuthStore.ts) (`activeOrgId`, `getActiveMembership()`, `isKybVerified()`, `canApproveOrder()`) and [`apiClient.ts`](frontend/lib/api/apiClient.ts) (`x-organization-id` header forwarding).
+  - Added pure Server Component pages & luxury views under [`frontend/features/organizations/`](frontend/features/organizations/types/organization.types.ts): `/settings/organization`, `/settings/team`, `/settings/bank-accounts`, `/suppliers`, and `/suppliers/[slug]`.
+
 ### Docker Containerization & Multi-Service Orchestration
 
 #### Added

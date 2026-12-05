@@ -11,7 +11,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Curated B2B Catalog', href: '/#catalog' },
       { label: 'Material Collections', href: '/#categories' },
-      { label: 'Verified Manufacturers', href: '/freelancers' },
+      { label: 'Verified Manufacturers', href: '/suppliers' },
       { label: 'Active RFQ Tenders', href: '/jobs' },
     ],
   },

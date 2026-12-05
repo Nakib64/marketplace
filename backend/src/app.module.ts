@@ -26,6 +26,8 @@ import { ChatModule } from './chat/chat.module.js';
 import { RedisModule } from './redis/redis.module.js';
 import { QueuesModule } from './queues/queues.module.js';
 import { MailModule } from './mail/mail.module.js';
+import { KybModule } from './kyb/kyb.module.js';
+import { OrganizationsModule } from './organizations/organizations.module.js';
 
 @Module({
   imports: [
@@ -48,6 +50,8 @@ import { MailModule } from './mail/mail.module.js';
     WalletModule,
     AdminModule,
     ChatModule,
+    OrganizationsModule,
+    KybModule,
   ],
   controllers: [AppController],
   providers: [

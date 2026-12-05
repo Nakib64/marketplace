@@ -6,7 +6,7 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { Role } from '@prisma/client';
+import { OrgRole, OrgType, Role } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { randomInt, timingSafeEqual } from 'node:crypto';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -105,6 +105,30 @@ export class AuthCredentialsService {
       } else if (dto.role === Role.FREELANCER) {
         await tx.freelancerProfile.create({
           data: { userId: user.id, slug: profileSlug },
+        });
+      }
+
+      if (tx.organization && tx.organizationMember) {
+        const defaultOrgName = normalizedEmail.split('@')[0] || 'Organization';
+        const org = await tx.organization.create({
+          data: {
+            slug: profileSlug,
+            type: dto.role === Role.CLIENT ? OrgType.BUYER : OrgType.SUPPLIER,
+            legalName: defaultOrgName,
+            tradeName: defaultOrgName,
+          },
+        });
+        await tx.organizationMember.create({
+          data: {
+            organizationId: org.id,
+            userId: user.id,
+            orgRole: OrgRole.ORG_OWNER,
+            isActive: true,
+          },
+        });
+        await tx.user.update({
+          where: { id: user.id },
+          data: { activeOrganizationId: org.id },
         });
       }
 
@@ -423,6 +447,50 @@ export class AuthCredentialsService {
 
     return {
       message: 'Password has been reset successfully. You can now log in with your new password.',
+    };
+  }
+
+  async getOrgMemberships(userId: string) {
+    if (!this.prisma.organizationMember?.findMany) {
+      return [];
+    }
+    const rows = await this.prisma.organizationMember.findMany({
+      where: { userId, isActive: true },
+      include: {
+        organization: {
+          select: { id: true, slug: true, legalName: true, tradeName: true, type: true, kybStatus: true },
+        },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+    return rows.map((row) => ({
+      organizationId: row.organizationId,
+      orgName: row.organization.tradeName || row.organization.legalName,
+      slug: row.organization.slug,
+      orgType: row.organization.type,
+      orgRole: row.orgRole,
+      kybStatus: row.organization.kybStatus,
+      approvalLimit: row.approvalLimit ? Number(row.approvalLimit) : null,
+    }));
+  }
+
+  async getSessionProfile(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        isEmailVerified: true,
+        activeOrganizationId: true,
+      },
+    });
+    if (!user) throw new UnauthorizedException('User session not found.');
+    const memberships = await this.getOrgMemberships(user.id);
+    return {
+      ...user,
+      activeOrganizationId: user.activeOrganizationId || memberships[0]?.organizationId || null,
+      memberships,
     };
   }
 }

@@ -23,7 +23,7 @@ export function SupplierSpotlight() {
             </h2>
           </div>
           <Link
-            href="/freelancers"
+            href="/suppliers"
             className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#141413] border-b border-[#141413]/30 pb-1 hover:border-[#141413] transition-colors w-fit"
           >
             View All Suppliers <ArrowUpRight className="w-3.5 h-3.5" />
@@ -34,7 +34,7 @@ export function SupplierSpotlight() {
           {featuredSuppliers.map((item, idx) => (
             <FadeReveal key={item.id} delay={idx * 0.06}>
               <Link
-                href="/freelancers"
+                href="/suppliers"
                 className="group block rounded-2xl bg-white border border-[#141413]/8 p-5 space-y-4 hover:border-[#141413]/25 transition-colors"
               >
                 <StudioImageFrame

@@ -1,4 +1,21 @@
 export type UserRole = 'CLIENT' | 'FREELANCER';
+export type OrgType = 'BUYER' | 'SUPPLIER' | 'BOTH';
+export type OrgRole =
+  | 'ORG_OWNER'
+  | 'PROCUREMENT_OFFICER'
+  | 'FINANCE_APPROVER'
+  | 'SALES_MANAGER';
+export type KybStatus = 'UNVERIFIED' | 'PENDING_REVIEW' | 'VERIFIED' | 'REJECTED';
+
+export interface OrgMembershipSummary {
+  organizationId: string;
+  orgName: string;
+  slug: string;
+  orgType: OrgType;
+  orgRole: OrgRole;
+  kybStatus: KybStatus;
+  approvalLimit: number | null;
+}
 
 export interface ClientProfile {
   id: string;
@@ -30,6 +47,8 @@ export interface User {
   role: UserRole;
   isEmailVerified: boolean;
   avatarUrl?: string;
+  activeOrganizationId?: string | null;
+  memberships?: OrgMembershipSummary[];
   clientProfile?: ClientProfile | null;
   freelancerProfile?: FreelancerProfile | null;
   createdAt?: string;

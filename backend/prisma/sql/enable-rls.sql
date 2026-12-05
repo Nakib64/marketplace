@@ -53,6 +53,18 @@ ALTER TABLE "Message" FORCE ROW LEVEL SECURITY;
 ALTER TABLE "MessageAttachment" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "MessageAttachment" FORCE ROW LEVEL SECURITY;
 
+ALTER TABLE "Organization" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Organization" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "OrganizationMember" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "OrganizationMember" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "KybDocument" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "KybDocument" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "BankAccount" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "BankAccount" FORCE ROW LEVEL SECURITY;
+
 -- 2. Admin & AuditLog (Staff-only)
 DROP POLICY IF EXISTS admin_staff_only ON "Admin";
 CREATE POLICY admin_staff_only ON "Admin"
@@ -189,6 +201,59 @@ CREATE POLICY message_participant_access ON "Message"
     )
   );
 
+-- 9. B2B Organizations, Team Membership, KYB & Bank Accounts
+DROP POLICY IF EXISTS organization_public_read ON "Organization";
+CREATE POLICY organization_public_read ON "Organization" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS organization_member_write ON "Organization";
+CREATE POLICY organization_member_write ON "Organization" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "Organization".id
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS org_member_access ON "OrganizationMember";
+CREATE POLICY org_member_access ON "OrganizationMember"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "userId" = nullif(current_setting('app.current_user_id', true), '')
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" self
+      WHERE self."organizationId" = "OrganizationMember"."organizationId"
+        AND self."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND self."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS kyb_doc_member_access ON "KybDocument";
+CREATE POLICY kyb_doc_member_access ON "KybDocument"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "KybDocument"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS bank_account_member_access ON "BankAccount";
+CREATE POLICY bank_account_member_access ON "BankAccount"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "BankAccount"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
 DROP POLICY IF EXISTS attachment_participant_access ON "MessageAttachment";
 CREATE POLICY attachment_participant_access ON "MessageAttachment"
   USING (
@@ -201,5 +266,58 @@ CREATE POLICY attachment_participant_access ON "MessageAttachment"
           c."clientId" = nullif(current_setting('app.current_user_id', true), '')
           OR c."freelancerId" = nullif(current_setting('app.current_user_id', true), '')
         )
+    )
+  );
+
+-- 9. B2B Organizations, Team Membership, KYB & Bank Accounts
+DROP POLICY IF EXISTS organization_public_read ON "Organization";
+CREATE POLICY organization_public_read ON "Organization" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS organization_member_write ON "Organization";
+CREATE POLICY organization_member_write ON "Organization" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "Organization".id
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS org_member_access ON "OrganizationMember";
+CREATE POLICY org_member_access ON "OrganizationMember"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "userId" = nullif(current_setting('app.current_user_id', true), '')
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" self
+      WHERE self."organizationId" = "OrganizationMember"."organizationId"
+        AND self."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND self."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS kyb_doc_member_access ON "KybDocument";
+CREATE POLICY kyb_doc_member_access ON "KybDocument"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "KybDocument"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS bank_account_member_access ON "BankAccount";
+CREATE POLICY bank_account_member_access ON "BankAccount"
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "BankAccount"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
     )
   );
