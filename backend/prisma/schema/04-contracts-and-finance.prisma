@@ -85,10 +85,21 @@ model Refund {
 }
 
 model PlatformSetting {
-  id                    String   @id @default("default")
-  platformFeePercentage Float    @default(10.0)
-  commissionTiers       Json?
-  sslcommerzMaxLimit    Decimal  @default(500000.00) @db.Decimal(12, 2)
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  id                       String   @id @default("default")
+  platformFeePercentage    Float    @default(10.0)
+  commissionTiers          Json?
+  sslcommerzMaxLimit       Decimal  @default(500000.00) @db.Decimal(12, 2)
+  milestoneAdvancePercent  Int      @default(30)
+  milestoneDispatchPercent Int      @default(40)
+  milestoneGrnPercent      Int      @default(30)
+  highValuePayoutThreshold Decimal  @default(25000.00) @db.Decimal(12, 2)
+  escrowBankName           String   @default("BRAC Bank PLC")
+  escrowBankBranch         String   @default("Gulshan Corporate Branch, Dhaka")
+  escrowBankAccountName    String   @default("Meridian Procurement Escrow Trust")
+  escrowBankAccountNumber  String   @default("2051200489101")
+  escrowBankRoutingNumber  String   @default("060261729")
+  requireKybBeforePayout   Boolean  @default(true)
+  disputeWindowDays        Int      @default(14)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
 }

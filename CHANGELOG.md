@@ -8,6 +8,15 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ---
 
+## [0.6.1] — 2026-12-05 (Promoted `development` → `staging` → `main`)
+
+### Live Admin B2B Policy Engine (`PlatformSetting` & `/settings/billing`)
+- Extended [`PlatformSetting`](backend/prisma/schema/04-contracts-and-finance.prisma) with live-editable B2B commission tiers, SSLCommerz threshold, PO milestone splits (`milestoneAdvancePercent`, `milestoneDispatchPercent`, `milestoneGrnPercent`), `highValuePayoutThreshold`, `requireKybBeforePayout`, `disputeWindowDays`, and Trust Escrow Bank coordinates via migration [`20261205234500_add_b2b_platform_policy_fields`](backend/prisma/migrations/20261205234500_add_b2b_platform_policy_fields/migration.sql).
+- Added [`B2bPolicySubService`](backend/src/contracts/services/b2b-policy-sub.service.ts), [`UpdateB2bPolicyDto`](backend/src/contracts/dto/b2b-policy.dto.ts) (`GET / PATCH /admin/settings/b2b-policy`), and wired live DB reads across `OrderFormationSubService`, `OrdersService.getEscrowBankCoordinates()`, `AdminGovernanceService`, `AuditChainSubService`, and `OrgWalletSubService`.
+- Built live Admin UI controls ([`B2bPolicyForm.tsx`](admin/components/settings/B2bPolicyForm.tsx), [`B2bPolicyBracketsCard.tsx`](admin/components/settings/B2bPolicyBracketsCard.tsx)) on `/settings/billing`.
+
+---
+
 ## [0.6.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
 
 ### Phase 0 Lock, Supplier Subscriptions (`v2`), S3 Storage & 4-Eyes Enterprise Governance

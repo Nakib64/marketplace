@@ -30,7 +30,9 @@ export class AuditChainSubService {
   }
 
   async getCollusionAndSlaAlerts() {
-    const cutoff = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
+    const setting = await (this.prisma.platformSetting as any)?.findUnique?.({ where: { id: 'default' } });
+    const windowDays = Number(setting?.disputeWindowDays ?? 14);
+    const cutoff = new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000);
     const [activePos, overdueDispatchedCount] = await Promise.all([
       this.prisma.purchaseOrder.findMany({
         where: { status: { in: [OrderStatus.FUNDED, OrderStatus.IN_PRODUCTION, OrderStatus.DISPATCHED] } },
