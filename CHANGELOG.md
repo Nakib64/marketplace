@@ -8,6 +8,14 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ---
 
+## [0.5.1] — 2026-12-05 (Promoted `development` → `staging` → `main`)
+
+### Security Upgrade: Next.js `16.5.0` (`admin/` & `frontend/`)
+- Upgraded `next` and `eslint-config-next` from `16.4.2` (`admin/`) and `16.3.4` (`frontend/`) to **`16.5.0`**, patching published Next.js `16.x` security advisories.
+- Configured `experimental.agentUpgrade = 'security'` in [`admin/next.config.ts`](admin/next.config.ts) and [`frontend/next.config.ts`](frontend/next.config.ts) while preserving `output: process.env.VERCEL ? undefined : 'standalone'`.
+
+---
+
 ## [0.5.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
 
 ### Phase 6: Admin KYB, Bank Reconciliation, B2B Telemetry & Launch Hardening
