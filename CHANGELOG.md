@@ -4,7 +4,15 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ---
 
-## [Unreleased] — Branch: `development`
+## [Unreleased]
+
+---
+
+## [0.2.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
+
+### Release Pre-Merge Hardening & Hygiene
+- Resolved React 19 `set-state-in-effect` ESLint errors in [`ProductQuickInspectDrawer.tsx`](frontend/features/home/components/ProductQuickInspectDrawer.tsx) and [`OrganizationSettingsView.tsx`](frontend/features/organizations/components/OrganizationSettingsView.tsx) (`0` ESLint errors across all Phase 1–2 files).
+- Updated [`backend/.env.example`](backend/.env.example) to match dual-actor JWT secrets, `REDIS_URL`, and `FRONTEND_URL` / `ADMIN_FRONTEND_URL` CORS origins.
 
 ### Phase 2: Multi-User Organizations, Team RBAC & KYB Foundation
 

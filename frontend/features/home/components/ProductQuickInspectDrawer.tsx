@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ShieldCheck, ArrowUpRight, Truck } from 'lucide-react';
 import { StudioImageFrame } from '@/components/motion/MotionPrimitives';
@@ -15,15 +15,13 @@ interface ProductQuickInspectDrawerProps {
 }
 
 export function ProductQuickInspectDrawer({ product, onClose }: ProductQuickInspectDrawerProps) {
-  const [qty, setQty] = useState(500);
-
-  useEffect(() => {
-    if (product) setQty(product.moq);
-  }, [product]);
+  const [qtySelection, setQtySelection] = useState<{ id: string; qty: number } | null>(null);
 
   if (!product) {
     return <SlideOverDrawer open={false} onClose={onClose} title=""><div /></SlideOverDrawer>;
   }
+
+  const qty = qtySelection?.id === product.id ? qtySelection.qty : product.moq;
 
   return (
     <SlideOverDrawer
@@ -50,7 +48,11 @@ export function ProductQuickInspectDrawer({ product, onClose }: ProductQuickInsp
           </Badge>
         </div>
 
-        <MoqTierCalculator product={product} qty={qty} onChangeQty={setQty} />
+        <MoqTierCalculator
+          product={product}
+          qty={qty}
+          onChangeQty={(nextQty) => setQtySelection({ id: product.id, qty: nextQty })}
+        />
 
         <div className="space-y-2.5">
           <p className="text-[11px] uppercase tracking-[0.16em] text-[#63615B] font-semibold">
