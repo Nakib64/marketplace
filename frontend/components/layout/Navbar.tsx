@@ -7,6 +7,7 @@ import { Menu, X, LogOut, ArrowUpRight } from 'lucide-react';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { BrandThemeLogo } from '@/components/ui/BrandThemeLogo';
 import { BRAND } from '@/lib/brand';
+import { RfqBasketButton } from '@/features/rfqs/components/RfqBasketButton';
 import { cn } from '@/lib/utils';
 import { PUBLIC_NAV, CLIENT_NAV, VENDOR_NAV } from './navLinks';
 
@@ -54,6 +55,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4 shrink-0">
+          <RfqBasketButton />
           {isAuthenticated ? (
             <>
               <span className="text-xs text-[#63615B] hidden xl:inline">{user?.name || user?.email}</span>
@@ -71,7 +73,7 @@ export const Navbar: React.FC = () => {
                 Sign In
               </Link>
               <Link
-                href="/client/jobs/new"
+                href="/buyer/rfqs/new"
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F6] text-xs font-medium tracking-wide hover:bg-[#262523] transition-colors"
               >
                 Post RFQ <ArrowUpRight className="w-3.5 h-3.5" />
@@ -104,7 +106,7 @@ export const Navbar: React.FC = () => {
               <Link href="/login" onClick={() => setMenuOpen(false)} className="text-sm font-medium text-[#141413]">
                 Sign In
               </Link>
-              <Link href="/client/jobs/new" onClick={() => setMenuOpen(false)} className="ml-auto px-4 py-2 rounded-full bg-[#141413] text-[#FAF9F6] text-xs font-medium">
+              <Link href="/buyer/rfqs/new" onClick={() => setMenuOpen(false)} className="ml-auto px-4 py-2 rounded-full bg-[#141413] text-[#FAF9F6] text-xs font-medium">
                 Post RFQ
               </Link>
             </div>

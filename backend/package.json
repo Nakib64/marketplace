@@ -25,6 +25,8 @@
     "prisma:push": "prisma db push",
     "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "tsx prisma/seed.ts",
+    "prisma:seed-catalog": "tsx prisma/seed-catalog.ts",
+    "prisma:seed-rfqs": "tsx prisma/seed-rfqs.ts",
     "prisma:backfill-orgs": "tsx prisma/backfill-organizations.ts"
   },
   "dependencies": {

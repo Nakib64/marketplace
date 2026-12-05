@@ -65,6 +65,30 @@ ALTER TABLE "KybDocument" FORCE ROW LEVEL SECURITY;
 ALTER TABLE "BankAccount" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "BankAccount" FORCE ROW LEVEL SECURITY;
 
+ALTER TABLE "CatalogProduct" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CatalogProduct" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "ProductImage" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ProductImage" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "PriceTier" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PriceTier" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Rfq" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Rfq" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "RfqLineItem" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "RfqLineItem" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "Quote" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Quote" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "QuoteLineItem" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "QuoteLineItem" FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE "RfqClarification" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "RfqClarification" FORCE ROW LEVEL SECURITY;
+
 -- 2. Admin & AuditLog (Staff-only)
 DROP POLICY IF EXISTS admin_staff_only ON "Admin";
 CREATE POLICY admin_staff_only ON "Admin"
@@ -254,6 +278,153 @@ CREATE POLICY bank_account_member_access ON "BankAccount"
     )
   );
 
+-- 10. Visual Product Catalog, Images & Bulk Price Tiers
+DROP POLICY IF EXISTS catalog_product_public_read ON "CatalogProduct";
+CREATE POLICY catalog_product_public_read ON "CatalogProduct" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "isActive" = true
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS catalog_product_org_write ON "CatalogProduct";
+CREATE POLICY catalog_product_org_write ON "CatalogProduct" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS product_image_public_read ON "ProductImage";
+CREATE POLICY product_image_public_read ON "ProductImage" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS product_image_org_write ON "ProductImage";
+CREATE POLICY product_image_org_write ON "ProductImage" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "ProductImage"."productId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS price_tier_public_read ON "PriceTier";
+CREATE POLICY price_tier_public_read ON "PriceTier" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS price_tier_org_write ON "PriceTier";
+CREATE POLICY price_tier_org_write ON "PriceTier" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "PriceTier"."productId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+-- 11. Multi-Line BOQ RFQs, Sealed Quotes & Clarifications
+DROP POLICY IF EXISTS rfq_public_or_org_read ON "Rfq";
+CREATE POLICY rfq_public_or_org_read ON "Rfq" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR (visibility = 'BROADCAST' AND status IN ('OPEN', 'UNDER_REVIEW', 'AWARDED'))
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE (m."organizationId" = "Rfq"."buyerOrgId" OR m."organizationId" = ANY("Rfq"."invitedSupplierOrgIds"))
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS rfq_buyer_write ON "Rfq";
+CREATE POLICY rfq_buyer_write ON "Rfq" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "Rfq"."buyerOrgId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS rfq_line_item_read ON "RfqLineItem";
+CREATE POLICY rfq_line_item_read ON "RfqLineItem" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS rfq_line_item_write ON "RfqLineItem";
+CREATE POLICY rfq_line_item_write ON "RfqLineItem" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "Rfq" r
+      JOIN "OrganizationMember" m ON m."organizationId" = r."buyerOrgId"
+      WHERE r.id = "RfqLineItem"."rfqId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS quote_participant_access ON "Quote";
+CREATE POLICY quote_participant_access ON "Quote" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "Quote"."supplierOrgId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+    OR EXISTS (
+      SELECT 1 FROM "Rfq" r
+      JOIN "OrganizationMember" m ON m."organizationId" = r."buyerOrgId"
+      WHERE r.id = "Quote"."rfqId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS quote_line_item_participant ON "QuoteLineItem";
+CREATE POLICY quote_line_item_participant ON "QuoteLineItem" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "Quote" q
+      JOIN "Rfq" r ON r.id = q."rfqId"
+      JOIN "OrganizationMember" m ON (m."organizationId" = q."supplierOrgId" OR m."organizationId" = r."buyerOrgId")
+      WHERE q.id = "QuoteLineItem"."quoteId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS rfq_clarification_access ON "RfqClarification";
+CREATE POLICY rfq_clarification_access ON "RfqClarification" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "isPublic" = true
+    OR EXISTS (
+      SELECT 1 FROM "Rfq" r
+      JOIN "OrganizationMember" m ON (m."organizationId" = r."buyerOrgId" OR m."organizationId" = "RfqClarification"."supplierOrgId")
+      WHERE r.id = "RfqClarification"."rfqId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
 DROP POLICY IF EXISTS attachment_participant_access ON "MessageAttachment";
 CREATE POLICY attachment_participant_access ON "MessageAttachment"
   USING (
@@ -317,6 +488,153 @@ CREATE POLICY bank_account_member_access ON "BankAccount"
     OR EXISTS (
       SELECT 1 FROM "OrganizationMember" m
       WHERE m."organizationId" = "BankAccount"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+-- 10. Visual Product Catalog, Images & Bulk Price Tiers
+DROP POLICY IF EXISTS catalog_product_public_read ON "CatalogProduct";
+CREATE POLICY catalog_product_public_read ON "CatalogProduct" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "isActive" = true
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS catalog_product_org_write ON "CatalogProduct";
+CREATE POLICY catalog_product_org_write ON "CatalogProduct" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "CatalogProduct"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS product_image_public_read ON "ProductImage";
+CREATE POLICY product_image_public_read ON "ProductImage" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS product_image_org_write ON "ProductImage";
+CREATE POLICY product_image_org_write ON "ProductImage" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "ProductImage"."productId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS price_tier_public_read ON "PriceTier";
+CREATE POLICY price_tier_public_read ON "PriceTier" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS price_tier_org_write ON "PriceTier";
+CREATE POLICY price_tier_org_write ON "PriceTier" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "CatalogProduct" p
+      JOIN "OrganizationMember" m ON m."organizationId" = p."organizationId"
+      WHERE p.id = "PriceTier"."productId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+-- 11. Multi-Line BOQ RFQs, Sealed Quotes & Clarifications
+DROP POLICY IF EXISTS rfq_public_or_org_read ON "Rfq";
+CREATE POLICY rfq_public_or_org_read ON "Rfq" FOR SELECT
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR (visibility = 'BROADCAST' AND status IN ('OPEN', 'UNDER_REVIEW', 'AWARDED'))
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE (m."organizationId" = "Rfq"."buyerOrgId" OR m."organizationId" = ANY("Rfq"."invitedSupplierOrgIds"))
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS rfq_buyer_write ON "Rfq";
+CREATE POLICY rfq_buyer_write ON "Rfq" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "Rfq"."buyerOrgId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS rfq_line_item_read ON "RfqLineItem";
+CREATE POLICY rfq_line_item_read ON "RfqLineItem" FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS rfq_line_item_write ON "RfqLineItem";
+CREATE POLICY rfq_line_item_write ON "RfqLineItem" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "Rfq" r
+      JOIN "OrganizationMember" m ON m."organizationId" = r."buyerOrgId"
+      WHERE r.id = "RfqLineItem"."rfqId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS quote_participant_access ON "Quote";
+CREATE POLICY quote_participant_access ON "Quote" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "Quote"."supplierOrgId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+    OR EXISTS (
+      SELECT 1 FROM "Rfq" r
+      JOIN "OrganizationMember" m ON m."organizationId" = r."buyerOrgId"
+      WHERE r.id = "Quote"."rfqId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS quote_line_item_participant ON "QuoteLineItem";
+CREATE POLICY quote_line_item_participant ON "QuoteLineItem" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "Quote" q
+      JOIN "Rfq" r ON r.id = q."rfqId"
+      JOIN "OrganizationMember" m ON (m."organizationId" = q."supplierOrgId" OR m."organizationId" = r."buyerOrgId")
+      WHERE q.id = "QuoteLineItem"."quoteId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+DROP POLICY IF EXISTS rfq_clarification_access ON "RfqClarification";
+CREATE POLICY rfq_clarification_access ON "RfqClarification" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR "isPublic" = true
+    OR EXISTS (
+      SELECT 1 FROM "Rfq" r
+      JOIN "OrganizationMember" m ON (m."organizationId" = r."buyerOrgId" OR m."organizationId" = "RfqClarification"."supplierOrgId")
+      WHERE r.id = "RfqClarification"."rfqId"
         AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
         AND m."isActive" = true
     )

@@ -7,6 +7,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileNav } from './MobileNav';
 import { DashboardSidebar } from './DashboardSidebar';
+import { RfqBasketDrawer } from '@/features/rfqs/components/RfqBasketDrawer';
 import { BRAND } from '@/lib/brand';
 
 interface AppShellProps {
@@ -19,7 +20,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   const isDashboardPage =
     (pathname.startsWith('/client/') || pathname === '/client') ||
+    (pathname.startsWith('/buyer/') || pathname === '/buyer') ||
     ((pathname.startsWith('/freelancer/') || pathname === '/freelancer') && !pathname.startsWith('/freelancers')) ||
+    ((pathname.startsWith('/supplier/') || pathname === '/supplier') && !pathname.startsWith('/suppliers')) ||
     pathname.startsWith('/contracts') ||
     pathname.startsWith('/wallet') ||
     pathname.startsWith('/messages') ||
@@ -67,6 +70,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             {children}
           </main>
         </div>
+        <RfqBasketDrawer />
       </div>
     );
   }
@@ -77,6 +81,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <main className="flex-1 pt-16 md:pt-20">{children}</main>
       <Footer />
       <MobileNav />
+      <RfqBasketDrawer />
     </>
   );
 };
