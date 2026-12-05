@@ -32,11 +32,12 @@ export interface DashboardMetrics {
 }
 
 export type WithdrawalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
-export type WithdrawalMethod = 'BKASH' | 'NAGAD';
+export type WithdrawalMethod = 'BKASH' | 'NAGAD' | 'BANK_EFT' | 'RTGS' | 'CORPORATE_CHEQUE';
 
 export interface AdminWithdrawal {
   id: string;
   freelancerId: string;
+  organizationId?: string | null;
   freelancer: {
     id: string;
     email: string;
@@ -46,6 +47,19 @@ export interface AdminWithdrawal {
       rating?: number;
     };
   };
+  organization?: {
+    id: string;
+    legalName: string;
+    tradeName?: string | null;
+  } | null;
+  bankAccount?: {
+    id: string;
+    bankName: string;
+    branchName: string;
+    accountNumber: string;
+    accountTitle: string;
+    routingNumber: string;
+  } | null;
   amount: number;
   method: WithdrawalMethod;
   accountNumber: string;
