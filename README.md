@@ -3,7 +3,7 @@
 Full-stack marketplace platform engineered with **Next.js 16**, **NestJS 12**, **PostgreSQL (Prisma)**, **Redis**, and **Socket.io**. The currently running v1 core powers an escrow-protected freelance marketplace and is actively transitioning into an **image-first, product-based B2B Procurement Marketplace** built to European minimalist luxury standards.
 
 ---
-
+   
 ## Workspace Menu
 
 | Directory | Purpose | Entry Guide |
