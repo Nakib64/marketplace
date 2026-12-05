@@ -122,6 +122,23 @@ export class WalletService {
             email: true,
           },
         },
+        organization: {
+          select: {
+            id: true,
+            legalName: true,
+            tradeName: true,
+          },
+        },
+        bankAccount: {
+          select: {
+            id: true,
+            bankName: true,
+            branchName: true,
+            accountNumber: true,
+            accountTitle: true,
+            routingNumber: true,
+          },
+        },
       },
       orderBy: { createdAt: 'desc' },
       take: 100,

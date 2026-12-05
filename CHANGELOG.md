@@ -8,6 +8,26 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ---
 
+## [0.5.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
+
+### Phase 6: Admin KYB, Bank Reconciliation, B2B Telemetry & Launch Hardening
+
+#### Added
+- **Admin KYB Compliance & Catalog Moderation Modules (`backend/src/admin/`)**:
+  - Added [`AdminKybModule`](backend/src/admin/kyb/admin-kyb.module.ts) (`GET /admin/kyb/queue`, `PATCH /admin/kyb/organizations/:orgId/verify`, `PATCH /admin/kyb/documents/:docId/verify`, `PATCH /admin/kyb/bank-accounts/:bankId/verify`) with full `AuditLoggerService` trails.
+  - Added [`AdminCatalogModule`](backend/src/admin/catalog/admin-catalog.module.ts) (`GET /admin/catalog/products`, `PATCH /admin/catalog/products/:id/toggle`, `GET /admin/catalog/rfqs`, `PATCH /admin/catalog/rfqs/:id/flag`).
+  - Added [`AdminB2bReconciliationService`](backend/src/admin/analytics/services/admin-b2b-reconciliation.service.ts) (`GET /admin/analytics/b2b-summary`) computing B2B GMV, active PO escrow custody, org wallet liabilities, verified bank inflows, and zero-variance checks.
+  - Added [`AdminPoDisputesSubService`](backend/src/admin/disputes/services/admin-po-disputes-sub.service.ts) and controller routes (`GET /admin/disputes/orders`, `GET /admin/disputes/orders/:poId`, `POST /admin/disputes/orders/:poId/resolve`) on [`AdminDisputesController`](backend/src/admin/disputes/controllers/admin-disputes.controller.ts).
+  - Extended [`WalletService.getAdminWithdrawals`](backend/src/wallet/services/wallet.service.ts) to include corporate `organization` and `bankAccount` metadata alongside `CmsService` B2B default homepage copy.
+- **Admin Command Center B2B Views (`admin/`)**:
+  - Added typed B2B admin API client ([`adminB2bApi.ts`](admin/lib/api/adminB2bApi.ts), [`adminB2bTypes.ts`](admin/lib/api/adminB2bTypes.ts)) and updated [`AdminSidebar.tsx`](admin/components/layout/AdminSidebar.tsx) & [`PayoutQueueTable.tsx`](admin/components/payouts/PayoutQueueTable.tsx) for `BANK_EFT` / `RTGS` / `CORPORATE_CHEQUE` bank disbursements.
+  - Built modular `<120 LOC` views for `/users/kyb` (authenticated KYB document blob preview & bank verification), `/orders/deposit-proofs` (BEFTN/RTGS slip verification), `/catalog` (SKU moderation), `/rfqs` (tender & quote flag moderation), `/disputes` (`OrderDisputesSection` + `OrderDisputeDossierPanel`), and `/analytics/cash-flow` (`B2bReconciliationPanel`).
+- **Verification**:
+  - Backend: `prisma validate`, `tsc --noEmit`, `44` Vitest files (`243` tests), `nest build` passing cleanly.
+  - Admin & Frontend: ESLint clean on all Phase 6 modules, `tsc --noEmit` passing (`admin/` & `frontend/`), `admin` Next builds (`48` routes in standalone & `VERCEL=1` modes) passing cleanly, and Docker Compose 5-container stack verified live on `:3000`, `:3001`, and `:5000`.
+
+---
+
 ## [0.4.0] — 2026-12-05 (Promoted `development` → `staging` → `main`)
 
 ### Phase 5: Purchase Orders, Milestone Escrow, Shipments, GRN & Bank Rails

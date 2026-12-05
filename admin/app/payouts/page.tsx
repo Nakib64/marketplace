@@ -17,7 +17,7 @@ export default function AdminPayoutsPage() {
             <h1 className="text-xl font-bold tracking-tight text-on-surface">Escrow Vault & Payouts Queue</h1>
           </div>
           <p className="text-xs text-on-surface-variant mt-1">
-            Authorize freelancer bKash & Nagad withdrawal requests or reject with instant wallet balance refund.
+            Authorize corporate BANK_EFT / RTGS / cheque disbursements &amp; bKash / Nagad payouts with balance reconciliation.
           </p>
         </div>
       </div>

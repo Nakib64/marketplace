@@ -6,7 +6,7 @@ import { adminPayoutsApi } from '@/lib/api/adminApi';
 import { AdminWithdrawal } from '@/types/adminTypes';
 import { PayoutApproveModal } from './PayoutApproveModal';
 import { PayoutRejectModal } from './PayoutRejectModal';
-import { Smartphone, RefreshCw } from 'lucide-react';
+import { Smartphone, Building2, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function PayoutQueueTable() {
@@ -19,11 +19,7 @@ export function PayoutQueueTable() {
     queryFn: () => adminPayoutsApi.getWithdrawals({ status: selectedStatus || undefined }),
   });
 
-  const withdrawals: AdminWithdrawal[] = Array.isArray(data)
-    ? data
-    : Array.isArray((data as any)?.withdrawals)
-    ? (data as any).withdrawals
-    : [];
+  const withdrawals: AdminWithdrawal[] = Array.isArray(data) ? data : [];
 
   return (
     <div className="rounded-2xl border border-outline-variant bg-white shadow-2xs overflow-hidden">
@@ -56,9 +52,9 @@ export function PayoutQueueTable() {
         <table className="w-full text-left text-xs">
           <thead className="bg-surface-container text-on-surface-variant uppercase text-[11px] font-semibold tracking-wider border-b border-outline-variant">
             <tr>
-              <th className="py-3.5 px-5">Recipient Freelancer</th>
+              <th className="py-3.5 px-5">Recipient / Organization</th>
               <th className="py-3.5 px-4">Gateway</th>
-              <th className="py-3.5 px-4">Account Number</th>
+              <th className="py-3.5 px-4">Account Details</th>
               <th className="py-3.5 px-4">Amount</th>
               <th className="py-3.5 px-4">Status</th>
               <th className="py-3.5 px-5 text-right">Actions</th>
@@ -72,13 +68,38 @@ export function PayoutQueueTable() {
             ) : (
               withdrawals.map((w) => (
                 <tr key={w.id} className="hover:bg-surface-container-low transition-colors">
-                  <td className="py-3.5 px-5 font-bold text-on-surface">{w.freelancer?.email}</td>
+                  <td className="py-3.5 px-5 font-bold text-on-surface">
+                    {w.organization ? (
+                      <div>
+                        <span>{w.organization.tradeName || w.organization.legalName}</span>
+                        <span className="block text-[10px] font-medium text-on-surface-variant">{w.freelancer?.email}</span>
+                      </div>
+                    ) : (
+                      w.freelancer?.email
+                    )}
+                  </td>
                   <td className="py-3.5 px-4">
                     <span className="flex items-center gap-1 font-bold text-secondary">
-                      <Smartphone className="h-3.5 w-3.5" /> {w.method}
+                      {w.method === 'BKASH' || w.method === 'NAGAD' ? (
+                        <Smartphone className="h-3.5 w-3.5" />
+                      ) : (
+                        <Building2 className="h-3.5 w-3.5" />
+                      )}{' '}
+                      {w.method}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 font-medium text-on-surface-variant">{w.accountNumber}</td>
+                  <td className="py-3.5 px-4 font-medium text-on-surface-variant">
+                    {w.bankAccount ? (
+                      <div>
+                        <span>{w.bankAccount.bankName} · {w.bankAccount.accountNumber}</span>
+                        <span className="block text-[10px] text-outline">
+                          {w.bankAccount.branchName} (Routing {w.bankAccount.routingNumber})
+                        </span>
+                      </div>
+                    ) : (
+                      w.accountNumber
+                    )}
+                  </td>
                   <td className="py-3.5 px-4 font-bold text-primary">৳{w.amount.toLocaleString()}</td>
                   <td className="py-3.5 px-4">
                     <span className={cn(

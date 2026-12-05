@@ -44,12 +44,12 @@ import { cn } from '@/lib/utils';
 interface NavGroup {
   id: string;
   label: string;
-  icon: any;
+  icon: React.ComponentType<{ className?: string }>;
   baseHref: string;
   items: Array<{
     label: string;
     href: string;
-    icon?: any;
+    icon?: React.ComponentType<{ className?: string }>;
     badge?: string;
   }>;
 }
@@ -79,6 +79,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Freelancers', href: '/users/freelancers', icon: UserCheck },
 
       { label: 'Clients & Buyers', href: '/users/clients', icon: Building },
+      { label: 'KYB Compliance Queue', href: '/users/kyb', icon: ShieldCheck },
     ],
   },
   {
@@ -92,6 +93,8 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Design & Creative', href: '/jobs/design', icon: Paintbrush },
       { label: 'AI & Data Science', href: '/jobs/ai', icon: Brain },
       { label: 'Flagged & Reports', href: '/jobs/flagged', icon: AlertTriangle },
+      { label: 'Product Catalog SKUs', href: '/catalog', icon: Layers },
+      { label: 'B2B RFQs & Quotes', href: '/rfqs', icon: FileText },
     ],
   },
   {
@@ -139,6 +142,7 @@ const NAV_GROUPS: NavGroup[] = [
     baseHref: '/payouts',
     items: [
       { label: 'Payouts & Vault', href: '/payouts', icon: WalletCards },
+      { label: 'Bank Deposit Proofs', href: '/orders/deposit-proofs', icon: FileCheck },
       { label: 'Dispute Arbitration', href: '/disputes', icon: Scale },
     ],
   },
@@ -175,7 +179,8 @@ export function AdminSidebar() {
     NAV_GROUPS.forEach((g) => {
       if (
         pathname.startsWith(g.baseHref) ||
-        (g.id === 'finance' && pathname.startsWith('/disputes')) ||
+        (g.id === 'finance' && (pathname.startsWith('/disputes') || pathname.startsWith('/orders'))) ||
+        (g.id === 'jobs' && (pathname.startsWith('/catalog') || pathname.startsWith('/rfqs'))) ||
         (g.id === 'audit' && pathname.startsWith('/audit')) ||
         (g.id === 'settings' && pathname.startsWith('/settings'))
       ) {
@@ -190,7 +195,8 @@ export function AdminSidebar() {
     NAV_GROUPS.forEach((g) => {
       const isCurrentGroup =
         pathname.startsWith(g.baseHref) ||
-        (g.id === 'finance' && pathname.startsWith('/disputes')) ||
+        (g.id === 'finance' && (pathname.startsWith('/disputes') || pathname.startsWith('/orders'))) ||
+        (g.id === 'jobs' && (pathname.startsWith('/catalog') || pathname.startsWith('/rfqs'))) ||
         (g.id === 'audit' && pathname.startsWith('/audit')) ||
         (g.id === 'settings' && pathname.startsWith('/settings'));
       if (isCurrentGroup) {
@@ -303,7 +309,8 @@ export function AdminSidebar() {
             const isOpen = openGroups[group.id] ?? false;
             const isGroupActive =
               pathname.startsWith(group.baseHref) ||
-              (group.id === 'finance' && pathname.startsWith('/disputes')) ||
+              (group.id === 'finance' && (pathname.startsWith('/disputes') || pathname.startsWith('/orders'))) ||
+              (group.id === 'jobs' && (pathname.startsWith('/catalog') || pathname.startsWith('/rfqs'))) ||
               (group.id === 'system' && pathname.startsWith('/audit'));
 
             return (
