@@ -21,7 +21,7 @@ import {
 const AVAILABLE_EVENTS = [
   { id: 'contract.funded', label: 'Contract Escrow Funded', desc: 'Triggered when client funds milestone escrow' },
   { id: 'milestone.released', label: 'Milestone Funds Released', desc: 'Triggered when client approves work completion' },
-  { id: 'payout.requested', label: 'Payout Requested', desc: 'Triggered when talent initiates bKash/Nagad withdrawal' },
+  { id: 'payout.requested', label: 'Payout Requested', desc: 'Triggered when supplier initiates Stripe Connect / ACH withdrawal' },
   { id: 'payout.approved', label: 'Payout Authorized', desc: 'Triggered when admin approves outbound payment' },
   { id: 'dispute.opened', label: 'Dispute Arbitration Opened', desc: 'Triggered when either party escalates contract' },
   { id: 'user.flagged', label: 'Account Flagged / Suspended', desc: 'Triggered upon automated risk or moderation flag' },
@@ -107,8 +107,8 @@ export function WebhooksAlertsForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Feedback Messages */}
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="p-4 rounded-md bg-jade-tint border border-jade/25 text-jade-text text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-jade-text" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -297,7 +297,7 @@ export function WebhooksAlertsForm() {
         <div className="bg-white p-6 rounded-2xl border border-outline-variant shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <MessageSquare className="h-5 w-5 text-emerald-600" />
+              <MessageSquare className="h-5 w-5 text-jade-text" />
               <h2 className="text-sm font-bold text-on-surface">SMS OTP Dispatch Gateway</h2>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">

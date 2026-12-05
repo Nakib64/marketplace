@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — MERIDIAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left (6 cols): Full-Bleed Architectural Photography & Live Escrow Ledger -->
+    <section class="hidden lg:flex lg:col-span-6 bg-dark-surface text-on-dark-surface relative overflow-hidden flex-col justify-between p-12">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw3KWBIc_LGxPKXZqFQPb-ln5YNLX-nf9G72l1qPi7I2Zv3L_iUMb-B3kj1b4sWq23UYD3STi_WJa-5uCQYqtiDq1_WRJhQR_jt3_PQPIDlAMQSA6me8VU1IVqbNF0w2NG21nHIBxiJyNv3rduWqWYA5eYJ39V5vKU_3bbKKqeYFiK44MmYkwXTFyD2ie-xH5xKQDzL4ZGehUOKCtsdNNOqrbs3XGbWawkWB2OA4l-JjwrI9LScdh7P-QumpY" alt="MERIDIAN Export Packaging Warehouse" class="absolute inset-0 w-full h-full object-cover opacity-35">
+      <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-dark-surface/60"></div>
+
+      <!-- Top Brand Bar -->
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+            <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase text-on-dark-surface">MERIDIAN</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-3 py-1 rounded-full border border-dark-outline text-on-dark-muted">BDT (৳) ESCROW DESK</span>
+      </div>
+
+      <!-- Center Editorial Statement -->
+      <div class="relative z-10 flex flex-col gap-6 max-w-lg my-auto py-12">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-dark-muted">INSTITUTIONAL B2B PROCUREMENT</p>
+        <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-on-dark-surface text-balance">
+          Source at scale. Settle on inspection.
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-dark-muted">
+          Access sealed BOQ tenders, KYB-audited Bangladeshi mills, and ring-fenced escrow Purchase Orders from one unified trade desk.
+        </p>
+      </div>
+
+      <!-- Bottom Telemetry Strip -->
+      <div class="relative z-10 grid grid-cols-3 gap-6 pt-8 border-t border-dark-outline">
+        <div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-dark-surface tabular-nums block">৳142 Cr+</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">Settled via Escrow</span>
+        </div>
+        <div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-dark-surface tabular-nums block">42 Mills</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">KYB &amp; BIN Audited</span>
+        </div>
+        <div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-dark-surface tabular-nums block">98.7%</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">On-Time GRN Pass</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right (6 cols): Structured Sign In Canvas -->
+    <section class="lg:col-span-6 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-surface">
+      <header class="flex items-center justify-between gap-4">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-2.5 lg:hidden">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+            <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm tracking-widest uppercase text-on-surface">MERIDIAN</span>
+        </a>
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          ← Storefront
+        </a>
+        <a href="../auth-register/Register.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover">
+          Create Account →
+        </a>
+      </header>
+
+      <div class="w-full max-w-md mx-auto py-10 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">CORPORATE ACCESS</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Sign in to your desk</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Authenticate into your buyer procurement desk or verified supplier showroom.</p>
+        </div>
+
+        <!-- Desk Switcher Preview -->
+        <div class="grid grid-cols-2 p-1 rounded-full bg-surface-secondary border border-outline" role="tablist" aria-label="Workspace type">
+          <button type="button" role="tab" aria-selected="true" class="desk-tab rounded-full bg-surface-elevated text-on-surface py-2 px-4 border border-outline transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Buyer Desk</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="desk-tab rounded-full bg-transparent text-on-surface-muted py-2 px-4 hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Supplier Mill</span>
+          </button>
+        </div>
+
+        <form class="flex flex-col gap-5" onsubmit="return false;">
+          <div class="flex flex-col gap-1.5">
+            <label for="login-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email or Username</label>
+            <input id="login-email" type="text" required placeholder="procurement@savoyknit.com.bd" class="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+              <a href="../auth-forgot-password/ForgotPassword.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover">
+                Forgot Password?
+              </a>
+            </div>
+            <div class="relative">
+              <input id="login-password" type="password" required placeholder="Enter your password" class="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 pr-11 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+              <button type="button" id="toggle-login-pw" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change mt-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to MERIDIAN →</span>
+          </button>
+        </form>
+
+        <!-- Settlement Rails Footer Note -->
+        <div class="pt-6 border-t border-outline flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SUPPORTED SETTLEMENT RAILS</span>
+          <div class="flex flex-wrap items-center gap-4 text-body-sm text-on-surface">
+            <span>Corporate EFT / RTGS</span>
+            <span class="text-outline-strong">·</span>
+            <span>SSLCommerz B2B</span>
+            <span class="text-outline-strong">·</span>
+            <span>VAT Mushak 6.3</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between text-body-sm text-on-surface-muted">
+        <span>© 2026 MERIDIAN Trade Technologies Ltd.</span>
+        <a href="../auth-verify-email/VerifyEmail.html" class="hover:text-on-surface">Verify Email</a>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var pw = document.getElementById('login-password');
+      var btn = document.getElementById('toggle-login-pw');
+      var icon = btn.querySelector('span');
+      btn.addEventListener('click', function () {
+        var isHidden = pw.type === 'password';
+        pw.type = isHidden ? 'text' : 'password';
+        icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+
+      var tabs = document.querySelectorAll('.desk-tab');
+      var emailInput = document.getElementById('login-email');
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'desk-tab rounded-full bg-transparent text-on-surface-muted py-2 px-4 hover:text-on-surface transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'desk-tab rounded-full bg-surface-elevated text-on-surface py-2 px-4 border border-outline transition-colors duration-state-change';
+          emailInput.placeholder = idx === 0 ? 'procurement@savoyknit.com.bd' : 'exports@bengalcorrugated.com.bd';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

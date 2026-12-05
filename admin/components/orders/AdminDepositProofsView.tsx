@@ -36,74 +36,74 @@ export function AdminDepositProofsView() {
   };
 
   return (
-    <div className="rounded-2xl border border-outline-variant bg-white shadow-2xs overflow-hidden">
-      <div className="flex items-center justify-between p-4 border-b border-outline-variant">
-        <span className="text-xs font-bold text-on-surface">
-          Pending EFT / RTGS / Cheque Proofs ({proofs.length})
+    <div className="rounded-md border border-outline bg-surface-elevated overflow-hidden">
+      <div className="flex items-center justify-between p-4 border-b border-outline">
+        <span className="font-title text-title-md text-on-surface">
+          Pending ACH / SWIFT Wire / Cheque Proofs ({proofs.length})
         </span>
-        <button onClick={() => refetch()} className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary cursor-pointer">
+        <button onClick={() => refetch()} className="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted hover:text-primary cursor-pointer">
           <RefreshCw className="h-3.5 w-3.5" /> Refresh
         </button>
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs">
-          <thead className="bg-surface-container text-on-surface-variant uppercase text-[11px] font-semibold border-b border-outline-variant">
+        <table className="w-full text-left border-collapse">
+          <thead className="bg-surface-secondary text-on-surface-muted border-b border-outline">
             <tr>
-              <th className="py-3 px-4">PO Number</th>
-              <th className="py-3 px-4">Bank &amp; Reference</th>
-              <th className="py-3 px-4">Declared / PO Escrow</th>
-              <th className="py-3 px-4">Deposit Slip</th>
-              <th className="py-3 px-4 text-right">Reconciliation Action</th>
+              <th className="p-4"><span className="font-label text-label-sm uppercase">PO Number</span></th>
+              <th className="p-4"><span className="font-label text-label-sm uppercase">Bank &amp; Reference</span></th>
+              <th className="p-4"><span className="font-label text-label-sm uppercase">Declared / Escrow</span></th>
+              <th className="p-4"><span className="font-label text-label-sm uppercase">Deposit Slip</span></th>
+              <th className="p-4 text-right"><span className="font-label text-label-sm uppercase">Reconciliation Action</span></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-outline-variant/60">
+          <tbody className="divide-y divide-outline tabular-figures">
             {isLoading ? (
-              <tr><td colSpan={5} className="py-8 text-center text-outline">Loading pending bank transfers...</td></tr>
+              <tr><td colSpan={5} className="py-8 text-center font-body text-body-sm text-on-surface-muted">Loading pending bank transfers...</td></tr>
             ) : proofs.length === 0 ? (
-              <tr><td colSpan={5} className="py-8 text-center text-outline">All bank deposit proofs are reconciled.</td></tr>
+              <tr><td colSpan={5} className="py-8 text-center font-body text-body-sm text-on-surface-muted">All bank deposit proofs are reconciled.</td></tr>
             ) : (
               proofs.map((p) => {
                 const slipHref = p.slipUrl.startsWith('http') ? p.slipUrl : `${apiOrigin}${p.slipUrl}`;
                 return (
-                  <tr key={p.id} className="hover:bg-surface-container-low">
-                    <td className="py-3.5 px-4 font-bold text-on-surface">
+                  <tr key={p.id} className="hover:bg-surface-secondary/50">
+                    <td className="p-4 font-title text-title-md text-on-surface">
                       {p.purchaseOrder.poNumber}
-                      <span className="block text-[10px] font-normal text-outline">{new Date(p.createdAt).toLocaleString()}</span>
+                      <span className="block font-body text-body-sm text-on-surface-muted">{new Date(p.createdAt).toLocaleString()}</span>
                     </td>
-                    <td className="py-3.5 px-4">
-                      <p className="font-semibold text-on-surface">{p.bankName}</p>
-                      <p className="text-[11px] text-on-surface-variant">UTR/Ref: {p.transactionRef} · {new Date(p.transferDate).toLocaleDateString()}</p>
+                    <td className="p-4">
+                      <p className="font-title text-title-md text-on-surface">{p.bankName}</p>
+                      <p className="font-body text-body-sm text-on-surface-muted">UTR/Ref: {p.transactionRef} · {new Date(p.transferDate).toLocaleDateString()}</p>
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-primary">
-                      ৳{Number(p.amount).toLocaleString()}
-                      <span className="block text-[10px] font-normal text-on-surface-variant">PO: ৳{Number(p.purchaseOrder.escrowAmount).toLocaleString()}</span>
+                    <td className="p-4 font-title text-title-md text-primary">
+                      ${Number(p.amount).toLocaleString()}
+                      <span className="block font-body text-body-sm text-on-surface-muted">PO: ${Number(p.purchaseOrder.escrowAmount).toLocaleString()}</span>
                     </td>
-                    <td className="py-3.5 px-4">
-                      <a href={slipHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary font-semibold hover:underline">
+                    <td className="p-4">
+                      <a href={slipHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
                         View Slip <ExternalLink className="h-3 w-3" />
                       </a>
                     </td>
-                    <td className="py-3.5 px-4">
+                    <td className="p-4">
                       <div className="flex items-center justify-end gap-2">
                         <input
                           type="text"
                           value={reasons[p.id] || ''}
                           onChange={(e) => setReasons((prev) => ({ ...prev, [p.id]: e.target.value }))}
                           placeholder="Reject reason..."
-                          className="h-8 w-36 px-2 rounded-lg border border-outline-variant text-xs"
+                          className="h-9 w-40 px-3 rounded-sm bg-surface border border-outline text-body-sm focus:border-primary focus:outline-none"
                         />
                         <button
                           disabled={busyId === p.id}
                           onClick={() => handleDecision(p.id, true)}
-                          className="h-8 px-3 rounded-lg bg-primary text-white font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                          className="h-9 px-4 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md flex items-center gap-1 cursor-pointer disabled:opacity-50"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" /> Verify &amp; Fund
                         </button>
                         <button
                           disabled={busyId === p.id}
                           onClick={() => handleDecision(p.id, false)}
-                          className="h-8 px-3 rounded-lg bg-error-container text-error border border-error/20 font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                          className="h-9 px-4 rounded-full bg-surface-elevated border border-outline text-coral-text hover:border-coral font-label text-label-md flex items-center gap-1 cursor-pointer disabled:opacity-50"
                         >
                           <XCircle className="h-3.5 w-3.5" /> Reject
                         </button>

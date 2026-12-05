@@ -47,82 +47,72 @@ export const FreelancerKpiGrid: React.FC<FreelancerKpiGridProps> = ({ onWithdraw
   }, [contracts, user, walletData]);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      {/* KPI 1: In Escrow / Progress */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums">
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between gap-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">In Active Escrow</span>
-          <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px]">hourglass_top</span>
-          </div>
+          <span className="font-label text-label-sm uppercase text-on-surface-muted">In Active Escrow</span>
+          <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">hourglass_top</span>
         </div>
         <div>
-          <div className="text-2xl font-extrabold text-on-surface tracking-tight">
-            ৳{stats.inProgressAmount.toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">BDT</span>
+          <div className="font-headline text-headline-md text-primary">
+            ${stats.inProgressAmount.toLocaleString()}
           </div>
-          <div className="text-xs text-on-surface-variant mt-1 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-            <span>{stats.inProgressCount} Active Contracts</span>
+          <div className="font-body text-body-sm text-on-surface-muted mt-1">
+            {stats.inProgressCount} Active Contracts
           </div>
         </div>
       </div>
 
-      {/* KPI 2: Available Wallet Balance */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between gap-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Available Balance</span>
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="font-label text-label-sm uppercase text-on-surface-muted">Wallet Balance</span>
+          <span className="w-2 h-2 rounded-full bg-jade" />
         </div>
         <div className="flex items-end justify-between gap-2">
           <div>
-            <div className="text-2xl font-extrabold text-on-surface tracking-tight">
-              ৳{stats.walletBalance.toLocaleString()}
+            <div className="font-headline text-headline-md text-on-surface">
+              ${stats.walletBalance.toLocaleString()}
             </div>
-            <div className="text-xs text-on-surface-variant mt-1">Ready for withdrawal</div>
+            <div className="font-body text-body-sm text-on-surface-muted mt-1">Ready for payout</div>
           </div>
           <button
             type="button"
             onClick={onWithdrawClick || (() => toast.info('Open withdrawal modal in wallet section.'))}
-            className="px-3 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-bold rounded-lg transition-colors flex items-center gap-1 shadow-sm"
+            className="px-3.5 py-1.5 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md rounded-full transition-colors cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[15px]">south_west</span>
-            <span>Withdraw</span>
+            Withdraw
           </button>
         </div>
       </div>
 
-      {/* KPI 3: Completed Contracts */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between gap-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Completed Projects</span>
-          <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px]">check_circle</span>
-          </div>
+          <span className="font-label text-label-sm uppercase text-on-surface-muted">Completed Projects</span>
+          <span className="material-symbols-outlined text-[18px] text-jade-text" aria-hidden="true">check_circle</span>
         </div>
         <div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-extrabold text-on-surface tracking-tight">{stats.completedCount}</span>
-            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">100% Escrow Settled</span>
+            <span className="font-headline text-headline-md text-on-surface">{stats.completedCount}</span>
+            <span className="font-label text-label-md text-jade-text">100% Escrow Settled</span>
           </div>
-          <div className="text-xs text-on-surface-variant mt-1">Verified work history</div>
+          <div className="font-body text-body-sm text-on-surface-muted mt-1">Verified work history</div>
         </div>
       </div>
 
-      {/* KPI 4: Reputation & Rating */}
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm">
+      <div className="bg-surface-elevated border border-outline rounded-md p-5 flex flex-col justify-between gap-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Client Rating</span>
-          <div className="flex items-center gap-0.5 text-primary">
-            <span className="material-symbols-outlined text-[16px]">star</span>
-            <span className="text-xs font-bold">{stats.rating}</span>
+          <span className="font-label text-label-sm uppercase text-on-surface-muted">Client Rating</span>
+          <div className="flex items-center gap-0.5 text-saffron">
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">star</span>
+            <span className="font-label text-label-md text-on-surface">{stats.rating}</span>
           </div>
         </div>
         <div>
-          <div className="text-2xl font-extrabold text-on-surface tracking-tight">
-            {stats.rating} <span className="text-xs font-normal text-on-surface-variant">/ 5.0</span>
+          <div className="font-headline text-headline-md text-on-surface">
+            {stats.rating} <span className="font-body text-body-sm text-on-surface-muted">/ 5.0</span>
           </div>
-          <div className="text-xs text-on-surface-variant mt-1">
-            {stats.totalReviews > 0 ? `Based on ${stats.totalReviews} reviews` : 'New verified talent'}
+          <div className="font-body text-body-sm text-on-surface-muted mt-1">
+            {stats.totalReviews > 0 ? `Based on ${stats.totalReviews} reviews` : 'New verified specialist'}
           </div>
         </div>
       </div>

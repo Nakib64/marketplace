@@ -15,8 +15,8 @@ export const InitializeVaultModal: React.FC<InitializeVaultModalProps> = ({
 }) => {
   const [title, setTitle] = useState('');
   const [contractorAddress, setContractorAddress] = useState('');
-  const [amount, setAmount] = useState('5000');
-  const [currency, setCurrency] = useState('BDT');
+  const [amount, setAmount] = useState('500');
+  const [currency, setCurrency] = useState('USD');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isOpen) return null;
@@ -33,8 +33,8 @@ export const InitializeVaultModal: React.FC<InitializeVaultModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-surface-container max-w-md w-full rounded-xl p-5 border border-outline-variant/40 shadow-2xl flex flex-col gap-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/65">
+      <div className="bg-surface-elevated max-w-md w-full rounded-md p-6 border border-outline flex flex-col gap-4">
         <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-primary text-[22px]">verified_user</span>
@@ -89,7 +89,7 @@ export const InitializeVaultModal: React.FC<InitializeVaultModalProps> = ({
                 onChange={(e) => setCurrency(e.target.value)}
                 className="bg-surface-container-low border border-outline-variant/30 p-2.5 rounded-lg text-on-surface focus:outline-none"
               >
-                <option value="BDT">BDT (৳ - Bangladeshi Taka)</option>
+                <option value="USD">USD ($ - US Dollar)</option>
               </select>
             </div>
           </div>

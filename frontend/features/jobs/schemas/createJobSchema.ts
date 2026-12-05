@@ -12,7 +12,7 @@ export const createJobSchema = z.object({
     .min(20, 'Please provide at least 20 characters describing project scope & deliverables'),
   budget: z
     .number({ invalid_type_error: 'Please enter your project budget amount' })
-    .min(1, 'Budget must be at least ৳1'),
+    .min(1, 'Budget must be at least $1 USD'),
   skills: z
     .array(z.string())
     .min(1, 'Please add at least one technical skill tag'),

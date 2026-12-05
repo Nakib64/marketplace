@@ -63,7 +63,7 @@ export function TalentSidebarOffer({ profile }: TalentSidebarOfferProps) {
       {/* Action Buttons */}
       <div className="flex flex-col gap-2.5 pt-1">
         {isSelf ? (
-          <Link href="/freelancer/profile/edit" className="w-full">
+          <Link href="/dashboard/profile" className="w-full">
             <Button variant="primary" size="lg" className="w-full justify-center shadow-md font-semibold">
               <Edit3 className="w-4 h-4 mr-2" />
               <span>Edit My Profile &amp; Settings</span>
@@ -71,7 +71,7 @@ export function TalentSidebarOffer({ profile }: TalentSidebarOfferProps) {
           </Link>
         ) : isFreelancer ? (
           <>
-            <Link href={`/messages?user=${profile.userId}`} className="w-full">
+            <Link href={`/dashboard/messages?user=${profile.userId}`} className="w-full">
               <Button variant="primary" size="lg" className="w-full justify-center shadow-md font-semibold">
                 <MessageSquare className="w-4 h-4 mr-2" />
                 <span>Collaborate / Direct Message</span>
@@ -83,14 +83,14 @@ export function TalentSidebarOffer({ profile }: TalentSidebarOfferProps) {
           </>
         ) : (
           <>
-            <Link href={`/client/jobs/new?hire=${profile.id}`} className="w-full">
+            <Link href={`/dashboard/jobs/new?hire=${profile.id}`} className="w-full">
               <Button variant="primary" size="lg" className="w-full justify-center shadow-md font-semibold">
                 <Send className="w-4 h-4 mr-2" />
                 <span>Send Job Offer / Hire</span>
               </Button>
             </Link>
 
-            <Link href={isAuthenticated ? `/messages?user=${profile.userId}` : '/login'} className="w-full">
+            <Link href={isAuthenticated ? `/dashboard/messages?user=${profile.userId}` : '/login'} className="w-full">
               <Button variant="secondary" size="lg" className="w-full justify-center">
                 <MessageSquare className="w-4 h-4 mr-2" />
                 <span>Direct Message</span>

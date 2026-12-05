@@ -16,13 +16,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full space-y-1.5">
         {label && (
-          <label htmlFor={inputId} className="block text-xs font-medium tracking-wide text-[#141413]">
+          <label htmlFor={inputId} className="block font-label text-label-md text-on-surface">
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-3.5 text-[#63615B] pointer-events-none flex items-center">
+            <div className="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
               {leftIcon}
             </div>
           )}
@@ -30,24 +30,24 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             className={cn(
-              'w-full rounded-xl border border-[#141413]/14 bg-white px-3.5 py-2.5 text-sm text-[#141413] placeholder:text-[#9D9A92] transition-all duration-200 focus:border-[#141413] focus:outline-none focus:ring-2 focus:ring-[#141413]/10 disabled:bg-[#F4F3EF] disabled:cursor-not-allowed',
+              'w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-0 disabled:bg-surface-secondary disabled:cursor-not-allowed',
               leftIcon && 'pl-10',
               rightIcon && 'pr-10',
-              error && 'border-[#A63428] focus:border-[#A63428] focus:ring-[#A63428]/15 text-[#A63428]',
+              error && 'border-error focus:border-error text-error',
               className
             )}
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3.5 text-[#63615B] pointer-events-none flex items-center">
+            <div className="absolute right-3.5 text-on-surface-muted pointer-events-none flex items-center">
               {rightIcon}
             </div>
           )}
         </div>
         {error ? (
-          <p className="text-xs text-[#A63428] font-medium">{error}</p>
+          <p className="font-body text-body-sm text-error font-medium">{error}</p>
         ) : helperText ? (
-          <p className="text-xs text-[#63615B]">{helperText}</p>
+          <p className="font-body text-body-sm text-on-surface-muted">{helperText}</p>
         ) : null}
       </div>
     );

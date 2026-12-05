@@ -17,8 +17,8 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
   onClose,
   onSuccess,
 }) => {
-  const [amount, setAmount] = useState('500');
-  const [method, setMethod] = useState<'BKASH' | 'NAGAD'>('BKASH');
+  const [amount, setAmount] = useState('100');
+  const [method, setMethod] = useState<'STRIPE_CONNECT' | 'ACH'>('STRIPE_CONNECT');
   const [accountNumber, setAccountNumber] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -28,16 +28,16 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
     e.preventDefault();
     const numAmount = Number(amount);
 
-    if (numAmount < 500) {
-      toast.error('Minimum withdrawal amount is 500 BDT.');
+    if (numAmount < 25) {
+      toast.error('Minimum withdrawal amount is $25 USD.');
       return;
     }
     if (numAmount > walletBalance) {
-      toast.error(`Insufficient balance. Maximum available is ৳${walletBalance.toLocaleString()} BDT.`);
+      toast.error(`Insufficient balance. Maximum available is $${walletBalance.toLocaleString()} USD.`);
       return;
     }
-    if (!/^01[3-9]\d{8}$/.test(accountNumber)) {
-      toast.error('Please enter a valid 11-digit Bangladeshi mobile number (e.g. 017XXXXXXXX).');
+    if (accountNumber.trim().length < 4) {
+      toast.error('Please enter your Stripe Connect Account ID or ACH account reference.');
       return;
     }
 
@@ -46,10 +46,10 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
       const payload: WithdrawalPayload = {
         amount: numAmount,
         method,
-        accountNumber,
+        accountNumber: accountNumber.trim(),
       };
       await walletApi.requestWithdrawal(payload);
-      toast.success(`Withdrawal request for ৳${numAmount.toLocaleString()} BDT via ${method} submitted!`);
+      toast.success(`Withdrawal request for $${numAmount.toLocaleString()} USD via ${method} submitted!`);
       onSuccess?.();
       onClose();
     } catch (err: unknown) {
@@ -62,12 +62,12 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="bg-surface-container-low border border-outline-variant/40 rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4 text-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/65">
+      <div className="bg-surface-elevated border border-outline rounded-md max-w-md w-full p-6 flex flex-col gap-4 text-xs">
         <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-primary text-[22px]">account_balance_wallet</span>
-            <h3 className="text-base font-bold text-on-surface">Withdraw Funds</h3>
+            <h3 className="text-base font-bold text-on-surface">Withdraw USD Funds</h3>
           </div>
           <button
             type="button"
@@ -81,66 +81,65 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({
         <div className="p-3 rounded-xl bg-surface-container flex items-center justify-between border border-outline-variant/20">
           <span className="text-on-surface-variant font-medium">Available Balance:</span>
           <span className=" text-base font-bold text-primary">
-            ৳{walletBalance.toLocaleString()} BDT
+            ${walletBalance.toLocaleString()} USD
           </span>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <label className="font-semibold text-on-surface text-[11px] uppercase tracking-wider">
-              Payout Method
+              USD Payout Method
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => setMethod('BKASH')}
-                className={`py-2 px-3 rounded-lg font-bold text-xs border transition-all flex items-center justify-center gap-2 ${method === 'BKASH'
-                    ? 'bg-pink-600/10 border-pink-500 text-pink-500 shadow-sm'
+                onClick={() => setMethod('STRIPE_CONNECT')}
+                className={`py-2 px-3 rounded-lg font-bold text-xs border transition-all flex items-center justify-center gap-2 ${method === 'STRIPE_CONNECT'
+                    ? 'bg-primary/10 border-primary text-primary shadow-sm'
                     : 'bg-surface-container border-outline-variant/20 text-on-surface-variant'
                   }`}
               >
-                <span>bKash</span>
+                <span>Stripe Connect</span>
               </button>
               <button
                 type="button"
-                onClick={() => setMethod('NAGAD')}
-                className={`py-2 px-3 rounded-lg font-bold text-xs border transition-all flex items-center justify-center gap-2 ${method === 'NAGAD'
-                    ? 'bg-orange-600/10 border-orange-500 text-orange-500 shadow-sm'
+                onClick={() => setMethod('ACH')}
+                className={`py-2 px-3 rounded-lg font-bold text-xs border transition-all flex items-center justify-center gap-2 ${method === 'ACH'
+                    ? 'bg-emerald-600/10 border-emerald-500 text-emerald-500 shadow-sm'
                     : 'bg-surface-container border-outline-variant/20 text-on-surface-variant'
                   }`}
               >
-                <span>Nagad</span>
+                <span>ACH Transfer</span>
               </button>
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label className="font-semibold text-on-surface text-[11px] uppercase tracking-wider">
-              {method} Account Number (11 Digits)
+              {method === 'STRIPE_CONNECT' ? 'Stripe Connect ID or Payout Email' : 'ACH Routing & Account Reference'}
             </label>
             <input
-              type="tel"
+              type="text"
               required
-              maxLength={11}
               value={accountNumber}
-              onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, ''))}
-              placeholder="017XXXXXXXX"
-              className="bg-surface-container border border-outline-variant/30 p-2.5 rounded-lg  text-on-surface focus:outline-none focus:border-primary"
+              onChange={(e) => setAccountNumber(e.target.value)}
+              placeholder={method === 'STRIPE_CONNECT' ? 'acct_1Q... or finance@company.com' : '121145349 / 4009812044'}
+              className="bg-surface-container border border-outline-variant/30 p-2.5 rounded-lg text-on-surface focus:outline-none focus:border-primary"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label className="font-semibold text-on-surface text-[11px] uppercase tracking-wider">
-              Withdrawal Amount (BDT, min. 500)
+              Withdrawal Amount (USD, min. $25)
             </label>
             <input
               type="number"
               required
-              min={500}
+              min={25}
               max={walletBalance}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="bg-surface-container border border-outline-variant/30 p-2.5 rounded-lg  text-on-surface focus:outline-none focus:border-primary"
+              className="bg-surface-container border border-outline-variant/30 p-2.5 rounded-lg text-on-surface focus:outline-none focus:border-primary"
             />
           </div>
 

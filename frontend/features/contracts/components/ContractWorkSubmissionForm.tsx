@@ -47,7 +47,7 @@ export const ContractWorkSubmissionForm: React.FC<ContractWorkSubmissionFormProp
               required
               value={githubUrl}
               onChange={(e) => setGithubUrl(e.target.value)}
-              placeholder="e.g. https://github.com/org/repo/pull/1 or Figma / Drive link"
+              placeholder="e.g. https://meridian-cdn.com/qa-report.pdf or CAD / AQL inspection link"
               className="w-full bg-transparent text-xs text-on-surface focus:outline-none placeholder:text-on-surface-variant/50"
             />
           </div>

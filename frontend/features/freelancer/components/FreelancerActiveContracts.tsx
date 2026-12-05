@@ -33,7 +33,7 @@ export const FreelancerActiveContracts: React.FC = () => {
                 title,
                 clientName,
                 amount,
-                currency: 'BDT',
+                currency: 'USD',
                 contractAddress: c.contractAddress || '',
                 milestoneStep: isCompleted ? 'Completed' : 'Milestone 1 of 1',
                 milestoneTitle: title,
@@ -172,15 +172,15 @@ export const FreelancerActiveContracts: React.FC = () => {
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="text-base font-bold text-on-surface truncate">{item.title}</h3>
                     {item.status === 'COMPLETED' ? (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-full bg-jade-tint text-jade-text font-label text-label-sm shrink-0">
                         Completed &amp; Settled
                       </span>
                     ) : item.status === 'PENDING_REVIEW' ? (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-full bg-saffron-tint text-saffron-text font-label text-label-sm shrink-0">
                         Under Review
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-full bg-surface-secondary text-primary font-label text-label-sm shrink-0">
                         In Progress
                       </span>
                     )}
@@ -189,7 +189,7 @@ export const FreelancerActiveContracts: React.FC = () => {
                 </div>
                 <div className="text-left sm:text-right shrink-0">
                   <div className="text-base font-bold text-on-surface">
-                    ৳{item.amount.toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">{item.currency}</span>
+                    ${item.amount.toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">{item.currency}</span>
                   </div>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export const FreelancerActiveContracts: React.FC = () => {
                   <div className="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${
-                        item.status === 'COMPLETED' ? 'bg-emerald-500' : 'bg-primary'
+                        item.status === 'COMPLETED' ? 'bg-jade' : 'bg-primary'
                       }`}
                       style={{ width: `${item.progressPct}%` }}
                     />
@@ -226,7 +226,7 @@ export const FreelancerActiveContracts: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Link
-                    href={`/contracts/${item.id}`}
+                    href={`/dashboard/contracts/${item.id}`}
                     className="px-3.5 py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold rounded-lg transition-colors border border-outline-variant/30"
                   >
                     Contract Details
@@ -234,7 +234,7 @@ export const FreelancerActiveContracts: React.FC = () => {
 
                   {item.status === 'IN_PROGRESS' ? (
                     <Link
-                      href={`/contracts/${item.id}`}
+                      href={`/dashboard/contracts/${item.id}`}
                       className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
                     >
                       <span className="material-symbols-outlined text-[15px]">send</span>
@@ -247,10 +247,10 @@ export const FreelancerActiveContracts: React.FC = () => {
                     </span>
                   ) : (
                     <Link
-                      href={`/contracts/${item.id}`}
-                      className="px-3.5 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs"
+                      href={`/dashboard/contracts/${item.id}`}
+                      className="px-3.5 py-1.5 bg-jade-tint text-jade-text border border-jade/25 font-label text-label-md rounded-full transition-colors flex items-center gap-1.5"
                     >
-                      <span className="material-symbols-outlined text-[15px]">verified</span>
+                      <span className="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
                       <span>View Settled Contract</span>
                     </Link>
                   )}

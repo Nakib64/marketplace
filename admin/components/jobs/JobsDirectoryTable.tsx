@@ -52,13 +52,13 @@ export function JobsDirectoryTable({ initialCategory, onlyFlagged, nicheTitle }:
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'OPEN':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#eaf5ea] text-[#14a800]">OPEN</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-jade-tint text-jade-text">OPEN</span>;
       case 'IN_PROGRESS':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600">IN PROGRESS</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary-tint text-primary">IN PROGRESS</span>;
       case 'COMPLETED':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-600">COMPLETED</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-surface-secondary text-on-surface">COMPLETED</span>;
       case 'CANCELED':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-600">CANCELED</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-coral-tint text-coral-text">CANCELED</span>;
       default:
         return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-700">{status}</span>;
     }
@@ -151,18 +151,18 @@ export function JobsDirectoryTable({ initialCategory, onlyFlagged, nicheTitle }:
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#f2f7f2] border border-[#e4ebe4] text-xs font-semibold text-on-surface">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-surface-secondary border border-outline text-xs font-semibold text-on-surface">
                         {job.categoryName || job.category?.name || 'Uncategorized'}
                       </span>
                     </td>
-                    <td className="py-3 px-4 font-black text-primary text-xs">
-                      ৳{Number(job.budget).toLocaleString()}
+                    <td className="py-3 px-4 font-extrabold text-primary text-xs tabular-nums">
+                      ${Number(job.budget).toLocaleString()}
                     </td>
                     <td className="py-3 px-4">
                       <button
                         type="button"
                         onClick={() => setSelectedJobForProposals(job)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant hover:border-primary hover:bg-[#eaf5ea] text-xs font-semibold text-on-surface cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-outline hover:border-primary hover:bg-primary-tint text-xs font-semibold text-on-surface cursor-pointer transition-colors"
                       >
                         <FileText className="h-3 w-3 text-primary" />
                         <span>{job._count?.proposals || 0} bids</span>

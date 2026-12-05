@@ -5,6 +5,7 @@ import { ForgotPasswordDto } from './dto/forgot-password.dto.js';
 import { ResetPasswordDto } from './dto/reset-password.dto.js';
 import { AuthCredentialsService } from './services/auth-credentials.service.js';
 import { AuthTokensService } from './services/auth-tokens.service.js';
+import { resolveAccountType } from './utils/account-type.util.js';
 
 @Injectable()
 export class AuthService {
@@ -21,6 +22,9 @@ export class AuthService {
     const user = await this.credentialsService.validateCredentials(dto);
     const tokens = await this.tokensService.generateTokens(user);
     const memberships = await this.credentialsService.getOrgMemberships(user.id);
+    const activeOrgId = user.activeOrganizationId ?? memberships[0]?.organizationId ?? null;
+    const activeMembership = memberships.find((m) => m.organizationId === activeOrgId) || memberships[0];
+    const accountType = resolveAccountType(user.role, activeMembership?.orgType);
 
     return {
       ...tokens,
@@ -28,9 +32,9 @@ export class AuthService {
         id: user.id,
         email: user.email,
         role: user.role,
+        accountType,
         isEmailVerified: user.isEmailVerified,
-        activeOrganizationId:
-          user.activeOrganizationId ?? memberships[0]?.organizationId ?? null,
+        activeOrganizationId: activeOrgId,
         memberships,
       },
     };

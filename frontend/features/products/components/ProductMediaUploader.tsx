@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { UploadCloud, FileText, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { productsApi } from '../api/productsApi';
 import type { ProductAngleTag, ProductImageItem } from '../types/product.types';
@@ -17,7 +16,12 @@ interface ProductMediaUploaderProps {
 
 const ANGLE_TAGS: ProductAngleTag[] = ['STUDIO', 'DETAIL', 'PACKAGING', 'FACTORY'];
 
-export function ProductMediaUploader({ images, specSheetUrl, onChangeImages, onChangeSpecSheet }: ProductMediaUploaderProps) {
+export function ProductMediaUploader({
+  images,
+  specSheetUrl,
+  onChangeImages,
+  onChangeSpecSheet,
+}: ProductMediaUploaderProps) {
   const [uploadingImages, setUploadingImages] = useState(false);
   const [uploadingSpec, setUploadingSpec] = useState(false);
 
@@ -63,56 +67,108 @@ export function ProductMediaUploader({ images, specSheetUrl, onChangeImages, onC
   };
 
   return (
-    <div className="space-y-5 rounded-2xl bg-white border border-[#141413]/10 p-6">
+    <section className="p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-serif text-xl font-medium text-[#141413]">Studio Photography (Up to 8)</h2>
-          <p className="text-xs text-[#63615B]">Upload 4:5 studio frames, detail closeups, and packaging views.</p>
+        <div className="flex flex-col gap-0.5">
+          <h2 className="font-headline text-headline-sm text-on-surface">
+            2. Studio Photography (Up to 8 Images)
+          </h2>
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Upload 4:5 studio frames, detail closeups, and export packaging views.
+          </p>
         </div>
-        <label className="inline-flex items-center gap-2 rounded-full bg-[#141413] text-[#FAF9F6] px-4 py-2 text-xs font-medium cursor-pointer hover:bg-[#262523]">
-          <UploadCloud className="w-4 h-4" />
+        <label className="inline-flex items-center gap-2 rounded-full bg-dark-surface text-on-dark-surface px-4 py-2 font-label text-label-md hover:bg-primary transition-colors duration-state-change cursor-pointer">
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
           {uploadingImages ? 'Uploading...' : 'Add Photos'}
-          <input type="file" multiple accept="image/*" onChange={handleSelectImages} className="hidden" disabled={uploadingImages} />
+          <input
+            type="file"
+            multiple
+            accept="image/*"
+            onChange={handleSelectImages}
+            className="hidden"
+            disabled={uploadingImages}
+          />
         </label>
       </div>
 
-      {images.length > 0 && (
+      {images.length === 0 ? (
+        <label className="p-8 rounded-sm border border-dashed border-outline-strong bg-surface-secondary flex flex-col items-center justify-center gap-2 text-center cursor-pointer hover:border-primary transition-colors duration-state-change">
+          <span className="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">cloud_upload</span>
+          <span className="font-title text-title-md text-on-surface">Select studio product photos</span>
+          <span className="font-body text-body-sm text-on-surface-muted">PNG, JPG, WebP up to 10MB each</span>
+          <input
+            type="file"
+            multiple
+            accept="image/*"
+            onChange={handleSelectImages}
+            className="hidden"
+            disabled={uploadingImages}
+          />
+        </label>
+      ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {images.map((img, idx) => (
-            <div key={`${img.url}-${idx}`} className="rounded-xl border border-[#141413]/10 bg-[#FAF9F6] p-2 space-y-2">
-              <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-[#F4F3EF]">
-                <Image src={resolveMediaUrl(img.thumbnailUrl || img.url)} alt={`Angle ${idx + 1}`} fill sizes="160px" className="object-cover" />
+            <div
+              key={`${img.url}-${idx}`}
+              className="rounded-sm border border-outline bg-surface-secondary p-2 flex flex-col gap-2"
+            >
+              <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-surface-elevated">
+                <Image
+                  src={resolveMediaUrl(img.thumbnailUrl || img.url)}
+                  alt={`Angle ${idx + 1}`}
+                  fill
+                  sizes="160px"
+                  className="object-cover"
+                />
                 <button
                   type="button"
-                  onClick={() => onChangeImages(images.filter((_, i) => i !== idx).map((item, i) => ({ ...item, sortOrder: i })))}
-                  className="absolute top-1.5 right-1.5 p-1 rounded-full bg-white/90 text-[#A63428] cursor-pointer"
+                  onClick={() =>
+                    onChangeImages(
+                      images.filter((_, i) => i !== idx).map((item, i) => ({ ...item, sortOrder: i }))
+                    )
+                  }
+                  className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-surface-elevated border border-outline text-coral-text flex items-center justify-center cursor-pointer"
                   aria-label="Remove image"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span>
                 </button>
               </div>
               <select
                 value={img.angleTag}
-                onChange={(e) => onChangeImages(images.map((item, i) => (i === idx ? { ...item, angleTag: e.target.value as ProductAngleTag } : item)))}
-                className="w-full rounded-lg border border-[#141413]/12 bg-white px-2 py-1 text-[11px] font-medium"
+                onChange={(e) =>
+                  onChangeImages(
+                    images.map((item, i) =>
+                      i === idx ? { ...item, angleTag: e.target.value as ProductAngleTag } : item
+                    )
+                  )
+                }
+                className="w-full rounded-sm border border-outline bg-surface-elevated px-2 py-1 font-label text-label-sm text-on-surface"
               >
-                {ANGLE_TAGS.map((tag) => <option key={tag} value={tag}>{tag}</option>)}
+                {ANGLE_TAGS.map((tag) => (
+                  <option key={tag} value={tag}>{tag}</option>
+                ))}
               </select>
             </div>
           ))}
         </div>
       )}
 
-      <div className="pt-2 border-t border-[#141413]/8 flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs text-[#63615B] flex items-center gap-2">
-          <FileText className="w-4 h-4 text-[#8B6B43]" />
-          {specSheetUrl ? 'Technical PDF Spec Sheet attached' : 'Optional Technical Spec Sheet (PDF <= 15MB)'}
+      <div className="pt-3 border-t border-outline flex flex-wrap items-center justify-between gap-3">
+        <div className="font-body text-body-sm text-on-surface-muted flex items-center gap-2">
+          <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">description</span>
+          {specSheetUrl ? 'Technical PDF Spec Sheet attached ✓' : 'Optional Technical Spec Sheet (PDF <= 15MB)'}
         </div>
-        <label className="inline-flex items-center gap-2 rounded-full border border-[#141413]/20 px-4 py-2 text-xs font-medium text-[#141413] cursor-pointer hover:bg-[#F4F3EF]">
+        <label className="inline-flex items-center gap-2 rounded-full border border-outline bg-surface-elevated px-4 py-2 font-label text-label-md text-on-surface hover:border-outline-strong cursor-pointer transition-colors duration-state-change">
           {uploadingSpec ? 'Uploading...' : specSheetUrl ? 'Replace Spec PDF' : 'Upload Spec Sheet'}
-          <input type="file" accept="application/pdf,image/*" onChange={handleSelectSpec} className="hidden" disabled={uploadingSpec} />
+          <input
+            type="file"
+            accept="application/pdf,image/*"
+            onChange={handleSelectSpec}
+            className="hidden"
+            disabled={uploadingSpec}
+          />
         </label>
       </div>
-    </div>
+    </section>
   );
 }

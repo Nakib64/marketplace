@@ -55,7 +55,7 @@ export function ReportJobModal({ jobId, isOpen, onClose }: ReportJobModalProps) 
       isOpen={isOpen}
       onClose={onClose}
       title="Report Job Posting"
-      description="Help us keep Banglance safe, compliant, and verified."
+      description="Help us keep Meridian safe, compliant, and verified."
     >
       <form onSubmit={handleSubmit} className="space-y-4 pt-2">
         <div>

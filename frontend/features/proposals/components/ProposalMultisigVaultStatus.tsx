@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 
 export const ProposalMultisigVaultStatus: React.FC = () => {
   return (
-    <div className="bg-surface-container border border-outline-variant/30 p-5 rounded-xl flex flex-col gap-4 shadow-lg">
+    <div className="bg-surface-elevated border border-outline p-5 rounded-md flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <span className="text-base font-bold text-on-surface">Payment Protection</span>
         <div className="flex items-center gap-1.5">

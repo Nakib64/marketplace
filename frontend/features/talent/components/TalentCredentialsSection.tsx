@@ -4,7 +4,7 @@ import { ShieldCheck, Lock, CheckCircle2, Award } from 'lucide-react';
 const VERIFIED_PROTECTIONS = [
   {
     title: 'Identity & Email Verified',
-    subtitle: 'Verified talent account on Banglance',
+    subtitle: 'Verified specialist or supplier account on Meridian',
     icon: ShieldCheck,
   },
   {
@@ -19,7 +19,7 @@ const VERIFIED_PROTECTIONS = [
   },
   {
     title: 'Dispute Arbitration Ready',
-    subtitle: 'Banglance protocol resolution support',
+    subtitle: 'Meridian protocol resolution support',
     icon: Award,
   },
 ];

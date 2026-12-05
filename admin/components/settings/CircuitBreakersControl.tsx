@@ -33,13 +33,13 @@ export function CircuitBreakersControl() {
     {
       type: 'payouts' as const,
       name: 'Payouts Kill Switch',
-      desc: 'Instantly halts all automated & manual withdrawal approvals across bKash/Nagad.',
+      desc: 'Instantly halts all automated & manual withdrawal approvals across Stripe Connect & ACH.',
       isTripped: breakers?.payouts || false,
     },
     {
       type: 'escrow' as const,
       name: 'Escrow Lock Kill Switch',
-      desc: 'Freezes incoming SSLCommerz deposit transactions and contract escrow creations.',
+      desc: 'Freezes incoming Stripe Checkout deposit transactions and contract escrow creations.',
       isTripped: breakers?.escrow || false,
     },
     {

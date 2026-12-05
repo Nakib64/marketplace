@@ -8,7 +8,7 @@ import { B2bPolicySubService } from './services/b2b-policy-sub.service.js';
 import { ContractLifecycleSubService } from './services/contract-lifecycle-sub.service.js';
 import { ContractQuerySubService } from './services/contract-query-sub.service.js';
 import { ContractsService } from './services/contracts.service.js';
-import { SslCommerzService } from './services/sslcommerz.service.js';
+import { StripeService } from './services/stripe.service.js';
 
 @Module({
   imports: [AdminModule],
@@ -19,7 +19,7 @@ import { SslCommerzService } from './services/sslcommerz.service.js';
     ContractFormationSubService,
     ContractLifecycleSubService,
     ContractQuerySubService,
-    SslCommerzService,
+    StripeService,
   ],
   exports: [
     ContractsService,
@@ -27,8 +27,7 @@ import { SslCommerzService } from './services/sslcommerz.service.js';
     ContractFormationSubService,
     ContractLifecycleSubService,
     ContractQuerySubService,
-    SslCommerzService,
+    StripeService,
   ],
 })
 export class ContractsModule {}
-

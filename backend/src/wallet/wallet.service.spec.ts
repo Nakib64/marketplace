@@ -81,8 +81,8 @@ describe('WalletService', () => {
       await expect(
         walletService.requestWithdrawal('free-1', {
           amount: 500,
-          method: WithdrawalMethod.BKASH,
-          accountNumber: '01711223344',
+          method: WithdrawalMethod.STRIPE_CONNECT,
+          accountNumber: 'acct_1QStripeTest01',
         }),
       ).rejects.toThrow(BadRequestException);
     });
@@ -97,8 +97,8 @@ describe('WalletService', () => {
       await expect(
         walletService.requestWithdrawal('free-1', {
           amount: 500,
-          method: WithdrawalMethod.BKASH,
-          accountNumber: '01711223344',
+          method: WithdrawalMethod.STRIPE_CONNECT,
+          accountNumber: 'acct_1QStripeTest01',
         }),
       ).rejects.toThrow(BadRequestException);
       expect(prismaMock.withdrawal.create).not.toHaveBeenCalled();
@@ -113,15 +113,15 @@ describe('WalletService', () => {
         id: 'w-1',
         freelancerId: 'free-1',
         amount: 500,
-        method: WithdrawalMethod.BKASH,
-        accountNumber: '01711223344',
+        method: WithdrawalMethod.STRIPE_CONNECT,
+        accountNumber: 'acct_1QStripeTest01',
         status: WithdrawalStatus.PENDING,
       });
 
       const res = await walletService.requestWithdrawal('free-1', {
         amount: 500,
-        method: WithdrawalMethod.BKASH,
-        accountNumber: '01711223344',
+        method: WithdrawalMethod.STRIPE_CONNECT,
+        accountNumber: 'acct_1QStripeTest01',
       });
 
       expect(res.withdrawal.status).toBe(WithdrawalStatus.PENDING);

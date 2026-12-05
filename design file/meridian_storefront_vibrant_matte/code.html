@@ -1,0 +1,930 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Escrow-Protected B2B Procurement (Vibrant Matte)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes meridian-marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: meridian-marquee 34s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes hero-ken-burns {
+      0% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .hero-slide-active {
+      animation: hero-ken-burns 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slide-progress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .hero-progress-fill {
+      transform-origin: left center;
+      animation: slide-progress 6s linear forwards;
+    }
+
+    /* Expensive Editorial Scroll Reveal */
+    @keyframes editorial-rise {
+      0% { opacity: 0.01; transform: translate3d(0, 22px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .reveal-item.is-visible {
+      animation: editorial-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .hero-slide-active, .hero-progress-fill, .reveal-item.is-visible { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Scroll-Linked Top Hairline Progress Rail -->
+  <div aria-hidden="true" class="fixed top-0 left-0 right-0 h-1 z-[60] bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full bg-primary origin-left scale-x-0 transition-transform duration-75 ease-out"></div>
+  </div>
+
+  <!-- 1. Solid Matte Top Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 h-[76px] bg-surface border-b border-outline">
+    <div class="max-w-[1360px] mx-auto h-full px-5 lg:px-10 flex items-center justify-between gap-6">
+      <a href="PublicStorefrontLandingVibrantMatte.html" class="inline-flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+          <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest text-on-surface uppercase">MERIDIAN</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8 h-full">
+        <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary h-full inline-flex items-center">Catalog</a>
+        <a href="#collections" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Collections</a>
+        <a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Suppliers</a>
+        <a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Open RFQs</a>
+        <a href="#escrow-flow" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface h-full inline-flex items-center transition-colors duration-state-change">Escrow Flow</a>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <a href="../product-detail/ProductDetail.html" aria-label="Open RFQ Basket (3 items)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-coral text-on-coral tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md">3</span>
+          </span>
+        </a>
+
+        <a href="../auth-login/Login.html" data-design-text-token="label-lg" class="hidden sm:inline-block font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          Sign In
+        </a>
+
+        <a href="../rfqs-directory/RfqsDirectory.html" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Post RFQ ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-[76px]">
+
+    <!-- 2. Full-Width Hero Slider with Ken Burns Motion & Editorial Progress -->
+    <section aria-label="Featured procurement showcase" class="relative w-full bg-dark-surface text-on-dark-surface overflow-hidden border-b border-dark-outline">
+      <div class="absolute inset-0 z-0 overflow-hidden bg-dark-surface">
+        <img id="hero-slide-img-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBw3KWBIc_LGxPKXZqFQPb-ln5YNLX-nf9G72l1qPi7I2Zv3L_iUMb-B3kj1b4sWq23UYD3STi_WJa-5uCQYqtiDq1_WRJhQR_jt3_PQPIDlAMQSA6me8VU1IVqbNF0w2NG21nHIBxiJyNv3rduWqWYA5eYJ39V5vKU_3bbKKqeYFiK44MmYkwXTFyD2ie-xH5xKQDzL4ZGehUOKCtsdNNOqrbs3XGbWawkWB2OA4l-JjwrI9LScdh7P-QumpY" alt="Double-Wall Kraft Shipping Cartons" class="hero-slide-img hero-slide-active w-full h-full object-cover opacity-100 transition-opacity duration-700 absolute inset-0">
+        <img id="hero-slide-img-1" src="https://lh3.googleusercontent.com/aida/ALJJyrAjMe2zgBwsyfG9PHiN3XmSp-zCOJsaieuuDd4mc4QJDpzh38iF9sD5Ejbk1EGkLRr5te9dApKtWTjRuGoZm9LnHdqhLZFhWXDhuKDEei_QWFfcCbhJi_HHB4QmsR79Vqac8GmDo69-vwDibFegJzUUGk0y3PpIaSW1UEnmB-2-Dm_0TBnBmq8xl1_spOoM5Gzg6xg5E39dztesV1TiQBatmIw-glB16WTS6_Bo0cQzk-GHr-mBRsfaAWaOpg" alt="Combed Ring-Spun Cotton Twill Fabric" class="hero-slide-img w-full h-full object-cover opacity-0 transition-opacity duration-700 absolute inset-0">
+        <img id="hero-slide-img-2" src="https://lh3.googleusercontent.com/aida/ALJJyrDtHZfqKyE-j_s9DPhLVWjtLk2Mv1cSHEzJX61x_lKhNJx_O26zWAg8wqtEpl7AEwDI8uAFM2AEc88OOeSqYOMXGMNaxndNRvUeX0r35Qp4w21Uh9ElRfohp_wmvuVFScRh6ulCx8geQ5ZJlD4n8ETdjlIIFR3qCPSkOy-VeCzDmX-xaTK2a8KAZcIZrlj3IGwNRiI2HXm3GLT1_nwqPrfI4FlXsCzlxcuDPVuYOWwTl-QUaEjUUWukQ5S3tt_aNUQmQg" alt="Anodized Aluminum Precision Fasteners" class="hero-slide-img w-full h-full object-cover opacity-0 transition-opacity duration-700 absolute inset-0">
+      </div>
+      <div class="absolute inset-0 z-10 bg-dark-surface/85"></div>
+
+      <div class="relative z-20 max-w-[1360px] mx-auto px-5 lg:px-10 py-16 lg:py-24 flex flex-col justify-between gap-12 min-h-[580px]">
+        <div class="max-w-2xl flex flex-col items-start gap-6">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-tint tracking-widest">
+            KYB VERIFIED B2B PROCUREMENT · BANGLADESH
+          </span>
+
+          <h1 id="hero-slide-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-dark-surface text-balance">
+            Source at Scale. Pay with Certainty.
+          </h1>
+
+          <p id="hero-slide-subtitle" data-design-text-token="body-lg" class="font-body text-body-lg text-on-dark-muted max-w-xl text-pretty transition-opacity duration-500">
+            Direct factory SKUs with transparent tiered MOQ pricing in BDT. Every Purchase Order is held in escrow and released only after Goods Receipt Inspection.
+          </p>
+
+          <!-- Crisp matte white search pill -->
+          <form role="search" action="../products-catalog/ProductsCatalog.html" class="w-full max-w-xl flex items-center gap-2 rounded-full bg-surface-elevated border border-outline-strong p-1.5 pl-5 focus-within:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">search</span>
+            <input id="hero-sku-search" type="search" aria-label="Search industrial SKUs" placeholder="Search SKUs, kraft cartons, SS316 hardware..." class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 px-2 py-2">
+            <button type="submit" class="shrink-0 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 hover:bg-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse SKUs ↗</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-6 pt-1">
+            <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-dark-surface underline decoration-on-dark-muted underline-offset-4 hover:decoration-on-dark-surface transition-colors duration-state-change">
+              Explore Curated Catalog
+            </a>
+            <a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-coral-tint hover:text-on-dark-surface transition-colors duration-state-change">
+              Post a Sealed RFQ Tender →
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Slider Bar with Live Animated Progress Indicator -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-5 border-t border-dark-outline">
+          <div class="flex flex-wrap items-center gap-4">
+            <span id="hero-slide-badge" class="rounded-full bg-dark-surface-elevated border border-dark-outline px-3.5 py-1.5 text-on-dark-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ISO 9001 · EXW DHAKA</span>
+            </span>
+            <div class="flex flex-col">
+              <span id="hero-slide-sku" data-design-text-token="title-md" class="font-title text-title-md text-on-dark-surface">Double-Wall Kraft Shipping Cartons</span>
+              <span id="hero-slide-meta" data-design-text-token="label-md" class="font-label text-label-md text-on-dark-muted tabular-nums">৳48 / pc · MOQ 500</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2" role="tablist" aria-label="Hero slides">
+              <button type="button" data-slide="0" aria-label="Slide 1" aria-selected="true" class="hero-dot relative h-1.5 w-12 rounded-full bg-dark-outline overflow-hidden">
+                <span class="hero-dot-fill hero-progress-fill absolute inset-0 bg-primary rounded-full"></span>
+              </button>
+              <button type="button" data-slide="1" aria-label="Slide 2" aria-selected="false" class="hero-dot relative h-1.5 w-6 rounded-full bg-dark-outline overflow-hidden hover:bg-on-dark-muted transition-colors duration-state-change">
+                <span class="hero-dot-fill absolute inset-0 bg-primary rounded-full scale-x-0"></span>
+              </button>
+              <button type="button" data-slide="2" aria-label="Slide 3" aria-selected="false" class="hero-dot relative h-1.5 w-6 rounded-full bg-dark-outline overflow-hidden hover:bg-on-dark-muted transition-colors duration-state-change">
+                <span class="hero-dot-fill absolute inset-0 bg-primary rounded-full scale-x-0"></span>
+              </button>
+            </div>
+            <button id="hero-prev" type="button" aria-label="Previous slide" class="w-10 h-10 rounded-full bg-dark-surface-elevated border border-dark-outline text-on-dark-surface inline-flex items-center justify-center hover:border-on-dark-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <button id="hero-next" type="button" aria-label="Next slide" class="w-10 h-10 rounded-full bg-dark-surface-elevated border border-dark-outline text-on-dark-surface inline-flex items-center justify-center hover:border-on-dark-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Seamless Marquee of Procurement Telemetry (Zero green dots) -->
+    <section aria-label="Trusted procurement metrics marquee" class="bg-surface-secondary border-b border-outline overflow-hidden py-5">
+      <div class="marquee-track items-center">
+        <div class="flex items-center gap-10 pr-10 shrink-0">
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">1,600+</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Catalogued Industrial SKUs</span>
+          </div>
+          <span class="text-outline-strong" aria-hidden="true">/</span>
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">100%</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Escrow Purchase Protection</span>
+          </div>
+          <span class="text-outline-strong" aria-hidden="true">/</span>
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">48h</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Average Sealed Quote Turnaround</span>
+          </div>
+          <span class="text-outline-strong" aria-hidden="true">/</span>
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">98.4%</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Verified On-Time GRN Fulfillment</span>
+          </div>
+          <span class="text-outline-strong" aria-hidden="true">/</span>
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">KYB Audited</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Trade License, e-TIN &amp; VAT/BIN</span>
+          </div>
+          <span class="text-outline-strong" aria-hidden="true">/</span>
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SSLCommerz · EFT/RTGS</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Corporate Escrow Rails</span>
+          </div>
+          <span class="text-outline-strong" aria-hidden="true">/</span>
+        </div>
+
+        <div class="flex items-center gap-10 pr-10 shrink-0" aria-hidden="true">
+          <div class="flex items-center gap-3">
+            <span class="font-title text-title-md text-on-surface tabular-nums">1,600+</span>
+            <span class="font-body text-body-md text-on-surface-muted">Catalogued Industrial SKUs</span>
+          </div>
+          <span class="text-outline-strong">/</span>
+          <div class="flex items-center gap-3">
+            <span class="font-title text-title-md text-on-surface tabular-nums">100%</span>
+            <span class="font-body text-body-md text-on-surface-muted">Escrow Purchase Protection</span>
+          </div>
+          <span class="text-outline-strong">/</span>
+          <div class="flex items-center gap-3">
+            <span class="font-title text-title-md text-on-surface tabular-nums">48h</span>
+            <span class="font-body text-body-md text-on-surface-muted">Average Sealed Quote Turnaround</span>
+          </div>
+          <span class="text-outline-strong">/</span>
+          <div class="flex items-center gap-3">
+            <span class="font-title text-title-md text-on-surface tabular-nums">98.4%</span>
+            <span class="font-body text-body-md text-on-surface-muted">Verified On-Time GRN Fulfillment</span>
+          </div>
+          <span class="text-outline-strong">/</span>
+          <div class="flex items-center gap-3">
+            <span class="font-title text-title-md text-on-surface">KYB Audited</span>
+            <span class="font-body text-body-md text-on-surface-muted">Trade License, e-TIN &amp; VAT/BIN</span>
+          </div>
+          <span class="text-outline-strong">/</span>
+          <div class="flex items-center gap-3">
+            <span class="font-title text-title-md text-on-surface">SSLCommerz · EFT/RTGS</span>
+            <span class="font-body text-body-md text-on-surface-muted">Corporate Escrow Rails</span>
+          </div>
+          <span class="text-outline-strong">/</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Asymmetric 12-Col Material Collections Lookbook -->
+    <section id="collections" class="max-w-[1360px] mx-auto px-5 lg:px-10 py-16 lg:py-24">
+      <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-12 border-b border-outline">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">MATERIAL COLLECTIONS</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            Sourcing verticals photographed to mill specification.
+          </h2>
+        </div>
+        <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface underline decoration-outline-strong underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-state-change shrink-0">
+          Browse Full Catalog ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left (5 cols): Tall Feature Collection -->
+        <article class="reveal-item lg:col-span-5 flex flex-col gap-4 group">
+          <a href="../products-catalog/ProductsCatalog.html" class="block aspect-[4/5] w-full overflow-hidden bg-surface-secondary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCrznxaUnT2gWyoChC6rwZkWJvFljFkswlxT9pL69XmPwxzUUz85GDBp2gU1iFQSZd_kWgxFsAP5L8qaY-GSg0c9kzhlJecPKrVG2tOdBh-oUGellg-3K6GWbb1PgeTQ8TUddyMGGLWxdTBSlNAyL2PrRng-8taxkXqQfHsitdxTbzKLQLnwJJB07b9g9PKYcQI4qP8IVNY5I60KCGRAsvEfY4OI0yPmB-k_WTLU3HCfE5aA2a2dpZGpnycyvu" alt="Packaging and Corrugated collection" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+          </a>
+          <div class="flex flex-col gap-1.5 pt-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text tabular-nums">01 · PACKAGING &amp; CORRUGATED</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">420 SKUs</span>
+            </div>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Export Cartons, Mailers &amp; Pallet Liners</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">32 ECT &amp; 44 ECT 5-ply virgin kraft cartons, recycled LDPE poly mailers, and BOPP export strapping.</p>
+          </div>
+        </article>
+
+        <!-- Right (7 cols): 3 Architectural Collection Rows -->
+        <div class="lg:col-span-7 flex flex-col divide-y divide-outline border-y border-outline">
+          <article class="reveal-item py-6 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center group" style="transition-delay: 80ms;">
+            <a href="../products-catalog/ProductsCatalog.html" class="sm:col-span-5 block aspect-[16/10] overflow-hidden bg-surface-secondary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcfdNgOaHoTqLEmRO67DPqAMDRfR0MKaqkhksNqorPTS3fyV5Dcnd3oNpvKhPVHWBIrvcNZPPJVXOcOgqowHAvKOwDrq_Le2dRzgYCK-bZpOoXBjsaUQKZlc6S9BLWWzwDkk5UbDtmqmGhYv0QP2y3xetreEXbqlLfGpCwI00jEm0BwHLPzoo4JR9jlqFFjxhwx6eqo4D9cLvFKNbvzuW9liphM9-592UGtPZfgDx1u1bY_AgB6bt4inmvM8fd" alt="Textiles and RMG Trim collection" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+            </a>
+            <div class="sm:col-span-7 flex flex-col gap-1.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">02 · TEXTILES &amp; RMG TRIM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">580 SKUs</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Combed Twills &amp; Damask Labels</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">OEKO-TEX Standard 100 ring-spun fabrics, ultrasonic woven labels, and YKK-spec garment hardware.</p>
+            </div>
+          </article>
+
+          <article class="reveal-item py-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center group" style="transition-delay: 160ms;">
+            <a href="../products-catalog/ProductsCatalog.html" class="sm:col-span-5 block aspect-[16/10] overflow-hidden bg-surface-secondary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjzjPsehOCxFNvw1ujcpGOjsrBhkD0RSyY-MDy29EoI8_grFdB0DjTJO7P7IB91VsnzW3O99YF7RBBRwmMUboUkj1kZAIgZosY5N-jtk722NauY-6RuKBeI4TuChAzh_5bnQ_5CCL_0X7wY-FcXtsV85Rf0UjXo9CfdujuL9jcRD2olfzJSTt8w-kGq3DDS0e6kt6iIaEA_lONK3lI6kxJPMc_7Nh403GbQBafz4PEq11Pq4y8zePKhpomEnH1" alt="Industrial Hardware collection" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+            </a>
+            <div class="sm:col-span-7 flex flex-col gap-1.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">03 · INDUSTRIAL HARDWARE</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">390 SKUs</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SS316 Flanges &amp; CNC Fasteners</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">ANSI B16.5 stainless pipe flanges, 6061-T6 anodized hex bolts, and precision brass valves.</p>
+            </div>
+          </article>
+
+          <article class="reveal-item py-6 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center group" style="transition-delay: 240ms;">
+            <a href="../products-catalog/ProductsCatalog.html" class="sm:col-span-5 block aspect-[16/10] overflow-hidden bg-surface-secondary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwQWKhwHrTaCOPrT92RvyhgemZr11s963ZXT85K8LasTOCa8455FsgBDysWUFvGK6lWf5Z3qGmGnjtPWlITn73lL14kEe7QCyPandN3KrZZBTPoRte19J4iK6V_J9nEPP7tfCXe_sPy_uAEgFjLk3qVK5_VCCrD_1gugNSMm0XQAuuWP6StLrjszWk_o0tsh9RqOxQ1UDLGLkI-Fk10NZaqW16m1N-vaLKcsRAIWUiwqM64SI86th-DVRAHf_1dg" alt="Corporate IT and Workspace collection" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+            </a>
+            <div class="sm:col-span-7 flex flex-col gap-1.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">04 · IT &amp; WORKSPACE</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">210 SKUs</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Ergonomic Seating &amp; Acoustic Desks</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">BIFMA X5.1 task chairs, dual gas-spring monitor arms, and modular PET felt office systems.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Curated Studio Catalog Grid -->
+    <section id="catalog" class="bg-surface-secondary border-y border-outline py-16 lg:py-24">
+      <div class="max-w-[1360px] mx-auto px-5 lg:px-10">
+        <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-12 border-b border-outline-strong">
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">CURATED STUDIO CATALOG</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Verified production SKUs ready for immediate PO.
+            </h2>
+          </div>
+
+          <div role="tablist" aria-label="Catalog categories" class="flex flex-wrap items-center gap-2">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="catalog-tab rounded-full bg-dark-surface text-on-dark-surface px-5 py-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">All SKUs</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="packaging" class="catalog-tab rounded-full bg-transparent text-on-surface-muted border border-outline-strong px-5 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Packaging</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="textiles" class="catalog-tab rounded-full bg-transparent text-on-surface-muted border border-outline-strong px-5 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Textiles</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="hardware" class="catalog-tab rounded-full bg-transparent text-on-surface-muted border border-outline-strong px-5 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Hardware</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="workspace" class="catalog-tab rounded-full bg-transparent text-on-surface-muted border border-outline-strong px-5 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Workspace</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-column borderless SKU grid with smooth hover slide-up -->
+        <div id="sku-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 items-start">
+          <button type="button" data-category="packaging" data-sku-title="Double-Wall Kraft Cartons" data-sku-spec="32 ECT · 5-Ply Export Corrugated · MOQ 500 pcs" data-sku-price="From ৳48 / pc · EXW" data-sku-tiers="500–1,999 pcs: ৳48 | 2,000–4,999 pcs: ৳43 | 5,000+ pcs: ৳39" class="reveal-item sku-card text-left group flex flex-col gap-3.5">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw3KWBIc_LGxPKXZqFQPb-ln5YNLX-nf9G72l1qPi7I2Zv3L_iUMb-B3kj1b4sWq23UYD3STi_WJa-5uCQYqtiDq1_WRJhQR_jt3_PQPIDlAMQSA6me8VU1IVqbNF0w2NG21nHIBxiJyNv3rduWqWYA5eYJ39V5vKU_3bbKKqeYFiK44MmYkwXTFyD2ie-xH5xKQDzL4ZGehUOKCtsdNNOqrbs3XGbWawkWB2OA4l-JjwrI9LScdh7P-QumpY" alt="Double-Wall Kraft Cartons" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+              <div class="translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out absolute inset-x-0 bottom-0 bg-dark-surface text-on-dark-surface px-4 py-2.5 flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Inspect Spec &amp; MOQ</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Double-Wall Kraft Cartons</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">32 ECT · 5-Ply · MOQ 500 pcs</p>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums pt-0.5">৳48 / pc · EXW Dhaka</p>
+            </div>
+          </button>
+
+          <button type="button" data-category="textiles" data-sku-title="Combed Ring-Spun Twill" data-sku-spec="280 GSM · 100% Cotton · MOQ 300 yds" data-sku-price="From ৳310 / yd · EXW" data-sku-tiers="300–999 yds: ৳310 | 1,000–2,999 yds: ৳285 | 3,000+ yds: ৳260" class="reveal-item sku-card text-left group flex flex-col gap-3.5" style="transition-delay: 70ms;">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjMe2zgBwsyfG9PHiN3XmSp-zCOJsaieuuDd4mc4QJDpzh38iF9sD5Ejbk1EGkLRr5te9dApKtWTjRuGoZm9LnHdqhLZFhWXDhuKDEei_QWFfcCbhJi_HHB4QmsR79Vqac8GmDo69-vwDibFegJzUUGk0y3PpIaSW1UEnmB-2-Dm_0TBnBmq8xl1_spOoM5Gzg6xg5E39dztesV1TiQBatmIw-glB16WTS6_Bo0cQzk-GHr-mBRsfaAWaOpg" alt="Combed Ring-Spun Twill" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+              <div class="translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out absolute inset-x-0 bottom-0 bg-dark-surface text-on-dark-surface px-4 py-2.5 flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Inspect Spec &amp; MOQ</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Combed Ring-Spun Twill</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">280 GSM · 100% Cotton · MOQ 300 yds</p>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums pt-0.5">৳310 / yd · EXW Narayanganj</p>
+            </div>
+          </button>
+
+          <button type="button" data-category="hardware" data-sku-title="Anodized Precision Fasteners" data-sku-spec="6061-T6 Alloy · M6 Hex · MOQ 2,000 pcs" data-sku-price="From ৳14 / pc · EXW" data-sku-tiers="2,000–9,999 pcs: ৳14 | 10,000–24,999 pcs: ৳12 | 25,000+ pcs: ৳10" class="reveal-item sku-card text-left group flex flex-col gap-3.5" style="transition-delay: 140ms;">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtHZfqKyE-j_s9DPhLVWjtLk2Mv1cSHEzJX61x_lKhNJx_O26zWAg8wqtEpl7AEwDI8uAFM2AEc88OOeSqYOMXGMNaxndNRvUeX0r35Qp4w21Uh9ElRfohp_wmvuVFScRh6ulCx8geQ5ZJlD4n8ETdjlIIFR3qCPSkOy-VeCzDmX-xaTK2a8KAZcIZrlj3IGwNRiI2HXm3GLT1_nwqPrfI4FlXsCzlxcuDPVuYOWwTl-QUaEjUUWukQ5S3tt_aNUQmQg" alt="Anodized Precision Fasteners" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+              <div class="translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out absolute inset-x-0 bottom-0 bg-dark-surface text-on-dark-surface px-4 py-2.5 flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Inspect Spec &amp; MOQ</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Anodized Precision Fasteners</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">6061-T6 Alloy · M6 · MOQ 2,000 pcs</p>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums pt-0.5">৳14 / pc · EXW Gazipur</p>
+            </div>
+          </button>
+
+          <button type="button" data-category="packaging" data-sku-title="Matte Bio-Poly Mailers" data-sku-spec="70 Micron · Tamper Seal · MOQ 1,000 pcs" data-sku-price="From ৳19 / pc · EXW" data-sku-tiers="1,000–4,999 pcs: ৳19 | 5,000–9,999 pcs: ৳16 | 10,000+ pcs: ৳14" class="reveal-item sku-card text-left group flex flex-col gap-3.5" style="transition-delay: 210ms;">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4kixRECHiz3Ixh4R3TkC5U3VW_VbRC0qyv3cQOcVQlU5_gJ0HLY3tpVD8NWsgIByTmVugf2VbwlTlCD8WcyOa0LTsriXFSiqeLFHFUQL4_R0DNdQ9qyRv2pvzOEMlW0mLgbrI9Lv9prVP-t8_JuqJaR1951_8MIWNSnQxLBBKutO0poSVU1RY40FPJ_Z2Ey8LhRbZpcP0u9cn7yXf_AFSw7s-AGzo1q3oPNUisCSiXUu2ENTi5MAOuwrf" alt="Matte Bio-Poly Mailers" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+              <div class="translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out absolute inset-x-0 bottom-0 bg-dark-surface text-on-dark-surface px-4 py-2.5 flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Inspect Spec &amp; MOQ</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Matte Bio-Poly Mailers</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">70 Micron · Tamper Seal · MOQ 1,000</p>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums pt-0.5">৳19 / pc · EXW Dhaka</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-outline-strong flex items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Showing 4 featured mill SKUs · 148 total in catalog</span>
+          <a href="../products-catalog/ProductsCatalog.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline underline-offset-4">
+            Open Full B2B Catalog ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive 4-Stage Procurement Architecture (5/7 split) -->
+    <section id="escrow-flow" class="max-w-[1360px] mx-auto px-5 lg:px-10 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="reveal-item lg:col-span-5 flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">END-TO-END PROTECTED ARCHITECTURE</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Four verifiable gates before any capital settles.
+            </h2>
+          </div>
+
+          <div class="border-y border-outline divide-y divide-outline" role="tablist" aria-label="Procurement architecture stages">
+            <button type="button" role="tab" aria-selected="true" data-status="Blind vendor bidding active · Trade License, e-TIN &amp; BIN verified" data-metric="48h Avg. Quote Window" class="arch-step w-full text-left py-5 pl-4 border-l-2 border-primary flex items-start gap-4 transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums pt-0.5 shrink-0">01</span>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sealed BOQ RFQ Tender</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Upload itemized specifications and receive blind, landed unit quotes from audited mills.</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-status="Capital locked in ring-fenced corporate escrow · SSLCommerz &amp; RTGS" data-metric="100% Capital Protected" class="arch-step w-full text-left py-5 pl-4 border-l-2 border-transparent hover:border-outline-strong flex items-start gap-4 transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums pt-0.5 shrink-0">02</span>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Escrow-Backed Purchase Order</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Fund the PO into a ring-fenced escrow account via corporate EFT/RTGS or SSLCommerz.</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-status="AQL 2.5 physical sampling &amp; quantity audit logged prior to acceptance" data-metric="98.4% On-Time GRN Pass" class="arch-step w-full text-left py-5 pl-4 border-l-2 border-transparent hover:border-outline-strong flex items-start gap-4 transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums pt-0.5 shrink-0">03</span>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Goods Receipt Note (GRN) Inspection</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Verify carton count, GSM/ECT tolerances, and defect ratios on delivery before sign-off.</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-status="GRN signed · Net payout &amp; VAT Mushak 6.3 challan released to supplier" data-metric="T+1 Bank Settlement" class="arch-step w-full text-left py-5 pl-4 border-l-2 border-transparent hover:border-outline-strong flex items-start gap-4 transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums pt-0.5 shrink-0">04</span>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Verified Payout &amp; Mushak Settlement</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Escrow settles automatically to the manufacturer’s corporate bank upon buyer GRN approval.</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="reveal-item lg:col-span-7 flex flex-col gap-4" style="transition-delay: 120ms;">
+          <div class="aspect-[16/11] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrbJkT1LjvX2pg1SgqWHD7z4ssV1s9cTDyszm0G7Rauna0W7-_4TqvruBSeyIX8puJVOv3PGgzENASFjQa_nEuJYToDOL0XXghkl3kI-BXjPu0Nfw82mldPV4m2EyrvGgwr8xpii7V2sua7wIslXGXlnY2ndUvx2BOrgWOSpNwKU5ZCdiIDTuUsGLc9OpcnalTbJuZ6suC50qy2sEupbn0UEjHzCFHN46OfgtFDOZlHeQw1XD9gVgityRGnYv_rJJeLA" alt="Quality assurance engineer inspecting palletized export cartons in a Dhaka warehouse" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 border-t border-outline flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <p id="arch-status" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Blind vendor bidding active · Trade License, e-TIN &amp; BIN verified
+            </p>
+            <span id="arch-metric" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums shrink-0">48h Avg. Quote Window</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Audited Factory Partners (Asymmetric 7/5 Spotlight + 2-Col Mill Strip) -->
+    <section id="suppliers" class="max-w-[1360px] mx-auto px-5 lg:px-10 pb-16 lg:pb-24">
+      <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 border-t border-b border-outline pt-16">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">AUDITED FACTORY PARTNERS</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            Every vendor vetted across Trade License, e-TIN &amp; VAT/BIN.
+          </h2>
+        </div>
+        <a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface underline decoration-outline-strong underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-state-change shrink-0">
+          View All Suppliers ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <article class="reveal-item flex flex-col gap-4 group">
+          <a href="../supplier-showroom/SupplierShowroom.html" class="block aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCq2G1nje13xDSsMQ9Fj_5miEixSBRpjE1wHfKMs_PMvTpOXmXaBdiytfqS48erNuZgVmYKu4Eo8vvnMds41bGNzSckuKte_9tXAXV8Kr_nLb30npC9Se41OFOkc8X9yFiS5AdoaJL_gCeUcj7SnWIfbmGGZroMDJgk9QvhFXDvNR3FAMGjNPTzKbHZvggEjzUUh2LoQE-O9xeXDpoF0NBQm_hoHgOgb-pwMjpjdQMLiPAK9ULaQnvHU5oWZg" alt="Bengal Corrugated Mills Ltd. facility" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+          </a>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <a href="../supplier-showroom/SupplierShowroom.html" class="hover:text-primary transition-colors duration-state-change">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bengal Corrugated Mills Ltd.</h3>
+              </a>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums shrink-0">99.1% On-Time</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gazipur, Dhaka · EXW, FOB Chittagong · KYB Audited</p>
+          </div>
+        </article>
+
+        <article class="reveal-item flex flex-col gap-4 group" style="transition-delay: 90ms;">
+          <a href="../supplier-showroom/SupplierShowroom.html" class="block aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQ9FtnEMGMqeOA8sxeoMl_MPTZPgWLgiZ0x8G-ih1Gcfa2kGTtIJ0szTIDGXLWRN5CW4f6xnFUNeuXu075LqshAbMAJPyQTL5iNBJdPtOR0DFP8gGmuYA4exUl_-m67wLxyaModgb8kTPLO-Yd0ZKIYIiCoqH2S6zqCOfAkJzft_2OTSQPYhqBUVtzz8WxEqMHyzfR5AbEZFKwHmQpZmxKoxC65qUOhk9aj8-Jt4NXRxfOi5nAFT-IFQ" alt="Narayanganj Fine Twill &amp; Trim facility" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+          </a>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <a href="../supplier-showroom/SupplierShowroom.html" class="hover:text-primary transition-colors duration-state-change">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Narayanganj Fine Twill &amp; Trim</h3>
+              </a>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums shrink-0">98.6% On-Time</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Fatullah, Narayanganj · EXW, DDP Dhaka · KYB Audited</p>
+          </div>
+        </article>
+
+        <article class="reveal-item flex flex-col gap-4 group" style="transition-delay: 180ms;">
+          <a href="../supplier-showroom/SupplierShowroom.html" class="block aspect-[16/10] w-full bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp15H64-RnO2Sn30Fs-kqtk7QaIoxc7iGjXJnxN2fFlfWZye8HK8PqwSO3Fo-BtVJ9auv0wiCVPyEl-oEJxQDqZtWiX2gukMdJvA0LX5W5EV9tSEohg-UoPxdsY8zE3YvqeDOW5LLEF5QrwC6-3MgiZtLAuAkOAHv6-6r3Xrhv2v8H2SA6eyBMf1uonHFoLiJU2LwIL9rMIPexJORuHDFPsPAe4wAwivKiSYECvYX87IaGpeCYTLuY0zE" alt="Delta Precision Alloy Works facility" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+          </a>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <a href="../supplier-showroom/SupplierShowroom.html" class="hover:text-primary transition-colors duration-state-change">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Delta Precision Alloy Works</h3>
+              </a>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums shrink-0">98.9% On-Time</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Savar, Dhaka · EXW, DDP Nationwide · KYB Audited</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Bottom Conversion Banner -->
+    <section id="cta-bottom" class="bg-dark-surface text-on-dark-surface border-t border-dark-outline">
+      <div class="max-w-[1360px] mx-auto px-5 lg:px-10 py-16 lg:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral">READY FOR INSTITUTIONAL SOURCING</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-surface text-balance">
+            Launch a sealed BOQ tender or onboard your mill today.
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <a href="../rfqs-directory/RfqsDirectory.html" class="rounded-full bg-primary text-on-primary px-7 py-3.5 hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Open RFQs ↗</span>
+          </a>
+          <a href="../auth-register/Register.html" class="rounded-full border border-dark-outline text-on-dark-surface px-7 py-3.5 hover:border-on-dark-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create KYB Account</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Dark Anchor Footer -->
+  <footer class="bg-dark-surface text-on-dark-surface border-t border-dark-outline">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-10 py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-dark-outline">
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="inline-flex items-center gap-3">
+            <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+              <rect width="30" height="30" rx="8" fill="#254EDB"></rect>
+              <path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle>
+            </svg>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase">MERIDIAN</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted max-w-xs">
+            Escrow-protected B2B procurement infrastructure connecting KYB-verified Bangladeshi manufacturers and corporate buyers.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-dark-muted">Procurement</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="../products-catalog/ProductsCatalog.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change">Verified B2B Catalog</a></li>
+              <li><a href="../suppliers-directory/SuppliersDirectory.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change">KYB Supplier Directory</a></li>
+              <li><a href="../rfqs-directory/RfqsDirectory.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change">Open BOQ Tenders</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-dark-muted">Escrow &amp; Compliance</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="#escrow-flow" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change">Sealed BOQ Tenders</a></li>
+              <li><a href="#escrow-flow" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change">GRN Inspection Protocol</a></li>
+              <li><a href="#escrow-flow" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change">VAT Mushak 6.3 Ledger</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-dark-muted">Settlement Rails</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface">Corporate Bank EFT / RTGS</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface">SSLCommerz B2B Gateway</span></li>
+              <li><a href="../auth-login/Login.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-surface hover:text-coral transition-colors duration-state-change">Sign In to Desk</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted">
+          © 2026 MERIDIAN Trade Technologies Ltd. All rights reserved. Currency: BDT (৳).
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface transition-colors duration-state-change">Terms of Escrow</a>
+          <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface transition-colors duration-state-change">KYB Charter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick-Inspect Spec & MOQ Drawer -->
+  <div id="sku-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-dark-surface/60"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-surface-elevated border-l border-outline p-8 flex flex-col justify-between gap-6 overflow-y-auto">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-outline pb-4">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">QUICK-INSPECT SPEC &amp; MOQ</span>
+          <button id="drawer-close" type="button" aria-label="Close drawer" class="w-9 h-9 rounded-full border border-outline flex items-center justify-center hover:bg-surface-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Double-Wall Kraft Cartons</h3>
+          <p id="drawer-spec" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">32 ECT · 5-Ply Export Corrugated · MOQ 500 pcs</p>
+          <p id="drawer-price" data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums pt-2">From ৳48 / pc · EXW</p>
+        </div>
+        <div class="rounded-md bg-surface-secondary border border-outline p-4 flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">TIERED VOLUME PRICING</span>
+          <p id="drawer-tiers" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">500–1,999 pcs: ৳48 | 2,000–4,999 pcs: ৳43 | 5,000+ pcs: ৳39</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 pt-4 border-t border-outline">
+        <a href="../product-detail/ProductDetail.html" class="w-full text-center rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Configure MOQ &amp; Add to RFQ ↗</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Top Scroll Progress Rail
+      var progressRail = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', function () {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        progressRail.style.transform = 'scaleX(' + ratio + ')';
+      }, { passive: true });
+
+      // 2. Scroll-Triggered Editorial Reveals
+      var reveals = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 3. Hero Slider with Ken Burns & Animated Progress
+      var slides = [
+        {
+          title: 'Source at Scale. Pay with Certainty.',
+          subtitle: 'Direct factory SKUs with transparent tiered MOQ pricing in BDT. Every Purchase Order is held in escrow and released only after Goods Receipt Inspection.',
+          badge: 'ISO 9001 · EXW DHAKA',
+          sku: 'Double-Wall Kraft Shipping Cartons',
+          meta: '৳48 / pc · MOQ 500'
+        },
+        {
+          title: 'Mill-Direct Textiles. Sealed Tenders.',
+          subtitle: 'OEKO-TEX certified cotton twills and woven trim from audited Narayanganj mills with automated Mushak 6.3 VAT settlement.',
+          badge: 'OEKO-TEX 100 · EXW NARAYANGANJ',
+          sku: 'Combed Ring-Spun Cotton Twill',
+          meta: '৳310 / yd · MOQ 300'
+        },
+        {
+          title: 'Precision Hardware. Audited GRN.',
+          subtitle: 'CNC-machined alloy fasteners and SS316 industrial flanges inspected to AQL 2.5 tolerances before escrow funds release.',
+          badge: 'ASTM / ISO · EXW SAVAR',
+          sku: 'Anodized Aluminum Precision Fasteners',
+          meta: '৳14 / pc · MOQ 2,000'
+        }
+      ];
+
+      var currentSlide = 0;
+      var slideImgs = document.querySelectorAll('.hero-slide-img');
+      var dots = document.querySelectorAll('.hero-dot');
+      var titleEl = document.getElementById('hero-slide-title');
+      var subEl = document.getElementById('hero-slide-subtitle');
+      var badgeEl = document.getElementById('hero-slide-badge').querySelector('span');
+      var skuEl = document.getElementById('hero-slide-sku');
+      var metaEl = document.getElementById('hero-slide-meta');
+
+      function goSlide(idx) {
+        currentSlide = (idx + slides.length) % slides.length;
+        slideImgs.forEach(function (img, i) {
+          img.classList.toggle('opacity-100', i === currentSlide);
+          img.classList.toggle('opacity-0', i !== currentSlide);
+          img.classList.remove('hero-slide-active');
+          if (i === currentSlide) {
+            void img.offsetWidth;
+            img.classList.add('hero-slide-active');
+          }
+        });
+        dots.forEach(function (dot, i) {
+          var active = i === currentSlide;
+          dot.setAttribute('aria-selected', String(active));
+          dot.className = active
+            ? 'hero-dot relative h-1.5 w-12 rounded-full bg-dark-outline overflow-hidden'
+            : 'hero-dot relative h-1.5 w-6 rounded-full bg-dark-outline overflow-hidden hover:bg-on-dark-muted transition-colors duration-state-change';
+          var fill = dot.querySelector('.hero-dot-fill');
+          fill.classList.remove('hero-progress-fill');
+          fill.classList.toggle('scale-x-0', !active);
+          if (active) {
+            void fill.offsetWidth;
+            fill.classList.add('hero-progress-fill');
+          }
+        });
+
+        var s = slides[currentSlide];
+        titleEl.textContent = s.title;
+        subEl.textContent = s.subtitle;
+        badgeEl.textContent = s.badge;
+        skuEl.textContent = s.sku;
+        metaEl.textContent = s.meta;
+      }
+
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () { goSlide(parseInt(d.getAttribute('data-slide'), 10)); });
+      });
+      document.getElementById('hero-prev').addEventListener('click', function () { goSlide(currentSlide - 1); });
+      document.getElementById('hero-next').addEventListener('click', function () { goSlide(currentSlide + 1); });
+
+      // 4. Catalog Filter Tabs
+      var tabs = document.querySelectorAll('.catalog-tab');
+      var cards = document.querySelectorAll('.sku-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'catalog-tab rounded-full bg-transparent text-on-surface-muted border border-outline-strong px-5 py-2 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'catalog-tab rounded-full bg-dark-surface text-on-dark-surface px-5 py-2 transition-colors duration-state-change';
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+
+      // 5. 4-Gate Architecture Steps
+      var steps = document.querySelectorAll('.arch-step');
+      var archStatus = document.getElementById('arch-status');
+      var archMetric = document.getElementById('arch-metric');
+      steps.forEach(function (step) {
+        step.addEventListener('click', function () {
+          steps.forEach(function (s) {
+            s.setAttribute('aria-selected', 'false');
+            s.className = 'arch-step w-full text-left py-5 pl-4 border-l-2 border-transparent hover:border-outline-strong flex items-start gap-4 transition-colors duration-state-change';
+            s.querySelector('span').className = 'font-label text-label-md text-on-surface-muted tabular-nums pt-0.5 shrink-0';
+          });
+          step.setAttribute('aria-selected', 'true');
+          step.className = 'arch-step w-full text-left py-5 pl-4 border-l-2 border-primary flex items-start gap-4 transition-colors duration-state-change';
+          step.querySelector('span').className = 'font-label text-label-md text-primary tabular-nums pt-0.5 shrink-0';
+          archStatus.textContent = step.getAttribute('data-status');
+          archMetric.textContent = step.getAttribute('data-metric');
+        });
+      });
+
+      // 6. Quick-Inspect Drawer
+      var drawer = document.getElementById('sku-drawer');
+      var drawerBackdrop = document.getElementById('drawer-backdrop');
+      var drawerClose = document.getElementById('drawer-close');
+      var drawerTitle = document.getElementById('drawer-title');
+      var drawerSpec = document.getElementById('drawer-spec');
+      var drawerPrice = document.getElementById('drawer-price');
+      var drawerTiers = document.getElementById('drawer-tiers');
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          drawerTitle.textContent = card.getAttribute('data-sku-title');
+          drawerSpec.textContent = card.getAttribute('data-sku-spec');
+          drawerPrice.textContent = card.getAttribute('data-sku-price');
+          drawerTiers.textContent = card.getAttribute('data-sku-tiers');
+          drawer.classList.remove('hidden');
+        });
+      });
+      drawerClose.addEventListener('click', function () { drawer.classList.add('hidden'); });
+      drawerBackdrop.addEventListener('click', function () { drawer.classList.add('hidden'); });
+    })();
+  </script>
+
+
+</body></html>

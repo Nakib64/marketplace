@@ -28,84 +28,88 @@ export const DashboardNavLinks: React.FC<DashboardNavLinksProps> = ({
   role,
   onItemClick,
 }) => {
-  const isClient = role === 'CLIENT';
+  const isBuyer = role === 'CLIENT' || role === 'BUYER';
 
   const mainNavItems = [
     {
-      label: isClient ? 'My RFQs' : 'Dashboard',
-      href: isClient ? '/buyer/rfqs' : '/freelancer/dashboard',
+      label: isBuyer ? 'RFQs' : 'Dashboard',
+      href: isBuyer ? '/dashboard/rfqs' : '/dashboard',
       icon: LayoutDashboard,
-      active: isClient ? pathname.startsWith('/buyer/rfqs') && pathname !== '/buyer/rfqs/new' : pathname === '/freelancer/dashboard',
+      active: isBuyer
+        ? pathname.startsWith('/dashboard/rfqs') && pathname !== '/dashboard/rfqs/new'
+        : pathname === '/dashboard',
     },
     {
-      label: isClient ? 'Catalog' : 'Product Catalog',
-      href: isClient ? '/products' : '/supplier/products',
+      label: 'Catalog',
+      href: isBuyer ? '/catalog' : '/dashboard/catalog',
       icon: Package,
-      active: isClient ? pathname.startsWith('/products') : pathname.startsWith('/supplier/products'),
+      active: isBuyer ? pathname.startsWith('/catalog') : pathname.startsWith('/dashboard/catalog'),
     },
     {
-      label: isClient ? 'Post BOQ RFQ' : 'Open Tenders',
-      href: isClient ? '/buyer/rfqs/new' : '/rfqs',
-      icon: isClient ? PlusCircle : Briefcase,
-      active: isClient ? pathname === '/buyer/rfqs/new' : pathname.startsWith('/rfqs'),
+      label: isBuyer ? 'Post BOQ RFQ' : 'Open RFQs',
+      href: isBuyer ? '/dashboard/rfqs/new' : '/rfqs',
+      icon: isBuyer ? PlusCircle : Briefcase,
+      active: isBuyer ? pathname === '/dashboard/rfqs/new' : pathname.startsWith('/rfqs'),
     },
     {
-      label: isClient ? 'Find Talent' : 'Browse Talent',
-      href: '/freelancers',
+      label: 'Suppliers',
+      href: '/suppliers',
       icon: Users,
-      active: pathname.startsWith('/freelancers'),
+      active: pathname.startsWith('/suppliers'),
     },
     {
-      label: 'Purchase Orders',
-      href: '/orders',
+      label: 'Orders',
+      href: '/dashboard/orders',
       icon: FileCheck2,
-      active: pathname.startsWith('/orders') || pathname.startsWith('/contracts'),
+      active: pathname.startsWith('/dashboard/orders') || pathname.startsWith('/dashboard/contracts'),
     },
-    ...(isClient
+    ...(isBuyer
       ? [
           {
-            label: 'Finance Approvals',
-            href: '/buyer/approvals',
+            label: 'Approvals',
+            href: '/dashboard/approvals',
             icon: UserCheck,
-            active: pathname.startsWith('/buyer/approvals'),
+            active: pathname.startsWith('/dashboard/approvals'),
           },
         ]
       : []),
     {
       label: 'Messages',
-      href: '/messages',
+      href: '/dashboard/messages',
       icon: MessageSquare,
-      active: pathname.startsWith('/messages'),
+      active: pathname.startsWith('/dashboard/messages'),
     },
   ];
 
   const financialItems = [
     {
-      label: 'Wallet & Funds',
-      href: '/wallet',
+      label: 'Wallet',
+      href: '/dashboard/wallet',
       icon: Wallet,
-      active: pathname.startsWith('/wallet'),
+      active: pathname.startsWith('/dashboard/wallet'),
     },
     {
       label: 'Transactions',
-      href: '/transactions',
+      href: '/dashboard/transactions',
       icon: Receipt,
-      active: pathname.startsWith('/transactions'),
+      active: pathname.startsWith('/dashboard/transactions'),
     },
     {
-      label: 'Help & Resolutions',
-      href: '/disputes',
+      label: 'Disputes',
+      href: '/dashboard/disputes',
       icon: ShieldAlert,
-      active: pathname.startsWith('/disputes'),
+      active: pathname.startsWith('/dashboard/disputes'),
     },
   ];
 
   const accountItems = [
     {
-      label: isClient ? 'Company Settings' : 'Profile Settings',
-      href: isClient ? '/client/settings' : '/freelancer/profile/edit',
+      label: isBuyer ? 'Company Settings' : 'Organization & KYB',
+      href: isBuyer ? '/dashboard/settings/billing' : '/dashboard/settings/organization',
       icon: UserCheck,
-      active: isClient ? pathname === '/client/settings' : pathname === '/freelancer/profile/edit',
+      active: isBuyer
+        ? pathname === '/dashboard/settings/billing'
+        : pathname.startsWith('/dashboard/settings/organization'),
     },
   ];
 

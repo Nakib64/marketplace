@@ -79,8 +79,8 @@ export function SecuritySettingsForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Notifications */}
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="p-4 rounded-md bg-jade-tint border border-jade/25 text-jade-text text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-jade-text" />
           <span>{successMsg}</span>
         </div>
       )}

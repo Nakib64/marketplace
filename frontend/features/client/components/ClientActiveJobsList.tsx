@@ -101,7 +101,7 @@ export const ClientActiveJobsList: React.FC<ClientActiveJobsListProps> = ({
           </span>
         </div>
         <Link
-          href="/client/jobs/new"
+          href="/dashboard/jobs/new"
           className="self-start sm:self-auto px-4 py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm"
         >
           <span className="material-symbols-outlined text-[16px]">add</span>
@@ -209,11 +209,11 @@ export const ClientActiveJobsList: React.FC<ClientActiveJobsListProps> = ({
           <div className="flex flex-col gap-1 max-w-md">
             <h3 className="text-lg font-bold text-on-surface">You haven&apos;t posted any jobs yet</h3>
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Create your first project RFP to receive proposals, interview verified Web3 developers, and secure milestone escrows.
+              Create your first sourcing brief or quality inspection RFP to receive proposals from verified industrial engineers under USD milestone escrow.
             </p>
           </div>
           <Link
-            href="/client/jobs/new"
+            href="/dashboard/jobs/new"
             className="mt-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold transition-colors flex items-center gap-2 shadow-sm"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>

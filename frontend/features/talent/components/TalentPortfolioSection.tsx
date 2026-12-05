@@ -40,7 +40,7 @@ const TalentPortfolioCard: React.FC<TalentPortfolioCardProps> = ({ item }) => {
 
             {/* Image Subtitle / Caption overlay if provided */}
             {currentSubtitle && (
-              <div className="absolute bottom-0 inset-x-0 bg-black/75 backdrop-blur-xs px-3 py-1.5 text-[11px] text-on-surface font-medium truncate">
+              <div className="absolute bottom-0 inset-x-0 bg-dark-surface/90 px-3 py-1.5 text-[11px] text-on-dark-surface font-medium truncate">
                 {currentSubtitle}
               </div>
             )}
@@ -51,7 +51,7 @@ const TalentPortfolioCard: React.FC<TalentPortfolioCardProps> = ({ item }) => {
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/90 cursor-pointer"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-dark-surface text-on-dark-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary cursor-pointer"
                   title="Previous screenshot"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -59,15 +59,15 @@ const TalentPortfolioCard: React.FC<TalentPortfolioCardProps> = ({ item }) => {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/90 cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-dark-surface text-on-dark-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-primary cursor-pointer"
                   title="Next screenshot"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
 
                 {/* Dots indicator */}
-                <div className="absolute top-2 right-2 flex items-center gap-1 bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded-full">
-                  <span className="text-[10px] text-white font-bold">
+                <div className="absolute top-2 right-2 flex items-center gap-1 bg-dark-surface px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] text-on-dark-surface font-bold tabular-nums">
                     {activeImageIndex + 1}/{images.length}
                   </span>
                 </div>

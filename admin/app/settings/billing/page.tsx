@@ -6,7 +6,7 @@ import { WalletCards } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Escrow Engine & Payment Gateways | Meridian Admin',
-  description: 'Graduated commission tiers, escrow clearing windows, SSLCommerz, and bKash payout rules.',
+  description: 'Graduated commission tiers, USD escrow clearing windows, Stripe Checkout, and ACH/Wire payout rules.',
 };
 
 export default function AdminBillingSettingsPage() {

@@ -61,7 +61,7 @@ export class OrderFormationSubService {
           rfqId: quote.rfqId, quoteId: quote.id, buyerOrgId, supplierOrgId: quote.supplierOrgId,
           createdByUserId: userId, approvedByUserId: status === OrderStatus.AWAITING_FUNDING ? userId : null,
           subtotal, vatAmount, shippingCost, platformFee, escrowAmount,
-          paymentMethod: dto.paymentMethod ?? OrderPaymentMethod.SSLCOMMERZ,
+          paymentMethod: dto.paymentMethod ?? OrderPaymentMethod.STRIPE,
           status, incoterms: quote.rfq.incoterms, deliveryCity: quote.rfq.deliveryCity, deliveryAddress: quote.rfq.deliveryAddress,
           lineItems: {
             create: quote.lineItems.map((ql) => ({
@@ -114,7 +114,7 @@ export class OrderFormationSubService {
         productId: product.id, buyerOrgId, supplierOrgId: product.organizationId,
         createdByUserId: userId, approvedByUserId: status === OrderStatus.AWAITING_FUNDING ? userId : null,
         subtotal: pricing.subtotal, vatAmount: 0, shippingCost: 0, platformFee, escrowAmount,
-        paymentMethod: dto.paymentMethod ?? OrderPaymentMethod.SSLCOMMERZ,
+        paymentMethod: dto.paymentMethod ?? OrderPaymentMethod.STRIPE,
         status, incoterms: dto.incoterms ?? product.incoterms, deliveryCity: dto.deliveryCity.trim(), deliveryAddress: dto.deliveryAddress.trim(),
         lineItems: { create: [{ productId: product.id, itemName: product.title, skuOrPartNo: product.sku, quantity: dto.quantity, unitOfMeasure: product.unitOfMeasure, unitPrice: pricing.unitPrice, taxPercent: 0, lineTotal: pricing.subtotal }] },
         milestones: { create: milestones },

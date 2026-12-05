@@ -9,11 +9,10 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /**
- * Formats a numeric amount into BDT currency string (৳)
+ * Formats a numeric amount into USD currency string ($)
  */
-export function formatCurrency(amount: number, currency: 'USD' | 'BDT' = 'BDT'): string {
-  const symbol = '৳';
-  return `${symbol}${amount.toLocaleString('en-US', {
+export function formatCurrency(amount: number, _currency: 'USD' = 'USD'): string {
+  return `$${Number(amount || 0).toLocaleString('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   })}`;

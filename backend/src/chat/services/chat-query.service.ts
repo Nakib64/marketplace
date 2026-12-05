@@ -204,4 +204,35 @@ export class ChatQueryService {
       },
     };
   }
+
+  /**
+   * Verifies that the authenticated user is a participant (or staff admin) for the
+   * conversation owning a specific chat attachment before streaming the file.
+   */
+  async authorizeAttachmentDownload(
+    actor: { id: string; userType?: 'USER' | 'ADMIN' },
+    safeFileName: string,
+  ): Promise<void> {
+    if (actor?.userType === 'ADMIN') return;
+    if (!actor?.id) {
+      throw new ForbiddenException('Authentication required to access chat attachments.');
+    }
+
+    const attachmentUrl = `/chat/attachments/${safeFileName}`;
+    const attachment = await this.prisma.messageAttachment.findFirst({
+      where: {
+        fileUrl: attachmentUrl,
+        message: {
+          conversation: {
+            OR: [{ clientId: actor.id }, { freelancerId: actor.id }],
+          },
+        },
+      },
+      select: { id: true },
+    });
+
+    if (!attachment) {
+      throw new ForbiddenException('You are not authorized to download this chat attachment.');
+    }
+  }
 }

@@ -11,14 +11,14 @@ export const DisputeCourtShieldCard: React.FC = () => {
 
       <div className="flex flex-col gap-2 pt-1 text-xs">
         <Link
-          href="/contracts"
+          href="/dashboard/contracts"
           className="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface border border-outline-variant/20"
         >
           <span>Payment Protection Guidelines</span>
           <span className="material-symbols-outlined text-[15px] text-on-surface-variant">arrow_forward</span>
         </Link>
         <Link
-          href="/messages"
+          href="/dashboard/messages"
           className="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface border border-outline-variant/20"
         >
           <span>Contact Resolution Support</span>

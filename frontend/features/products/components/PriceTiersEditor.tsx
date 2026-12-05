@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Plus, Trash2 } from 'lucide-react';
 import type { PriceTierItem } from '../types/product.types';
 
 interface PriceTiersEditorProps {
@@ -23,36 +22,41 @@ export function PriceTiersEditor({ tiers, unitOfMeasure, onChange }: PriceTiersE
   };
 
   return (
-    <div className="space-y-4 rounded-2xl bg-white border border-[#141413]/10 p-6">
+    <section className="p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <div>
-          <h2 className="font-serif text-xl font-medium text-[#141413]">Bulk MOQ Price Brackets</h2>
-          <p className="text-xs text-[#63615B]">Define non-overlapping quantity ranges and per-{unitOfMeasure} rates in BDT.</p>
+        <div className="flex flex-col gap-0.5">
+          <h2 className="font-headline text-headline-sm text-on-surface">3. Bulk MOQ Price Brackets</h2>
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Non-overlapping quantity ranges per {unitOfMeasure} in USD ($).
+          </p>
         </div>
         <button
           type="button"
           onClick={addTier}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#141413]/20 px-3.5 py-1.5 text-xs font-medium text-[#141413] hover:bg-[#F4F3EF] cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-full border border-outline bg-surface-elevated px-3.5 py-1.5 font-label text-label-md text-on-surface hover:border-outline-strong cursor-pointer shrink-0"
         >
-          <Plus className="w-3.5 h-3.5" /> Add Tier
+          + Add Tier
         </button>
       </div>
 
-      <div className="space-y-2.5">
+      <div className="flex flex-col gap-3 tabular-nums">
         {tiers.map((tier, idx) => (
-          <div key={idx} className="grid grid-cols-12 gap-2.5 items-end bg-[#FAF9F6] p-3 rounded-xl border border-[#141413]/8">
-            <div className="col-span-4 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">Min Qty</label>
+          <div
+            key={idx}
+            className="grid grid-cols-12 gap-2.5 items-end bg-surface-secondary p-3 rounded-sm border border-outline"
+          >
+            <div className="col-span-4 flex flex-col gap-1">
+              <label className="font-label text-label-sm uppercase text-on-surface-muted">Min Qty</label>
               <input
                 type="number"
                 min={1}
                 value={tier.minQty}
                 onChange={(e) => updateRow(idx, { minQty: Number(e.target.value) || 1 })}
-                className="w-full rounded-lg border border-[#141413]/15 bg-white px-2.5 py-2 text-xs tabular-figures"
+                className="w-full h-10 px-2.5 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
               />
             </div>
-            <div className="col-span-4 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">Max Qty (Blank = +)</label>
+            <div className="col-span-4 flex flex-col gap-1">
+              <label className="font-label text-label-sm uppercase text-on-surface-muted">Max (+)</label>
               <input
                 type="number"
                 min={tier.minQty}
@@ -61,18 +65,18 @@ export function PriceTiersEditor({ tiers, unitOfMeasure, onChange }: PriceTiersE
                 onChange={(e) =>
                   updateRow(idx, { maxQty: e.target.value ? Number(e.target.value) : null })
                 }
-                className="w-full rounded-lg border border-[#141413]/15 bg-white px-2.5 py-2 text-xs tabular-figures"
+                className="w-full h-10 px-2.5 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
               />
             </div>
-            <div className="col-span-3 space-y-1">
-              <label className="text-[11px] font-medium text-[#63615B]">Unit Price (৳)</label>
+            <div className="col-span-3 flex flex-col gap-1">
+              <label className="font-label text-label-sm uppercase text-on-surface-muted">Unit $ USD</label>
               <input
                 type="number"
                 min={0.01}
                 step="0.01"
                 value={tier.unitPrice}
                 onChange={(e) => updateRow(idx, { unitPrice: Number(e.target.value) || 1 })}
-                className="w-full rounded-lg border border-[#141413]/15 bg-white px-2.5 py-2 text-xs tabular-figures"
+                className="w-full h-10 px-2.5 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-0"
               />
             </div>
             <div className="col-span-1 flex justify-end pb-1">
@@ -80,16 +84,16 @@ export function PriceTiersEditor({ tiers, unitOfMeasure, onChange }: PriceTiersE
                 <button
                   type="button"
                   onClick={() => onChange(tiers.filter((_, i) => i !== idx))}
-                  className="p-1.5 text-[#A63428] hover:bg-white rounded-lg cursor-pointer"
+                  className="p-1.5 rounded-sm text-on-surface-muted hover:text-coral-text cursor-pointer"
                   aria-label="Remove bracket"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                 </button>
               )}
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

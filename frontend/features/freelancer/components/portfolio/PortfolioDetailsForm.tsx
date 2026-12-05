@@ -34,7 +34,7 @@ export const PortfolioDetailsForm: React.FC<PortfolioDetailsFormProps> = ({ form
         <input
           type="text"
           {...register('title')}
-          placeholder="e.g. Next.js 16 Web3 Escrow Marketplace Platform"
+          placeholder="e.g. 5-Ply Export Carton Dieline & AQL 2.5 QA Automation"
           className="w-full bg-surface-container-low border border-outline-variant/40 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-on-surface focus:outline-none focus:border-primary"
         />
         {errors.title && <p className="text-xs text-error">{errors.title.message}</p>}

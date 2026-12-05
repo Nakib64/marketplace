@@ -58,7 +58,7 @@ export function MainCategoriesManager() {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0"
         >
           <Plus className="h-4 w-4" />
           <span>New Primary Category</span>
@@ -102,7 +102,7 @@ export function MainCategoriesManager() {
                 <tr key={cat.id} className="hover:bg-surface-container-lowest transition-colors">
                   <td className="py-3.5 px-5">
                     <div className="flex items-center gap-2.5 font-bold text-on-surface">
-                      <div className="w-7 h-7 rounded-lg bg-[#eaf5ea] text-primary flex items-center justify-center text-xs">
+                      <div className="w-7 h-7 rounded-md bg-primary-tint text-primary flex items-center justify-center text-xs">
                         <FolderTree className="h-3.5 w-3.5" />
                       </div>
                       <span>{cat.name}</span>
@@ -117,11 +117,11 @@ export function MainCategoriesManager() {
                   </td>
                   <td className="py-3.5 px-4">
                     {cat.isActive ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#14a800] bg-[#eaf5ea] px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-jade-text bg-jade-tint px-2 py-0.5 rounded-full">
                         <CheckCircle2 className="h-3 w-3" /> Active
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-coral-text bg-coral-tint px-2 py-0.5 rounded-full">
                         <XCircle className="h-3 w-3" /> Inactive
                       </span>
                     )}

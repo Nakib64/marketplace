@@ -33,20 +33,79 @@ export class CategoriesService {
         slug,
         description: dto.description,
         isActive: dto.isActive ?? true,
+        ...(dto.headline !== undefined && { headline: dto.headline }),
+        ...(dto.imageUrl !== undefined && { imageUrl: dto.imageUrl }),
+        ...(dto.specs !== undefined && { specs: dto.specs }),
+        ...(dto.displayOrder !== undefined && { displayOrder: dto.displayOrder }),
       },
     });
   }
 
   async getCategories(includeInactive = false) {
-    return this.prisma.category.findMany({
+    const rows = await this.prisma.category.findMany({
       where: includeInactive ? {} : { isActive: true },
       include: {
         subCategories: {
           where: includeInactive ? {} : { isActive: true },
           orderBy: { name: 'asc' },
         },
+        _count: {
+          select: {
+            catalogProducts: { where: { isActive: true } },
+            rfqs: true,
+          },
+        },
+        catalogProducts: {
+          where: { isActive: true },
+          select: {
+            moq: true,
+            unitOfMeasure: true,
+            images: {
+              take: 1,
+              orderBy: { order: 'asc' },
+              select: { imageUrl: true },
+            },
+            priceTiers: {
+              orderBy: { unitPrice: 'asc' },
+              take: 1,
+              select: { unitPrice: true },
+            },
+          },
+        },
       },
-      orderBy: { name: 'asc' },
+      orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
+    });
+
+    return rows.map(({ catalogProducts, ...cat }) => {
+      let startingPriceUsd: number | null = null;
+      let unit = 'unit';
+      let minMoq: number | null = null;
+      let fallbackImage: string | null = null;
+
+      for (const product of catalogProducts ?? []) {
+        if (!fallbackImage && product.images?.[0]?.imageUrl) {
+          fallbackImage = product.images[0].imageUrl;
+        }
+        if (typeof product.moq === 'number') {
+          minMoq = minMoq === null ? product.moq : Math.min(minMoq, product.moq);
+        }
+        const lowestTier = product.priceTiers?.[0];
+        if (lowestTier) {
+          const price = Number(lowestTier.unitPrice);
+          if (startingPriceUsd === null || price < startingPriceUsd) {
+            startingPriceUsd = price;
+            unit = product.unitOfMeasure || 'unit';
+          }
+        }
+      }
+
+      return {
+        ...cat,
+        imageUrl: cat.imageUrl || fallbackImage,
+        startingPriceUsd,
+        unit,
+        minMoq: minMoq ?? 1,
+      };
     });
   }
 
@@ -73,6 +132,10 @@ export class CategoriesService {
         ...(dto.name && { name: dto.name }),
         ...(slug && { slug }),
         ...(dto.description !== undefined && { description: dto.description }),
+        ...(dto.headline !== undefined && { headline: dto.headline }),
+        ...(dto.imageUrl !== undefined && { imageUrl: dto.imageUrl }),
+        ...(dto.specs !== undefined && { specs: dto.specs }),
+        ...(dto.displayOrder !== undefined && { displayOrder: dto.displayOrder }),
         ...(dto.isActive !== undefined && { isActive: dto.isActive }),
       },
     });

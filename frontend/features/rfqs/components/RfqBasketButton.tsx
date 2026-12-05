@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useSyncExternalStore } from 'react';
-import { ClipboardList } from 'lucide-react';
 import { useRfqCartStore } from '@/stores/useRfqCartStore';
 
 const emptySubscribe = () => () => {};
@@ -20,13 +19,17 @@ export function RfqBasketButton() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      aria-label="Open RFQ Basket"
-      className="relative inline-flex items-center gap-1.5 rounded-full border border-[#141413]/14 bg-white px-3.5 py-2 text-xs font-medium text-[#141413] hover:bg-[#F4F3EF] transition-colors cursor-pointer"
+      aria-label={`Open RFQ Basket (${visibleCount} items)`}
+      className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong transition-colors duration-state-change cursor-pointer"
     >
-      <ClipboardList className="w-3.5 h-3.5 text-[#8B6B43]" />
-      <span className="hidden sm:inline">BOQ</span>
+      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+        shopping_bag
+      </span>
       {visibleCount > 0 && (
-        <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[#141413] text-[#FAF9F6] text-[10px] font-semibold tabular-figures px-1">
+        <span
+          aria-hidden="true"
+          className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-coral text-on-coral tabular-nums font-label text-label-md"
+        >
           {visibleCount}
         </span>
       )}

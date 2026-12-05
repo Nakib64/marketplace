@@ -14,6 +14,9 @@ export interface JwtPayload {
   email: string;
   role: string;
   userType?: 'USER' | 'ADMIN';
+  accountType?: 'BUYER' | 'SUPPLIER' | 'BOTH';
+  orgType?: string;
+  activeOrgId?: string | null;
 }
 
 function decodeUnverifiedUserType(rawToken: string): string | undefined {
@@ -121,6 +124,9 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     return {
       ...user,
       userType: 'USER' as const,
+      accountType:
+        payload.accountType || (user.role === 'CLIENT' ? 'BUYER' : 'SUPPLIER'),
+      activeOrgId: payload.activeOrgId ?? null,
     };
   }
 }

@@ -44,7 +44,7 @@ export function KybOrgSubPanels({
                   <Eye className="h-3 w-3" /> View
                 </button>
                 {doc.status !== 'VERIFIED' && (
-                  <button disabled={busy} onClick={() => onVerifyDoc(doc.id)} className="px-2 py-1 rounded-md bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">
+                  <button disabled={busy} onClick={() => onVerifyDoc(doc.id)} className="px-2 py-1 rounded-md bg-jade text-white text-[11px] font-bold cursor-pointer">
                     Pass
                   </button>
                 )}
@@ -72,7 +72,7 @@ export function KybOrgSubPanels({
                 onClick={() => onToggleBank(bank.id, !bank.isVerified)}
                 className={cn(
                   'px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer shrink-0',
-                  bank.isVerified ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-500 text-white',
+                  bank.isVerified ? 'bg-jade-tint text-jade-text border border-jade/25' : 'bg-saffron text-on-surface',
                 )}
               >
                 {bank.isVerified ? 'Verified' : 'Verify Bank'}

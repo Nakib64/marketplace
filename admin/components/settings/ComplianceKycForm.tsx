@@ -78,8 +78,8 @@ export function ComplianceKycForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Feedback Messages */}
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="p-4 rounded-md bg-jade-tint border border-jade/25 text-jade-text text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-jade-text" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -159,11 +159,11 @@ export function ComplianceKycForm() {
           <div className="p-4 rounded-xl bg-surface-container border border-outline-variant space-y-2">
             <span className="text-xs font-bold text-on-surface block">Single Payout Audit Threshold</span>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-on-surface">৳</span>
+              <span className="text-sm font-bold text-on-surface">$</span>
               <input
                 type="number"
-                step="5000"
-                value={form.amlSinglePayoutThreshold ?? 50000}
+                step="500"
+                value={form.amlSinglePayoutThreshold ?? 2500}
                 onChange={(e) => setForm({ ...form, amlSinglePayoutThreshold: Number(e.target.value) })}
                 className="w-36 bg-white border border-outline-variant rounded-lg px-3 py-1.5 text-xs font-bold text-on-surface"
               />
@@ -174,11 +174,11 @@ export function ComplianceKycForm() {
           <div className="p-4 rounded-xl bg-surface-container border border-outline-variant space-y-2">
             <span className="text-xs font-bold text-on-surface block">24h Account Velocity Threshold</span>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-on-surface">৳</span>
+              <span className="text-sm font-bold text-on-surface">$</span>
               <input
                 type="number"
-                step="10000"
-                value={form.amlDailyVelocityThreshold ?? 100000}
+                step="1000"
+                value={form.amlDailyVelocityThreshold ?? 10000}
                 onChange={(e) => setForm({ ...form, amlDailyVelocityThreshold: Number(e.target.value) })}
                 className="w-36 bg-white border border-outline-variant rounded-lg px-3 py-1.5 text-xs font-bold text-on-surface"
               />

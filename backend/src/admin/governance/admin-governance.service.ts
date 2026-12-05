@@ -49,7 +49,7 @@ export class AdminGovernanceService {
 
   async maybeQueueHighValuePayout(makerAdminId: string, withdrawalId: string) {
     const setting = await (this.prisma.platformSetting as any)?.findUnique?.({ where: { id: 'default' } });
-    const threshold = Number(setting?.highValuePayoutThreshold ?? process.env.HIGH_VALUE_PAYOUT_THRESHOLD ?? 25000);
+    const threshold = Number(setting?.highValuePayoutThreshold ?? process.env.HIGH_VALUE_PAYOUT_THRESHOLD ?? 2500);
     const withdrawal = await this.prisma.withdrawal.findUnique({ where: { id: withdrawalId } });
     if (!withdrawal || withdrawal.status !== WithdrawalStatus.PENDING || Number(withdrawal.amount) <= threshold) {
       return null;
@@ -64,7 +64,7 @@ export class AdminGovernanceService {
       targetType: 'WITHDRAWAL',
       targetId: withdrawalId,
       amount: Number(withdrawal.amount),
-      reason: `High-value payout (> BDT ${threshold.toLocaleString()}) requires second-admin sign-off`,
+      reason: `High-value payout (> USD $${threshold.toLocaleString()}) requires second-admin sign-off`,
     });
     return { requiresDualApproval: true, actionRequest };
   }

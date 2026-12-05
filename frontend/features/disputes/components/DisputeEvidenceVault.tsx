@@ -14,75 +14,66 @@ export const DisputeEvidenceVault: React.FC<DisputeEvidenceVaultProps> = ({
   onSubmitEvidence,
 }) => {
   return (
-    <div className="bg-surface-container rounded-xl p-5 border border-outline-variant/30 flex flex-col gap-4 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-outline-variant/20">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
-            <span className="material-symbols-outlined text-[20px]">folder_special</span>
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-on-surface">Cryptographic Evidence Vault</h3>
-            <span className="text-[11px] text-on-surface-variant">Immutable submissions anchored to Merkle proof tree</span>
-          </div>
+    <div className="bg-surface-elevated rounded-md p-6 border border-outline flex flex-col gap-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-outline">
+        <div>
+          <h3 className="font-headline text-headline-sm text-on-surface">Cryptographic Evidence Vault</h3>
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Immutable lab PDFs, challans, and QC logs anchored to Merkle proof tree
+          </p>
         </div>
 
         <button
           type="button"
           onClick={onSubmitEvidence}
-          className="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all self-start sm:self-auto border border-outline-variant/30"
+          className="px-4 py-2 rounded-full bg-dark-surface text-on-dark-surface hover:bg-primary font-label text-label-md transition-colors duration-state-change shrink-0 w-fit cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[15px] text-primary">add_circle</span>
-          <span>Submit Evidence (IPFS)</span>
+          Submit Cryptographic Evidence
         </button>
       </div>
 
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-3">
         {evidences.map((ev) => (
           <div
             key={ev.id}
-            className="bg-surface-container-low rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 border border-outline-variant/20"
+            className="bg-surface-secondary rounded-sm p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 border border-outline"
           >
             <div className="flex items-start gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5 text-primary">
-                <span className="material-symbols-outlined text-[18px]">
-                  {ev.type === 'audit' ? 'bug_report' : ev.type === 'memo' ? 'terminal' : 'description'}
-                </span>
+              <div className="w-9 h-9 rounded-sm bg-surface-elevated border border-outline flex items-center justify-center shrink-0 text-primary">
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
               </div>
-              <div className="flex flex-col min-w-0">
+              <div className="flex flex-col min-w-0 gap-0.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-semibold text-on-surface truncate">{ev.title}</span>
-                  <span className="px-1.5 py-0.2 rounded bg-surface-container-high text-primary  text-[10px]">
+                  <span className="font-title text-title-md text-on-surface truncate">{ev.title}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-primary">
                     Evidence #{ev.evidenceNumber}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-on-surface-variant  text-[10px] mt-1 flex-wrap">
+                <div className="flex items-center gap-2 text-on-surface-muted font-body text-body-sm flex-wrap tabular-nums">
                   <span>CID: <strong className="text-on-surface">{ev.ipfsCid}</strong></span>
-                  <span>•</span>
+                  <span>·</span>
                   <span>By: {ev.pinnedBy}</span>
-                  <span>•</span>
-                  <span className="text-primary flex items-center gap-0.5">
-                    <span className="material-symbols-outlined text-[12px]">lock_reset</span> {ev.verifiedHash}
-                  </span>
+                  <span>·</span>
+                  <span className="text-jade-text">{ev.verifiedHash}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 self-start md:self-center text-xs">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => toast.info(`Viewing evidence: ${ev.title}`)}
-                className="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors font-medium flex items-center gap-1 border border-outline-variant/30"
+                className="px-3.5 py-1.5 rounded-full bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong font-label text-label-md cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">difference</span>
-                <span>View Evidence</span>
+                Inspect
               </button>
               <button
                 type="button"
-                onClick={() => toast.info(`IPFS CID ${ev.ipfsCid} copied to clipboard.`)}
-                className="w-7 h-7 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors border border-outline-variant/30"
-                title="Open IPFS"
+                onClick={() => toast.info(`IPFS CID ${ev.ipfsCid} copied.`)}
+                className="w-8 h-8 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface flex items-center justify-center cursor-pointer"
+                title="Copy IPFS CID"
               >
-                <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
               </button>
             </div>
           </div>

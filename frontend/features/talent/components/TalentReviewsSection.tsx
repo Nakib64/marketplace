@@ -160,7 +160,7 @@ export function TalentReviewsSection({ profile }: TalentReviewsSectionProps) {
               <span>Zero-Retaliation Protection</span>
             </div>
             <p className="text-[11px] text-on-surface-variant leading-relaxed">
-              Reviews remain sealed under Banglance double-blind protocol until both parties submit feedback or the inspection period closes.
+              Reviews remain sealed under Meridian double-blind protocol until both parties submit feedback or the inspection period closes.
             </p>
           </div>
         </div>
@@ -208,7 +208,7 @@ export function TalentReviewsSection({ profile }: TalentReviewsSectionProps) {
                       <>
                         <span>•</span>
                         <span className="text-[11px] font-semibold text-primary">
-                          ৳{rev.amount.toLocaleString()} BDT Escrow
+                          ${rev.amount.toLocaleString()} USD Escrow
                         </span>
                       </>
                     )}
@@ -248,7 +248,7 @@ export function TalentReviewsSection({ profile }: TalentReviewsSectionProps) {
 
               {/* Footer Trust Verification Badges */}
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/10 text-[11px] text-on-surface-variant/80">
-                <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="inline-flex items-center gap-1 text-jade-text font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Verified Double-Blind Feedback
                 </span>

@@ -95,7 +95,7 @@ export const ContractDetailsView: React.FC<ContractDetailsViewProps> = ({ contra
         <p className="text-sm text-on-surface-variant max-w-md mb-6">
           The requested contract workspace could not be located or you do not have permission to view it.
         </p>
-        <Link href="/wallet">
+        <Link href="/dashboard/wallet">
           <Button variant="primary" className="flex items-center gap-2">
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Escrow Vaults</span>
@@ -149,16 +149,16 @@ export const ContractDetailsView: React.FC<ContractDetailsViewProps> = ({ contra
                 </div>
 
                 {reviews.length >= 2 && reviews.every((r) => r.status === 'PUBLISHED') && (
-                  <div className="bg-surface-container-low border border-emerald-500/30 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
-                    <div className="flex items-center justify-between border-b border-outline-variant/20 pb-3">
+                  <div className="bg-surface-elevated border border-jade/30 rounded-md p-6 flex flex-col gap-5">
+                    <div className="flex items-center justify-between border-b border-outline pb-3">
                       <div className="flex items-center gap-2.5">
-                        <span className="material-symbols-outlined text-emerald-500 text-[22px]">verified_user</span>
+                        <span className="material-symbols-outlined text-jade-text text-[22px]" aria-hidden="true">verified_user</span>
                         <div>
-                          <h4 className="text-sm font-bold text-on-surface">Double-Blind Reviews Published</h4>
-                          <p className="text-[11px] text-on-surface-variant">Both parties completed reviews independently. Ratings and feedback are unsealed with zero retaliation.</p>
+                          <h4 className="font-title text-title-md text-on-surface">Double-Blind Reviews Published</h4>
+                          <p className="font-body text-body-sm text-on-surface-muted">Both parties completed reviews independently with zero retaliation.</p>
                         </div>
                       </div>
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2.5 py-1 rounded-full bg-jade-tint text-jade-text font-label text-label-md uppercase">
                         Mutual 5.0 ★
                       </span>
                     </div>
@@ -167,23 +167,23 @@ export const ContractDetailsView: React.FC<ContractDetailsViewProps> = ({ contra
                       {reviews.map((rev) => {
                         const isReviewerClient = rev.reviewerId === contract.clientId;
                         return (
-                          <div key={rev.id} className="bg-surface-container p-4 rounded-xl border border-outline-variant/30 flex flex-col justify-between gap-3">
+                          <div key={rev.id} className="bg-surface-secondary p-4 rounded-sm border border-outline flex flex-col justify-between gap-3">
                             <div>
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-bold text-on-surface">
-                                  {isReviewerClient ? 'Client Review (Hirer)' : 'Freelancer Review (Talent)'}
+                                <span className="font-title text-title-md text-on-surface">
+                                  {isReviewerClient ? 'Client Review (Hirer)' : 'Specialist Review'}
                                 </span>
                                 <div className="flex items-center gap-0.5">
                                   {[...Array(rev.rating)].map((_, i) => (
-                                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                                    <Star key={i} className="w-3.5 h-3.5 fill-saffron text-saffron" />
                                   ))}
                                 </div>
                               </div>
-                              <p className="text-xs text-on-surface-variant italic leading-relaxed">
+                              <p className="font-body text-body-sm text-on-surface-muted italic leading-relaxed">
                                 &ldquo;{rev.feedback}&rdquo;
                               </p>
                             </div>
-                            <div className="text-[10px] text-on-surface-variant/70 pt-2 border-t border-outline-variant/10 flex items-center justify-between">
+                            <div className="font-label text-label-sm text-on-surface-muted pt-2 border-t border-outline flex items-center justify-between">
                               <span>Verified Double-Blind Feedback</span>
                               <span>Published</span>
                             </div>
@@ -197,34 +197,34 @@ export const ContractDetailsView: React.FC<ContractDetailsViewProps> = ({ contra
             ) : contract.status === 'PENDING_APPROVAL' ? (
               isClient ? (
                 /* Client inspection & approval action card */
-                <div className="bg-surface-container-low border-2 border-primary/40 rounded-2xl p-6 shadow-md flex flex-col gap-4">
+                <div className="bg-surface-elevated border-2 border-primary rounded-md p-6 flex flex-col gap-4">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-3.5">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20">
-                        <span className="material-symbols-outlined text-[28px]">fact_check</span>
+                      <div className="w-12 h-12 rounded-sm bg-surface-secondary text-primary flex items-center justify-center shrink-0 border border-outline">
+                        <span className="material-symbols-outlined text-[26px]" aria-hidden="true">fact_check</span>
                       </div>
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-bold text-on-surface">Milestone Deliverables Submitted for Review</h3>
-                          <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">Action Required</span>
+                          <h3 className="font-title text-title-lg text-on-surface">Milestone Deliverables Submitted for Review</h3>
+                          <span className="px-2.5 py-0.5 rounded-full bg-saffron-tint text-saffron-text font-label text-label-md">Action Required</span>
                         </div>
-                        <p className="text-xs text-on-surface-variant leading-relaxed">
-                          The freelancer has completed the work deliverables and submitted them for inspection. Please review the deliverable files and release the protected escrow payment.
+                        <p className="font-body text-body-sm text-on-surface-muted leading-relaxed">
+                          Work deliverables have been submitted for inspection. Review the artifacts and release the protected escrow payment.
                         </p>
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant/20">
-                    <div className="flex items-center gap-2 text-xs text-on-surface-variant">
-                      <span className="material-symbols-outlined text-primary text-[16px]">schedule</span>
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline">
+                    <div className="flex items-center gap-2 font-body text-body-sm text-on-surface-muted">
+                      <span className="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">schedule</span>
                       <span>48h Review SLA Window active</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Link
-                        href={`/contracts/${contract.id}/review`}
-                        className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-xs font-bold transition-all flex items-center gap-2 shadow-md cursor-pointer"
+                        href={`/dashboard/contracts/${contract.id}/review`}
+                        className="px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md transition-colors flex items-center gap-2 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[16px]">verified</span>
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
                         <span>Review Deliverables &amp; Release Payment</span>
                       </Link>
                     </div>
@@ -232,64 +232,64 @@ export const ContractDetailsView: React.FC<ContractDetailsViewProps> = ({ contra
                 </div>
               ) : (
                 /* Freelancer waiting state */
-                <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 shadow-sm flex flex-col gap-3">
+                <div className="bg-surface-elevated border border-outline rounded-md p-6 flex flex-col gap-3">
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">hourglass_top</span>
+                    <div className="w-10 h-10 rounded-sm bg-surface-secondary text-primary flex items-center justify-center shrink-0 border border-outline">
+                      <span className="material-symbols-outlined text-[22px]" aria-hidden="true">hourglass_top</span>
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-on-surface">Deliverables Submitted — Awaiting Hirer Approval</h3>
-                      <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
-                        Your deliverable has been handed over to the client for inspection. Funds will be credited directly to your wallet upon client approval.
+                      <h3 className="font-title text-title-md text-on-surface">Deliverables Submitted — Awaiting Client Approval</h3>
+                      <p className="font-body text-body-sm text-on-surface-muted mt-1 leading-relaxed">
+                        Your deliverable is in review. Funds will be credited directly to your wallet upon client approval.
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-outline-variant/20">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-outline">
                     <button
                       type="button"
-                      onClick={() => router.push(`/messages?contractId=${contract.id}`)}
-                      className="px-3.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-colors flex items-center gap-1.5 border border-outline-variant/30 cursor-pointer"
+                      onClick={() => router.push(`/dashboard/messages?contractId=${contract.id}`)}
+                      className="px-4 py-2 rounded-full bg-surface-secondary hover:border-outline-strong text-on-surface font-label text-label-md transition-colors flex items-center gap-1.5 border border-outline cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[15px] text-primary">chat</span>
+                      <span className="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">chat</span>
                       <span>Message Hirer</span>
                     </button>
                   </div>
                 </div>
               )
             ) : contract.status === 'DISPUTED' ? (
-              <div className="bg-surface-container-low border border-amber-500/30 rounded-2xl p-6 shadow-sm flex flex-col gap-3">
+              <div className="bg-surface-elevated border border-saffron/40 rounded-md p-6 flex flex-col gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-amber-500 text-[26px]">gavel</span>
+                  <span className="material-symbols-outlined text-saffron-text text-[26px]" aria-hidden="true">gavel</span>
                   <div>
-                    <h3 className="text-sm font-bold text-on-surface">Contract Under Dispute Resolution</h3>
-                    <p className="text-xs text-on-surface-variant">Arbitration has been initiated. Support administrators are reviewing contract deliverables.</p>
+                    <h3 className="font-title text-title-md text-on-surface">Contract Under Dispute Resolution</h3>
+                    <p className="font-body text-body-sm text-on-surface-muted">Arbitration has been initiated. MERIDIAN arbitrators are reviewing deliverables.</p>
                   </div>
                 </div>
               </div>
             ) : isClient ? (
               /* Client in-progress waiting state */
-              <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+              <div className="bg-surface-elevated border border-outline rounded-md p-6 flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">motion_photos_on</span>
+                    <div className="w-10 h-10 rounded-sm bg-surface-secondary text-primary flex items-center justify-center shrink-0 border border-outline">
+                      <span className="material-symbols-outlined text-[22px]" aria-hidden="true">motion_photos_on</span>
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-on-surface">Freelancer is Actively Working</h3>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">100% Escrow Protected</span>
+                        <h3 className="font-title text-title-md text-on-surface">Specialist is Actively Working</h3>
+                        <span className="px-2.5 py-0.5 rounded-full bg-jade-tint text-jade-text font-label text-label-md">100% Escrow Protected</span>
                       </div>
-                      <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
-                        Funds are safely held in escrow. You will be notified immediately when the freelancer submits the milestone deliverable for your review.
+                      <p className="font-body text-body-sm text-on-surface-muted mt-1 leading-relaxed">
+                        Funds are held safely in escrow. You will be notified when deliverables are ready for inspection.
                       </p>
                     </div>
                   </div>
                   <button
                     type="button"
-                    onClick={() => router.push(`/messages?contractId=${contract.id}`)}
-                    className="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-colors flex items-center gap-1.5 border border-outline-variant/30 shrink-0 cursor-pointer"
+                    onClick={() => router.push(`/dashboard/messages?contractId=${contract.id}`)}
+                    className="px-4 py-2 rounded-full bg-surface-secondary hover:border-outline-strong text-on-surface font-label text-label-md transition-colors flex items-center gap-1.5 border border-outline shrink-0 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[16px] text-primary">chat</span>
+                    <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">chat</span>
                     <span>Open Workroom Chat</span>
                   </button>
                 </div>

@@ -25,8 +25,8 @@ export const ContractExtensionModal: React.FC<ContractExtensionModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-surface-container-low border border-outline-variant/40 rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/65">
+      <div className="bg-surface-elevated border border-outline rounded-md max-w-md w-full p-6 flex flex-col gap-4">
         <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-primary text-[22px]">schedule</span>

@@ -19,7 +19,7 @@ export function JobDetailsBreadcrumb({
   const user = useAuthStore((s) => s.user);
   const isClient = user?.role === 'CLIENT';
 
-  const browseHref = isClient ? '/client/jobs' : '/jobs';
+  const browseHref = isClient ? '/dashboard/jobs' : '/jobs';
   const browseLabel = isClient ? 'My Job Posts' : 'Browse Jobs';
   const categoryHref = isClient
     ? `/freelancers?category=${categorySlug}`

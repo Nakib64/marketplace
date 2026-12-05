@@ -12,42 +12,40 @@ interface TransactionsHeaderProps {
 export const TransactionsHeader: React.FC<TransactionsHeaderProps> = ({
   onExportIrs,
   onExportQuickbooks,
-  onVerifyMerkle,
 }) => {
   return (
-    <div className="flex flex-col gap-4 mb-6">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap text-xs text-on-surface-variant">
-        <Link href="/client/jobs" className="hover:text-on-surface transition-colors">Workspace</Link>
+    <div className="flex flex-col gap-4 pb-6 border-b border-outline">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap font-label text-label-md text-on-surface-muted">
+        <Link href="/dashboard/rfqs" className="hover:text-on-surface transition-colors">Workspace</Link>
         <span>/</span>
-        <Link href="/wallet" className="hover:text-on-surface transition-colors">Wallet</Link>
+        <Link href="/dashboard/wallet" className="hover:text-on-surface transition-colors">Treasury</Link>
         <span>/</span>
-        <span className="text-on-surface font-semibold">Transactions</span>
+        <span className="text-on-surface">Cryptographic Ledger</span>
       </nav>
 
-      {/* Title & Action Buttons */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
-            Transaction History
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="flex flex-col gap-1.5">
+          <p className="font-label text-label-sm uppercase text-coral-text">IMMUTABLE FINANCIAL AUDIT</p>
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Cryptographic Transaction Ledger
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onExportIrs}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold transition-colors border border-outline-variant/30 shadow-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-on-surface hover:border-outline-strong transition-colors duration-state-change cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[16px] text-on-surface-variant">receipt_long</span>
+            <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">receipt_long</span>
             <span>Export CSV</span>
           </button>
           <button
             type="button"
             onClick={onExportQuickbooks}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold transition-colors border border-outline-variant/30 shadow-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-on-surface hover:border-outline-strong transition-colors duration-state-change cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[16px] text-on-surface-variant">download</span>
+            <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">download</span>
             <span>Download Receipts</span>
           </button>
         </div>

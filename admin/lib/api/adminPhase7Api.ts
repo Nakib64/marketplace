@@ -60,7 +60,7 @@ export const adminGovernanceApi = {
 
 export interface B2bPolicyConfig {
   commissionTiers: Array<{ maxAmount: number | null; ratePercent: number }>;
-  sslcommerzMaxLimit: number;
+  stripeMaxLimit: number;
   milestoneAdvancePercent: number;
   milestoneDispatchPercent: number;
   milestoneGrnPercent: number;

@@ -45,7 +45,7 @@ export function usePortfolioProject(portfolioItemId?: string) {
       })
       .catch(() => {
         toast.error('Failed to load portfolio project.');
-        router.push('/freelancer/profile/edit');
+        router.push('/dashboard/profile');
       })
       .finally(() => setIsLoading(false));
   }, [portfolioItemId, form, router]);
@@ -75,7 +75,7 @@ export function usePortfolioProject(portfolioItemId?: string) {
         await freelancerApi.addPortfolioItem(payload);
         toast.success('Portfolio project published successfully!');
       }
-      router.push('/freelancer/profile/edit');
+      router.push('/dashboard/profile');
     } catch (err: any) {
       toast.error(err?.response?.data?.message || 'Failed to save portfolio project.');
     } finally {
@@ -90,7 +90,7 @@ export function usePortfolioProject(portfolioItemId?: string) {
     try {
       await freelancerApi.deletePortfolioItem(portfolioItemId);
       toast.success('Portfolio project deleted.');
-      router.push('/freelancer/profile/edit');
+      router.push('/dashboard/profile');
     } catch {
       toast.error('Failed to delete portfolio project.');
     } finally {

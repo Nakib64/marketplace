@@ -8,13 +8,13 @@ import {
 import { ContractStatus, JobStatus, MessageType, ProposalStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { RedisService } from '../../redis/redis.service.js';
-import { SslCommerzService } from './sslcommerz.service.js';
+import { StripeService } from './stripe.service.js';
 
 @Injectable()
 export class ContractFormationSubService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly sslCommerzService: SslCommerzService,
+    private readonly stripeService: StripeService,
     private readonly redis: RedisService,
   ) {}
 
@@ -27,7 +27,7 @@ export class ContractFormationSubService {
     });
     if (!setting) {
       const created = await this.prisma.platformSetting.create({
-        data: { id: 'default', platformFeePercentage: 10.0 },
+        data: { id: 'default', platformFeePercentage: 5.0 },
       });
       return created.platformFeePercentage;
     }
@@ -58,27 +58,26 @@ export class ContractFormationSubService {
     passwordRotationDays: 90,
     failedLoginLockoutThreshold: 5,
 
-    // 2. Escrow, Billing & Gateways
+    // 2. Escrow, Billing & Gateways (USD & Stripe)
     standardCommissionRate: 5.0,
     highVolumeCommissionRate: 3.5,
     enterpriseCommissionRate: 2.0,
     escrowClearingPeriodDays: 7,
     instantReleaseTopRated: true,
-    minWithdrawalAmount: 500,
-    maxDailyWithdrawalPerUser: 100000,
-    sslCommerzEnabled: true,
-    sslCommerzStoreId: 'saasf6a9eadb9dc075',
-    sslCommerzSandbox: true,
-    bKashMerchantEnabled: true,
-    bKashAppKey: 'bKash_prod_sec_9941x',
-    nagadMerchantEnabled: true,
-    disputeArbitrationFee: 500,
+    minWithdrawalAmount: 25,
+    maxDailyWithdrawalPerUser: 25000,
+    stripeEnabled: true,
+    stripePublishableKey: 'pk_test_meridian_usd_escrow_2026',
+    stripeSandbox: true,
+    stripeConnectEnabled: true,
+    achWireEnabled: true,
+    disputeArbitrationFee: 45,
 
     // 3. KYC, AML & Compliance
     requireKycBeforePayout: true,
     kycVerificationLevel: 'ENHANCED',
-    amlSinglePayoutThreshold: 50000,
-    amlDailyVelocityThreshold: 100000,
+    amlSinglePayoutThreshold: 5000,
+    amlDailyVelocityThreshold: 25000,
     automatedVatWithholding: true,
     vatRatePercentage: 5.0,
     disputeWindowDays: 14,
@@ -89,7 +88,7 @@ export class ContractFormationSubService {
     smtpHost: 'smtp.gmail.com',
     smtpPort: 587,
     smtpSenderEmail: 'support@meridian.example.com',
-    smsGatewayProvider: 'GREENWEB',
+    smsGatewayProvider: 'TWILIO',
     smsOtpEnabled: true,
     outboundWebhooksEnabled: true,
     webhookEndpointUrl: 'https://api.meridian.example.com/v1/webhooks',
@@ -166,8 +165,8 @@ export class ContractFormationSubService {
     const clientBalance = Number(clientUser.walletBalance);
 
     if (clientBalance < escrowAmount) {
-      // Insufficient wallet balance: Save intent to Redis and return SSLCommerz checkout URL
-      const tranId = `TRAN_${Date.now()}_${proposalId.replace(/-/g, '').slice(0, 8)}`;
+      // Insufficient wallet balance: Save intent to Redis and return Stripe Checkout URL
+      const tranId = `CS-${Date.now()}-${proposalId.replace(/-/g, '').slice(0, 8)}`;
 
       const paymentIntent = {
         type: 'CONTRACT_ESCROW',
@@ -181,16 +180,17 @@ export class ContractFormationSubService {
       };
       await this.redis.set(`payment:intent:${tranId}`, JSON.stringify(paymentIntent), 7200);
 
-      const gatewayResponse = await this.sslCommerzService.initPayment({
+      const gatewayResponse = await this.stripeService.initPayment({
         tranId,
         totalAmount: escrowAmount,
         cusName: clientUser.email,
         cusEmail: clientUser.email,
+        kind: 'CONTRACT',
       });
 
       return {
         paymentRequired: true,
-        message: 'Insufficient wallet balance. Please complete payment via gateway.',
+        message: 'Insufficient wallet balance. Complete payment in USD via Stripe Checkout.',
         gatewayUrl: gatewayResponse.gatewayUrl,
         tranId,
         contract: null,
@@ -261,7 +261,7 @@ export class ContractFormationSubService {
         },
       });
 
-      const initialText = `Contract formed and escrow funded (৳${escrowAmount.toLocaleString()} BDT). Project workroom is now active.`;
+      const initialText = `Contract formed and escrow funded ($${escrowAmount.toLocaleString()} USD). Project workroom is now active.`;
 
       if (!conversation) {
         conversation = await tx.conversation.create({
@@ -305,26 +305,26 @@ export class ContractFormationSubService {
   }
 
   /**
-   * Handles SSLCommerz payment success webhook:
-   * Validates transaction, retrieves intent from Redis, and creates Contract.
+   * Handles Stripe Checkout completion webhook/redirect:
+   * Validates session payload, retrieves intent from Redis, and creates Contract.
    */
   async handlePaymentSuccess(payload: any) {
-    const isValid = this.sslCommerzService.validatePayload(payload);
+    const isValid = this.stripeService.validatePayload(payload);
     if (!isValid) {
       return {
         success: false,
         status: 'FAILED',
-        message: 'Invalid payment payload signature or unverified transaction status.',
+        message: 'Invalid Stripe payment payload or unverified session status.',
       };
     }
 
-    const tranId = payload.tran_id;
+    const tranId = payload.tran_id || payload.client_reference_id || payload.session_id;
     const intentRaw = await this.redis.get(`payment:intent:${tranId}`);
 
     if (!intentRaw) {
-      // Check if contract already exists for this tranId (idempotent webhook retry)
+      // Check if contract already exists for this Stripe session (idempotent retry)
       const existingContract = await this.prisma.contract.findUnique({
-        where: { sslcommerzId: tranId },
+        where: { stripeSessionId: tranId },
       });
       if (existingContract) {
         return {
@@ -337,7 +337,7 @@ export class ContractFormationSubService {
       return {
         success: false,
         status: 'INTENT_EXPIRED_OR_NOT_FOUND',
-        message: `No active payment intent found for transaction ${tranId}. It may have expired.`,
+        message: `No active payment intent found for Stripe session ${tranId}. It may have expired.`,
       };
     }
 
@@ -346,7 +346,7 @@ export class ContractFormationSubService {
     // Form the contract in database atomically
     const contract = await this.prisma.$transaction(async (tx) => {
       const existingByTran = await tx.contract.findUnique({
-        where: { sslcommerzId: tranId },
+        where: { stripeSessionId: tranId },
       });
       if (existingByTran) {
         return existingByTran;
@@ -372,7 +372,7 @@ export class ContractFormationSubService {
           freelancerId: intent.freelancerId,
           escrowAmount: intent.escrowAmount,
           platformFee: intent.platformFee,
-          sslcommerzId: tranId,
+          stripeSessionId: tranId,
           status: ContractStatus.FUNDED,
         },
       });
@@ -397,7 +397,7 @@ export class ContractFormationSubService {
         },
       });
 
-      const initialText = `Contract formed and escrow funded (৳${Number(intent.escrowAmount).toLocaleString()} BDT). Project workroom is now active.`;
+      const initialText = `Contract formed and escrow funded ($${Number(intent.escrowAmount).toLocaleString()} USD). Project workroom is now active.`;
 
       if (!conversation) {
         conversation = await tx.conversation.create({
@@ -439,7 +439,7 @@ export class ContractFormationSubService {
     return {
       success: true,
       status: 'SUCCESS',
-      message: 'Contract successfully formed and escrow funded via SSLCommerz.',
+      message: 'Contract successfully formed and escrow funded via Stripe.',
       contract,
     };
   }

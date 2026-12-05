@@ -2,9 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2 } from 'lucide-react';
-import { EASE_LUXURY, FadeReveal } from '@/components/motion/MotionPrimitives';
+import { FadeReveal } from '@/components/motion/MotionPrimitives';
 import { PROCUREMENT_STAGES } from '@/features/home/data/b2bShowcaseData';
 import { cn } from '@/lib/utils';
 
@@ -13,46 +11,52 @@ export function InteractiveProcurementFlow() {
   const current = PROCUREMENT_STAGES[activeIndex];
 
   return (
-    <section id="workflow" className="bg-[#FAF9F6] py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-5 space-y-6">
-          <FadeReveal className="space-y-3">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B6B43]">
-              End-to-End Protected Architecture
+    <section id="escrow-flow" className="max-w-[1360px] mx-auto px-5 lg:px-10 py-16 lg:py-24">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="lg:col-span-5 flex flex-col gap-8">
+          <FadeReveal className="flex flex-col gap-2">
+            <p className="font-label text-label-sm uppercase text-on-surface-muted">
+              END-TO-END PROTECTED ARCHITECTURE
             </p>
-            <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#141413] tracking-tight">
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
               Four verifiable gates before any capital settles.
             </h2>
           </FadeReveal>
 
-          <div className="space-y-2.5">
+          <div
+            className="border-y border-outline divide-y divide-outline"
+            role="tablist"
+            aria-label="Procurement architecture stages"
+          >
             {PROCUREMENT_STAGES.map((stage, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={stage.step}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    'w-full text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer',
+                    'w-full text-left py-5 pl-4 border-l-2 flex items-start gap-4 transition-colors duration-state-change cursor-pointer',
                     isActive
-                      ? 'bg-white border-[#141413]/25 shadow-[0_10px_28px_rgba(20,20,19,0.05)]'
-                      : 'bg-transparent border-[#141413]/8 hover:border-[#141413]/20'
+                      ? 'border-primary'
+                      : 'border-transparent hover:border-outline-strong'
                   )}
                 >
-                  <div className="flex items-start gap-4">
-                    <span
-                      className={cn(
-                        'font-serif text-lg tabular-figures font-medium',
-                        isActive ? 'text-[#8B6B43]' : 'text-[#63615B]'
-                      )}
-                    >
-                      {stage.step}
+                  <span
+                    className={cn(
+                      'font-label text-label-md tabular-nums pt-0.5 shrink-0',
+                      isActive ? 'text-primary' : 'text-on-surface-muted'
+                    )}
+                  >
+                    {stage.step}
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <span className="font-title text-title-md text-on-surface">{stage.title}</span>
+                    <span className="font-body text-body-sm text-on-surface-muted">
+                      {stage.caption}
                     </span>
-                    <div className="space-y-1">
-                      <p className="text-sm font-semibold text-[#141413]">{stage.title}</p>
-                      <p className="text-xs text-[#63615B] leading-relaxed">{stage.caption}</p>
-                    </div>
                   </div>
                 </button>
               );
@@ -60,49 +64,24 @@ export function InteractiveProcurementFlow() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="relative rounded-3xl overflow-hidden bg-[#F4F3EF] border border-[#141413]/10 aspect-[16/11]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.step}
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.45, ease: EASE_LUXURY }}
-                className="relative w-full h-full"
-              >
-                <Image
-                  src={current.imageUrl}
-                  alt={current.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-[#141413]/10 to-transparent" />
-
-                <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-[#FAF9F6]/95 backdrop-blur-md p-5 border border-[#141413]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8B6B43]">
-                      {current.badge}
-                    </p>
-                    <p className="text-xs text-[#141413] font-medium flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1B3B32] shrink-0" />
-                      {current.statusLine}
-                    </p>
-                  </div>
-                  <div className="sm:text-right shrink-0">
-                    <p className="text-[10px] uppercase tracking-[0.12em] text-[#63615B]">
-                      {current.highlightMetricLabel}
-                    </p>
-                    <p className="font-serif text-lg font-medium text-[#141413] tabular-figures">
-                      {current.highlightMetricValue}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+        <FadeReveal delay={0.12} className="lg:col-span-7 flex flex-col gap-4">
+          <div className="relative aspect-[16/11] w-full bg-surface-secondary overflow-hidden">
+            <Image
+              key={current.step}
+              src={current.imageUrl}
+              alt={current.title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover transition-opacity duration-300"
+            />
           </div>
-        </div>
+          <div className="pt-3 border-t border-outline flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <p className="font-body text-body-sm text-on-surface-muted">{current.statusLine}</p>
+            <span className="font-label text-label-md text-on-surface tabular-nums shrink-0">
+              {current.highlightMetricValue}
+            </span>
+          </div>
+        </FadeReveal>
       </div>
     </section>
   );

@@ -84,21 +84,21 @@ export const ProfileWorkParametersSection: React.FC<ProfileWorkParametersSection
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold text-on-surface">Hourly Rate</label>
             <div className="flex items-center px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/30">
-              <span className=" text-primary font-bold text-sm mr-2">৳</span>
+              <span className=" text-primary font-bold text-sm mr-2">$</span>
               <input
                 type="number"
                 value={hourlyRate || ''}
                 onChange={(e) => onHourlyRateChange(Number(e.target.value))}
                 className="w-full bg-transparent  text-xs text-on-surface font-bold focus:outline-none"
               />
-              <span className="text-[11px] text-on-surface-variant">BDT / hr</span>
+              <span className="text-[11px] text-on-surface-variant">USD / hr</span>
             </div>
           </div>
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold text-on-surface">Preferred Payout Currencies</label>
             <div className="flex items-center gap-2 pt-1 text-xs">
               <span className="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface flex items-center gap-1 border border-outline-variant/20 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary" /> BDT (৳ - Bangladeshi Taka)
+                <span className="w-1.5 h-1.5 rounded-full bg-primary" /> USD ($ - US Dollar)
               </span>
             </div>
           </div>
@@ -106,12 +106,12 @@ export const ProfileWorkParametersSection: React.FC<ProfileWorkParametersSection
       </section>
 
       {/* Sticky Bottom Action Bar */}
-      <div className="sticky bottom-6 z-40 p-4 rounded-2xl bg-surface-container-high border border-outline-variant/40 shadow-2xl flex flex-wrap items-center justify-between gap-4">
+      <div className="sticky bottom-6 z-40 p-4 rounded-md bg-surface-elevated border border-outline flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => toast.info('Changes discarded')} className="px-3.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface text-xs font-semibold transition-colors">
+          <button type="button" onClick={() => toast.info('Changes discarded')} className="px-4 py-2 rounded-full border border-outline bg-surface hover:bg-surface-secondary text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors cursor-pointer">
             Discard
           </button>
-          <button type="button" disabled={isSaving} onClick={onSave} className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-bold flex items-center gap-1.5 shadow-md transition-all">
+          <button type="button" disabled={isSaving} onClick={onSave} className="px-5 py-2 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md flex items-center gap-1.5 transition-colors cursor-pointer">
             <span className="material-symbols-outlined text-[16px]">save</span>
             <span>{isSaving ? 'Saving...' : 'Save Profile Changes'}</span>
           </button>

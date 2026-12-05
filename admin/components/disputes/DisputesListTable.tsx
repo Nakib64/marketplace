@@ -59,7 +59,7 @@ export function DisputesListTable() {
                   </td>
                   <td className="py-3.5 px-4 text-on-surface-variant font-medium">{d.client?.email}</td>
                   <td className="py-3.5 px-4 text-on-surface-variant font-medium">{d.freelancer?.email}</td>
-                  <td className="py-3.5 px-4 font-bold text-primary">৳{d.escrowAmount.toLocaleString()}</td>
+                  <td className="py-3.5 px-4 font-bold text-primary">${d.escrowAmount.toLocaleString()}</td>
                   <td className="py-3.5 px-4">
                     <span className="text-xs font-semibold text-error">
                       {d.status}

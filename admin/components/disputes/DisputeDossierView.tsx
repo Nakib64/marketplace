@@ -21,7 +21,7 @@ export function DisputeDossierView({ dossier, onRefresh }: { dossier: AdminDispu
           <div className="flex flex-wrap items-center gap-4 text-xs text-on-surface-variant mt-2 font-medium">
             <span>Client: <strong className="text-on-surface">{dossier.client?.email}</strong></span>
             <span>Freelancer: <strong className="text-on-surface">{dossier.freelancer?.email}</strong></span>
-            <span>Escrow TVL: <strong className="text-primary font-bold">৳{dossier.escrowAmount.toLocaleString()} BDT</strong></span>
+            <span>Escrow TVL: <strong className="text-primary font-bold">${dossier.escrowAmount.toLocaleString()} USD</strong></span>
           </div>
         </div>
 

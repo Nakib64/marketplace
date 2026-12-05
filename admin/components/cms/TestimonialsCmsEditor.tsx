@@ -46,13 +46,13 @@ export function TestimonialsCmsEditor() {
     setTestimonials([
       ...testimonials,
       {
-        author: 'Verified User',
-        role: 'Tech Lead / Consultant',
-        badge: 'Verified Client',
-        quote: 'Working with talent on Banglance has accelerated our product delivery without escrow friction.',
-        stat: '৳1.2M',
-        statLabel: 'Protected',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80',
+        author: 'Verified Corporate Buyer',
+        role: 'Procurement Director',
+        badge: 'Verified Buyer',
+        quote: 'Working with verified manufacturers on Meridian accelerated our wholesale sourcing without escrow friction.',
+        stat: '$120K',
+        statLabel: 'Protected USD',
+        avatar: '/images/studio/warehouse-inspection.jpg',
       },
     ]);
   };
@@ -82,7 +82,7 @@ export function TestimonialsCmsEditor() {
         <button
           type="submit"
           disabled={updateMutation.isPending || isLoading}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0 disabled:opacity-50"
         >
           {updateMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           <span>Publish Stories</span>
@@ -175,7 +175,7 @@ export function TestimonialsCmsEditor() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-outline mb-1">Highlight Stat (৳)</label>
+                    <label className="block text-[11px] font-semibold text-outline mb-1">Highlight Stat ($ USD)</label>
                     <input
                       type="text"
                       value={t.stat}

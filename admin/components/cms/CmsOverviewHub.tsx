@@ -35,7 +35,7 @@ export function CmsOverviewHub() {
             <h1 className="text-xl font-bold text-on-surface">Homepage CMS &amp; Editorial Hub</h1>
           </div>
           <p className="text-xs text-on-surface-variant mt-0.5">
-            Manage every section of the Banglance homepage independently with real-time editorial control.
+            Manage every section of the Meridian homepage independently with real-time editorial control.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export function CmsOverviewHub() {
                 <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
                   <Sparkles className="h-5 w-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14a800] bg-[#14a800]/10 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-jade-text bg-jade-tint px-2.5 py-0.5 rounded-full">
                   <CheckCircle2 className="h-3 w-3" /> Active
                 </span>
               </div>
@@ -116,7 +116,7 @@ export function CmsOverviewHub() {
                 <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold">
                   <BarChart3 className="h-5 w-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14a800] bg-[#14a800]/10 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
                   <CheckCircle2 className="h-3 w-3" /> {cmsData?.metrics?.length || 0} Metrics
                 </span>
               </div>
@@ -154,7 +154,7 @@ export function CmsOverviewHub() {
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
                   <MessageSquare className="h-5 w-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14a800] bg-[#14a800]/10 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-saffron-text bg-saffron-tint px-2.5 py-0.5 rounded-full">
                   <CheckCircle2 className="h-3 w-3" /> {cmsData?.testimonials?.length || 0} Stories
                 </span>
               </div>
@@ -171,7 +171,7 @@ export function CmsOverviewHub() {
                   Latest: {cmsData?.testimonials?.[0]?.author || 'Top Customer'}
                 </p>
                 <p className="text-outline text-[11px] line-clamp-2 italic">
-                  &ldquo;{cmsData?.testimonials?.[0]?.quote || 'Banglance is essential.'}&rdquo;
+                  &ldquo;{cmsData?.testimonials?.[0]?.quote || 'Meridian is essential.'}&rdquo;
                 </p>
               </div>
             </div>
@@ -192,7 +192,7 @@ export function CmsOverviewHub() {
                 <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold">
                   <BadgeCheck className="h-5 w-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14a800] bg-[#14a800]/10 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-coral-text bg-coral-tint px-2.5 py-0.5 rounded-full">
                   <CheckCircle2 className="h-3 w-3" /> {cmsData?.trustedBrands?.length || 0} Brands
                 </span>
               </div>
@@ -229,10 +229,10 @@ export function CmsOverviewHub() {
           <div className="bg-white rounded-2xl border border-outline-variant p-6 shadow-xs flex flex-col justify-between hover:border-primary/50 transition-colors group">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-md bg-jade-tint text-jade-text flex items-center justify-center font-bold">
                   <Layers className="h-5 w-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14a800] bg-[#14a800]/10 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-jade-text bg-jade-tint px-2.5 py-0.5 rounded-full">
                   <CheckCircle2 className="h-3 w-3" /> 2 Cards
                 </span>
               </div>

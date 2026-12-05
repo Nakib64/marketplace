@@ -175,7 +175,7 @@ export const WorkroomsView: React.FC = () => {
     ? {
         milestoneTitle: activeContract.title || activeChannel?.title || 'Execution Milestone',
         lockedAmount: Number(activeContract.amount || 0),
-        currency: activeContract.currency || 'BDT',
+        currency: activeContract.currency || 'USD',
         releasedAmount:
           activeContract.status === 'COMPLETED' ? Number(activeContract.amount || 0) : 0,
         remainingAmount:
@@ -205,19 +205,40 @@ export const WorkroomsView: React.FC = () => {
     }
   };
 
-  if (!isLoading && channels.length === 0) {
+  if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-8rem)] px-4 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant/30 flex items-center justify-center mb-4 text-primary">
+      <div className="flex w-full h-[calc(100vh-6rem)] rounded-md border border-outline bg-surface-elevated overflow-hidden">
+        <div className="w-72 border-r border-outline p-4 space-y-3 hidden md:block">
+          <div className="h-6 w-32 rounded bg-surface-secondary animate-pulse" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-16 rounded-sm bg-surface-secondary animate-pulse" />
+          ))}
+        </div>
+        <div className="flex-1 p-6 space-y-4">
+          <div className="h-12 w-full rounded-sm bg-surface-secondary animate-pulse" />
+          <div className="h-44 w-full rounded-sm bg-surface-secondary animate-pulse" />
+        </div>
+        <div className="w-72 border-l border-outline p-4 space-y-3 hidden xl:block">
+          <div className="h-40 rounded-sm bg-surface-secondary animate-pulse" />
+          <div className="h-32 rounded-sm bg-surface-secondary animate-pulse" />
+        </div>
+      </div>
+    );
+  }
+
+  if (channels.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-12rem)] px-4 text-center">
+        <div className="w-16 h-16 rounded-md bg-surface-secondary border border-outline flex items-center justify-center mb-4 text-primary">
           <MessageSquare className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-bold text-on-surface mb-2">No Active Conversations</h2>
-        <p className="text-sm text-on-surface-variant max-w-md mb-6">
-          Conversations are initiated automatically when messaging a proposal candidate or when a contract is funded.
+        <h2 className="font-headline text-headline-sm text-on-surface mb-2">No Active Conversations</h2>
+        <p className="font-body text-body-md text-on-surface-muted max-w-md mb-6">
+          Conversations start when reviewing an RFQ quote or initiating a Purchase Order workroom.
         </p>
-        <Link href={user?.role === 'CLIENT' ? '/client/jobs' : '/jobs'}>
+        <Link href="/dashboard/rfqs">
           <Button variant="primary" className="flex items-center gap-2">
-            <span>{user?.role === 'CLIENT' ? 'View Posted Jobs' : 'Browse Open Jobs'}</span>
+            <span>View Workspace RFQs</span>
             <ArrowRight className="w-4 h-4" />
           </Button>
         </Link>
@@ -226,7 +247,7 @@ export const WorkroomsView: React.FC = () => {
   }
 
   return (
-    <div className="flex w-full h-[calc(100vh-4rem)] bg-background overflow-hidden">
+    <div className="flex w-full h-[calc(100vh-6rem)] rounded-md border border-outline bg-surface-elevated overflow-hidden">
       {/* Left Pane: Conversation List */}
       <WorkroomChannelSidebar
         channels={channels}
@@ -243,7 +264,7 @@ export const WorkroomsView: React.FC = () => {
             {/* Message Thread */}
             <div className="flex-1 p-4 sm:p-6 overflow-y-auto flex flex-col gap-4">
               {messages.length === 0 ? (
-                <div className="flex-1 flex items-center justify-center text-xs text-on-surface-variant">
+                <div className="flex-1 flex items-center justify-center font-body text-body-sm text-on-surface-muted">
                   No messages yet. Send a message to start the conversation.
                 </div>
               ) : (
@@ -258,7 +279,7 @@ export const WorkroomsView: React.FC = () => {
             <WorkroomMessageComposer onSendMessage={handleSendMessage} />
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-sm text-on-surface-variant">
+          <div className="flex-1 flex items-center justify-center font-body text-body-md text-on-surface-muted">
             Select a conversation to start chatting.
           </div>
         )}
@@ -266,7 +287,7 @@ export const WorkroomsView: React.FC = () => {
 
       {/* Right Telemetry Escrow Sidebar (Visible on desktop when contract context is available) */}
       {activeContract && escrowContext && (
-        <div className="hidden xl:flex h-full border-l border-outline-variant/30">
+        <div className="hidden xl:flex h-full border-l border-outline">
           <WorkroomTelemetrySidebar
             context={escrowContext}
             contractId={activeContract.id}

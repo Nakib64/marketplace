@@ -46,7 +46,7 @@ export function OrderDisputeDossierPanel({ dossier, onResolved, onClose }: Props
             <Scale className="h-4 w-4 text-primary" /> PO Evidence Dossier: {dossier.poNumber}
           </h3>
           <p className="text-xs text-on-surface-variant">
-            Buyer: {dossier.buyerOrg.tradeName || dossier.buyerOrg.legalName} vs Supplier: {dossier.supplierOrg.tradeName || dossier.supplierOrg.legalName} · Remaining Escrow: ৳{(Number(dossier.escrowAmount) - Number(dossier.releasedAmount)).toLocaleString()}
+            Buyer: {dossier.buyerOrg.tradeName || dossier.buyerOrg.legalName} vs Supplier: {dossier.supplierOrg.tradeName || dossier.supplierOrg.legalName} · Remaining Escrow: ${(Number(dossier.escrowAmount) - Number(dossier.releasedAmount)).toLocaleString()}
           </p>
         </div>
         <button onClick={onClose} className="text-xs font-semibold text-on-surface-variant hover:text-on-surface cursor-pointer">

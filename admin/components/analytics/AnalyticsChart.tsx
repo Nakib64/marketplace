@@ -56,7 +56,7 @@ export function AnalyticsAreaLineChart({
   const chartData = {
     labels,
     datasets: datasets.map((ds) => {
-      const baseColor = ds.color || '#14a800';
+      const baseColor = ds.color || '#254EDB';
       return {
         label: ds.label,
         data: ds.data,
@@ -86,7 +86,7 @@ export function AnalyticsAreaLineChart({
           boxHeight: 10,
           usePointStyle: true,
           font: { size: 12, weight: 'bold' },
-          color: '#262626',
+          color: '#121524',
         },
       },
       tooltip: {
@@ -99,7 +99,7 @@ export function AnalyticsAreaLineChart({
           label: (ctx) => {
             const val = ctx.parsed.y;
             return currency
-              ? ` ${ctx.dataset.label}: ৳${val?.toLocaleString()}`
+              ? ` ${ctx.dataset.label}: $${val?.toLocaleString()}`
               : ` ${ctx.dataset.label}: ${val?.toLocaleString()}`;
           },
         },
@@ -126,9 +126,9 @@ export function AnalyticsAreaLineChart({
           callback: (value) => {
             const num = Number(value);
             if (currency) {
-              if (num >= 1000000) return `৳${(num / 1000000).toFixed(1)}M`;
-              if (num >= 1000) return `৳${(num / 1000).toFixed(0)}k`;
-              return `৳${num}`;
+              if (num >= 1000000) return `$${(num / 1000000).toFixed(1)}M`;
+              if (num >= 1000) return `$${(num / 1000).toFixed(0)}k`;
+              return `$${num}`;
             }
             if (num >= 1000) return `${(num / 1000).toFixed(0)}k`;
             return num;
@@ -167,7 +167,7 @@ export function AnalyticsBarChart({
     datasets: datasets.map((ds) => ({
       label: ds.label,
       data: ds.data,
-      backgroundColor: ds.color || '#14a800',
+      backgroundColor: ds.color || '#254EDB',
       borderRadius: 6,
       maxBarThickness: 36,
     })),
@@ -197,7 +197,7 @@ export function AnalyticsBarChart({
           label: (ctx) => {
             const val = ctx.parsed.y;
             return currency
-              ? ` ${ctx.dataset.label}: ৳${val?.toLocaleString()}`
+              ? ` ${ctx.dataset.label}: $${val?.toLocaleString()}`
               : ` ${ctx.dataset.label}: ${val?.toLocaleString()}`;
           },
         },
@@ -216,8 +216,8 @@ export function AnalyticsBarChart({
           callback: (value) => {
             const num = Number(value);
             if (currency) {
-              if (num >= 1000) return `৳${(num / 1000).toFixed(0)}k`;
-              return `৳${num}`;
+              if (num >= 1000) return `$${(num / 1000).toFixed(0)}k`;
+              return `$${num}`;
             }
             return num;
           },
@@ -245,12 +245,12 @@ export function AnalyticsDoughnutChart({
   height?: number;
 }) {
   const chartColors = colors || [
-    '#14a800',
-    '#3b82f6',
-    '#10b981',
-    '#f59e0b',
-    '#8b5cf6',
-    '#ec4899',
+    '#254EDB',
+    '#E85D3F',
+    '#0F9D68',
+    '#E59500',
+    '#6366F1',
+    '#0EA5E9',
   ];
 
   const chartData = {

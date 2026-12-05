@@ -30,20 +30,19 @@ export function BillingGatewaysForm() {
   });
 
   const [form, setForm] = useState<Partial<EnterpriseSettings>>({
-    standardCommissionRate: 10.0,
-    highVolumeCommissionRate: 7.0,
-    enterpriseCommissionRate: 5.0,
+    standardCommissionRate: 5.0,
+    highVolumeCommissionRate: 3.5,
+    enterpriseCommissionRate: 2.0,
     escrowClearingPeriodDays: 7,
     instantReleaseTopRated: true,
-    minWithdrawalAmount: 500,
-    maxDailyWithdrawalPerUser: 100000,
-    sslCommerzEnabled: true,
-    sslCommerzStoreId: 'saasf6a9eadb9dc075',
-    sslCommerzSandbox: true,
-    bKashMerchantEnabled: true,
-    bKashAppKey: 'bKash_prod_sec_9941x',
-    nagadMerchantEnabled: true,
-    disputeArbitrationFee: 500,
+    minWithdrawalAmount: 25,
+    maxDailyWithdrawalPerUser: 25000,
+    stripeEnabled: true,
+    stripePublishableKey: 'pk_test_meridian_usd_escrow_2026',
+    stripeSandbox: true,
+    stripeConnectEnabled: true,
+    achWireEnabled: true,
+    disputeArbitrationFee: 45,
   });
 
   useEffect(() => {
@@ -84,8 +83,8 @@ export function BillingGatewaysForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Feedback Messages */}
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="p-4 rounded-md bg-jade-tint border border-jade/25 text-jade-text text-xs font-semibold flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-jade-text" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -113,7 +112,7 @@ export function BillingGatewaysForm() {
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-on-surface">Standard Tier</span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
-                Up to ৳100,000
+                Up to $10,000
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -134,7 +133,7 @@ export function BillingGatewaysForm() {
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-on-surface">High-Volume Tier</span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600">
-                ৳100k - ৳500k
+                $10k - $100k
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -155,7 +154,7 @@ export function BillingGatewaysForm() {
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-on-surface">Enterprise Tier</span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600">
-                Above ৳500,000
+                Above $100,000
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -223,69 +222,69 @@ export function BillingGatewaysForm() {
       {/* 3. Withdrawal Boundaries & Velocity Limits */}
       <div className="bg-white p-6 rounded-2xl border border-outline-variant shadow-xs space-y-4">
         <div className="flex items-center gap-2 mb-1">
-          <Coins className="h-5 w-5 text-emerald-600" />
+          <Coins className="h-5 w-5 text-jade-text" />
           <h2 className="text-sm font-bold text-on-surface">Withdrawal Limits & Velocity Controls</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-on-surface mb-1">Minimum Withdrawal Bound (৳)</label>
+            <label className="block text-xs font-bold text-on-surface mb-1">Minimum Withdrawal Bound ($ USD)</label>
             <input
               type="number"
-              step="50"
-              value={form.minWithdrawalAmount ?? 500}
+              step="5"
+              value={form.minWithdrawalAmount ?? 25}
               onChange={(e) => setForm({ ...form, minWithdrawalAmount: Number(e.target.value) })}
               className="w-full bg-surface-container border border-outline-variant rounded-xl px-3.5 py-2 text-xs font-semibold text-on-surface focus:outline-none focus:border-primary"
             />
-            <span className="text-[10px] text-outline mt-1 block">Minimum balance required for a bKash/Nagad payout request.</span>
+            <span className="text-[10px] text-outline mt-1 block">Minimum balance required for a Stripe Connect / ACH payout request.</span>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-on-surface mb-1">Max Daily Payout Velocity Cap (৳)</label>
+            <label className="block text-xs font-bold text-on-surface mb-1">Max Daily Payout Velocity Cap ($ USD)</label>
             <input
               type="number"
-              step="5000"
-              value={form.maxDailyWithdrawalPerUser ?? 100000}
+              step="1000"
+              value={form.maxDailyWithdrawalPerUser ?? 25000}
               onChange={(e) => setForm({ ...form, maxDailyWithdrawalPerUser: Number(e.target.value) })}
               className="w-full bg-surface-container border border-outline-variant rounded-xl px-3.5 py-2 text-xs font-semibold text-on-surface focus:outline-none focus:border-primary"
             />
-            <span className="text-[10px] text-outline mt-1 block">Daily limit per talent account. Higher payouts trigger manual review.</span>
+            <span className="text-[10px] text-outline mt-1 block">Daily limit per account. Higher payouts trigger manual treasury review.</span>
           </div>
         </div>
       </div>
 
-      {/* 4. Payment Gateways (SSLCommerz, bKash, Nagad) */}
+      {/* 4. Payment Gateways (Stripe Checkout USD, Stripe Connect, Corporate ACH / Wire) */}
       <div className="bg-white p-6 rounded-2xl border border-outline-variant shadow-xs space-y-4">
         <div className="flex items-center gap-2 mb-1">
           <CreditCard className="h-5 w-5 text-blue-600" />
           <div>
-            <h2 className="text-sm font-bold text-on-surface">Payment Gateways & Local Clearing Rails</h2>
-            <p className="text-xs text-on-surface-variant">Configure Bangladesh-tailored settlement gateways.</p>
+            <h2 className="text-sm font-bold text-on-surface">Stripe USD &amp; Corporate Clearing Rails</h2>
+            <p className="text-xs text-on-surface-variant">Configure Stripe USD Checkout, Express payouts, and Corporate ACH / SWIFT Wire settlement.</p>
           </div>
         </div>
 
-        {/* SSLCommerz */}
+        {/* Stripe Checkout */}
         <div className="p-4 rounded-xl border border-outline-variant space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-black text-xs">
-                SSL
+              <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-xs">
+                STR
               </div>
               <div>
-                <span className="text-xs font-bold text-on-surface">SSLCommerz Hosted Gateway</span>
-                <span className="text-[11px] text-outline block">Debit/Credit Cards, Mobile Banking, Internet Banking</span>
+                <span className="text-xs font-bold text-on-surface">Stripe Checkout Gateway (USD)</span>
+                <span className="text-[11px] text-outline block">Corporate Cards, Apple Pay, Google Pay &amp; Stripe Link</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${form.sslCommerzSandbox ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
-                {form.sslCommerzSandbox ? 'SANDBOX MODE' : 'PRODUCTION LIVE'}
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${form.stripeSandbox ? 'bg-saffron-tint text-saffron-text' : 'bg-jade-tint text-jade-text'}`}>
+                {form.stripeSandbox ? 'TEST / SANDBOX' : 'PRODUCTION LIVE'}
               </span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={form.sslCommerzEnabled ?? true}
-                  onChange={(e) => setForm({ ...form, sslCommerzEnabled: e.target.checked })}
+                  checked={form.stripeEnabled ?? true}
+                  onChange={(e) => setForm({ ...form, stripeEnabled: e.target.checked })}
                   className="sr-only peer"
                 />
                 <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
@@ -295,11 +294,11 @@ export function BillingGatewaysForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-outline-variant/60">
             <div>
-              <label className="block text-[11px] font-bold text-outline mb-1">Store ID</label>
+              <label className="block text-[11px] font-bold text-outline mb-1">Stripe Publishable Key</label>
               <input
                 type="text"
-                value={form.sslCommerzStoreId ?? ''}
-                onChange={(e) => setForm({ ...form, sslCommerzStoreId: e.target.value })}
+                value={form.stripePublishableKey ?? ''}
+                onChange={(e) => setForm({ ...form, stripePublishableKey: e.target.value })}
                 className="w-full bg-surface-container border border-outline-variant rounded-lg px-3 py-1.5 text-xs font-semibold text-on-surface"
               />
             </div>
@@ -308,54 +307,54 @@ export function BillingGatewaysForm() {
               <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-on-surface">
                 <input
                   type="checkbox"
-                  checked={form.sslCommerzSandbox ?? true}
-                  onChange={(e) => setForm({ ...form, sslCommerzSandbox: e.target.checked })}
+                  checked={form.stripeSandbox ?? true}
+                  onChange={(e) => setForm({ ...form, stripeSandbox: e.target.checked })}
                   className="rounded border-outline-variant text-primary focus:ring-primary"
                 />
-                <span>Enable Sandbox (Test Mode)</span>
+                <span>Enable Stripe Test / Simulator Mode</span>
               </label>
             </div>
           </div>
         </div>
 
-        {/* bKash & Nagad */}
+        {/* Stripe Connect & ACH Wire */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 rounded-xl border border-outline-variant space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-[#e2136e] text-white flex items-center justify-center text-[10px] font-bold">bK</span>
-                <span className="text-xs font-bold text-on-surface">bKash Direct Merchant Payout</span>
+                <span className="w-6 h-6 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">SC</span>
+                <span className="text-xs font-bold text-on-surface">Stripe Connect Express Payouts</span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={form.bKashMerchantEnabled ?? true}
-                  onChange={(e) => setForm({ ...form, bKashMerchantEnabled: e.target.checked })}
+                  checked={form.stripeConnectEnabled ?? true}
+                  onChange={(e) => setForm({ ...form, stripeConnectEnabled: e.target.checked })}
                   className="sr-only peer"
                 />
                 <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
-            <span className="text-[11px] text-outline block">Automated B2C wallet disbursement via bKash PGW API.</span>
+            <span className="text-[11px] text-outline block">Automated T+1 USD settlement to verified supplier Stripe Connect accounts.</span>
           </div>
 
           <div className="p-4 rounded-xl border border-outline-variant space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-md bg-[#f7941d] text-white flex items-center justify-center text-[10px] font-bold">NG</span>
-                <span className="text-xs font-bold text-on-surface">Nagad Merchant Gateway</span>
+                <span className="w-6 h-6 rounded-md bg-emerald-700 text-white flex items-center justify-center text-[10px] font-bold">ACH</span>
+                <span className="text-xs font-bold text-on-surface">Corporate ACH &amp; SWIFT Wire</span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={form.nagadMerchantEnabled ?? true}
-                  onChange={(e) => setForm({ ...form, nagadMerchantEnabled: e.target.checked })}
+                  checked={form.achWireEnabled ?? true}
+                  onChange={(e) => setForm({ ...form, achWireEnabled: e.target.checked })}
                   className="sr-only peer"
                 />
                 <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
-            <span className="text-[11px] text-outline block">Direct settlement for Nagad mobile wallets.</span>
+            <span className="text-[11px] text-outline block">High-value institutional bank settlement &amp; FedWire transfers above card caps.</span>
           </div>
         </div>
       </div>

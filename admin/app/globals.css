@@ -1,48 +1,129 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #14a800;
-  --color-primary-container: #108a00;
-  --color-on-primary: #ffffff;
-  --color-on-primary-container: #001e00;
-  
-  --color-secondary: #13544e;
-  --color-secondary-container: #001e00;
-  --color-on-secondary: #ffffff;
-  --color-on-secondary-container: #ffffff;
-  
-  --color-tertiary: #108a00;
-  --color-tertiary-container: #e4ebe4;
-  
-  --color-background: #ffffff;
-  --color-on-background: #001e00;
-  
-  --color-surface: #ffffff;
-  --color-surface-dim: #f9faf9;
-  --color-surface-bright: #ffffff;
-  
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f9faf9;
-  --color-surface-container: #f2f7f2;
-  --color-surface-container-high: #e4ebe4;
-  --color-surface-container-highest: #d5e0d5;
-  
-  --color-on-surface: #001e00;
-  --color-on-surface-variant: #5e6d55;
-  
-  --color-outline: #9aaa97;
-  --color-outline-variant: #e4ebe4;
-  
-  --color-error: #bc2c1a;
-  --color-error-container: #fdedec;
-  
-  --font-sans: var(--font-montserrat), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: var(--font-montserrat), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Core MERIDIAN Vibrant Matte Palette */
+  --color-primary: #254EDB;
+  --color-primary-hover: #1D3EB5;
+  --color-primary-container: #1D3EB5;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #FFFFFF;
+
+  --color-surface: #FCFCFD;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-secondary: #F3F5F8;
+  --color-on-surface: #121524;
+  --color-on-surface-muted: #52586B;
+
+  --color-outline: #E4E7EE;
+  --color-outline-strong: #C7CDD8;
+
+  --color-dark-surface: #121524;
+  --color-dark-surface-elevated: #1C2136;
+  --color-on-dark-surface: #FFFFFF;
+  --color-on-dark-muted: #B4BAC9;
+  --color-dark-outline: #2A3047;
+
+  --color-coral: #E85D3F;
+  --color-coral-text: #B93B21;
+  --color-coral-tint: #FDECE7;
+  --color-on-coral: #232323;
+
+  --color-jade: #0F9D68;
+  --color-jade-text: #0A784E;
+  --color-jade-tint: #E4F7EF;
+  --color-on-jade: #232323;
+
+  --color-saffron: #E59500;
+  --color-saffron-text: #945C00;
+  --color-saffron-tint: #FEF4DF;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FDECEC;
+
+  /* Compatibility Semantic Aliases */
+  --color-secondary: #0F9D68;
+  --color-secondary-container: #E4F7EF;
+  --color-on-secondary: #FFFFFF;
+  --color-on-secondary-container: #0A784E;
+
+  --color-tertiary: #E85D3F;
+  --color-tertiary-container: #FDECE7;
+
+  --color-background: #FCFCFD;
+  --color-on-background: #121524;
+
+  --color-surface-dim: #F3F5F8;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F5F8;
+  --color-surface-container: #ECEFF4;
+  --color-surface-container-high: #E4E7EE;
+  --color-surface-container-highest: #C7CDD8;
+  --color-on-surface-variant: #52586B;
+  --color-outline-variant: #E4E7EE;
+
+  /* Typography Tokens */
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-headline: var(--font-jakarta), system-ui, sans-serif;
+  --font-title: var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-label: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-jakarta), system-ui, sans-serif;
+
+  /* Typography Scale */
+  --text-headline-lg: 2.375rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--letter-spacing: -0.8px;
+  --text-headline-lg--font-weight: 800;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.125rem;
+  --text-headline-md--letter-spacing: -0.5px;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.625rem;
+  --text-headline-sm--letter-spacing: -0.3px;
+  --text-headline-sm--font-weight: 700;
+
+  --text-title-lg: 1.125rem;
+  --text-title-lg--line-height: 1.625rem;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 0.9375rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.4375rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.3px;
+  --text-label-md--font-weight: 700;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 1px;
+  --text-label-sm--font-weight: 700;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #001e00;
+  --background: #FCFCFD;
+  --foreground: #121524;
 }
 
 body, code, kbd, samp, pre {
@@ -50,46 +131,47 @@ body, code, kbd, samp, pre {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar matching Upwork / Frontend */
+.tabular-figures {
+  font-variant-numeric: tabular-nums;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f9faf9;
+  background: #F3F5F8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d5e0d5;
+  background: #C7CDD8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9aaa97;
+  background: #52586B;
 }
 
-/* Upwork border and card utilities */
 .upwork-card {
-  background: #ffffff;
-  border: 1px solid #e4ebe4;
-  border-radius: 1rem;
-  transition: all 150ms ease-in-out;
+  background: #FFFFFF;
+  border: 1px solid #E4E7EE;
+  border-radius: 16px;
+  transition: border-color 150ms ease-out;
 }
 
 .upwork-card:hover {
-  border-color: #14a800;
-  box-shadow: 0 4px 20px rgba(0, 30, 0, 0.06);
+  border-color: #C7CDD8;
 }
 
-/* Spring motion transition */
 .transition-spring {
-  transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 150ms ease-out;
 }
 
-/* Google Material Symbols Outlined */
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
@@ -99,9 +181,13 @@ body, code, kbd, samp, pre {
   letter-spacing: normal;
   text-transform: none;
   display: inline-block;
+  width: 1em;
+  height: 1em;
   white-space: nowrap;
   word-wrap: normal;
+  overflow: hidden;
   direction: ltr;
+  vertical-align: middle;
   font-feature-settings: 'liga';
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;

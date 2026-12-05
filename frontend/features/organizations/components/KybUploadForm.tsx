@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { UploadCloud } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -52,33 +51,44 @@ export function KybUploadForm({ onSubmitted }: { onSubmitted: () => void }) {
   };
 
   return (
-    <form onSubmit={handleUpload} className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#F4F3EF] p-4 rounded-xl">
-      <div className="space-y-1.5">
-        <label className="block text-xs font-medium text-[#141413]">Document Type</label>
+    <form
+      onSubmit={handleUpload}
+      className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-surface-secondary p-5 rounded-sm border border-dashed border-outline-strong"
+    >
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="kyb-doc-type" className="font-label text-label-md text-on-surface">
+          Document Type
+        </label>
         <select
+          id="kyb-doc-type"
           value={docType}
           onChange={(e) => setDocType(e.target.value as KybDocType)}
-          className="w-full rounded-xl border border-[#141413]/14 bg-white px-3.5 py-2.5 text-sm"
+          className="h-[46px] px-3.5 rounded-sm border border-outline bg-surface-elevated text-body-md text-on-surface focus:border-primary focus:outline-none"
         >
           {DOC_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>{opt.label}</option>
           ))}
         </select>
       </div>
-      <Input label="Document Title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. DNCC Trade License 2026" />
+      <Input label="Document Title *" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. DNCC Trade License 2026" />
       <Input label="Registration / Reference No." value={docNumber} onChange={(e) => setDocNumber(e.target.value)} placeholder="Optional ID" />
-      <div className="space-y-1.5">
-        <label className="block text-xs font-medium text-[#141413]">PDF or Scan (max 15MB)</label>
+      <div className="flex flex-col gap-1.5">
+        <span className="font-label text-label-md text-on-surface">PDF or Scan (max 15MB)</span>
         <input
           type="file"
           accept="application/pdf,image/jpeg,image/png,image/webp"
           onChange={(e) => setFile(e.target.files?.[0] || null)}
-          className="w-full text-xs text-[#63615B] file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#141413] file:text-[#FAF9F6] file:text-xs cursor-pointer"
+          className="w-full font-body text-body-sm text-on-surface-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-dark-surface file:text-on-dark-surface file:font-label file:text-label-md cursor-pointer"
         />
       </div>
-      <div className="md:col-span-2">
-        <Button type="submit" isLoading={submitting} leftIcon={<UploadCloud className="w-4 h-4" />}>
-          Submit KYB Document
+      <div className="md:col-span-2 flex justify-end">
+        <Button
+          type="submit"
+          variant="secondary"
+          isLoading={submitting}
+          leftIcon={<span className="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>}
+        >
+          Upload KYB Document
         </Button>
       </div>
     </form>

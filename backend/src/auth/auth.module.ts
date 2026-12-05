@@ -9,6 +9,7 @@ import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { EmailVerifiedGuard } from './guards/email-verified.guard.js';
 import { RateLimitGuard } from './guards/rate-limit.guard.js';
+import { AuthMiddleware } from './middleware/auth.middleware.js';
 import { AuthCredentialsService } from './services/auth-credentials.service.js';
 import { AuthTokensService } from './services/auth-tokens.service.js';
 import { JwtStrategy } from './strategies/jwt.strategy.js';
@@ -40,6 +41,7 @@ import { JwtStrategy } from './strategies/jwt.strategy.js';
     JwtStrategy,
     RateLimitGuard,
     EmailVerifiedGuard,
+    AuthMiddleware,
   ],
   exports: [
     AuthCredentialsService,
@@ -48,6 +50,7 @@ import { JwtStrategy } from './strategies/jwt.strategy.js';
     JwtStrategy,
     RateLimitGuard,
     EmailVerifiedGuard,
+    AuthMiddleware,
     PassportModule,
     JwtModule,
   ],

@@ -192,7 +192,7 @@ export class JobsSearchService {
       });
     }
 
-    if (!job) {
+    if (!job || job.isFlagged) {
       throw new NotFoundException('Job posting not found.');
     }
 

@@ -57,8 +57,8 @@ export const transactionsApi = {
           counterpartyAddress: c.clientName || 'Counterparty',
           amount: Number(c.amount || 0),
           isCredit: isCompleted,
-          currency: c.currency || 'BDT',
-          network: 'Banglance Escrow',
+          currency: c.currency || 'USD',
+          network: 'Meridian USD Escrow',
           gasCostText: 'Fee: 0%',
           status: isCompleted ? 'SETTLED' : 'PENDING',
           ipfsReceiptCid: '',
@@ -79,7 +79,7 @@ export const transactionsApi = {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', 'banglance_transactions.csv');
+    link.setAttribute('download', 'meridian_transactions.csv');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

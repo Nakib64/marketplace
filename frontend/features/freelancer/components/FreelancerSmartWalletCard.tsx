@@ -35,15 +35,15 @@ export const FreelancerSmartWalletCard: React.FC = () => {
         <div className="flex items-center justify-between py-2.5">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
-              ৳
+              $
             </div>
             <div>
-              <div className="font-semibold text-on-surface">BDT Balance</div>
-              <div className="text-[11px] text-on-surface-variant">Local payout currency</div>
+              <div className="font-semibold text-on-surface">USD Balance</div>
+              <div className="text-[11px] text-on-surface-variant">Primary settlement currency</div>
             </div>
           </div>
           <div className="text-right">
-            <div className="font-bold text-on-surface text-sm">৳{walletBalance.toLocaleString()}</div>
+            <div className="font-bold text-on-surface text-sm">${walletBalance.toLocaleString()}</div>
             <div className="text-[10px] text-primary font-semibold">Available</div>
           </div>
         </div>
@@ -51,15 +51,15 @@ export const FreelancerSmartWalletCard: React.FC = () => {
         <div className="flex items-center justify-between py-2.5">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-bold text-secondary">
-              $
+              ✓
             </div>
             <div>
               <div className="font-semibold text-on-surface">Escrow Protection</div>
-              <div className="text-[11px] text-on-surface-variant">Banglance Multi-sig</div>
+              <div className="text-[11px] text-on-surface-variant">Meridian Multi-sig</div>
             </div>
           </div>
           <div className="text-right">
-            <div className="font-bold text-emerald-600 dark:text-emerald-400 text-xs">100% Secured</div>
+            <div className="font-bold text-jade-text text-xs">100% Secured</div>
             <div className="text-[10px] text-on-surface-variant">Auto-Settlement</div>
           </div>
         </div>
@@ -69,7 +69,7 @@ export const FreelancerSmartWalletCard: React.FC = () => {
       <div className="grid grid-cols-2 gap-2 pt-1">
         <button
           type="button"
-          onClick={() => toast.info('Deposit methods: Bank Transfer, bKash, or Card.')}
+          onClick={() => toast.info('Deposit methods: Stripe Checkout, Corporate ACH, or Wire Transfer.')}
           className="py-2 bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-1.5 border border-outline-variant/30"
         >
           <span className="material-symbols-outlined text-[16px] text-on-surface-variant">add</span>

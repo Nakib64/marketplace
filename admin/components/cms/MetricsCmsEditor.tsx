@@ -69,7 +69,7 @@ export function MetricsCmsEditor() {
         <button
           type="submit"
           disabled={updateMutation.isPending || isLoading}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0 disabled:opacity-50"
         >
           {updateMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           <span>Publish Metrics</span>
@@ -125,7 +125,7 @@ export function MetricsCmsEditor() {
                       type="text"
                       value={m.value}
                       onChange={(e) => handleMetricChange(idx, 'value', e.target.value)}
-                      placeholder="e.g. ৳50M+, 99.4%"
+                      placeholder="e.g. $14.2M+, 99.4%"
                       className="w-full rounded-lg border border-outline-variant bg-white px-3 py-1.5 text-xs text-on-surface font-black"
                     />
                   </div>

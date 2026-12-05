@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Layers } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { apiClient } from '@/lib/api/apiClient';
+import { cn } from '@/lib/utils';
 
 interface PlanRow {
   id: string;
@@ -53,21 +53,32 @@ export function OrgSubscriptionPanel() {
   const plans = plansQ.data || [];
 
   return (
-    <section className="rounded-2xl border border-[#141413]/8 bg-white p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#141413]/8 pb-4">
-        <div>
-          <h2 className="font-serif text-2xl font-medium text-[#141413] flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#8B6B43]" /> Supplier Subscription &amp; Quotas
+    <section className="p-6 rounded-md bg-surface-elevated border border-outline flex flex-col gap-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline pb-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="font-headline text-headline-sm text-on-surface">
+            Organization Plan &amp; Escrow Fee Tier
           </h2>
-          <p className="text-xs text-[#63615B] mt-1">
-            Active Tier: <strong>{overview.activePlan?.name || 'Starter Supplier'}</strong> · Active SKUs:{' '}
-            <strong>{overview.usage.publishedSkus}</strong> / {overview.activePlan?.maxPublishedSkus === -1 ? 'Unlimited' : overview.activePlan?.maxPublishedSkus ?? 10} · Monthly RFQ Bids:{' '}
-            <strong>{overview.usage.monthlyBids}</strong> / {overview.activePlan?.rfqMonthlyBidQuota === -1 ? 'Unlimited' : overview.activePlan?.rfqMonthlyBidQuota ?? 15}
+          <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
+            Active Tier: <strong className="text-on-surface">{overview.activePlan?.name || 'Starter Supplier'}</strong> ·{' '}
+            SKUs: <strong>{overview.usage.publishedSkus}</strong> /{' '}
+            {overview.activePlan?.maxPublishedSkus === -1 ? 'Unlimited' : overview.activePlan?.maxPublishedSkus ?? 10} ·{' '}
+            Monthly RFQ Bids: <strong>{overview.usage.monthlyBids}</strong> /{' '}
+            {overview.activePlan?.rfqMonthlyBidQuota === -1 ? 'Unlimited' : overview.activePlan?.rfqMonthlyBidQuota ?? 15}
           </p>
         </div>
-        <div className="flex rounded-xl bg-[#F4F3EF] p-1 text-xs font-medium">
+
+        <div className="flex rounded-full bg-surface-secondary p-1 border border-outline shrink-0">
           {(['MONTHLY', 'ANNUAL'] as const).map((c) => (
-            <button key={c} type="button" onClick={() => setCycle(c)} className={`px-3 py-1 rounded-lg cursor-pointer ${cycle === c ? 'bg-white text-[#141413] shadow-2xs' : 'text-[#63615B]'}`}>
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCycle(c)}
+              className={cn(
+                'px-3.5 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer',
+                cycle === c ? 'bg-dark-surface text-on-dark-surface' : 'text-on-surface-muted hover:text-on-surface'
+              )}
+            >
               {c === 'MONTHLY' ? 'Monthly' : 'Annual (2 mo free)'}
             </button>
           ))}
@@ -79,18 +90,35 @@ export function OrgSubscriptionPanel() {
           const isCurrent = overview.activePlan?.slug === p.slug;
           const price = Number(cycle === 'ANNUAL' ? p.annualPrice : p.monthlyPrice);
           return (
-            <div key={p.slug} className={`rounded-xl border p-4 space-y-3 ${isCurrent ? 'border-[#8B6B43] bg-[#F4F3EF]/60' : 'border-[#141413]/10'}`}>
-              <div>
-                <p className="font-serif text-lg font-medium text-[#141413]">{p.name}</p>
-                <p className="text-sm font-semibold text-[#8B6B43] mt-0.5">৳{price.toLocaleString()} / {cycle === 'ANNUAL' ? 'yr' : 'mo'}</p>
+            <div
+              key={p.slug}
+              className={cn(
+                'p-5 rounded-sm flex flex-col justify-between gap-4',
+                isCurrent ? 'border-2 border-primary bg-surface-elevated' : 'border border-outline bg-surface'
+              )}
+            >
+              <div className="flex flex-col gap-1.5">
+                <span className={cn('font-title text-title-lg', isCurrent ? 'text-primary' : 'text-on-surface')}>
+                  {p.name}
+                </span>
+                <span className="font-headline text-headline-sm text-on-surface tabular-nums">
+                  ${price.toLocaleString()} / {cycle === 'ANNUAL' ? 'yr' : 'mo'}
+                </span>
+                <ul className="font-body text-body-sm text-on-surface-muted flex flex-col gap-1 pt-2">
+                  <li>Max SKUs: {p.maxPublishedSkus < 0 ? 'Unlimited' : p.maxPublishedSkus}</li>
+                  <li>Monthly RFQ Bids: {p.rfqMonthlyBidQuota < 0 ? 'Unlimited' : p.rfqMonthlyBidQuota}</li>
+                  <li>Escrow Fee Discount: {p.commissionDiscountBps} bps</li>
+                </ul>
               </div>
-              <ul className="text-xs text-[#63615B] space-y-1">
-                <li>Max SKUs: {p.maxPublishedSkus < 0 ? 'Unlimited' : p.maxPublishedSkus}</li>
-                <li>Monthly RFQ Bids: {p.rfqMonthlyBidQuota < 0 ? 'Unlimited' : p.rfqMonthlyBidQuota}</li>
-                <li>Escrow Fee Discount: {p.commissionDiscountBps} bps</li>
-              </ul>
-              <Button type="button" variant={isCurrent ? 'outline' : 'primary'} disabled={isCurrent} isLoading={busySlug === p.slug} onClick={() => handleUpgrade(p.slug)} className="w-full">
-                {isCurrent ? 'Current Plan' : 'Activate via Org Wallet'}
+              <Button
+                type="button"
+                variant={isCurrent ? 'outline' : 'secondary'}
+                disabled={isCurrent}
+                isLoading={busySlug === p.slug}
+                onClick={() => handleUpgrade(p.slug)}
+                className="w-full"
+              >
+                {isCurrent ? 'Current Active Plan' : 'Activate via Org Wallet'}
               </Button>
             </div>
           );

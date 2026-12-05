@@ -1,4 +1,13 @@
-import { IsBoolean, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  IsArray,
+  IsBoolean,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MaxLength,
+  Min,
+} from 'class-validator';
 
 export class CreateCategoryDto {
   @IsString()
@@ -15,6 +24,26 @@ export class CreateCategoryDto {
   @IsString()
   @MaxLength(500, { message: 'Description cannot exceed 500 characters.' })
   description?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(180)
+  headline?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  imageUrl?: string;
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  specs?: string[];
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  displayOrder?: number;
 
   @IsOptional()
   @IsBoolean()

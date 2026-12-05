@@ -56,7 +56,7 @@ export function AdminSubscriptionsView() {
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <label className="space-y-1">
-                  <span className="text-[10px] text-on-surface-variant font-semibold">Monthly (BDT)</span>
+                  <span className="text-[10px] text-on-surface-variant font-semibold">Monthly ($ USD)</span>
                   <input type="number" defaultValue={Number(plan.monthlyPrice)} onChange={(e) => setVal(plan.slug, 'monthlyPrice', Number(e.target.value))} className="w-full h-8 px-2 rounded-lg border border-outline-variant" />
                 </label>
                 <label className="space-y-1">

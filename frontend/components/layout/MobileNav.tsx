@@ -13,13 +13,13 @@ export const MobileNav: React.FC = () => {
 
   const navItems = [
     { href: '/', label: 'Home', icon: Home },
-    { href: '/#catalog', label: 'Catalog', icon: LayoutGrid },
-    { href: '/jobs', label: 'RFQs', icon: FileText },
-    { href: isAuthenticated ? '/wallet' : '/login', label: isAuthenticated ? 'Escrow' : 'Sign In', icon: ShieldCheck },
+    { href: '/collections', label: 'Collections', icon: LayoutGrid },
+    { href: '/rfqs', label: 'RFQs', icon: FileText },
+    { href: isAuthenticated ? '/dashboard/wallet' : '/escrow', label: 'Escrow', icon: ShieldCheck },
   ];
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#FAF9F6]/95 backdrop-blur-md border-t border-[#141413]/8 z-40 px-2">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface border-t border-outline z-40 px-2">
       <div className="h-full grid grid-cols-4 items-center">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
@@ -29,11 +29,11 @@ export const MobileNav: React.FC = () => {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex flex-col items-center justify-center gap-1 text-[10px] tracking-wide transition-colors',
-                isActive ? 'text-[#141413] font-semibold' : 'text-[#63615B]'
+                'flex flex-col items-center justify-center gap-1 font-label text-label-md transition-colors duration-state-change',
+                isActive ? 'text-primary' : 'text-on-surface-muted'
               )}
             >
-              <Icon className={cn('w-4 h-4', isActive && 'text-[#8B6B43]')} />
+              <Icon className={cn('w-4 h-4', isActive && 'text-primary')} />
               <span>{item.label}</span>
             </Link>
           );

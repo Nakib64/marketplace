@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 interface DisputeLifecycleStepperProps {
   currentStep?: number;
@@ -6,80 +7,59 @@ interface DisputeLifecycleStepperProps {
 
 export const DisputeLifecycleStepper: React.FC<DisputeLifecycleStepperProps> = ({ currentStep = 3 }) => {
   const steps = [
-    { num: 1, title: '1. Dispute Raised', date: 'Oct 22', desc: 'Vault frozen; arbitration fees deposited.', isDone: true },
-    { num: 2, title: '2. Evidence Period', date: 'Oct 23-25', desc: '3 cryptographic proofs pinned on IPFS.', isDone: true },
-    { num: 3, title: '3. Juror Hidden Vote', date: 'Oct 26-28', desc: '3 drawn jurors commit salt-hashed ballots.', isActive: true },
-    { num: 4, title: '4. Ruling & Settlement', date: 'Oct 29', desc: 'Ballot reveal & smart contract execution.', isPending: true },
+    { num: 1, title: '1. Dispute Raised', date: 'Stage 01', desc: 'Escrow frozen; arbitration claim filed.' },
+    { num: 2, title: '2. Evidence Period', date: 'Stage 02', desc: 'Lab & challan proofs pinned on IPFS.' },
+    { num: 3, title: '3. Arbitrator Review', date: 'Stage 03', desc: 'Independent review of submitted rebuttal.' },
+    { num: 4, title: '4. Verdict & Split', date: 'Stage 04', desc: 'Final ruling & escrow settlement.' },
   ];
 
   return (
-    <div className="bg-surface-container rounded-xl p-5 border border-outline-variant/30 flex flex-col gap-4 shadow-sm">
-      <div className="flex items-center justify-between pb-1 border-b border-outline-variant/20">
+    <div className="bg-surface-elevated rounded-md p-6 border border-outline flex flex-col gap-4">
+      <div className="flex items-center justify-between pb-3 border-b border-outline">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-[20px]">linear_scale</span>
-          <h3 className="text-sm font-bold text-on-surface">Arbitration Protocol Lifecycle</h3>
+          <span className="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">linear_scale</span>
+          <h3 className="font-headline text-headline-sm text-on-surface">Arbitration Protocol Lifecycle</h3>
         </div>
-        <span className=" text-xs text-on-surface-variant">Stage {currentStep} of 4</span>
+        <span className="font-label text-label-md text-on-surface-muted tabular-nums">
+          Stage {currentStep} of 4
+        </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {steps.map((step) => {
-          if (step.isActive) {
-            return (
-              <div key={step.num} className="bg-surface-container-high rounded-xl p-3.5 flex flex-col gap-2 border border-primary/40 shadow-md">
-                <div className="flex items-center justify-between">
-                  <span className="w-6 h-6 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary font-bold text-xs ">
-                    {step.num}
-                  </span>
-                  <span className=" text-primary font-medium text-[11px]">{step.date}</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-bold text-on-surface">{step.title}</span>
-                  <span className="text-on-surface-variant text-[11px] mt-0.5 leading-tight">{step.desc}</span>
-                </div>
-                <div className="mt-auto pt-1 flex items-center gap-1.5 text-primary text-[11px] ">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                  <span>Active (18h left)</span>
-                </div>
-              </div>
-            );
-          }
-
-          if (step.isDone) {
-            return (
-              <div key={step.num} className="bg-surface-container-low rounded-xl p-3.5 flex flex-col gap-2 border border-outline-variant/20 opacity-90">
-                <div className="flex items-center justify-between">
-                  <span className="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-primary text-xs">
-                    <span className="material-symbols-outlined text-[14px]">done</span>
-                  </span>
-                  <span className=" text-on-surface-variant text-[11px]">{step.date}</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-semibold text-on-surface">{step.title}</span>
-                  <span className="text-on-surface-variant text-[11px] mt-0.5 leading-tight">{step.desc}</span>
-                </div>
-                <div className="mt-auto pt-1 flex items-center gap-1 text-primary text-[11px] ">
-                  <span className="material-symbols-outlined text-[13px]">check</span> Complete
-                </div>
-              </div>
-            );
-          }
-
+          const isDone = step.num < currentStep;
+          const isActive = step.num === currentStep;
           return (
-            <div key={step.num} className="bg-surface-container-low/60 rounded-xl p-3.5 flex flex-col gap-2 border border-outline-variant/20 opacity-60">
+            <div
+              key={step.num}
+              className={cn(
+                'rounded-sm p-4 flex flex-col gap-2 border',
+                isActive
+                  ? 'bg-surface border-primary'
+                  : isDone
+                    ? 'bg-surface-secondary border-outline'
+                    : 'bg-surface border-outline opacity-60'
+              )}
+            >
               <div className="flex items-center justify-between">
-                <span className="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-outline text-xs ">
-                  {step.num}
+                <span
+                  className={cn(
+                    'w-6 h-6 rounded-full flex items-center justify-center font-label text-label-md',
+                    isActive
+                      ? 'bg-primary text-on-primary'
+                      : isDone
+                        ? 'bg-jade-tint text-jade-text'
+                        : 'bg-surface-secondary text-on-surface-muted'
+                  )}
+                >
+                  {isDone ? '✓' : step.num}
                 </span>
-                <span className=" text-outline text-[11px]">{step.date}</span>
+                <span className={cn('font-label text-label-sm', isActive ? 'text-primary' : 'text-on-surface-muted')}>
+                  {step.date}
+                </span>
               </div>
-              <div className="flex flex-col">
-                <span className="font-semibold text-outline">{step.title}</span>
-                <span className="text-outline text-[11px] mt-0.5 leading-tight">{step.desc}</span>
-              </div>
-              <div className="mt-auto pt-1 flex items-center gap-1 text-outline text-[11px] ">
-                <span className="material-symbols-outlined text-[13px]">schedule</span> Pending
-              </div>
+              <span className="font-title text-title-md text-on-surface">{step.title}</span>
+              <span className="font-body text-body-sm text-on-surface-muted leading-tight">{step.desc}</span>
             </div>
           );
         })}

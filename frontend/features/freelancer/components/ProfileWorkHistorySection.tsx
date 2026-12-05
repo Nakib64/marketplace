@@ -229,8 +229,8 @@ export const ProfileWorkHistorySection: React.FC<ProfileWorkHistorySectionProps>
 
       {/* Modal Dialog */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-surface-container rounded-2xl p-6 border border-outline-variant/40 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-dark-surface/65 flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-surface-elevated rounded-md p-6 border border-outline space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
               <h3 className="text-base font-bold text-on-surface">
                 {editingItem ? 'Edit Work History' : 'Add Work History'}

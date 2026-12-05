@@ -108,7 +108,7 @@ export const ClientPendingDeliverables: React.FC = () => {
             <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => router.push(`/contracts/${item.id}/review`)}
+                onClick={() => router.push(`/dashboard/contracts/${item.id}/review`)}
                 className="px-3.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-medium transition-colors flex items-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-[16px]">visibility</span>

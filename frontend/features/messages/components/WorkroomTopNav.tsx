@@ -9,25 +9,22 @@ interface WorkroomTopNavProps {
 
 export const WorkroomTopNav: React.FC<WorkroomTopNavProps> = ({ activeTitle }) => {
   return (
-    <section className="w-full px-4 sm:px-6 py-2.5 bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between text-xs">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap text-on-surface-variant font-medium">
-        <Link href="/client/jobs" className="hover:text-on-surface transition-colors">Client Workspace</Link>
+    <section className="w-full px-4 sm:px-6 py-2.5 bg-surface-elevated border-b border-outline flex items-center justify-between font-body text-body-sm">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap text-on-surface-muted font-label">
+        <Link href="/dashboard" className="hover:text-on-surface transition-colors">Workspace</Link>
         <span>/</span>
-        <span className="hover:text-on-surface cursor-pointer">Secure Workrooms</span>
+        <span>Secure Workrooms</span>
         <span>/</span>
-        <span className="text-on-surface font-semibold flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+        <span className="text-on-surface flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-jade" />
           {activeTitle}
         </span>
       </nav>
 
-      <div className="hidden sm:flex items-center gap-3  text-[11px]">
-        <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant/20">
-          <span className="text-primary font-semibold">XMTP:</span> EIP-1271 Keybound
-        </div>
-        <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant/20">
-          <span className="text-secondary font-semibold">Lit Protocol:</span> Access Control v3
-        </div>
+      <div className="hidden sm:flex items-center gap-2 font-label text-label-sm">
+        <span className="px-2.5 py-0.5 rounded-sm bg-surface-secondary text-on-surface-muted border border-outline">
+          <strong className="text-primary">MERIDIAN</strong> Escrow Workroom
+        </span>
       </div>
     </section>
   );

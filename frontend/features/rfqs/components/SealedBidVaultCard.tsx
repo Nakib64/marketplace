@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Lock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 interface SealedBidVaultCardProps {
@@ -11,18 +10,29 @@ interface SealedBidVaultCardProps {
   onUnsealEarly: () => void;
 }
 
-export function SealedBidVaultCard({ rfqNumber, bidDeadline, totalQuotesSubmitted, onUnsealEarly }: SealedBidVaultCardProps) {
+export function SealedBidVaultCard({
+  rfqNumber,
+  bidDeadline,
+  totalQuotesSubmitted,
+  onUnsealEarly,
+}: SealedBidVaultCardProps) {
   return (
-    <div className="max-w-3xl mx-auto my-12 rounded-3xl bg-[#141413] text-[#FAF9F6] p-10 text-center space-y-5">
-      <Lock className="w-8 h-8 text-[#C8A87E] mx-auto" />
-      <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8A87E]">{rfqNumber} · Sealed Bid Vault</p>
-      <h1 className="font-serif text-3xl font-medium">
+    <div className="max-w-3xl mx-auto my-12 rounded-md bg-dark-surface text-on-dark-surface border border-dark-outline p-10 text-center flex flex-col items-center gap-5">
+      <div className="w-12 h-12 rounded-full bg-dark-surface-elevated border border-dark-outline flex items-center justify-center">
+        <span className="material-symbols-outlined text-[24px] text-saffron" aria-hidden="true">lock</span>
+      </div>
+      <p className="font-label text-label-sm uppercase text-saffron tracking-[0.14em]">
+        {rfqNumber} · SEALED BID VAULT
+      </p>
+      <h1 className="font-headline text-headline-lg text-on-dark-surface text-balance">
         {totalQuotesSubmitted} Vendor Quote(s) Sealed Until {new Date(bidDeadline).toLocaleString()}
       </h1>
-      <p className="text-xs text-[#B8B3A8] max-w-md mx-auto">
-        Blind-bid governance shields pricing until tender close, or move status to Under Review to evaluate submitted Proformas now.
+      <p className="font-body text-body-md text-on-dark-muted max-w-lg">
+        Blind-bid governance shields supplier pricing until tender close, or move tender status to Under Review to unseal submitted Proforma quotes now.
       </p>
-      <Button variant="secondary" onClick={onUnsealEarly}>Close Bidding & Unseal Quotes Now</Button>
+      <Button variant="primary" onClick={onUnsealEarly} className="mt-2">
+        Close Bidding &amp; Unseal Quotes Now
+      </Button>
     </div>
   );
 }

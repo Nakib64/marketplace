@@ -4,7 +4,7 @@ import { WalletCards } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Payouts & Escrow Ledger | Meridian Admin',
-  description: 'Process bKash and Nagad withdrawals with transaction verification and automated balance reconciliation.',
+  description: 'Process Stripe Connect Express, ACH, and SWIFT Wire USD withdrawals with balance reconciliation.',
 };
 
 export default function AdminPayoutsPage() {
@@ -17,7 +17,7 @@ export default function AdminPayoutsPage() {
             <h1 className="text-xl font-bold tracking-tight text-on-surface">Escrow Vault & Payouts Queue</h1>
           </div>
           <p className="text-xs text-on-surface-variant mt-1">
-            Authorize corporate BANK_EFT / RTGS / cheque disbursements &amp; bKash / Nagad payouts with balance reconciliation.
+            Authorize corporate ACH / SWIFT Wire / cheque disbursements &amp; Stripe Connect USD payouts with balance reconciliation.
           </p>
         </div>
       </div>

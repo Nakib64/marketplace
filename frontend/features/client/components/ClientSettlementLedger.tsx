@@ -40,7 +40,7 @@ export const ClientSettlementLedger: React.FC = () => {
                 </span>
               </div>
               <span className="text-xs font-extrabold text-on-surface shrink-0">
-                ${Number(c.escrowAmount || c.amount || 0).toLocaleString()} <span className="text-[10px] font-normal text-on-surface-variant">{c.currency || 'BDT'}</span>
+                ${Number(c.escrowAmount || c.amount || 0).toLocaleString()} <span className="text-[10px] font-normal text-on-surface-variant">{c.currency || 'USD'}</span>
               </span>
             </div>
           ))}

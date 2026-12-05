@@ -25,17 +25,17 @@ export const ProposalEscrowSummaryWidget: React.FC<ProposalEscrowSummaryWidgetPr
       <div className="flex flex-col gap-2.5 text-xs">
         <div className="flex justify-between items-baseline">
           <span className="text-on-surface-variant font-medium">Target Project Budget:</span>
-          <span className="text-on-surface font-extrabold text-sm">৳{Number(budget).toLocaleString()} BDT</span>
+          <span className="text-on-surface font-extrabold text-sm">${Number(budget).toLocaleString()} USD</span>
         </div>
         {proposals.length > 0 && (
           <>
             <div className="flex justify-between items-baseline">
               <span className="text-on-surface-variant font-medium">Average Candidate Bid:</span>
-              <span className="text-primary font-bold">৳{avgBid.toLocaleString()} BDT</span>
+              <span className="text-primary font-bold">${avgBid.toLocaleString()} USD</span>
             </div>
             <div className="flex justify-between items-baseline">
               <span className="text-on-surface-variant font-medium">Bid Range:</span>
-              <span className="text-on-surface font-semibold">৳{minBid.toLocaleString()} — ৳{maxBid.toLocaleString()} BDT</span>
+              <span className="text-on-surface font-semibold">${minBid.toLocaleString()} — ${maxBid.toLocaleString()} USD</span>
             </div>
           </>
         )}

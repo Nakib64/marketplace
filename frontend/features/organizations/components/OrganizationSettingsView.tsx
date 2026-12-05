@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { cn } from '@/lib/utils';
 import { useOrganizationWorkspace } from '../hooks/useOrganizationWorkspace';
 import { CreateOrganizationPrompt } from './CreateOrganizationPrompt';
 import { KybDocumentsPanel } from './KybDocumentsPanel';
@@ -13,18 +13,31 @@ import { OrgSubscriptionPanel } from './OrgSubscriptionPanel';
 export function OrganizationSettingsView() {
   const { orgQuery, kybQuery, updateOrgMutation, invalidateAll } = useOrganizationWorkspace();
   const org = orgQuery.data;
-  const [draft, setDraft] = useState<Partial<Record<
-    'legalName' | 'tradeName' | 'tradeLicenseNo' | 'tinNumber' | 'binVatNumber' | 'city' | 'factoryAddress' | 'annualCapacity',
-    string
-  >>>({});
+  const [draft, setDraft] = useState<
+    Partial<
+      Record<
+        'legalName' | 'tradeName' | 'tradeLicenseNo' | 'tinNumber' | 'binVatNumber' | 'city' | 'factoryAddress' | 'annualCapacity',
+        string
+      >
+    >
+  >({});
 
   if (orgQuery.isLoading) {
-    return <div className="p-8 text-sm text-[#63615B]">Loading organization workspace...</div>;
+    return (
+      <div className="max-w-[1040px] mx-auto flex flex-col gap-8 py-4">
+        <div className="h-11 w-full rounded-md bg-surface-secondary animate-pulse" />
+        <div className="space-y-2">
+          <div className="h-9 w-64 rounded bg-surface-secondary animate-pulse" />
+          <div className="h-4 w-96 rounded bg-surface-secondary animate-pulse" />
+        </div>
+        <div className="h-96 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+      </div>
+    );
   }
 
   if (!org) {
     return (
-      <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-6">
+      <div className="max-w-[1040px] mx-auto flex flex-col gap-6">
         <OrgSettingsNav />
         <CreateOrganizationPrompt />
       </div>
@@ -46,46 +59,60 @@ export function OrganizationSettingsView() {
     setDraft((prev) => ({ ...prev, [key]: value }));
 
   return (
-    <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-medium text-[#141413]">Organization Settings</h1>
-          <p className="text-xs text-[#63615B] mt-1">Manage corporate identity, factory footprint, and KYB verification.</p>
-        </div>
-        <Badge
-          variant={org.kybStatus === 'VERIFIED' ? 'success' : org.kybStatus === 'REJECTED' ? 'danger' : 'warning'}
-          withDot
-        >
-          KYB: {org.kybStatus}
-        </Badge>
-      </div>
-
+    <div className="max-w-[1040px] mx-auto flex flex-col gap-8">
       <OrgSettingsNav />
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Organization Settings
+          </h1>
+          <p className="font-body text-body-md text-on-surface-muted">
+            Manage corporate entity credentials, factory footprint, and KYB verification status.
+          </p>
+        </div>
+        <span
+          className={cn(
+            'font-label text-label-md px-3 py-1 rounded-full inline-flex items-center gap-1.5 w-fit shrink-0',
+            org.kybStatus === 'VERIFIED'
+              ? 'bg-jade-tint text-jade-text'
+              : org.kybStatus === 'REJECTED'
+                ? 'bg-coral-tint text-coral-text'
+                : 'bg-saffron-tint text-saffron-text'
+          )}
+        >
+          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            {org.kybStatus === 'VERIFIED' ? 'verified' : 'schedule'}
+          </span>
+          KYB {org.kybStatus}
+        </span>
+      </div>
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
           updateOrgMutation.mutate(form, { onSuccess: () => setDraft({}) });
         }}
-        className="rounded-2xl border border-[#141413]/8 bg-white p-6 space-y-5"
+        className="p-6 rounded-md border border-outline bg-surface-elevated flex flex-col gap-5"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Input label="Legal Name" value={form.legalName} onChange={(e) => setField('legalName', e.target.value)} required />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <Input label="Legal Entity Name *" value={form.legalName} onChange={(e) => setField('legalName', e.target.value)} required />
           <Input label="Trade / Showroom Name" value={form.tradeName} onChange={(e) => setField('tradeName', e.target.value)} />
           <Input label="Trade License Number" value={form.tradeLicenseNo} onChange={(e) => setField('tradeLicenseNo', e.target.value)} />
-          <Input label="e-TIN Number" value={form.tinNumber} onChange={(e) => setField('tinNumber', e.target.value)} />
-          <Input label="VAT / BIN Number" value={form.binVatNumber} onChange={(e) => setField('binVatNumber', e.target.value)} />
-          <Input label="City" value={form.city} onChange={(e) => setField('city', e.target.value)} />
-          <Input label="Factory / Office Address" value={form.factoryAddress} onChange={(e) => setField('factoryAddress', e.target.value)} />
+          <Input label="e-TIN Certificate No." value={form.tinNumber} onChange={(e) => setField('tinNumber', e.target.value)} />
+          <Input label="VAT / BIN Registration" value={form.binVatNumber} onChange={(e) => setField('binVatNumber', e.target.value)} />
+          <Input label="City / Hub" value={form.city} onChange={(e) => setField('city', e.target.value)} />
+          <Input label="Registered Factory / Office Address" value={form.factoryAddress} onChange={(e) => setField('factoryAddress', e.target.value)} />
           <Input label="Annual Production Capacity" value={form.annualCapacity} onChange={(e) => setField('annualCapacity', e.target.value)} placeholder="e.g. 250,000 units/month" />
         </div>
-        <Button type="submit" isLoading={updateOrgMutation.isPending}>Save Corporate Profile</Button>
+        <div className="flex justify-end">
+          <Button type="submit" isLoading={updateOrgMutation.isPending}>
+            Save Corporate Profile
+          </Button>
+        </div>
       </form>
 
-      <KybDocumentsPanel
-        documents={kybQuery.data?.documents || []}
-        onChanged={invalidateAll}
-      />
+      <KybDocumentsPanel documents={kybQuery.data?.documents || []} onChanged={invalidateAll} />
 
       <OrgSubscriptionPanel />
     </div>

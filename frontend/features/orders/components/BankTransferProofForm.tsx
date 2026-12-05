@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { UploadCloud, CreditCard, Landmark } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -23,7 +22,11 @@ export function BankTransferProofForm({ poId, escrowAmount, onUpdated }: BankTra
   const [slipUrl, setSlipUrl] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [bankInfo, setBankInfo] = useState<{
-    bankName: string; branch: string; accountName: string; accountNumber: string; routingNumber: string;
+    bankName: string;
+    branch: string;
+    accountName: string;
+    accountNumber: string;
+    routingNumber: string;
   } | null>(null);
 
   useEffect(() => {
@@ -36,21 +39,21 @@ export function BankTransferProofForm({ poId, escrowAmount, onUpdated }: BankTra
     try {
       const uploaded = await productsApi.uploadSpecSheet(file);
       setSlipUrl(uploaded.url);
-      toast.success('Bank EFT/RTGS slip uploaded.');
+      toast.success('ACH / SWIFT Wire remittance slip uploaded.');
     } catch {
       toast.error('Failed to upload slip (PDF or image <= 15MB).');
     }
   };
 
-  const handleSslCommerz = async () => {
+  const handleStripeCheckout = async () => {
     try {
       setSubmitting(true);
-      const res = await ordersApi.initiateSslCommerz(poId);
+      const res = await ordersApi.initiateStripe(poId);
       if (res.gatewayUrl) {
         window.location.href = res.gatewayUrl;
       }
     } catch {
-      toast.error('Gateway payment unavailable for this order value — upload Bank EFT/RTGS slip below.');
+      toast.error('Stripe online checkout unavailable for this order value — upload Corporate ACH / Wire slip below.');
     } finally {
       setSubmitting(false);
     }
@@ -58,7 +61,7 @@ export function BankTransferProofForm({ poId, escrowAmount, onUpdated }: BankTra
 
   const handleProofSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!slipUrl) return toast.error('Upload the Bank EFT/RTGS remittance slip first.');
+    if (!slipUrl) return toast.error('Upload the Corporate ACH / SWIFT Wire remittance slip first.');
     try {
       setSubmitting(true);
       await ordersApi.submitDepositProof(poId, {
@@ -68,7 +71,7 @@ export function BankTransferProofForm({ poId, escrowAmount, onUpdated }: BankTra
         amount: escrowAmount,
         slipUrl,
       });
-      toast.success('Bank EFT deposit proof submitted for treasury reconciliation.');
+      toast.success('ACH / Wire deposit proof submitted for treasury reconciliation.');
       onUpdated();
     } catch {
       toast.error('Failed to submit deposit proof.');
@@ -78,45 +81,78 @@ export function BankTransferProofForm({ poId, escrowAmount, onUpdated }: BankTra
   };
 
   return (
-    <div className="rounded-2xl bg-[#F4F3EF] border border-[#141413]/10 p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#141413]/10 pb-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8B6B43]">Escrow Funding Required</p>
-          <p className="font-serif text-2xl font-medium text-[#141413] tabular-figures">৳{escrowAmount.toLocaleString()}</p>
+    <section className="rounded-md bg-surface-secondary border border-outline p-6 flex flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-4">
+        <div className="flex flex-col gap-0.5">
+          <span className="font-label text-label-sm uppercase text-saffron-text">ESCROW FUNDING REQUIRED (USD)</span>
+          <span className="font-headline text-headline-md text-on-surface tabular-nums">
+            ${escrowAmount.toLocaleString()}
+          </span>
         </div>
-        <Button type="button" onClick={handleSslCommerz} isLoading={submitting} leftIcon={<CreditCard className="w-4 h-4" />}>
-          Pay via SSLCommerz
+        <Button
+          type="button"
+          onClick={handleStripeCheckout}
+          isLoading={submitting}
+          leftIcon={<span className="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>}
+        >
+          Pay Online via Stripe
         </Button>
       </div>
 
       {bankInfo && (
-        <div className="rounded-xl bg-white border border-[#141413]/10 p-3.5 text-xs text-[#141413] flex items-start gap-3">
-          <Landmark className="w-4 h-4 text-[#8B6B43] mt-0.5 shrink-0" />
-          <div className="space-y-0.5">
-            <p className="font-semibold">Escrow Trust Remittance Account ({bankInfo.bankName})</p>
-            <p className="text-[#63615B]">
-              A/C Title: <strong>{bankInfo.accountName}</strong> · A/C No: <strong>{bankInfo.accountNumber}</strong> · Routing: {bankInfo.routingNumber} · {bankInfo.branch}
+        <div className="rounded-sm bg-surface-elevated border border-outline p-4 flex items-start gap-3">
+          <span className="material-symbols-outlined text-[20px] text-primary mt-0.5 shrink-0" aria-hidden="true">
+            account_balance
+          </span>
+          <div className="flex flex-col gap-0.5">
+            <span className="font-title text-title-md text-on-surface">
+              USD Escrow Trust Remittance Account ({bankInfo.bankName})
+            </span>
+            <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
+              A/C Title: <strong className="text-on-surface">{bankInfo.accountName}</strong> · A/C No:{' '}
+              <strong className="text-on-surface">{bankInfo.accountNumber}</strong> · Routing / SWIFT: {bankInfo.routingNumber} ·{' '}
+              {bankInfo.branch}
             </p>
           </div>
         </div>
       )}
 
-      <form onSubmit={handleProofSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <Input label="Remitting Bank Name" required value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="BRAC Bank PLC / City Bank" />
-        <Input label="BEFTN / RTGS Reference No." required value={transactionRef} onChange={(e) => setTransactionRef(e.target.value)} placeholder="RTGS-2026-88421" />
-        <Input label="Transfer Date" type="date" required value={transferDate} onChange={(e) => setTransferDate(e.target.value)} />
-        <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#141413]">Bank Transfer Receipt (PDF/Image)</label>
-          <label className="flex items-center gap-2 rounded-xl border border-dashed border-[#141413]/25 bg-white px-3.5 py-2 text-xs text-[#63615B] cursor-pointer">
-            <UploadCloud className="w-4 h-4 text-[#8B6B43]" />
-            <span>{slipUrl ? 'Slip Attached ✓' : 'Attach Deposit Slip'}</span>
+      <form onSubmit={handleProofSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Input
+          label="Remitting Bank Name *"
+          required
+          value={bankName}
+          onChange={(e) => setBankName(e.target.value)}
+          placeholder="JPMorgan Chase / Mercury / Citibank"
+        />
+        <Input
+          label="ACH / FedWire / SWIFT Reference No. *"
+          required
+          value={transactionRef}
+          onChange={(e) => setTransactionRef(e.target.value)}
+          placeholder="WIRE-2026-88421"
+        />
+        <Input
+          label="Transfer Date *"
+          type="date"
+          required
+          value={transferDate}
+          onChange={(e) => setTransferDate(e.target.value)}
+        />
+        <div className="flex flex-col gap-1.5">
+          <span className="font-label text-label-md text-on-surface">ACH / Wire Transfer Receipt (PDF/Image)</span>
+          <label className="h-[46px] flex items-center gap-2 rounded-sm border border-dashed border-outline-strong bg-surface-elevated px-4 font-label text-label-md text-on-surface-muted hover:text-on-surface cursor-pointer transition-colors duration-state-change">
+            <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">upload_file</span>
+            <span>{slipUrl ? 'Remittance Slip Attached ✓' : 'Attach Remittance Slip'}</span>
             <input type="file" accept="application/pdf,image/*" onChange={handleUploadSlip} className="hidden" />
           </label>
         </div>
-        <div className="md:col-span-2">
-          <Button type="submit" variant="outline" isLoading={submitting}>Submit Bank EFT Proof</Button>
+        <div className="md:col-span-2 flex justify-end pt-1">
+          <Button type="submit" variant="secondary" isLoading={submitting}>
+            Submit Wire / ACH Proof
+          </Button>
         </div>
       </form>
-    </div>
+    </section>
   );
 }

@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { RedisService } from '../../redis/redis.service.js';
+import { resolveAccountType } from '../utils/account-type.util.js';
 
 @Injectable()
 export class AuthTokensService {
@@ -22,7 +23,12 @@ export class AuthTokensService {
    * - Refresh Token signed with JWT_REFRESH_SECRET (7d) containing unique jti salt
    * - Stores SHA-256 hash in Redis for tamper-proof storage
    */
-  async generateTokens(user: { id: string; email: string; role: string }) {
+  async generateTokens(user: {
+    id: string;
+    email: string;
+    role: string;
+    activeOrganizationId?: string | null;
+  }) {
     const accessSecret =
       this.configService.get<string>('JWT_ACCESS_SECRET') ||
       this.configService.get<string>('JWT_SECRET', 'fallback_jwt_secret_dev');
@@ -30,10 +36,40 @@ export class AuthTokensService {
       this.configService.get<string>('JWT_REFRESH_SECRET') ||
       this.configService.get<string>('JWT_SECRET', 'fallback_jwt_secret_dev');
 
+    let activeOrgId: string | null = user.activeOrganizationId ?? null;
+    let orgType: string | null = null;
+    let orgRole: string | null = null;
+
+    if (this.prisma.organizationMember?.findFirst) {
+      const activeMembership = activeOrgId
+        ? await this.prisma.organizationMember.findFirst({
+            where: { userId: user.id, organizationId: activeOrgId, isActive: true },
+            include: { organization: { select: { id: true, type: true } } },
+          })
+        : await this.prisma.organizationMember.findFirst({
+            where: { userId: user.id, isActive: true },
+            include: { organization: { select: { id: true, type: true } } },
+            orderBy: { createdAt: 'asc' },
+          });
+
+      if (activeMembership) {
+        activeOrgId = activeMembership.organizationId;
+        orgType = activeMembership.organization.type;
+        orgRole = activeMembership.orgRole;
+      }
+    }
+
+    const accountType = resolveAccountType(user.role, orgType);
+
     const accessPayload = {
       sub: user.id,
       email: user.email,
       role: user.role,
+      userType: 'USER' as const,
+      accountType,
+      orgType: orgType || accountType,
+      orgRole,
+      activeOrgId,
     };
 
     // Cryptographic salt / token ID per issuance
@@ -42,6 +78,11 @@ export class AuthTokensService {
       sub: user.id,
       jti: salt,
       tokenType: 'refresh',
+      userType: 'USER' as const,
+      role: user.role,
+      accountType,
+      orgType: orgType || accountType,
+      activeOrgId,
     };
 
     const [accessToken, refreshToken] = await Promise.all([
@@ -114,6 +155,7 @@ export class AuthTokensService {
         role: true,
         isBanned: true,
         isEmailVerified: true,
+        activeOrganizationId: true,
       },
     });
 
@@ -124,6 +166,7 @@ export class AuthTokensService {
 
     // Automatic token rotation with new salt
     const tokens = await this.generateTokens(user);
+    const accountType = resolveAccountType(user.role, payload.orgType);
 
     return {
       ...tokens,
@@ -131,7 +174,9 @@ export class AuthTokensService {
         id: user.id,
         email: user.email,
         role: user.role,
+        accountType,
         isEmailVerified: user.isEmailVerified,
+        activeOrganizationId: user.activeOrganizationId ?? null,
       },
     };
   }

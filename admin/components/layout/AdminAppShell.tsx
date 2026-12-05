@@ -16,15 +16,14 @@ function AdminAppShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <AdminRoleGuard>
-      <div className="flex h-screen w-full overflow-hidden bg-surface-dim text-on-surface font-sans">
+      <div className="flex h-screen w-full overflow-hidden bg-surface text-on-surface font-sans">
         <AdminSidebar />
-        <div className="flex-1 flex flex-col min-w-0 overflow-hidden transition-all duration-300 ease-in-out">
-          {/* <AdminTopBar /> */}
-          <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-surface-dim transition-all duration-300 ease-in-out">
+        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+          <AdminTopBar />
+          <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-surface">
             {children}
           </main>
         </div>
-
       </div>
     </AdminRoleGuard>
   );

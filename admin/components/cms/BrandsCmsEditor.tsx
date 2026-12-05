@@ -60,7 +60,7 @@ export function BrandsCmsEditor() {
         <button
           type="submit"
           disabled={updateMutation.isPending || isLoading}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-[#108a00] text-white font-bold text-xs transition-colors shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-bold text-xs transition-colors cursor-pointer shrink-0 disabled:opacity-50"
         >
           {updateMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           <span>Publish Brands</span>
@@ -97,15 +97,15 @@ export function BrandsCmsEditor() {
             />
           </div>
 
-          <div className="p-4 bg-[#f9faf9] rounded-xl border border-outline-variant/60">
-            <span className="text-xs font-bold text-on-surface block mb-2">Live Preview Preview:</span>
-            <div className="flex flex-wrap items-center gap-6 text-sm font-bold text-[#9aaa97]">
+          <div className="p-4 bg-surface-secondary rounded-md border border-outline">
+            <span className="text-xs font-bold text-on-surface block mb-2">Live Preview:</span>
+            <div className="flex flex-wrap items-center gap-6 text-sm font-bold text-on-surface-muted">
               {brandsString
                 .split(',')
                 .map((b) => b.trim())
                 .filter(Boolean)
                 .map((b) => (
-                  <span key={b} className="hover:text-[#001e00] transition-colors">
+                  <span key={b} className="hover:text-on-surface transition-colors">
                     {b}
                   </span>
                 ))}

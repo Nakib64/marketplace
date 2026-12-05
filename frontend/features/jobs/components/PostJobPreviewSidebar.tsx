@@ -45,9 +45,9 @@ export function PostJobPreviewSidebar({ form }: PostJobPreviewSidebarProps) {
 
           <div className="py-1 flex items-baseline gap-1">
             <span className="text-xl font-bold  text-primary">
-              {budget > 0 ? formatCurrency(budget) : '৳0'}
+              {budget > 0 ? formatCurrency(budget) : '$0'}
             </span>
-            <span className="text-xs  text-on-surface-variant">BDT</span>
+            <span className="text-xs  text-on-surface-variant">USD</span>
           </div>
 
           <div className="flex flex-wrap gap-1 pt-1">
@@ -83,12 +83,12 @@ export function PostJobPreviewSidebar({ form }: PostJobPreviewSidebarProps) {
           <div className="flex justify-between">
             <span>Project Budget:</span>
             <span className=" text-on-surface font-semibold">
-              {budget > 0 ? formatCurrency(budget) : '৳0.00'}
+              {budget > 0 ? formatCurrency(budget) : '$0.00'}
             </span>
           </div>
           <div className="flex justify-between">
             <span>Platform Fee:</span>
-            <span className=" text-primary font-bold">0.00% (৳0.00)</span>
+            <span className=" text-primary font-bold">0.00% ($0.00)</span>
           </div>
           <div className="flex justify-between">
             <span>Payment Guarantee:</span>

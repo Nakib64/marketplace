@@ -48,36 +48,35 @@ export function Modal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-200"
+        className="fixed inset-0 bg-dark-surface/60 transition-opacity duration-state-change"
         onClick={onClose}
       />
 
-      {/* Modal Dialog */}
       <div
         className={cn(
-          'relative w-full rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#e4ebe4] text-[#001e00] z-10 transition-all duration-150',
+          'relative w-full rounded-md bg-surface-elevated p-6 sm:p-8 border border-outline-strong text-on-surface z-10',
           maxWidthMap[maxWidth]
         )}
       >
-        <div className="flex items-start justify-between pb-4">
+        <div className="flex items-start justify-between pb-4 border-b border-outline">
           <div>
-            {title && <h2 className="text-xl font-bold tracking-tight text-[#001e00]">{title}</h2>}
-            {description && <p className="text-sm text-[#5e6d55] mt-1 leading-relaxed">{description}</p>}
+            {title && <h2 className="font-headline text-headline-sm text-on-surface">{title}</h2>}
+            {description && <p className="font-body text-body-sm text-on-surface-muted mt-1">{description}</p>}
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-full p-2 text-[#5e6d55] hover:bg-[#f2f7f2] hover:text-[#001e00] active:scale-95 transition-all cursor-pointer"
+            className="w-9 h-9 rounded-full border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary transition-colors duration-state-change cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="py-2">{children}</div>
+        <div className="py-4">{children}</div>
 
-        {footer && <div className="mt-5 flex items-center justify-end gap-3 pt-4 border-t border-[#e4ebe4]">{footer}</div>}
+        {footer && <div className="mt-4 flex items-center justify-end gap-3 pt-4 border-t border-outline">{footer}</div>}
       </div>
     </div>
   );

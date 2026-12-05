@@ -14,10 +14,10 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import * as path from 'path';
 import type { Response } from 'express';
 import * as fs from 'fs';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator.js';
-import { Public } from '../../auth/decorators/public.decorator.js';
 import { ChatGateway } from '../chat.gateway.js';
 import { ChatQueryDto } from '../dto/chat-query.dto.js';
 import { ReplyProposalDto } from '../dto/reply-proposal.dto.js';
@@ -163,18 +163,22 @@ export class ChatController {
   }
 
   /**
-   * Download / view stored attachment.
+   * Download / view stored attachment (conversation participants & admins only).
    */
-  @Public()
   @Get('attachments/:filename')
   async getAttachment(
+    @CurrentUser() actor: { id: string; userType?: 'USER' | 'ADMIN' },
     @Param('filename') filename: string,
     @Res() res: Response,
   ) {
-    const filePath = this.chatFileService.getFilePath(filename);
+    const safeName = path.basename(filename);
+    await this.chatService.authorizeAttachmentDownload(actor, safeName);
+    const filePath = this.chatFileService.getFilePath(safeName);
     if (!fs.existsSync(filePath)) {
       throw new NotFoundException('Attachment file not found.');
     }
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'private, no-store');
     return res.sendFile(filePath);
   }
 }

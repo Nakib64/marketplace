@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Project &amp; Tender Workrooms</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex flex-col justify-between w-[76px] hover:w-[256px] group/sidebar shrink-0 bg-surface-elevated border-r border-outline min-h-[1024px] sticky top-0 z-40 transition-[width] duration-state-change overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 py-5">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="px-5 flex items-center gap-3 whitespace-nowrap">
+          <svg width="32" height="32" viewBox="0 0 30 30" fill="none" class="shrink-0" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#254EDB"></rect><path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle></svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase text-on-surface opacity-0 group-hover/sidebar:opacity-100">MERIDIAN</span>
+        </a>
+        <nav aria-label="Workspace Navigation" class="flex flex-col gap-1 px-3">
+          <a href="../workspace-buyer-rfqs/BuyerRfqs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">request_quote</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Buyer RFQs</span>
+          </a>
+          <a href="../workspace-messages/MessagesWorkrooms.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-dark-surface text-on-dark-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Messages</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Two-Pane Messenger -->
+    <main class="flex-1 min-w-0 grid grid-cols-1 lg:grid-cols-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Left Conversation List -->
+      <section class="lg:col-span-4 border-r border-outline bg-surface-elevated flex flex-col">
+        <div class="p-5 border-b border-outline flex flex-col gap-3">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Project Workrooms</h1>
+          <input type="search" placeholder="Search PO # or supplier..." class="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm">
+        </div>
+        <div class="flex flex-col divide-y divide-outline">
+          <button type="button" class="p-4 text-left bg-surface-secondary flex flex-col gap-1">
+            <div class="flex items-center justify-between"><span data-design-text-token="title-md" class="font-title text-title-md">Bengal Corrugated Mills</span><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">10:42 AM</span></div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">PO-2026-8812 · Gazipur</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Challan #CH-2026-9941 uploaded for Gate 3</span>
+          </button>
+          <button type="button" class="p-4 text-left hover:bg-surface-secondary flex flex-col gap-1">
+            <div class="flex items-center justify-between"><span data-design-text-token="title-md" class="font-title text-title-md">Chattogram Fasteners &amp; Steel</span><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Yesterday</span></div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">PO-2026-8790 · Ashulia</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Mill Test Certificate (MTC) attached</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Thread -->
+      <section class="lg:col-span-8 flex flex-col justify-between bg-surface min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="p-5 border-b border-outline bg-surface-elevated flex items-center justify-between gap-4">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bengal Corrugated Mills — PO-2026-8812</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Escrow-Protected Tender Workroom</span>
+          </div>
+          <a href="../workspace-order-detail/OrderDetail.html" class="px-4 py-2 rounded-full border border-outline text-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">View PO ↗</span></a>
+        </div>
+
+        <div class="flex-1 p-6 flex flex-col gap-4 overflow-y-auto">
+          <div class="max-w-lg p-4 rounded-md bg-surface-elevated border border-outline flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Bengal Corrugated Mills · 10:38 AM</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Both covered vans departed our Gazipur mill at 08:15 AM. Attached is the signed Mushak 6.3 challan for Gate 3 receiving.</p>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-sm bg-surface-secondary border border-outline w-fit">CH-2026-9941_Mushak63.pdf</span>
+          </div>
+          <div class="max-w-lg self-end p-4 rounded-md bg-dark-surface text-on-dark-surface flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-dark-muted">Apex Apparel Ltd. · 10:42 AM</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Received. Our warehouse QC inspector will complete the ECT burst test and sign the GRN by 4:00 PM.</p>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-outline bg-surface-elevated flex flex-col gap-2">
+          <div class="px-3 py-1.5 rounded-sm bg-saffron-tint text-saffron-text">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Anti-Circumvention Notice: Keep all PO amendments and payments inside MERIDIAN escrow to preserve protection.</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="text" placeholder="Write a message to Bengal Corrugated Mills..." class="flex-1 h-11 px-4 rounded-full bg-surface border border-outline text-body-sm">
+            <button type="button" class="h-11 px-6 rounded-full bg-primary text-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Send</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

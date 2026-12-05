@@ -43,17 +43,17 @@ export const SubmitProposalSidebar: React.FC<SubmitProposalSidebarProps> = ({
         <div className="space-y-2 text-xs pb-3 border-b border-outline-variant/20">
           <div className="flex items-center justify-between">
             <span className="text-on-surface-variant">Gross Bid Amount</span>
-            <span className="text-on-surface font-bold">৳{bidAmount.toLocaleString()} BDT</span>
+            <span className="text-on-surface font-bold">${bidAmount.toLocaleString()} USD</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-on-surface-variant">Platform Fee (0%)</span>
-            <span className="text-primary font-semibold">৳0 BDT</span>
+            <span className="text-primary font-semibold">$0 USD</span>
           </div>
         </div>
         <div className="pt-3">
           <div className="p-2.5 rounded-xl bg-surface-container border border-outline-variant/20 flex items-center justify-between">
-            <span className="text-xs font-bold text-on-surface">Net Freelancer Payout</span>
-            <span className="text-base font-bold text-primary">৳{bidAmount.toLocaleString()} BDT</span>
+            <span className="text-xs font-bold text-on-surface">Net Supplier Payout</span>
+            <span className="text-base font-bold text-primary">${bidAmount.toLocaleString()} USD</span>
           </div>
         </div>
       </div>

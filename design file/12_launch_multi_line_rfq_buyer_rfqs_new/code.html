@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Launch Multi-Line BOQ RFQ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden h-16 px-4 bg-surface-elevated border-b border-outline flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <a href="../workspace-buyer-rfqs/BuyerRfqs.html" aria-label="Back to Buyer RFQs" class="w-10 h-10 rounded-sm border border-outline flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md tracking-widest uppercase">MERIDIAN</span>
+      </div>
+    </header>
+
+    <!-- Collapsible Workspace Sidebar -->
+    <aside class="hidden lg:flex flex-col justify-between w-[76px] hover:w-[256px] group/sidebar shrink-0 bg-surface-elevated border-r border-outline min-h-[1024px] sticky top-0 z-40 transition-[width] duration-state-change overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 py-5">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="px-5 flex items-center gap-3 whitespace-nowrap">
+          <svg width="32" height="32" viewBox="0 0 30 30" fill="none" class="shrink-0" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#254EDB"></rect><path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle></svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase text-on-surface opacity-0 group-hover/sidebar:opacity-100">MERIDIAN</span>
+        </a>
+        <nav aria-label="Workspace Navigation" class="flex flex-col gap-5 px-3">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 py-1 opacity-0 group-hover/sidebar:opacity-100 whitespace-nowrap">Workspace</span>
+            <a href="../workspace-buyer-rfqs/BuyerRfqs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-dark-surface text-on-dark-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">request_quote</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Buyer RFQs</span>
+            </a>
+            <a href="../workspace-buyer-approvals/BuyerApprovals.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">approval_delegation</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Approvals</span>
+            </a>
+            <a href="../workspace-orders/OrdersLedger.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Purchase Orders</span>
+            </a>
+            <a href="../workspace-supplier-products/SupplierProducts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Supplier SKUs</span>
+            </a>
+            <a href="../workspace-messages/MessagesWorkrooms.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">chat_bubble</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Messages</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-1 pt-3 border-t border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 py-1 opacity-0 group-hover/sidebar:opacity-100 whitespace-nowrap">Payments &amp; Activity</span>
+            <a href="../workspace-wallet/OrgWallet.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Org Treasury</span>
+            </a>
+            <a href="../workspace-transactions/TransactionLedger.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">account_balance</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Transactions</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline">
+        <a href="../auth-login/Login.html" class="flex items-center gap-3 px-3 py-2 rounded-sm text-coral-text hover:bg-coral-tint whitespace-nowrap">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-5 lg:px-10 py-8 lg:py-10">
+      <div class="max-w-[1160px] mx-auto flex flex-col gap-8">
+        <!-- Breadcrumb & Header -->
+        <div class="flex flex-col gap-3 pb-6 border-b border-outline">
+          <a href="../workspace-buyer-rfqs/BuyerRfqs.html" class="inline-flex items-center gap-1.5 text-on-surface-muted hover:text-on-surface w-fit">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Back to Buyer RFQs</span>
+          </a>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Launch Multi-Line BOQ RFQ
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-2xl">
+            Define delivery incoterms, sealing rules, and Bill of Quantities (BOQ) line items for verified manufacturers to bid on.
+          </p>
+        </div>
+
+        <!-- Tender Metadata Form Card -->
+        <form id="rfq-builder-form" class="flex flex-col gap-8">
+          <section class="p-6 lg:p-8 rounded-md bg-surface-elevated border border-outline flex flex-col gap-6">
+            <div class="flex items-center justify-between border-b border-outline pb-4">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">1. Tender Metadata &amp; Logistics</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ALL AMOUNTS IN BDT (৳)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="md:col-span-2 flex flex-col gap-1.5">
+                <label for="tender-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tender Title</label>
+                <input id="tender-title" type="text" value="Q4 Export Apparel Packaging &amp; 5-Ply Master Cartons — Gazipur" class="w-full h-11 px-3.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="delivery-city" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Delivery City</label>
+                <input id="delivery-city" type="text" value="Gazipur, Dhaka Division" class="w-full h-11 px-3.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="delivery-warehouse" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Delivery Warehouse / Site</label>
+                <input id="delivery-warehouse" type="text" value="Apex Apparel Central Bonded Warehouse — Gate 3" class="w-full h-11 px-3.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="incoterms" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Incoterms</label>
+                <select id="incoterms" class="w-full h-11 px-3.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <option selected>DDP — Delivered Duty Paid (Factory Gate)</option>
+                  <option>EXW — Ex Works (Supplier Mill)</option>
+                  <option>FOB — Chattogram Port</option>
+                  <option>CIF — Chattogram / Mongla</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="bid-closing" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Bid Closing Date</label>
+                  <input id="bid-closing" type="date" value="2026-12-10" class="w-full h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="req-delivery" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Required Delivery</label>
+                  <input id="req-delivery" type="date" value="2026-12-28" class="w-full h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Visibility & Sealed Bid Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-outline">
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Visibility Mode</span>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="p-3.5 rounded-sm border border-primary bg-surface-secondary flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="visibility" checked class="text-primary focus:ring-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Public Broadcast</span>
+                  </label>
+                  <label class="p-3.5 rounded-sm border border-outline bg-surface flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="visibility" class="text-primary focus:ring-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Direct Invite Only</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-sm bg-surface-secondary border border-outline flex items-center justify-between gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sealed Bid Encryption</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Supplier quotes remain locked until closing date.</span>
+                </div>
+                <input type="checkbox" checked aria-label="Toggle Sealed Bid Encryption" class="w-5 h-5 rounded-sm text-primary focus:ring-0">
+              </div>
+            </div>
+          </section>
+
+          <!-- BOQ Line Items Editor -->
+          <section class="p-6 lg:p-8 rounded-md bg-surface-elevated border border-outline flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline pb-4">
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">2. Bill of Quantities (BOQ) Line Items</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Add individual line items or bulk import from an ERP CSV sheet.</p>
+              </div>
+              <button type="button" id="import-csv-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline bg-surface-elevated text-on-surface hover:border-outline-strong shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Import CSV BOQ</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="border-b border-outline text-on-surface-muted">
+                    <th class="py-3 pr-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Item Name</span></th>
+                    <th class="py-3 px-3 whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">SKU / Part No</span></th>
+                    <th class="py-3 px-3 whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Quantity</span></th>
+                    <th class="py-3 px-3 whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">UOM</span></th>
+                    <th class="py-3 px-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Technical Specs</span></th>
+                    <th class="py-3 px-3 whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Target Unit (৳)</span></th>
+                    <th class="py-3 pl-3 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="boq-rows" class="divide-y divide-outline">
+                  <tr>
+                    <td class="py-3 pr-3"><input type="text" value="5-Ply Export Kraft Master Carton" class="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"></td>
+                    <td class="py-3 px-3"><input type="text" value="KRF-604040" class="w-28 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"></td>
+                    <td class="py-3 px-3"><input type="number" value="5000" class="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"></td>
+                    <td class="py-3 px-3"><input type="text" value="PCS" class="w-20 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"></td>
+                    <td class="py-3 px-3"><input type="text" value="150 GSM Kraftliner, ECT 44 lb/in" class="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"></td>
+                    <td class="py-3 px-3"><input type="text" value="48.00" class="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"></td>
+                    <td class="py-3 pl-3 text-right"><button type="button" class="remove-row w-9 h-9 rounded-sm border border-outline text-on-surface-muted hover:text-coral-text" aria-label="Remove line item"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3"><input type="text" value="Biodegradable LDPE Poly Mailer" class="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"></td>
+                    <td class="py-3 px-3"><input type="text" value="PLY-3545" class="w-28 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"></td>
+                    <td class="py-3 px-3"><input type="number" value="25000" class="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"></td>
+                    <td class="py-3 px-3"><input type="text" value="PCS" class="w-20 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"></td>
+                    <td class="py-3 px-3"><input type="text" value="60 Micron, Tamper-evident adhesive" class="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"></td>
+                    <td class="py-3 px-3"><input type="text" value="6.50" class="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"></td>
+                    <td class="py-3 pl-3 text-right"><button type="button" class="remove-row w-9 h-9 rounded-sm border border-outline text-on-surface-muted hover:text-coral-text" aria-label="Remove line item"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" id="add-line-item" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-outline text-on-surface hover:border-outline-strong">
+                <span data-design-text-token="label-md" class="font-label text-label-md">+ Add Line Item</span>
+              </button>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Target Total: ৳402,500</span>
+            </div>
+          </section>
+
+          <!-- Footer Actions -->
+          <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+            <a href="../workspace-buyer-rfqs/BuyerRfqs.html" class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-outline bg-surface-elevated text-on-surface px-6 py-3 hover:border-outline-strong">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+            </a>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-7 py-3 hover:bg-primary-hover">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Publish Sealed RFQ</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tbody = document.getElementById('boq-rows');
+      var addBtn = document.getElementById('add-line-item');
+      if (addBtn && tbody) {
+        addBtn.addEventListener('click', function () {
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td class="py-3 pr-3"><input type="text" placeholder="Line item name" class="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"/></td>' +
+            '<td class="py-3 px-3"><input type="text" placeholder="SKU" class="w-28 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"/></td>' +
+            '<td class="py-3 px-3"><input type="number" value="1000" class="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"/></td>' +
+            '<td class="py-3 px-3"><input type="text" value="PCS" class="w-20 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"/></td>' +
+            '<td class="py-3 px-3"><input type="text" placeholder="Specifications" class="w-full h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm"/></td>' +
+            '<td class="py-3 px-3"><input type="text" value="0.00" class="w-24 h-10 px-3 rounded-sm bg-surface border border-outline text-body-sm tabular-nums"/></td>' +
+            '<td class="py-3 pl-3 text-right"><button type="button" class="remove-row w-9 h-9 rounded-sm border border-outline text-on-surface-muted hover:text-coral-text" aria-label="Remove line item"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></td>';
+          tbody.appendChild(tr);
+        });
+        tbody.addEventListener('click', function (e) {
+          var btn = e.target.closest('.remove-row');
+          if (btn && tbody.children.length > 1) {
+            btn.closest('tr').remove();
+          }
+        });
+      }
+      var form = document.getElementById('rfq-builder-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          window.location.href = '../workspace-buyer-rfqs/BuyerRfqs.html';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

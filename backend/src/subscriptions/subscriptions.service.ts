@@ -6,8 +6,8 @@ import { PrismaService } from '../prisma/prisma.service.js';
 
 const DEFAULT_PLANS = [
   { slug: SubscriptionTierSlug.FREE, name: 'Starter Supplier', monthlyPrice: 0, annualPrice: 0, maxPublishedSkus: 10, featuredSlotQuota: 0, commissionDiscountBps: 0, rfqMonthlyBidQuota: 15 },
-  { slug: SubscriptionTierSlug.VERIFIED_PRO, name: 'Verified Pro Supplier', monthlyPrice: 4500, annualPrice: 45000, maxPublishedSkus: 100, featuredSlotQuota: 5, commissionDiscountBps: 50, rfqMonthlyBidQuota: 150 },
-  { slug: SubscriptionTierSlug.ENTERPRISE, name: 'Enterprise Factory', monthlyPrice: 15000, annualPrice: 150000, maxPublishedSkus: -1, featuredSlotQuota: 25, commissionDiscountBps: 100, rfqMonthlyBidQuota: -1 },
+  { slug: SubscriptionTierSlug.VERIFIED_PRO, name: 'Verified Pro Supplier', monthlyPrice: 49, annualPrice: 490, maxPublishedSkus: 100, featuredSlotQuota: 5, commissionDiscountBps: 50, rfqMonthlyBidQuota: 150 },
+  { slug: SubscriptionTierSlug.ENTERPRISE, name: 'Enterprise Factory', monthlyPrice: 149, annualPrice: 1490, maxPublishedSkus: -1, featuredSlotQuota: 25, commissionDiscountBps: 100, rfqMonthlyBidQuota: -1 },
 ];
 
 @Injectable()
@@ -72,7 +72,7 @@ export class SubscriptionsService {
           data: { walletBalance: { decrement: price } },
         });
         if (deducted.count === 0) {
-          throw new BadRequestException(`Insufficient organization wallet balance (BDT ${price.toLocaleString()} required).`);
+          throw new BadRequestException(`Insufficient organization wallet balance (USD $${price.toLocaleString()} required).`);
         }
       }
 

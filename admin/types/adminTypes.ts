@@ -32,7 +32,7 @@ export interface DashboardMetrics {
 }
 
 export type WithdrawalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
-export type WithdrawalMethod = 'BKASH' | 'NAGAD' | 'BANK_EFT' | 'RTGS' | 'CORPORATE_CHEQUE';
+export type WithdrawalMethod = 'STRIPE_CONNECT' | 'ACH' | 'WIRE_TRANSFER' | 'CORPORATE_CHEQUE';
 
 export interface AdminWithdrawal {
   id: string;
@@ -559,7 +559,7 @@ export interface EnterpriseSettings {
   passwordRotationDays: number;
   failedLoginLockoutThreshold: number;
 
-  // 2. Escrow, Billing & Gateways
+  // 2. Escrow, Billing & Gateways (USD & Stripe)
   standardCommissionRate: number;
   highVolumeCommissionRate: number;
   enterpriseCommissionRate: number;
@@ -567,12 +567,11 @@ export interface EnterpriseSettings {
   instantReleaseTopRated: boolean;
   minWithdrawalAmount: number;
   maxDailyWithdrawalPerUser: number;
-  sslCommerzEnabled: boolean;
-  sslCommerzStoreId: string;
-  sslCommerzSandbox: boolean;
-  bKashMerchantEnabled: boolean;
-  bKashAppKey: string;
-  nagadMerchantEnabled: boolean;
+  stripeEnabled: boolean;
+  stripePublishableKey: string;
+  stripeSandbox: boolean;
+  stripeConnectEnabled: boolean;
+  achWireEnabled: boolean;
   disputeArbitrationFee: number;
 
   // 3. KYC, AML & Compliance

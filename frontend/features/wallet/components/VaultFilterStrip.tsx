@@ -73,7 +73,7 @@ export const VaultFilterStrip: React.FC<VaultFilterStripProps> = ({
           onChange={(e) => onChainChange(e.target.value)}
           className="bg-surface-container text-on-surface px-2.5 py-1 rounded-lg border border-outline-variant/30 text-xs focus:outline-none"
         >
-          <option value="BDT">BDT (৳ - Bangladeshi Taka)</option>
+          <option value="USD">USD ($ - US Dollar)</option>
         </select>
       </div>
     </div>

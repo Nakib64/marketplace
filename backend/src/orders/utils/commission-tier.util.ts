@@ -6,8 +6,8 @@ export interface CommissionBracket {
 }
 
 export const DEFAULT_COMMISSION_BRACKETS: CommissionBracket[] = [
-  { maxAmount: 100_000, ratePercent: 5.0 },
-  { maxAmount: 1_000_000, ratePercent: 3.5 },
+  { maxAmount: 10_000, ratePercent: 5.0 },
+  { maxAmount: 100_000, ratePercent: 3.5 },
   { maxAmount: null, ratePercent: 2.0 },
 ];
 

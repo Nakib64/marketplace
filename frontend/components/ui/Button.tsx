@@ -16,21 +16,21 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#141413] hover:bg-[#2A2927] text-[#FAF9F6] font-medium shadow-xs rounded-full',
+    'bg-primary hover:bg-primary-hover text-on-primary font-label font-bold rounded-full',
   secondary:
-    'bg-[#1B3B32] hover:bg-[#142C25] text-[#FAF9F6] font-medium shadow-xs rounded-full',
+    'bg-dark-surface hover:bg-dark-surface-elevated text-on-dark-surface font-label font-bold rounded-full',
   outline:
-    'border border-[#141413]/20 text-[#141413] bg-transparent hover:bg-[#EAE7E0]/60 hover:border-[#141413] font-medium rounded-full',
+    'border border-outline-strong text-on-surface bg-surface-elevated hover:border-on-surface hover:bg-surface-secondary font-label font-bold rounded-full',
   ghost:
-    'text-[#141413] hover:bg-[#EAE7E0]/50 font-medium rounded-full',
+    'text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary font-label font-bold rounded-full',
   danger:
-    'bg-[#A63428] hover:bg-[#8C2B20] text-[#FAF9F6] font-medium shadow-xs rounded-full',
+    'bg-error hover:bg-[#961515] text-on-error font-label font-bold rounded-full',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-4 py-1.5 text-xs gap-1.5',
-  md: 'px-5 py-2.5 text-sm gap-2',
-  lg: 'px-7 py-3.5 text-sm tracking-wide gap-2.5',
+  sm: 'px-4 py-1.5 text-label-md gap-1.5',
+  md: 'px-5 py-2.5 text-label-lg gap-2',
+  lg: 'px-7 py-3.5 text-label-lg gap-2.5',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -54,7 +54,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          'group inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] focus:outline-none focus:ring-2 focus:ring-[#141413]/20 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer select-none',
+          'group inline-flex items-center justify-center transition-colors duration-state-change focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer select-none',
           variantStyles[variant],
           sizeStyles[size],
           isPill && '!rounded-full',
@@ -69,7 +69,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : null}
         {children}
         {!isLoading && rightIcon && (
-          <span className="shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
+          <span className="shrink-0 transition-transform duration-state-change group-hover:translate-x-0.5">
             {rightIcon}
           </span>
         )}

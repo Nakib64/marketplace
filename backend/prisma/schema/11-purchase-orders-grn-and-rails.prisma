@@ -1,5 +1,5 @@
 enum OrderPaymentMethod {
-  SSLCOMMERZ
+  STRIPE
   BANK_EFT_PROOF
 }
 
@@ -63,8 +63,8 @@ model PurchaseOrder {
   platformFee      Decimal            @db.Decimal(12, 2)
   escrowAmount     Decimal            @db.Decimal(12, 2)
   releasedAmount   Decimal            @default(0.00) @db.Decimal(12, 2)
-  sslcommerzTranId String?            @unique
-  paymentMethod    OrderPaymentMethod @default(SSLCOMMERZ)
+  stripeSessionId  String?            @unique
+  paymentMethod    OrderPaymentMethod @default(STRIPE)
   status           OrderStatus        @default(AWAITING_FUNDING)
   incoterms        Incoterms          @default(EXW)
   deliveryCity     String

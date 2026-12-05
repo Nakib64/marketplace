@@ -10,23 +10,23 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-[#F4F3EF] text-[#141413] border-[#E8E4DB]',
-  success: 'bg-[#E9EFEA] text-[#1B3B32] border-[#C9DBD0]',
-  warning: 'bg-[#F3EDE4] text-[#8B6B43] border-[#E3D5C1]',
-  danger: 'bg-[#FBECEA] text-[#A63428] border-[#F0CBC6]',
-  info: 'bg-[#F4F3EF] text-[#1B3B32] border-[#E8E4DB]',
-  outline: 'bg-white text-[#63615B] border-[#141413]/12',
-  primary: 'bg-[#141413] text-[#FAF9F6] border-[#141413]',
+  default: 'bg-surface-secondary text-on-surface border-outline',
+  success: 'bg-jade-tint text-jade-text border-jade/25',
+  warning: 'bg-saffron-tint text-saffron-text border-saffron/25',
+  danger: 'bg-coral-tint text-coral-text border-coral/25',
+  info: 'bg-surface-secondary text-primary border-primary/20',
+  outline: 'bg-surface-elevated text-on-surface-muted border-outline-strong',
+  primary: 'bg-primary text-on-primary border-primary',
 };
 
 const dotColors: Record<BadgeVariant, string> = {
-  default: 'bg-[#141413]',
-  success: 'bg-[#1B3B32]',
-  warning: 'bg-[#8B6B43]',
-  danger: 'bg-[#A63428]',
-  info: 'bg-[#1B3B32]',
-  outline: 'bg-[#63615B]',
-  primary: 'bg-[#FAF9F6]',
+  default: 'bg-on-surface',
+  success: 'bg-jade',
+  warning: 'bg-saffron',
+  danger: 'bg-coral',
+  info: 'bg-primary',
+  outline: 'bg-on-surface-muted',
+  primary: 'bg-on-primary',
 };
 
 export function Badge({
@@ -40,7 +40,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide border select-none',
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-md font-label border select-none',
         variantStyles[variant],
         className
       )}

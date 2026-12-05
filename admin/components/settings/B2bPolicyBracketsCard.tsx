@@ -29,7 +29,7 @@ export function B2bPolicyBracketsCard({ form, onPatch }: Props) {
           <button
             type="button"
             onClick={() =>
-              onPatch((p) => ({ ...p, commissionTiers: [{ maxAmount: 250000, ratePercent: 4.0 }, ...p.commissionTiers] }))
+              onPatch((p) => ({ ...p, commissionTiers: [{ maxAmount: 25000, ratePercent: 4.0 }, ...p.commissionTiers] }))
             }
             className="text-[11px] font-bold text-primary inline-flex items-center gap-1 cursor-pointer"
           >
@@ -45,7 +45,7 @@ export function B2bPolicyBracketsCard({ form, onPatch }: Props) {
               onChange={(e) => updateTier(idx, 'maxAmount', e.target.value === '' ? null : Number(e.target.value))}
               className="flex-1 h-8 px-2.5 rounded-lg border border-outline-variant bg-white"
             />
-            <span className="text-outline">BDT →</span>
+            <span className="text-outline">USD →</span>
             <input
               type="number"
               step="0.1"
@@ -70,7 +70,7 @@ export function B2bPolicyBracketsCard({ form, onPatch }: Props) {
       <div className="rounded-xl bg-surface-container-low border border-outline-variant p-4 space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-bold text-on-surface">Default PO Milestone Split (%)</span>
-          <span className={`font-bold ${sum === 100 ? 'text-emerald-700' : 'text-error'}`}>Total: {sum}%</span>
+          <span className={`font-bold ${sum === 100 ? 'text-jade-text' : 'text-error'}`}>Total: {sum}%</span>
         </div>
         <div className="grid grid-cols-3 gap-2.5">
           {[

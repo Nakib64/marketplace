@@ -132,18 +132,18 @@ export function SubCategoriesManager() {
                     )}
                   </td>
                   <td className="py-3.5 px-4">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#f2f7f2] border border-[#e4ebe4] text-xs font-semibold text-primary">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-primary-tint border border-primary/20 text-xs font-semibold text-primary">
                       {sub.parentCategoryName}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 font-medium text-outline">/{sub.slug}</td>
+                  <td className="py-3.5 px-4 font-medium text-on-surface-muted">/{sub.slug}</td>
                   <td className="py-3.5 px-4">
                     {sub.isActive ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#14a800] bg-[#eaf5ea] px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-jade-text bg-jade-tint px-2 py-0.5 rounded-full">
                         <CheckCircle2 className="h-3 w-3" /> Active
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-coral-text bg-coral-tint px-2 py-0.5 rounded-full">
                         <XCircle className="h-3 w-3" /> Inactive
                       </span>
                     )}

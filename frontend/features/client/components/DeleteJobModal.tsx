@@ -40,9 +40,9 @@ export const DeleteJobModal: React.FC<DeleteJobModalProps> = ({
   if (!isOpen || !job) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/65">
       <div
-        className="w-full max-w-md bg-surface-container-low border border-outline-variant/40 rounded-2xl p-6 shadow-2xl flex flex-col gap-5 text-on-surface"
+        className="w-full max-w-md bg-surface-elevated border border-outline rounded-md p-6 flex flex-col gap-5 text-on-surface"
         role="dialog"
         aria-modal="true"
       >

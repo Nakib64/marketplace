@@ -73,7 +73,7 @@ export const ProfileEditSidebar: React.FC<ProfileEditSidebarProps> = ({
         </div>
 
         <Link
-          href="/wallet"
+          href="/dashboard/wallet"
           className="flex items-center justify-between px-3.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 font-medium transition-colors"
         >
           <div className="flex items-center gap-2">
@@ -83,7 +83,7 @@ export const ProfileEditSidebar: React.FC<ProfileEditSidebarProps> = ({
         </Link>
 
         <Link
-          href="/messages"
+          href="/dashboard/messages"
           className="flex items-center justify-between px-3.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 font-medium transition-colors"
         >
           <div className="flex items-center gap-2">

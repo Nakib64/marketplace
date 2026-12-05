@@ -37,7 +37,7 @@ export const ClientVaultHealthWidget: React.FC = () => {
         <div className="flex items-center justify-between pt-1">
           <span className="text-xs text-on-surface-variant">Active Escrow Value</span>
           <span className="text-lg font-bold text-on-surface">
-            ৳{activeEscrowBalance.toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">BDT</span>
+            ${activeEscrowBalance.toLocaleString()} <span className="text-xs font-normal text-on-surface-variant">USD</span>
           </span>
         </div>
       </div>
@@ -55,7 +55,7 @@ export const ClientVaultHealthWidget: React.FC = () => {
 
       <button
         type="button"
-        onClick={() => toast.info('All payments are covered by 100% Banglance escrow protection guarantee.')}
+        onClick={() => toast.info('All payments are covered by 100% Meridian USD escrow protection guarantee.')}
         className="w-full px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-colors flex items-center justify-center gap-2 border border-outline-variant/30 shadow-sm"
       >
         <span className="material-symbols-outlined text-[16px]">info</span>

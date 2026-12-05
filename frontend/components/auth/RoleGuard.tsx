@@ -1,20 +1,30 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Loader2, ShieldAlert } from 'lucide-react';
+import { authApi } from '@/features/auth/api/authApi';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { resolveAccountType, type AccountType, type UserRole } from '@/types/user';
 
 interface RoleGuardProps {
-  allowedRoles: ('CLIENT' | 'FREELANCER' | 'ADMIN')[];
+  allowedRoles?: UserRole[];
+  allowedAccountTypes?: AccountType[];
   children: React.ReactNode;
   fallbackRedirect?: string;
 }
 
-export function RoleGuard({ allowedRoles, children, fallbackRedirect }: RoleGuardProps) {
+export function RoleGuard({
+  allowedRoles,
+  allowedAccountTypes,
+  children,
+  fallbackRedirect,
+}: RoleGuardProps) {
   const router = useRouter();
-  const { user, isAuthenticated } = useAuthStore();
+  const pathname = usePathname();
+  const { user, isAuthenticated, updateUser, logout } = useAuthStore();
   const [hasMounted, setHasMounted] = useState(false);
+  const [sessionVerified, setSessionVerified] = useState(false);
 
   useEffect(() => {
     setHasMounted(true);
@@ -23,48 +33,72 @@ export function RoleGuard({ allowedRoles, children, fallbackRedirect }: RoleGuar
   useEffect(() => {
     if (!hasMounted) return;
 
-    if (!isAuthenticated) {
-      router.replace('/login');
+    let active = true;
+
+    const verify = async () => {
+      try {
+        // Hydrate / validate active session via access+refresh token cookies or bearer token
+        const me = await authApi.getMe();
+        if (!active) return;
+        if (me?.id) {
+          updateUser(me);
+          setSessionVerified(true);
+        } else {
+          logout();
+          router.replace(`/login?redirect=${encodeURIComponent(pathname || '/dashboard')}`);
+        }
+      } catch {
+        if (!active) return;
+        logout();
+        router.replace(`/login?redirect=${encodeURIComponent(pathname || '/dashboard')}`);
+      }
+    };
+
+    verify();
+    return () => {
+      active = false;
+    };
+  }, [hasMounted, pathname, router, updateUser, logout]);
+
+  const effectiveAccountType = resolveAccountType(user);
+  const roleAllowed =
+    !allowedRoles?.length || (user?.role ? allowedRoles.includes(user.role) : false);
+  const accountTypeAllowed =
+    !allowedAccountTypes?.length || allowedAccountTypes.includes(effectiveAccountType);
+  const isAuthorized = roleAllowed && accountTypeAllowed;
+
+  useEffect(() => {
+    if (!hasMounted || !sessionVerified) return;
+    if (!isAuthenticated || !user) {
+      router.replace(`/login?redirect=${encodeURIComponent(pathname || '/dashboard')}`);
       return;
     }
-
-    if (user && !allowedRoles.includes(user.role as any)) {
-      if (fallbackRedirect) {
-        router.replace(fallbackRedirect);
-      } else if (user.role === 'CLIENT') {
-        router.replace('/client/jobs');
-      } else if (user.role === 'FREELANCER') {
-        router.replace('/freelancer/dashboard');
-      } else {
-        router.replace('/');
-      }
+    if (!isAuthorized) {
+      router.replace(fallbackRedirect || '/dashboard');
     }
-  }, [hasMounted, isAuthenticated, user, allowedRoles, fallbackRedirect, router]);
+  }, [hasMounted, sessionVerified, isAuthenticated, user, isAuthorized, fallbackRedirect, pathname, router]);
 
-  // Initial SSR / hydration loading skeleton
-  if (!hasMounted) {
+  if (!hasMounted || !sessionVerified) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
         <span className="text-xs text-on-surface-variant animate-pulse font-medium">
-          Verifying security authorization...
+          Verifying secure workspace session...
         </span>
       </div>
     );
   }
 
-  // Not authenticated
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !user) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <span className="text-xs text-on-surface-variant">Redirecting to login...</span>
+        <span className="text-xs text-on-surface-variant">Redirecting to sign in...</span>
       </div>
     );
   }
 
-  // Role mismatch
-  if (user && !allowedRoles.includes(user.role as any)) {
+  if (!isAuthorized) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
         <div className="w-14 h-14 rounded-2xl bg-error/10 text-error flex items-center justify-center mb-4 border border-error/20">
@@ -72,7 +106,7 @@ export function RoleGuard({ allowedRoles, children, fallbackRedirect }: RoleGuar
         </div>
         <h2 className="text-lg font-bold text-on-surface mb-1">Access Restricted</h2>
         <p className="text-xs text-on-surface-variant max-w-sm mb-4">
-          This workspace is strictly reserved for {allowedRoles.join(' / ').toLowerCase()} accounts. Redirecting to your dashboard...
+          This section requires {(allowedAccountTypes || allowedRoles || []).join(' / ').toLowerCase()} permissions. Redirecting to your dashboard...
         </p>
         <Loader2 className="w-5 h-5 text-primary animate-spin" />
       </div>

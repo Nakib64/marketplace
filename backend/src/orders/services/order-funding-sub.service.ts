@@ -1,7 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { DepositProofStatus, MilestoneStatus, MilestoneTrigger, OrderPaymentMethod, OrderStatus } from '@prisma/client';
 import * as crypto from 'node:crypto';
-import { SslCommerzService } from '../../contracts/services/sslcommerz.service.js';
+import { StripeService } from '../../contracts/services/stripe.service.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import type { SubmitDepositProofDto } from '../dto/order-fulfillment.dto.js';
 import { roundMoney } from '../utils/commission-tier.util.js';
@@ -10,10 +10,10 @@ import { roundMoney } from '../utils/commission-tier.util.js';
 export class OrderFundingSubService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly sslCommerz: SslCommerzService,
+    private readonly stripe: StripeService,
   ) {}
 
-  async initiateSslCommerz(buyerOrgId: string, userEmail: string, poId: string) {
+  async initiateStripe(buyerOrgId: string, userEmail: string, poId: string) {
     const po = await this.prisma.purchaseOrder.findUnique({
       where: { id: poId },
       include: { buyerOrg: { select: { legalName: true, tradeName: true } } },
@@ -25,14 +25,14 @@ export class OrderFundingSubService {
     }
 
     const setting = await this.prisma.platformSetting.findUnique({ where: { id: 'default' } });
-    const limit = Number(setting?.sslcommerzMaxLimit ?? 500000);
+    const limit = Number(setting?.stripeMaxLimit ?? 25000);
     if (Number(po.escrowAmount) > limit) {
-      throw new BadRequestException(`Orders over BDT ${limit.toLocaleString()} must use Bank EFT/RTGS proof.`);
+      throw new BadRequestException(`Orders over USD $${limit.toLocaleString()} must use Corporate ACH / SWIFT Wire proof.`);
     }
 
     const tranId = `PO-${po.id.slice(0, 8)}-${Date.now()}`;
-    await this.prisma.purchaseOrder.update({ where: { id: po.id }, data: { sslcommerzTranId: tranId, paymentMethod: OrderPaymentMethod.SSLCOMMERZ } });
-    return this.sslCommerz.initPayment({ tranId, totalAmount: Number(po.escrowAmount), cusName: po.buyerOrg.tradeName || po.buyerOrg.legalName, cusEmail: userEmail });
+    await this.prisma.purchaseOrder.update({ where: { id: po.id }, data: { stripeSessionId: tranId, paymentMethod: OrderPaymentMethod.STRIPE } });
+    return this.stripe.initPayment({ tranId, totalAmount: Number(po.escrowAmount), cusName: po.buyerOrg.tradeName || po.buyerOrg.legalName, cusEmail: userEmail, kind: 'PO', poId: po.id });
   }
 
   async submitDepositProof(buyerOrgId: string, userId: string, poId: string, dto: SubmitDepositProofDto) {

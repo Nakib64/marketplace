@@ -36,9 +36,9 @@ export const ProposalMessageModal: React.FC<ProposalMessageModalProps> = ({
       toast.success(`Message sent to ${proposal.freelancerName}! Opening conversation...`);
       onClose();
       if (res?.conversation?.id) {
-        router.push(`/messages?conversationId=${res.conversation.id}`);
+        router.push(`/dashboard/messages?conversationId=${res.conversation.id}`);
       } else {
-        router.push('/messages');
+        router.push('/dashboard/messages');
       }
     } catch (err: unknown) {
       const errorObj = err as { response?: { data?: { message?: string } } };
@@ -50,8 +50,8 @@ export const ProposalMessageModal: React.FC<ProposalMessageModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-surface-container-low border border-outline-variant/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 text-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-surface/65">
+      <div className="bg-surface-elevated border border-outline rounded-md max-w-lg w-full p-6 flex flex-col gap-4 text-xs">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
           <div className="flex items-center gap-2">
@@ -81,7 +81,7 @@ export const ProposalMessageModal: React.FC<ProposalMessageModalProps> = ({
             <div className="flex items-center gap-2">
               <span className="font-bold text-on-surface truncate">{proposal.freelancerName}</span>
               <span className="text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded font-medium">
-                Bid: ৳{proposal.bidAmount.toLocaleString()} BDT
+                Bid: ${proposal.bidAmount.toLocaleString()} USD
               </span>
             </div>
             <span className="text-[11px] text-on-surface-variant truncate block">

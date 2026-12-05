@@ -36,8 +36,8 @@ export class UpdateB2bPolicyDto {
 
   @Type(() => Number)
   @IsNumber()
-  @Min(1000)
-  sslcommerzMaxLimit: number;
+  @Min(100)
+  stripeMaxLimit: number;
 
   @Type(() => Number)
   @IsInt()
@@ -59,7 +59,7 @@ export class UpdateB2bPolicyDto {
 
   @Type(() => Number)
   @IsNumber()
-  @Min(1000)
+  @Min(100)
   highValuePayoutThreshold: number;
 
   @IsString()

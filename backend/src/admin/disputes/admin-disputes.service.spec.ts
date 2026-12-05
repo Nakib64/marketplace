@@ -173,8 +173,8 @@ describe('Admin Disputes Sub-Services', () => {
   describe('AdminDisputesVerdictsService.resolveSplitSettlement', () => {
     it('should execute proportional split between client refund and freelancer net payout', async () => {
       // Escrow: 1000, 10% fee rate -> platformFee = 100
-      // 40% client refund -> 400 BDT to client
-      // 600 BDT gross to freelancer -> 10% fee on 600 = 60 BDT fee -> 540 BDT net to freelancer
+      // 40% client refund -> $400 USD to client
+      // $600 USD gross to freelancer -> 10% fee on 600 = $60 fee -> $540 USD net to freelancer
       prismaMock.contract.findUnique
         .mockResolvedValueOnce({
           id: 'c-1',

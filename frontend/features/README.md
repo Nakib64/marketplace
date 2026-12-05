@@ -18,7 +18,7 @@ Each subdirectory isolates one business domain with strict layer separation (`ap
 | `contracts/` | Contract details, work submission, approval & milestone actions | [contracts/](./contracts) |
 | `disputes/` | Dispute filing & arbitration status views | [disputes/](./disputes) |
 | `messages/` | Real-time Socket.io conversations & file attachments | [messages/](./messages) |
-| `wallet/` | Available balance, bKash/Nagad payout requests & history | [wallet/](./wallet) |
+| `wallet/` | Available balance, Stripe Connect / ACH / Wire payout requests & history | [wallet/](./wallet) |
 | `transactions/` | Financial ledger & payment activity feed | [transactions/](./transactions) |
 
 For file-size ceilings (`<120 LOC`) and Server/Client leaf conventions, see [docs/frontend/work-patterns.md](../../docs/frontend/work-patterns.md).

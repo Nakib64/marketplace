@@ -31,18 +31,18 @@ describe('SubscriptionsModule, Quotas & Fee Discounts', () => {
   });
 
   it('applies commissionDiscountBps transparently on Purchase Order financials', () => {
-    const base = computePoFinancials(50_000, 0, 0);
-    const pro = computePoFinancials(50_000, 0, 0, undefined, 50); // 5.0% -> 4.5%
+    const base = computePoFinancials(5_000, 0, 0);
+    const pro = computePoFinancials(5_000, 0, 0, undefined, 50); // 5.0% -> 4.5%
     expect(base.rate).toBe(5);
     expect(pro.rate).toBe(4.5);
-    expect(pro.platformFee).toBe(2250);
+    expect(pro.platformFee).toBe(225);
   });
 
   it('upgrades plan atomically via WALLET and fails gracefully on insufficient funds', async () => {
     const prisma: any = {
       subscriptionPlan: {
         count: vi.fn().mockResolvedValue(3),
-        findUnique: vi.fn().mockResolvedValue({ id: 'plan-pro', slug: SubscriptionTierSlug.VERIFIED_PRO, monthlyPrice: 4500, annualPrice: 45000, isActive: true }),
+        findUnique: vi.fn().mockResolvedValue({ id: 'plan-pro', slug: SubscriptionTierSlug.VERIFIED_PRO, monthlyPrice: 49, annualPrice: 490, isActive: true }),
       },
       $transaction: vi.fn((cb: any) =>
         cb({

@@ -1,11 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Landmark, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { cn } from '@/lib/utils';
 import { organizationsApi } from '../api/organizationsApi';
 import { useOrganizationWorkspace } from '../hooks/useOrganizationWorkspace';
 import { CreateOrganizationPrompt } from './CreateOrganizationPrompt';
@@ -23,9 +21,19 @@ export function BankAccountsView() {
   });
   const [saving, setSaving] = useState(false);
 
-  if (!orgQuery.isLoading && !orgQuery.data) {
+  if (orgQuery.isLoading || bankQuery.isLoading) {
     return (
-      <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-6">
+      <div className="max-w-[1040px] mx-auto flex flex-col gap-6 py-4">
+        <div className="h-11 w-full rounded-md bg-surface-secondary animate-pulse" />
+        <div className="h-9 w-64 rounded bg-surface-secondary animate-pulse" />
+        <div className="h-56 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+      </div>
+    );
+  }
+
+  if (!orgQuery.data) {
+    return (
+      <div className="max-w-[1040px] mx-auto flex flex-col gap-6">
         <OrgSettingsNav />
         <CreateOrganizationPrompt />
       </div>
@@ -38,7 +46,14 @@ export function BankAccountsView() {
       setSaving(true);
       await organizationsApi.addBankAccount(form);
       toast.success('Corporate bank account added.');
-      setForm({ bankName: '', branchName: '', accountTitle: '', accountNumber: '', routingNumber: '', isDefault: false });
+      setForm({
+        bankName: '',
+        branchName: '',
+        accountTitle: '',
+        accountNumber: '',
+        routingNumber: '',
+        isDefault: false,
+      });
       invalidateAll();
     } catch {
       toast.error('Failed to add corporate bank account.');
@@ -48,48 +63,143 @@ export function BankAccountsView() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-medium text-[#141413]">Corporate Bank Accounts</h1>
-        <p className="text-xs text-[#63615B] mt-1">Register settlement accounts for EFT/RTGS supplier payouts and corporate refunds.</p>
-      </div>
+    <div className="max-w-[1040px] mx-auto flex flex-col gap-8">
       <OrgSettingsNav />
 
-      <form onSubmit={handleAdd} className="rounded-2xl border border-[#141413]/8 bg-white p-6 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Input label="Bank Name" value={form.bankName} onChange={(e) => setForm({ ...form, bankName: e.target.value })} required placeholder="BRAC Bank PLC" />
-          <Input label="Branch Name" value={form.branchName} onChange={(e) => setForm({ ...form, branchName: e.target.value })} required placeholder="Gulshan Corporate Branch" />
-          <Input label="Account Title" value={form.accountTitle} onChange={(e) => setForm({ ...form, accountTitle: e.target.value })} required />
-          <Input label="Account Number" value={form.accountNumber} onChange={(e) => setForm({ ...form, accountNumber: e.target.value })} required />
-          <Input label="Routing Number" value={form.routingNumber} onChange={(e) => setForm({ ...form, routingNumber: e.target.value })} required />
+      <div className="flex flex-col gap-1">
+        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+          Corporate Bank Accounts
+        </h1>
+        <p className="font-body text-body-md text-on-surface-muted">
+          Register settlement accounts for Corporate ACH &amp; SWIFT Wire supplier payouts and refunds.
+        </p>
+      </div>
+
+      {/* Add Account Form */}
+      <form
+        onSubmit={handleAdd}
+        className="p-6 rounded-md bg-surface-elevated border border-outline grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
+      >
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="bk-name" className="font-label text-label-md text-on-surface">Bank Name *</label>
+          <input
+            id="bk-name"
+            type="text"
+            required
+            value={form.bankName}
+            onChange={(e) => setForm({ ...form, bankName: e.target.value })}
+            placeholder="Column N.A. / JPMorgan Chase"
+            className="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none"
+          />
         </div>
-        <Button type="submit" isLoading={saving}>Add Bank Account</Button>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="bk-branch" className="font-label text-label-md text-on-surface">Branch Name *</label>
+          <input
+            id="bk-branch"
+            type="text"
+            required
+            value={form.branchName}
+            onChange={(e) => setForm({ ...form, branchName: e.target.value })}
+            placeholder="San Francisco Commercial"
+            className="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="bk-title" className="font-label text-label-md text-on-surface">Account Title *</label>
+          <input
+            id="bk-title"
+            type="text"
+            required
+            value={form.accountTitle}
+            onChange={(e) => setForm({ ...form, accountTitle: e.target.value })}
+            placeholder="Meridian Industrial Supply Inc."
+            className="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface focus:border-primary focus:outline-none"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="bk-num" className="font-label text-label-md text-on-surface">Account Number *</label>
+          <input
+            id="bk-num"
+            type="text"
+            required
+            value={form.accountNumber}
+            onChange={(e) => setForm({ ...form, accountNumber: e.target.value })}
+            placeholder="400981204451"
+            className="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface tabular-nums focus:border-primary focus:outline-none"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="bk-route" className="font-label text-label-md text-on-surface">Routing Number *</label>
+          <input
+            id="bk-route"
+            type="text"
+            required
+            value={form.routingNumber}
+            onChange={(e) => setForm({ ...form, routingNumber: e.target.value })}
+            placeholder="121145349"
+            className="h-11 px-3 rounded-sm bg-surface border border-outline text-body-sm text-on-surface tabular-nums focus:border-primary focus:outline-none"
+          />
+        </div>
+        <Button type="submit" isLoading={saving} className="h-11">
+          Add Bank Account
+        </Button>
       </form>
 
-      <div className="space-y-3">
+      {/* Saved Bank Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {(bankQuery.data || []).map((acc) => (
-          <div key={acc.id} className="rounded-2xl border border-[#141413]/8 bg-white p-5 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <Landmark className="w-5 h-5 text-[#1B3B32] mt-0.5" />
-              <div>
-                <p className="text-sm font-semibold text-[#141413]">{acc.bankName} · {acc.branchName}</p>
-                <p className="text-xs text-[#63615B] tabular-figures">{acc.accountTitle} · #{acc.accountNumber} · Routing {acc.routingNumber}</p>
+          <div
+            key={acc.id}
+            className={cn(
+              'p-6 rounded-md bg-surface-elevated flex flex-col justify-between gap-4',
+              acc.isDefault ? 'border-2 border-primary' : 'border border-outline'
+            )}
+          >
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                {acc.isDefault ? (
+                  <span className="font-label text-label-md px-2.5 py-0.5 rounded-full bg-surface-secondary text-primary">
+                    Default
+                  </span>
+                ) : (
+                  <span className="font-label text-label-md text-on-surface-muted">Secondary</span>
+                )}
+                <span
+                  className={cn(
+                    'font-label text-label-md',
+                    acc.isVerified ? 'text-jade-text' : 'text-saffron-text'
+                  )}
+                >
+                  {acc.isVerified ? 'Verified' : 'Pending Audit'}
+                </span>
               </div>
+              <h2 className="font-title text-title-lg text-on-surface">
+                {acc.bankName} — {acc.branchName}
+              </h2>
+              <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
+                {acc.accountTitle} · A/C: {acc.accountNumber} · Routing: {acc.routingNumber}
+              </p>
             </div>
-            <div className="flex items-center gap-2">
-              {acc.isDefault && <Badge variant="primary">Default</Badge>}
-              <Badge variant={acc.isVerified ? 'success' : 'warning'} withDot>
-                {acc.isVerified ? 'Verified' : 'Pending Audit'}
-              </Badge>
-              {!acc.isDefault && (
-                <>
-                  <Button variant="outline" size="sm" onClick={() => organizationsApi.setDefaultBankAccount(acc.id).then(invalidateAll)}>Set Default</Button>
-                  <button type="button" onClick={() => organizationsApi.deleteBankAccount(acc.id).then(invalidateAll)} className="p-2 text-[#63615B] hover:text-[#A63428] cursor-pointer">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </>
-              )}
-            </div>
+
+            {!acc.isDefault && (
+              <div className="flex items-center justify-between gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => organizationsApi.setDefaultBankAccount(acc.id).then(invalidateAll)}
+                  className="px-4 py-2 rounded-full border border-outline text-on-surface font-label text-label-md hover:border-outline-strong transition-colors duration-state-change cursor-pointer"
+                >
+                  Set Default
+                </button>
+                <button
+                  type="button"
+                  onClick={() => organizationsApi.deleteBankAccount(acc.id).then(invalidateAll)}
+                  aria-label="Delete bank account"
+                  className="p-2 rounded-sm text-on-surface-muted hover:text-coral-text cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            )}
           </div>
         ))}
       </div>

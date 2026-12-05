@@ -1,9 +1,9 @@
-import { UserRole } from '@/types/user';
+import { AccountType, UserRole } from '@/types/user';
 
 export interface RegisterPayload {
   email: string;
   password: string;
-  role: UserRole;
+  role: UserRole | 'BUYER' | 'SUPPLIER';
 }
 
 export interface LoginPayload {
@@ -17,6 +17,7 @@ export interface AuthSuccessResponse {
     id: string;
     email: string;
     role: UserRole;
+    accountType?: AccountType;
     isEmailVerified: boolean;
     createdAt?: string;
   };

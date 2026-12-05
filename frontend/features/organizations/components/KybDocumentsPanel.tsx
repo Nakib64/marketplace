@@ -1,9 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Eye, FileCheck2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge } from '@/components/ui/Badge';
+import { cn } from '@/lib/utils';
 import { organizationsApi } from '../api/organizationsApi';
 import type { KybDocumentItem } from '../types/organization.types';
 import { KybUploadForm } from './KybUploadForm';
@@ -37,57 +36,66 @@ export function KybDocumentsPanel({
   };
 
   return (
-    <div className="rounded-2xl border border-[#141413]/8 bg-white p-6 space-y-6">
-      <div className="space-y-1">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8B6B43]">
-          KYB Compliance Vault
-        </p>
-        <h3 className="font-serif text-2xl font-medium text-[#141413]">Verification Documents</h3>
+    <section className="p-6 rounded-md border border-outline bg-surface-elevated flex flex-col gap-5">
+      <div className="flex flex-col gap-1">
+        <p className="font-label text-label-sm uppercase text-coral-text">KYB COMPLIANCE VAULT</p>
+        <h2 className="font-headline text-headline-sm text-on-surface">KYB Compliance Dossier</h2>
       </div>
 
       <KybUploadForm onSubmitted={onChanged} />
 
-      <div className="divide-y divide-[#141413]/8">
+      <div className="flex flex-col divide-y divide-outline">
         {documents.map((doc) => (
-          <div key={doc.id} className="py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div key={doc.id} className="py-3.5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <FileCheck2 className="w-4 h-4 text-[#1B3B32]" />
-              <div>
-                <p className="text-sm font-medium text-[#141413]">{doc.title}</p>
-                <p className="text-xs text-[#63615B]">
+              <span className="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">description</span>
+              <div className="flex flex-col">
+                <span className="font-title text-title-md text-on-surface">{doc.title}</span>
+                <span className="font-body text-body-sm text-on-surface-muted">
                   {doc.docType} {doc.documentNumber ? `· ${doc.documentNumber}` : ''}
-                </p>
+                </span>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Badge variant={doc.status === 'VERIFIED' ? 'success' : doc.status === 'REJECTED' ? 'danger' : 'warning'} withDot>
+            <div className="flex items-center gap-2.5">
+              <span
+                className={cn(
+                  'font-label text-label-md px-2.5 py-0.5 rounded-full',
+                  doc.status === 'VERIFIED'
+                    ? 'bg-jade-tint text-jade-text'
+                    : doc.status === 'REJECTED'
+                      ? 'bg-coral-tint text-coral-text'
+                      : 'bg-saffron-tint text-saffron-text'
+                )}
+              >
                 {doc.status}
-              </Badge>
+              </span>
               <button
                 type="button"
                 onClick={() => handlePreview(doc.id)}
                 aria-label="Preview document"
-                className="p-1.5 text-[#63615B] hover:text-[#141413] cursor-pointer"
+                className="p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface cursor-pointer"
               >
-                <Eye className="w-4 h-4" />
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
               </button>
               {doc.status !== 'VERIFIED' && (
                 <button
                   type="button"
                   onClick={() => handleDelete(doc.id)}
                   aria-label="Remove document"
-                  className="p-1.5 text-[#63615B] hover:text-[#A63428] cursor-pointer"
+                  className="p-1.5 rounded-sm text-on-surface-muted hover:text-coral-text cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                 </button>
               )}
             </div>
           </div>
         ))}
         {documents.length === 0 && (
-          <p className="py-4 text-xs text-[#63615B]">No KYB documents submitted yet.</p>
+          <p className="py-4 font-body text-body-sm text-on-surface-muted">
+            No KYB documents submitted yet.
+          </p>
         )}
       </div>
-    </div>
+    </section>
   );
 }

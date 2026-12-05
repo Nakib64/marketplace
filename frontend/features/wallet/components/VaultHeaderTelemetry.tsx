@@ -16,7 +16,7 @@ export const VaultHeaderTelemetry: React.FC<VaultHeaderTelemetryProps> = ({
     <div className="flex flex-col gap-4 mb-6">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap text-xs text-on-surface-variant font-medium">
-        <Link href="/client/jobs" className="hover:text-on-surface transition-colors">Workspace</Link>
+        <Link href="/dashboard" className="hover:text-on-surface transition-colors">Workspace</Link>
         <span>/</span>
         <span className="text-on-surface font-semibold">Payments &amp; Balances</span>
       </nav>

@@ -2,11 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, Loader2, ArrowLeft, KeyRound, CheckCircle2 } from 'lucide-react';
+import { Loader2, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { authApi } from '../api/authApi';
 import { BrandThemeLogo } from '@/components/ui/BrandThemeLogo';
+import { BRAND } from '@/lib/brand';
+import { STUDIO_MEDIA } from '@/features/home/data/b2bShowcaseData';
+import { cn } from '@/lib/utils';
 
 export function ForgotPasswordView() {
   const router = useRouter();
@@ -31,6 +35,8 @@ export function ForgotPasswordView() {
     }
   }, [searchParams]);
 
+  const currentStage = isDone ? 3 : step;
+
   const handleRequestCode = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !email.includes('@')) {
@@ -42,8 +48,9 @@ export function ForgotPasswordView() {
       const res = await authApi.forgotPassword({ email });
       toast.success(res.message || 'Password reset code sent. Check your inbox.');
       setStep(2);
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || 'Failed to request reset code. Please try again.');
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      toast.error(msg || 'Failed to request reset code. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -72,188 +79,323 @@ export function ForgotPasswordView() {
       setIsDone(true);
       setTimeout(() => {
         router.push('/login');
-      }, 1500);
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || 'Failed to reset password. Check your code.');
+      }, 1800);
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      toast.error(msg || 'Failed to reset password. Check your code.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="flex flex-col h-full bg-white">
-      {/* Top Header Banner */}
-      <div className="relative bg-gradient-to-r from-[#14a800] to-[#108a00] text-white pt-8 pb-12 px-6 sm:px-8 text-center rounded-t-3xl md:rounded-tr-none">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-          {isDone ? 'Password Updated !' : step === 1 ? 'Reset Password' : 'Create New Password'}
-        </h2>
-        <p className="text-xs sm:text-sm text-emerald-50/90 mt-1 font-normal">
-          {isDone
-            ? 'Your password has been changed successfully'
-            : step === 1
-            ? 'Enter your email to receive a 6-character reset code'
-            : 'Enter the 6-character code and your new password'}
-        </p>
+    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen bg-surface">
+      {/* Left (5 cols): Live 3-Stage Recovery Timeline */}
+      <section className="hidden lg:flex lg:col-span-5 bg-dark-surface text-on-dark-surface relative overflow-hidden flex-col justify-between p-12">
+        <Image
+          src={STUDIO_MEDIA.alloyFactory}
+          alt="Precision Industrial Facility"
+          fill
+          priority
+          sizes="42vw"
+          className="object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/85 to-dark-surface/75" />
 
-        {/* Overlapping Floating Brand Circular Emblem */}
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-1/2 z-10">
-          <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white shadow-md border-2 border-emerald-100 flex items-center justify-center p-2.5 transition-transform hover:scale-105">
-            <BrandThemeLogo className="w-9 h-9 sm:w-10 sm:h-10" />
+        <div className="relative z-10 flex items-center gap-3">
+          <Link href="/" className="inline-flex items-center gap-3">
+            <BrandThemeLogo className="w-[30px] h-[30px]" />
+            <span className="font-headline text-headline-sm tracking-widest uppercase text-on-dark-surface">
+              {BRAND.name}
+            </span>
+          </Link>
+        </div>
+
+        <div className="relative z-10 flex flex-col gap-8 my-auto py-10">
+          <div className="flex flex-col gap-2">
+            <p className="font-label text-label-sm uppercase text-coral">CREDENTIAL RECOVERY</p>
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-surface text-balance">
+              Three-stage verified password reset.
+            </h2>
+          </div>
+
+          <div className="border-y border-dark-outline divide-y divide-dark-outline">
+            {[
+              {
+                num: '01',
+                title: 'Request Reset Code',
+                desc: 'Dispatch a 6-character token to your corporate inbox.',
+              },
+              {
+                num: '02',
+                title: 'Verify Token & Set Password',
+                desc: 'Confirm code X8K2N9 and choose an 8+ character key.',
+              },
+              {
+                num: '03',
+                title: 'Access Restored',
+                desc: 'Return to your procurement desk immediately.',
+              },
+            ].map((stage, idx) => {
+              const active = currentStage === idx + 1;
+              return (
+                <div
+                  key={stage.num}
+                  className={cn(
+                    'py-4 pl-4 border-l-2 flex items-start gap-4 transition-colors duration-state-change',
+                    active ? 'border-coral' : 'border-transparent'
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'font-label text-label-md tabular-nums pt-0.5',
+                      active ? 'text-coral' : 'text-on-dark-muted'
+                    )}
+                  >
+                    {stage.num}
+                  </span>
+                  <div>
+                    <p
+                      className={cn(
+                        'font-title text-title-md',
+                        active ? 'text-on-dark-surface' : 'text-on-dark-muted'
+                      )}
+                    >
+                      {stage.title}
+                    </p>
+                    <p className="font-body text-body-sm text-on-dark-muted">{stage.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </div>
 
-      {/* Form Body */}
-      <div className="pt-12 pb-8 px-6 sm:px-10 flex-1 flex flex-col justify-between">
-        {isDone ? (
-          <div className="text-center py-8 space-y-4">
-            <div className="mx-auto w-12 h-12 rounded-full bg-emerald-50 text-[#14a800] flex items-center justify-center">
-              <CheckCircle2 className="w-7 h-7" />
-            </div>
-            <h3 className="text-base font-bold text-slate-800">Password Changed Successfully</h3>
-            <p className="text-xs text-slate-500 max-w-xs mx-auto">
-              Redirecting you to the sign in page in a moment...
-            </p>
-            <Link
-              href="/login"
-              className="inline-block mt-2 px-6 py-2.5 rounded-lg bg-[#14a800] hover:bg-[#108a00] text-white text-xs font-semibold shadow-sm transition-colors"
+        <p className="relative z-10 font-body text-body-sm text-on-dark-muted">
+          Active escrow POs remain locked and unaffected during reset.
+        </p>
+      </section>
+
+      {/* Right (7 cols): Multi-Step Recovery Canvas */}
+      <section className="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-surface">
+        <header className="flex items-center justify-between gap-4">
+          <Link href="/" className="inline-flex items-center gap-2.5 lg:hidden">
+            <BrandThemeLogo className="w-7 h-7" />
+            <span className="font-headline text-headline-sm tracking-widest uppercase text-on-surface">
+              {BRAND.name}
+            </span>
+          </Link>
+          <Link
+            href="/login"
+            className="font-label text-label-md text-on-surface-muted hover:text-on-surface ml-auto"
+          >
+            ← Back to Sign In
+          </Link>
+        </header>
+
+        <div className="w-full max-w-md mx-auto py-12 flex flex-col gap-8">
+          <div className="flex flex-wrap items-center gap-3 border-b border-outline pb-4">
+            <button
+              type="button"
+              onClick={() => !isDone && setStep(1)}
+              className={cn(
+                'font-label text-label-md tabular-nums cursor-pointer',
+                currentStage === 1 ? 'text-primary' : 'text-on-surface-muted'
+              )}
             >
-              Sign In Now
-            </Link>
+              01 Email
+            </button>
+            <span className="text-outline-strong">/</span>
+            <button
+              type="button"
+              onClick={() => !isDone && email && setStep(2)}
+              className={cn(
+                'font-label text-label-md tabular-nums cursor-pointer',
+                currentStage === 2 ? 'text-primary' : 'text-on-surface-muted'
+              )}
+            >
+              02 Code &amp; Password
+            </button>
+            <span className="text-outline-strong">/</span>
+            <span
+              className={cn(
+                'font-label text-label-md tabular-nums',
+                currentStage === 3 ? 'text-primary' : 'text-on-surface-muted'
+              )}
+            >
+              03 Confirmed
+            </span>
           </div>
-        ) : step === 1 ? (
-          <form onSubmit={handleRequestCode} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="reset-email">
-                Account Email Address
-              </label>
-              <input
-                id="reset-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@example.com"
-                required
-                autoFocus
-                className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#14a800] focus:ring-1 focus:ring-[#14a800] transition-colors bg-white"
-              />
-            </div>
 
-            <div className="pt-2">
+          {isDone ? (
+            <section className="flex flex-col gap-6">
+              <div className="flex flex-col gap-3">
+                <span className="w-12 h-12 rounded-full bg-jade-tint border border-jade/25 text-jade-text inline-flex items-center justify-center">
+                  <CheckCircle2 className="w-6 h-6" />
+                </span>
+                <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                  Password Changed Successfully
+                </h2>
+                <p className="font-body text-body-md text-on-surface-muted">
+                  Your corporate credentials have been updated. You can now sign in with your new
+                  password.
+                </p>
+              </div>
+              <Link
+                href="/login"
+                className="w-full text-center rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change"
+              >
+                <span className="font-label text-label-lg">Return to Sign In →</span>
+              </Link>
+            </section>
+          ) : step === 1 ? (
+            <form onSubmit={handleRequestCode} className="flex flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <p className="font-label text-label-sm uppercase text-coral-text">
+                  STEP 01 · EMAIL REQUEST
+                </p>
+                <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                  Reset your password
+                </h1>
+                <p className="font-body text-body-md text-on-surface-muted">
+                  Enter your registered corporate email to receive a 6-character reset code.
+                </p>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="fp-email" className="font-label text-label-md text-on-surface">
+                  Work Email
+                </label>
+                <input
+                  id="fp-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="procurement@savoyknit.com.bd"
+                  required
+                  autoFocus
+                  className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-0"
+                />
+              </div>
               <button
                 type="submit"
                 disabled={isLoading || !email}
-                className="w-full h-11 rounded-lg bg-[#14a800] hover:bg-[#108a00] text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change inline-flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Sending Code...</span>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span className="font-label text-label-lg">Sending Code...</span>
                   </>
                 ) : (
-                  <span>Send Reset Code</span>
+                  <span className="font-label text-label-lg">Send Reset Code →</span>
                 )}
               </button>
-            </div>
-          </form>
-        ) : (
-          <form onSubmit={handleResetPassword} className="space-y-3.5">
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-700">Verification Code</label>
-                <span className="text-[11px] text-slate-400">6 characters</span>
+            </form>
+          ) : (
+            <form onSubmit={handleResetPassword} className="flex flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <p className="font-label text-label-sm uppercase text-coral-text">
+                  STEP 02 · VERIFY &amp; UPDATE
+                </p>
+                <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                  Enter reset code
+                </h2>
+                <p className="font-body text-body-md text-on-surface-muted">
+                  Enter the 6-character code and set your new password.
+                </p>
               </div>
-              <div className="relative">
-                <input
-                  type="text"
-                  maxLength={6}
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  placeholder="e.g. X8K2N9"
-                  autoFocus
-                  required
-                  className="w-full h-11 px-3.5 text-center text-base font-bold tracking-[0.25em] uppercase rounded-lg border border-slate-200 text-slate-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-[#14a800] focus:ring-1 focus:ring-[#14a800] transition-colors bg-white"
-                />
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="fp-code" className="font-label text-label-md text-on-surface">
+                    Reset Code
+                  </label>
+                  <input
+                    id="fp-code"
+                    type="text"
+                    maxLength={6}
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.toUpperCase())}
+                    placeholder="e.g. X8K2N9"
+                    autoFocus
+                    required
+                    className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-title-md font-title uppercase tracking-widest text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="fp-pw" className="font-label text-label-md text-on-surface">
+                    New Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="fp-pw"
+                      type={showPassword ? 'text' : 'password'}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="Minimum 8 characters"
+                      required
+                      className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 pr-11 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-0"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                        {showPassword ? 'visibility_off' : 'visibility'}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="fp-pw-confirm"
+                    className="font-label text-label-md text-on-surface"
+                  >
+                    Confirm New Password
+                  </label>
+                  <input
+                    id="fp-pw-confirm"
+                    type={showPassword ? 'text' : 'password'}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Repeat new password"
+                    required
+                    className="w-full rounded-sm border border-outline-strong bg-surface-elevated px-4 py-3 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-0"
+                  />
+                </div>
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">New Password</label>
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="Min. 8 characters"
-                  required
-                  className="w-full h-11 pl-3.5 pr-10 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#14a800] focus:ring-1 focus:ring-[#14a800] transition-colors bg-white"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Confirm New Password</label>
-              <input
-                type={showPassword ? 'text' : 'password'}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter new password"
-                required
-                className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#14a800] focus:ring-1 focus:ring-[#14a800] transition-colors bg-white"
-              />
-            </div>
-
-            <div className="pt-2 space-y-2">
               <button
                 type="submit"
                 disabled={isLoading || code.length < 6 || newPassword.length < 8}
-                className="w-full h-11 rounded-lg bg-[#14a800] hover:bg-[#108a00] text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 hover:bg-primary-hover transition-colors duration-state-change inline-flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Resetting Password...</span>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span className="font-label text-label-lg">Updating...</span>
                   </>
                 ) : (
-                  <>
-                    <KeyRound className="w-4 h-4" />
-                    <span>Save New Password</span>
-                  </>
+                  <span className="font-label text-label-lg">Update Password →</span>
                 )}
               </button>
-
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="w-full flex items-center justify-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 transition-colors pt-1 cursor-pointer font-medium"
+                className="font-label text-label-md text-on-surface-muted hover:text-on-surface text-center cursor-pointer"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Request another code</span>
+                Request another code
               </button>
-            </div>
-          </form>
-        )}
-
-        {/* Bottom Prompts & Copyright */}
-        <div className="pt-8">
-          <div className="text-center text-xs text-slate-600">
-            Remember your password ?{' '}
-            <Link href="/login" className="font-semibold text-[#14a800] hover:underline">
-              Sign in
-            </Link>
-          </div>
-          <p className="text-[11px] text-slate-400 text-center mt-3">
-            © 2026 Banglance
-          </p>
+            </form>
+          )}
         </div>
-      </div>
+
+        <footer className="flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+          <span>© {new Date().getFullYear()} {BRAND.legalName}</span>
+          <Link href="/register" className="hover:text-on-surface">
+            Create Account
+          </Link>
+        </footer>
+      </section>
     </div>
   );
 }

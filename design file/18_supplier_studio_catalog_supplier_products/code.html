@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Studio Product Catalog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB5',
+        'on-primary': '#FFFFFF',
+        'surface': '#FCFCFD',
+        'surface-elevated': '#FFFFFF',
+        'surface-secondary': '#F3F5F8',
+        'on-surface': '#121524',
+        'on-surface-muted': '#52586B',
+        'outline': '#E4E7EE',
+        'outline-strong': '#C7CDD8',
+        'dark-surface': '#121524',
+        'dark-surface-elevated': '#1C2136',
+        'on-dark-surface': '#FFFFFF',
+        'on-dark-muted': '#B4BAC9',
+        'dark-outline': '#2A3047',
+        'coral': '#E85D3F',
+        'coral-text': '#B93B21',
+        'coral-tint': '#FDECE7',
+        'on-coral': '#232323',
+        'jade': '#0F9D68',
+        'jade-text': '#0A784E',
+        'jade-tint': '#E4F7EF',
+        'on-jade': '#232323',
+        'saffron': '#E59500',
+        'saffron-text': '#945C00',
+        'saffron-tint': '#FEF4DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-xs': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex flex-col justify-between w-[76px] hover:w-[256px] group/sidebar shrink-0 bg-surface-elevated border-r border-outline min-h-[1024px] sticky top-0 z-40 transition-[width] duration-state-change overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 py-5">
+        <a href="../storefront-landing-vibrant-matte/PublicStorefrontLandingVibrantMatte.html" class="px-5 flex items-center gap-3 whitespace-nowrap">
+          <svg width="32" height="32" viewBox="0 0 30 30" fill="none" class="shrink-0" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#254EDB"></rect><path d="M8 21V9L15 16L22 9V21" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="15" cy="21" r="1.75" fill="#E85D3F"></circle></svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest uppercase text-on-surface opacity-0 group-hover/sidebar:opacity-100">MERIDIAN</span>
+        </a>
+        <nav aria-label="Workspace Navigation" class="flex flex-col gap-5 px-3">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-3 py-1 opacity-0 group-hover/sidebar:opacity-100 whitespace-nowrap">Workspace</span>
+            <a href="../workspace-buyer-rfqs/BuyerRfqs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">request_quote</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Buyer RFQs</span>
+            </a>
+            <a href="../workspace-orders/OrdersLedger.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Purchase Orders</span>
+            </a>
+            <a href="../workspace-supplier-products/SupplierProducts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-dark-surface text-on-dark-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Supplier SKUs</span>
+            </a>
+            <a href="../workspace-wallet/OrgWallet.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Org Treasury</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline">
+        <a href="../auth-login/Login.html" class="flex items-center gap-3 px-3 py-2 rounded-sm text-coral-text hover:bg-coral-tint whitespace-nowrap">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg opacity-0 group-hover/sidebar:opacity-100">Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 px-5 lg:px-10 py-8 lg:py-10">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-outline">
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-coral-text">SUPPLIER FACTORY SHOWROOM</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Studio Product Catalog
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Manage active factory-direct SKUs, bulk MOQ price brackets, and showroom visibility.
+            </p>
+          </div>
+          <a href="../workspace-supplier-product-new/SupplierProductNew.html" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 hover:bg-primary-hover shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">+ Publish Studio SKU</span>
+          </a>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="rounded-md bg-surface-elevated border border-outline overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw3KWBIc_LGxPKXZqFQPb-ln5YNLX-nf9G72l1qPi7I2Zv3L_iUMb-B3kj1b4sWq23UYD3STi_WJa-5uCQYqtiDq1_WRJhQR_jt3_PQPIDlAMQSA6me8VU1IVqbNF0w2NG21nHIBxiJyNv3rduWqWYA5eYJ39V5vKU_3bbKKqeYFiK44MmYkwXTFyD2ie-xH5xKQDzL4ZGehUOKCtsdNNOqrbs3XGbWawkWB2OA4l-JjwrI9LScdh7P-QumpY" alt="5-Ply Export Kraft Master Carton" class="w-full h-48 object-cover border-b border-outline">
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-surface-secondary border border-outline tabular-nums">SKU-KRF-501</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-jade-tint text-jade-text">Active</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">5-Ply Export Kraft Master Carton</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">MOQ 500 pcs · ৳42 – ৳58 / pc</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-outline">
+                <a href="../workspace-supplier-product-new/SupplierProductNew.html" class="text-primary hover:underline"><span data-design-text-token="label-md" class="font-label text-label-md">Edit SKU</span></a>
+                <button type="button" class="text-on-surface-muted hover:text-coral-text" aria-label="Delete SKU"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-elevated border border-outline overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA60LzHefm2lH5k2F4FpeiXkN5uMwADv2AIXCnsneJh-ftsHhacIPY_RqBRRedFpgda1KBInq1bgy3CdGmrWXiBIcpKyB18BEcoZtKEkot6dcaI8IKKzwlpD21064zRBuqB53RJHICO9pWIFPyp0ujDxmCGhpcfmMj8jSvq8_85syNWcE42bMUvSefF23N6Vl81zpm1JE5FwVnDqXUOOBDM6wWxhCWfzZajegd060udWjfc6F7xlHKI56A" alt="SS316L Flange Hex Bolts" class="w-full h-48 object-cover border-b border-outline">
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-surface-secondary border border-outline tabular-nums">SKU-SS-316</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-jade-tint text-jade-text">Active</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SS316L Flange Hex Bolts (M12)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">MOQ 2,000 pcs · ৳16 – ৳24 / pc</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-outline">
+                <a href="../workspace-supplier-product-new/SupplierProductNew.html" class="text-primary hover:underline"><span data-design-text-token="label-md" class="font-label text-label-md">Edit SKU</span></a>
+                <button type="button" class="text-on-surface-muted hover:text-coral-text" aria-label="Delete SKU"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-elevated border border-outline overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4kixRECHiz3Ixh4R3TkC5U3VW_VbRC0qyv3cQOcVQlU5_gJ0HLY3tpVD8NWsgIByTmVugf2VbwlTlCD8WcyOa0LTsriXFSiqeLFHFUQL4_R0DNdQ9qyRv2pvzOEMlW0mLgbrI9Lv9prVP-t8_JuqJaR1951_8MIWNSnQxLBBKutO0poSVU1RY40FPJ_Z2Ey8LhRbZpcP0u9cn7yXf_AFSw7s-AGzo1q3oPNUisCSiXUu2ENTi5MAOuwrf" alt="Biodegradable LDPE Poly Mailers" class="w-full h-48 object-cover border-b border-outline">
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-surface-secondary border border-outline tabular-nums">SKU-PLY-060</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-surface-secondary text-on-surface-muted">Archived</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Biodegradable LDPE Poly Mailers</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">MOQ 10,000 pcs · ৳5.50 – ৳7.20 / pc</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-outline">
+                <a href="../workspace-supplier-product-new/SupplierProductNew.html" class="text-primary hover:underline"><span data-design-text-token="label-md" class="font-label text-label-md">Edit SKU</span></a>
+                <button type="button" class="text-on-surface-muted hover:text-coral-text" aria-label="Delete SKU"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

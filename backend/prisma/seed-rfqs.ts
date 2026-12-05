@@ -9,7 +9,7 @@ const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) })
 
 async function main() {
   const buyerOrg =
-    (await prisma.organization.findFirst({ where: { slug: 'chaldal-tech-ventures' } })) ||
+    (await prisma.organization.findFirst({ where: { slug: 'savoy-knitwear-apparel' } })) ||
     (await prisma.organization.findFirst({ where: { type: { in: ['BUYER', 'BOTH'] } } }));
   const member = buyerOrg
     ? await prisma.organizationMember.findFirst({ where: { organizationId: buyerOrg.id } })
@@ -30,8 +30,8 @@ async function main() {
       slug: 'q1-export-packaging-fastener-boq',
       title: 'Q1 Export Corrugated & Fastener Replenishment',
       categoryId: pkgCat?.id || null,
-      deliveryCity: 'Dhaka',
-      deliveryAddress: 'Plot 14, Savar EPZ Logistics Hub, Dhaka',
+      deliveryCity: 'Newark, NJ',
+      deliveryAddress: 'Port Newark Logistics Corridor, Bldg 18, Newark, NJ',
       incoterms: Incoterms.EXW,
       bidDeadline: new Date(Date.now() + 10 * 86400_000),
       deliveryDeadline: new Date(Date.now() + 25 * 86400_000),
@@ -44,7 +44,7 @@ async function main() {
           specifications: '450x350x300 mm, BC Flute, moisture-sealed export liner',
           quantity: 2500,
           unitOfMeasure: 'pc',
-          targetUnitPrice: 45,
+          targetUnitPrice: 0.64,
           sortOrder: 0,
         },
         {
@@ -54,7 +54,7 @@ async function main() {
           specifications: 'DIN 933 M10x45mm A4-80 stainless steel with batch certificate',
           quantity: 4000,
           unitOfMeasure: 'set',
-          targetUnitPrice: 22,
+          targetUnitPrice: 0.24,
           sortOrder: 1,
         },
       ],
@@ -64,8 +64,8 @@ async function main() {
       slug: 'combed-organic-twill-spring-lot',
       title: 'Combed Organic Cotton Twill Lot — Spring Production',
       categoryId: txtCat?.id || null,
-      deliveryCity: 'Gazipur',
-      deliveryAddress: 'Konabari Industrial Park, Gate 3, Gazipur',
+      deliveryCity: 'Long Beach, CA',
+      deliveryAddress: 'Pacific Trade Distribution Center, Gate 3, Long Beach, CA',
       incoterms: Incoterms.FOB,
       bidDeadline: new Date(Date.now() + 14 * 86400_000),
       deliveryDeadline: new Date(Date.now() + 35 * 86400_000),
@@ -78,7 +78,7 @@ async function main() {
           specifications: '58 inch width, reactive vat dyed Olive & Ecru shades',
           quantity: 1800,
           unitOfMeasure: 'yd',
-          targetUnitPrice: 295,
+          targetUnitPrice: 3.95,
           sortOrder: 0,
         },
       ],
@@ -87,7 +87,9 @@ async function main() {
 
   for (const t of tenders) {
     const existing = await prisma.rfq.findUnique({ where: { slug: t.slug } });
-    if (existing) continue;
+    if (existing) {
+      await prisma.rfq.delete({ where: { id: existing.id } });
+    }
     await prisma.rfq.create({
       data: {
         rfqNumber: t.rfqNumber,

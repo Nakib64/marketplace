@@ -22,9 +22,9 @@ export const ProposalHeaderTelemetry: React.FC<ProposalHeaderTelemetryProps> = (
     <div className="flex flex-col gap-2 mb-6">
       {/* Breadcrumb Hierarchy */}
       <div className="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium flex-wrap">
-        <Link href="/client/jobs" className="hover:text-on-surface transition-colors">Client Workspace</Link>
+        <Link href="/dashboard/jobs" className="hover:text-on-surface transition-colors">Client Workspace</Link>
         <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-        <Link href="/client/jobs" className="hover:text-on-surface transition-colors">My Job Postings</Link>
+        <Link href="/dashboard/jobs" className="hover:text-on-surface transition-colors">My Job Postings</Link>
         <span className="material-symbols-outlined text-[14px]">chevron_right</span>
         <span className=" text-on-surface truncate max-w-xs">
           {jobTitle} (#{jobId.slice(0, 8)})
@@ -48,7 +48,7 @@ export const ProposalHeaderTelemetry: React.FC<ProposalHeaderTelemetryProps> = (
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container">
             <span className="text-xs text-on-surface-variant">Budget:</span>
-            <span className="text-xs text-on-surface font-semibold">৳{budget.toLocaleString()} BDT</span>
+            <span className="text-xs text-on-surface font-semibold">${budget.toLocaleString()} USD</span>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant">
             <span className="material-symbols-outlined text-[16px] text-primary">verified_user</span>
