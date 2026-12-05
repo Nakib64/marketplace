@@ -4,7 +4,7 @@ import { OrderDisputesSection } from '@/components/disputes/OrderDisputesSection
 import { Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Dispute Arbitration Court | Banglance Admin',
+  title: 'Dispute Arbitration Court | Meridian Admin',
   description: 'Impartial third-party dispute mediation, contract inspection, and escrow verdict resolution.',
 };
 

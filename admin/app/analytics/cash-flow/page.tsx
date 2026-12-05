@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { CashFlowAnalyticsDashboard } from '@/components/analytics/CashFlowAnalyticsDashboard';
 
 export const metadata: Metadata = {
-  title: 'Cash Flow & Vault Analytics | Banglance Admin',
+  title: 'Cash Flow & Vault Analytics | Meridian Admin',
   description: 'Escrow deposits, talent disbursements, platform fee realization, and vault solvency.',
 };
 

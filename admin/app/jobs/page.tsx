@@ -3,7 +3,7 @@ import { JobsDirectoryTable } from '@/components/jobs/JobsDirectoryTable';
 import { Briefcase } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Job Moderation & Proposals | Banglance Admin',
+  title: 'Job Moderation & Proposals | Meridian Admin',
   description: 'Moderate job postings, review proposals, adjust budgets, and handle job reports.',
 };
 

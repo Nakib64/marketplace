@@ -3,7 +3,7 @@ import { FileCheck } from 'lucide-react';
 import { AdminDepositProofsView } from '@/components/orders/AdminDepositProofsView';
 
 export const metadata: Metadata = {
-  title: 'Bank Deposit Proofs | Banglance Admin',
+  title: 'Bank Deposit Proofs | Meridian Admin',
   description: 'Verify EFT, RTGS, and corporate cheque bank slips to atomically fund Purchase Order escrow.',
 };
 

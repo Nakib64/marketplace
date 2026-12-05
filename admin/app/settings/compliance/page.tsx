@@ -4,7 +4,7 @@ import { ComplianceKycForm } from '@/components/settings/ComplianceKycForm';
 import { FileCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'KYC, AML & Statutory Compliance | Banglance Admin',
+  title: 'KYC, AML & Statutory Compliance | Meridian Admin',
   description: 'Identity verification thresholds, anti-money laundering velocity sentinels, and NBR tax withholding.',
 };
 

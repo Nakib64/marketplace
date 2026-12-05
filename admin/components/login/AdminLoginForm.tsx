@@ -95,7 +95,7 @@ export function AdminLoginForm() {
           {is2FAStep ? 'Two-Factor Auth' : 'Welcome Back !'}
         </h2>
         <p className="text-xs sm:text-sm text-emerald-50/90 mt-1 font-normal">
-          {is2FAStep ? 'Enter 6-digit authenticator code' : 'Sign in to continue to Banglance Admin'}
+          {is2FAStep ? 'Enter 6-digit authenticator code' : 'Sign in to continue to Meridian Admin'}
         </p>
 
         {/* Overlapping Floating Brand Circular Emblem */}
@@ -282,12 +282,12 @@ export function AdminLoginForm() {
         <div className="pt-8">
           <div className="text-center text-xs text-slate-600">
             Protected System •{' '}
-            <Link href="http://ad-banglance.saasfactry.com" className="font-semibold text-[#14a800] hover:underline">
+            <Link href={process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'} className="font-semibold text-[#14a800] hover:underline">
               Marketplace
             </Link>
           </div>
           <p className="text-[11px] text-slate-400 text-center mt-3">
-            © 2026 Banglance Admin Console
+            © 2026 Meridian Admin Console
           </p>
         </div>
       </div>

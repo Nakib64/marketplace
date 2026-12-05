@@ -20,3 +20,8 @@ The following matrix documents every environment variable required for productio
 | `FRONTEND_URL` | Allowed origin for CORS & cookie policies | `https://marketplace.com` | Medium | On DNS change |
 | `MAIL_HOST` | SMTP server hostname | `smtp.postmarkapp.com` / `smtp.sendgrid.net` | Medium | Annual |
 | `MAIL_USER` / `MAIL_PASS` | SMTP authentication credentials | Dedicated API key | High | 180 Days |
+| `UPLOAD_STORAGE_DRIVER` | Media upload backend (`local` or `s3`) | `local` / `s3` | Low | On infra change |
+| `S3_BUCKET` / `S3_REGION` / `S3_ENDPOINT` | Object storage bucket & endpoint for S3/R2/MinIO | `meridian-media` / `ap-southeast-1` | High | On bucket change |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | SigV4 credentials for S3 upload & deletion | Cloud IAM keypair | Critical | 90 Days |
+| `COMPANY_ESCROW_BANK_NAME` / `NO` / `ROUTING_NO` | Escrow trust bank details displayed on PO checkout | Registered BDT corporate escrow A/C | High | On banking change |
+| `HIGH_VALUE_PAYOUT_THRESHOLD` | BDT payout amount triggering 4-eyes Maker-Checker queue | `25000` | Medium | Quarterly |

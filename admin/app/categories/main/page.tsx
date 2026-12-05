@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { MainCategoriesManager } from '@/components/categories/MainCategoriesManager';
 
 export const metadata: Metadata = {
-  title: 'Primary Categories | Banglance Admin',
+  title: 'Primary Categories | Meridian Admin',
   description: 'Manage main marketplace categories and industry domain architecture.',
 };
 

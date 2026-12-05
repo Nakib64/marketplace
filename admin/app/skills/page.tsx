@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SkillsManager } from '@/components/skills/SkillsManager';
 
 export const metadata: Metadata = {
-  title: 'Skills Directory & Tags | Banglance Admin',
+  title: 'Skills Directory & Tags | Meridian Admin',
   description: 'Manage verified skills, tag metadata, and technical domains.',
 };
 

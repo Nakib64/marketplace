@@ -11,8 +11,8 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: 'Banglance | Admin Command Center',
-  description: 'Operations, escrow mediation, payout authorizations, and risk controls.',
+  title: 'Meridian | Admin Command Center',
+  description: 'B2B KYB compliance, deposit reconciliation, escrow arbitration, and treasury governance.',
   robots: {
     index: false,
     follow: false,

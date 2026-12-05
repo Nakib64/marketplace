@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SkillsManager } from '@/components/skills/SkillsManager';
 
 export const metadata: Metadata = {
-  title: 'Design & Creative Skills | Banglance Admin',
+  title: 'Design & Creative Skills | Meridian Admin',
   description: 'Manage UI/UX, product design, branding, and design systems skill tags.',
 };
 

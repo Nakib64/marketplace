@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { VerifyEmailView } from '@/features/auth/components/VerifyEmailView';
+import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: 'Verify Email | Banglance',
-  description: 'Verify your account to activate full escrow protection, job bidding, and payouts.',
+  title: `Verify Email | ${BRAND.name}`,
+  description: `Verify your corporate account to activate KYB onboarding, RFQs, Purchase Order escrow, and BEFTN payouts on ${BRAND.name}.`,
 };
 
 export default function VerifyEmailPage() {

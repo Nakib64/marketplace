@@ -4,6 +4,13 @@ import type { OrgWalletLedger, PurchaseOrderItem, WithdrawalMethod } from '../ty
 export const ordersApi = {
   listOrders: () => apiClient.get<PurchaseOrderItem[]>('/orders').then((r) => r.data),
 
+  getEscrowBank: () =>
+    apiClient
+      .get<{ bankName: string; branch: string; accountName: string; accountNumber: string; routingNumber: string }>(
+        '/orders/escrow-bank',
+      )
+      .then((r) => r.data),
+
   listApprovals: () => apiClient.get<PurchaseOrderItem[]>('/orders/approvals').then((r) => r.data),
 
   getDetail: (id: string) => apiClient.get<PurchaseOrderItem>(`/orders/${id}`).then((r) => r.data),

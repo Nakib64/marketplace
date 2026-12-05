@@ -24,7 +24,9 @@ model Admin {
   createdAt        DateTime   @default(now())
   updatedAt        DateTime   @updatedAt
 
-  auditLogs AuditLog[]
+  auditLogs       AuditLog[]
+  makerRequests   AdminActionRequest[] @relation("MakerRequests")
+  checkerRequests AdminActionRequest[] @relation("CheckerRequests")
 
   @@index([email])
 }

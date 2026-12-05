@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { Incoterms, KybStatus, OrgType, PrismaClient, ProductAngleTag } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { seedB2bDefaults } from './seed-b2b-defaults.js';
 
 const connectionString =
   process.env.DATABASE_URL ||
@@ -13,6 +14,8 @@ async function main() {
     { name: 'Textiles & RMG Trim', slug: 'textiles', description: 'Combed cottons & garment hardware' },
     { name: 'Industrial Hardware', slug: 'hardware', description: 'SS316 fasteners & CNC components' },
     { name: 'Corporate IT & Workspace', slug: 'corporate-it', description: 'Studio workstations & IT systems' },
+    { name: 'Safety Equipment & PPE', slug: 'safety-ppe', description: 'Factory compliance helmets, vests & fire safety gear' },
+    { name: 'Hospitality & Office Furniture', slug: 'office-furniture', description: 'Ergonomic corporate desks, modular storage & contract seating' },
   ];
 
   for (const cat of categories) {
@@ -146,7 +149,8 @@ async function main() {
       },
     });
   }
-  console.log('[CatalogSeed] Seeded B2B categories, verified supplier & 4 showcase SKUs.');
+  await seedB2bDefaults(prisma);
+  console.log('[CatalogSeed] Seeded B2B categories, verified supplier, 4 showcase SKUs, CMS & subscription plans.');
 }
 
 main().catch((e) => { console.error(e); process.exit(1); }).finally(() => prisma.$disconnect());

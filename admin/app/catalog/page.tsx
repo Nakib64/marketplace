@@ -3,7 +3,7 @@ import { Layers } from 'lucide-react';
 import { AdminCatalogView } from '@/components/catalog/AdminCatalogView';
 
 export const metadata: Metadata = {
-  title: 'Product Catalog SKUs | Banglance Admin',
+  title: 'Product Catalog SKUs | Meridian Admin',
   description: 'Audit wholesale B2B catalog SKUs, verified supplier stock listings, and deactivate non-compliant items.',
 };
 

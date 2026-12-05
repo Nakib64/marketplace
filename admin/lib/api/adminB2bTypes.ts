@@ -4,10 +4,10 @@ export type KybDocStatus = 'PENDING' | 'VERIFIED' | 'REJECTED';
 export interface AdminKybDocument {
   id: string;
   organizationId: string;
-  type: string;
+  docType: string;
+  title: string;
   documentNumber?: string | null;
   fileUrl: string;
-  fileName: string;
   status: KybDocStatus;
   rejectionReason?: string | null;
   createdAt: string;
@@ -46,9 +46,9 @@ export interface AdminDepositProof {
   id: string;
   poId: string;
   bankName: string;
-  branchName?: string | null;
-  referenceNumber: string;
-  slipFileUrl: string;
+  transactionRef: string;
+  transferDate: string;
+  slipUrl: string;
   amount: number | string;
   status: 'PENDING' | 'VERIFIED' | 'REJECTED';
   rejectionReason?: string | null;

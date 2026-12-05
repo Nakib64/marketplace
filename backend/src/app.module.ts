@@ -32,6 +32,7 @@ import { CatalogModule } from './catalog/catalog.module.js';
 import { RfqsModule } from './rfqs/rfqs.module.js';
 import { QuotesModule } from './quotes/quotes.module.js';
 import { OrdersModule } from './orders/orders.module.js';
+import { SubscriptionsModule } from './subscriptions/subscriptions.module.js';
 
 @Module({
   imports: [
@@ -60,6 +61,7 @@ import { OrdersModule } from './orders/orders.module.js';
     RfqsModule,
     QuotesModule,
     OrdersModule,
+    SubscriptionsModule,
   ],
   controllers: [AppController],
   providers: [

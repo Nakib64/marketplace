@@ -39,8 +39,10 @@ export function computePoFinancials(
   shippingCost: number,
   vatAmount: number,
   customTiers?: unknown,
+  discountBps = 0,
 ) {
-  const rate = resolveCommissionRate(subtotal, customTiers);
+  const baseRate = resolveCommissionRate(subtotal, customTiers);
+  const rate = Math.max(0.5, roundMoney(baseRate - Math.max(0, discountBps) / 100));
   const platformFee = roundMoney(subtotal * (rate / 100));
   const escrowAmount = roundMoney(subtotal + shippingCost + vatAmount);
   return { rate, platformFee, escrowAmount };

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { UploadCloud, CreditCard } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { UploadCloud, CreditCard, Landmark } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -22,6 +22,13 @@ export function BankTransferProofForm({ poId, escrowAmount, onUpdated }: BankTra
   const [transferDate, setTransferDate] = useState(todayIso);
   const [slipUrl, setSlipUrl] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [bankInfo, setBankInfo] = useState<{
+    bankName: string; branch: string; accountName: string; accountNumber: string; routingNumber: string;
+  } | null>(null);
+
+  useEffect(() => {
+    ordersApi.getEscrowBank().then(setBankInfo).catch(() => null);
+  }, []);
 
   const handleUploadSlip = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -81,6 +88,18 @@ export function BankTransferProofForm({ poId, escrowAmount, onUpdated }: BankTra
           Pay via SSLCommerz
         </Button>
       </div>
+
+      {bankInfo && (
+        <div className="rounded-xl bg-white border border-[#141413]/10 p-3.5 text-xs text-[#141413] flex items-start gap-3">
+          <Landmark className="w-4 h-4 text-[#8B6B43] mt-0.5 shrink-0" />
+          <div className="space-y-0.5">
+            <p className="font-semibold">Escrow Trust Remittance Account ({bankInfo.bankName})</p>
+            <p className="text-[#63615B]">
+              A/C Title: <strong>{bankInfo.accountName}</strong> · A/C No: <strong>{bankInfo.accountNumber}</strong> · Routing: {bankInfo.routingNumber} · {bankInfo.branch}
+            </p>
+          </div>
+        </div>
+      )}
 
       <form onSubmit={handleProofSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         <Input label="Remitting Bank Name" required value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="BRAC Bank PLC / City Bank" />

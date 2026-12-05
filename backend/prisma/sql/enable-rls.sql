@@ -851,3 +851,32 @@ CREATE POLICY invoice_participant ON "Invoice" FOR ALL
         AND m."isActive" = true
     )
   );
+
+-- Subscriptions & Governance RLS
+ALTER TABLE "SubscriptionPlan" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "SubscriptionPlan" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS subscription_plan_public_read ON "SubscriptionPlan";
+CREATE POLICY subscription_plan_public_read ON "SubscriptionPlan" FOR SELECT USING (true);
+DROP POLICY IF EXISTS subscription_plan_admin_write ON "SubscriptionPlan";
+CREATE POLICY subscription_plan_admin_write ON "SubscriptionPlan" FOR ALL
+  USING (current_setting('app.is_admin', true) = 'true');
+
+ALTER TABLE "OrganizationSubscription" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "OrganizationSubscription" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS org_subscription_member_access ON "OrganizationSubscription";
+CREATE POLICY org_subscription_member_access ON "OrganizationSubscription" FOR ALL
+  USING (
+    current_setting('app.is_admin', true) = 'true'
+    OR EXISTS (
+      SELECT 1 FROM "OrganizationMember" m
+      WHERE m."organizationId" = "OrganizationSubscription"."organizationId"
+        AND m."userId" = nullif(current_setting('app.current_user_id', true), '')
+        AND m."isActive" = true
+    )
+  );
+
+ALTER TABLE "AdminActionRequest" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "AdminActionRequest" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS admin_action_request_staff_only ON "AdminActionRequest";
+CREATE POLICY admin_action_request_staff_only ON "AdminActionRequest" FOR ALL
+  USING (current_setting('app.is_admin', true) = 'true');

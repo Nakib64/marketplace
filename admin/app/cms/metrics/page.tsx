@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { MetricsCmsEditor } from '@/components/cms/MetricsCmsEditor';
 
 export const metadata: Metadata = {
-  title: 'Platform Metrics CMS | Banglance Admin',
+  title: 'Platform Metrics CMS | Meridian Admin',
   description: 'Manage homepage metrics ribbon, trust numbers, and platform statistics.',
 };
 

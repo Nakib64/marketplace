@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { CmsOverviewHub } from '@/components/cms/CmsOverviewHub';
 
 export const metadata: Metadata = {
-  title: 'Homepage CMS & Content | Banglance Admin',
+  title: 'Homepage CMS & Content | Meridian Admin',
   description: 'Manage homepage hero headlines, metrics, testimonials, and marketing call-to-actions.',
 };
 

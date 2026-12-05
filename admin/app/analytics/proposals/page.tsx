@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ProposalAnalyticsDashboard } from '@/components/analytics/ProposalAnalyticsDashboard';
 
 export const metadata: Metadata = {
-  title: 'Proposals & Bids Analytics | Banglance Admin',
+  title: 'Proposals & Bids Analytics | Meridian Admin',
   description: 'Freelancer pitch volume, hiring conversion rates, bid price distributions, and client selection speed.',
 };
 

@@ -8,10 +8,13 @@ export class MailService implements OnModuleInit {
   private transporter: Transporter | null = null;
   private readonly defaultFrom: string;
   private readonly frontendUrl: string;
+  private readonly brandName: string;
 
   constructor(private readonly configService: ConfigService) {
+    this.brandName =
+      this.configService.get<string>('APP_BRAND_NAME') || 'MERIDIAN';
     this.defaultFrom =
-      this.configService.get<string>('SMTP_FROM') || 'noreply@banglance.com';
+      this.configService.get<string>('SMTP_FROM') || 'noreply@meridian.example.com';
     this.frontendUrl =
       this.configService.get<string>('FRONTEND_URL') ||
       this.configService.get<string>('APP_URL') ||
@@ -68,7 +71,7 @@ export class MailService implements OnModuleInit {
       customVerificationUrl ||
       `${this.frontendUrl}/verify-email?code=${encodeURIComponent(code)}&email=${encodeURIComponent(toEmail)}`;
 
-    const subject = `${code} is your Banglance verification code`;
+    const subject = `${code} is your ${this.brandName} verification code`;
 
     const htmlContent = `
 <!DOCTYPE html>
@@ -76,7 +79,7 @@ export class MailService implements OnModuleInit {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify your Banglance Account</title>
+  <title>Verify your ${this.brandName} Account</title>
   <style>
     body { margin: 0; padding: 0; background-color: #0b0f19; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #e2e8f0; }
     .container { max-width: 560px; margin: 40px auto; background-color: #131b2e; border: 1px solid #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
@@ -95,12 +98,12 @@ export class MailService implements OnModuleInit {
 <body>
   <div class="container">
     <div class="header">
-      <div class="brand">Bang<span>lance</span></div>
+      <div class="brand">${this.brandName}</div>
     </div>
     <div class="content">
       <div class="heading">Verify Your Email Address</div>
       <div class="subtext">
-        Use the 6-character code below to verify your account and unlock full access to job bidding, escrow protection, and payments.
+        Use the 6-character code below to verify your account and unlock corporate KYB verification, RFQ bidding, and escrow Purchase Orders.
       </div>
       
       <div class="code-badge">${code}</div>
@@ -114,8 +117,8 @@ export class MailService implements OnModuleInit {
       </div>
     </div>
     <div class="footer">
-      If you did not request this email, please ignore it or contact Banglance support.<br>
-      &copy; ${new Date().getFullYear()} Banglance Marketplace. All rights reserved.
+      If you did not request this email, please ignore it or contact ${this.brandName} support.<br>
+      &copy; ${new Date().getFullYear()} ${this.brandName} Procurement. All rights reserved.
     </div>
   </div>
 </body>
@@ -123,7 +126,7 @@ export class MailService implements OnModuleInit {
     `;
 
     const textContent = `
-Banglance Email Verification
+${this.brandName} Email Verification
 -----------------------------
 Your 6-character verification code is: ${code}
 
@@ -148,7 +151,7 @@ If you did not request this email, please ignore it.
 
     try {
       await this.transporter.sendMail({
-        from: `"Banglance Support" <${this.defaultFrom}>`,
+        from: `"${this.brandName} Support" <${this.defaultFrom}>`,
         to: toEmail,
         subject,
         text: textContent,
@@ -178,7 +181,7 @@ If you did not request this email, please ignore it.
       customResetUrl ||
       `${this.frontendUrl}/forgot-password?code=${encodeURIComponent(code)}&email=${encodeURIComponent(toEmail)}`;
 
-    const subject = `${code} is your Banglance password reset code`;
+    const subject = `${code} is your ${this.brandName} password reset code`;
 
     const htmlContent = `
 <!DOCTYPE html>
@@ -186,7 +189,7 @@ If you did not request this email, please ignore it.
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reset your Banglance Password</title>
+  <title>Reset your ${this.brandName} Password</title>
   <style>
     body { margin: 0; padding: 0; background-color: #f7faf7; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #001e00; }
     .container { max-width: 560px; margin: 40px auto; background-color: #ffffff; border: 1px solid #e4ebe4; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(20,168,0,0.08); }
@@ -204,12 +207,12 @@ If you did not request this email, please ignore it.
 <body>
   <div class="container">
     <div class="header">
-      <div class="brand">Banglance</div>
+      <div class="brand">${this.brandName}</div>
     </div>
     <div class="content">
       <div class="heading">Reset Your Password</div>
       <div class="subtext">
-        We received a request to reset the password for your Banglance account. Use the 6-character code below to set a new password:
+        We received a request to reset the password for your ${this.brandName} account. Use the 6-character code below to set a new password:
       </div>
       
       <div class="code-badge">${code}</div>
@@ -223,7 +226,7 @@ If you did not request this email, please ignore it.
       </div>
     </div>
     <div class="footer">
-      &copy; ${new Date().getFullYear()} Banglance Marketplace. All rights reserved.
+      &copy; ${new Date().getFullYear()} ${this.brandName} Procurement. All rights reserved.
     </div>
   </div>
 </body>
@@ -231,7 +234,7 @@ If you did not request this email, please ignore it.
     `;
 
     const textContent = `
-Banglance Password Reset
+${this.brandName} Password Reset
 -----------------------------
 Your 6-character password reset code is: ${code}
 
@@ -255,7 +258,7 @@ If you did not request this email, please ignore it.
 
     try {
       await this.transporter.sendMail({
-        from: `"Banglance Support" <${this.defaultFrom}>`,
+        from: `"${this.brandName} Support" <${this.defaultFrom}>`,
         to: toEmail,
         subject,
         text: textContent,

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { AdminLoginForm } from '@/components/login/AdminLoginForm';
 
 export const metadata: Metadata = {
-  title: 'Staff Gateway | Banglance Admin',
+  title: 'Staff Gateway | Meridian Admin',
   description: 'Secure operational gateway for platform administrators.',
 };
 
