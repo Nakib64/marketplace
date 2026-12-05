@@ -6,6 +6,19 @@ All notable workspace, architecture, security, and UI updates are recorded in th
 
 ## [Unreleased] — Branch: `development`
 
+### Docker Containerization & Multi-Service Orchestration
+
+#### Added
+- Added root [`compose.yaml`](compose.yaml) defining 5 networked services (`postgres`, `redis`, `backend`, `frontend`, `admin`), healthchecks (`pg_isready`, `redis-cli ping`, Node `fetch` on `/health`), build arguments (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_WS_URL`), and persistent volumes (`pgdata`, `redisdata`, `uploads`).
+- Added multi-stage `node:24-alpine` builds running as non-root `node`:
+  - [`backend/Dockerfile`](backend/Dockerfile) & [`backend/.dockerignore`](backend/.dockerignore) (`postinstall`-safe Prisma generate, compiled `dist/main.js`, `/app/uploads` persistence, port `5000`)
+  - [`frontend/Dockerfile`](frontend/Dockerfile) & [`frontend/.dockerignore`](frontend/.dockerignore) (Next.js standalone bundle on port `3000`)
+  - [`admin/Dockerfile`](admin/Dockerfile) & [`admin/.dockerignore`](admin/.dockerignore) (Next.js standalone bundle on port `3001`)
+
+#### Changed
+- Enabled `output: "standalone"` in [`frontend/next.config.ts`](frontend/next.config.ts) and [`admin/next.config.ts`](admin/next.config.ts).
+- Added **Quick Start (Docker Compose)** documentation in [`README.md`](README.md).
+
 ### Phase 1: European Minimalist Luxury Design System & Visual Homepage Overhaul
 
 #### Added
