@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  output: "standalone",
+  // Standalone output is for self-hosted Docker containers; Vercel handles server tracing natively
+  output: process.env.VERCEL ? undefined : 'standalone',
   turbopack: {
     rules: {
       "*.css": {
