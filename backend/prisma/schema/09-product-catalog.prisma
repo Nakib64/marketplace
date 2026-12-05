@@ -38,9 +38,11 @@ model CatalogProduct {
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
-  images       ProductImage[]
-  priceTiers   PriceTier[]
-  rfqLineItems RfqLineItem[]
+  images         ProductImage[]
+  priceTiers     PriceTier[]
+  rfqLineItems   RfqLineItem[]
+  purchaseOrders PurchaseOrder[]
+  poLineItems    PoLineItem[]
 
   @@unique([organizationId, sku])
   @@index([isActive, categoryId, createdAt])

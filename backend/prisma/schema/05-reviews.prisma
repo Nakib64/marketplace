@@ -4,23 +4,32 @@ enum ReviewStatus {
 }
 
 model Review {
-  id              String       @id @default(uuid())
-  contractId      String
-  contract        Contract     @relation(fields: [contractId], references: [id], onDelete: Cascade)
-  reviewerId      String
-  reviewer        User         @relation("GivenReviews", fields: [reviewerId], references: [id])
-  revieweeId      String
-  reviewee        User         @relation("ReceivedReviews", fields: [revieweeId], references: [id])
-  rating          Int
-  feedback        String
-  counterFeedback String?
-  status          ReviewStatus @default(HIDDEN)
-  isFlagged       Boolean      @default(false)
-  flagReason      String?
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  id                  String         @id @default(uuid())
+  contractId          String?
+  contract            Contract?      @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  purchaseOrderId     String?
+  purchaseOrder       PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  supplierOrgId       String?
+  reviewerId          String
+  reviewer            User           @relation("GivenReviews", fields: [reviewerId], references: [id])
+  revieweeId          String
+  reviewee            User           @relation("ReceivedReviews", fields: [revieweeId], references: [id])
+  rating              Int
+  qualityRating       Int?
+  deliveryRating      Int?
+  communicationRating Int?
+  documentationRating Int?
+  feedback            String
+  counterFeedback     String?
+  status              ReviewStatus   @default(HIDDEN)
+  isFlagged           Boolean        @default(false)
+  flagReason          String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
 
   @@unique([contractId, reviewerId])
+  @@unique([purchaseOrderId, reviewerId])
   @@index([contractId])
+  @@index([purchaseOrderId])
   @@index([revieweeId, status])
 }

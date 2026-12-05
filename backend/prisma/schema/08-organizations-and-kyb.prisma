@@ -65,6 +65,9 @@ model Organization {
   buyerRfqs         Rfq[]              @relation("BuyerRfqs")
   supplierQuotes    Quote[]            @relation("SupplierQuotes")
   rfqClarifications RfqClarification[] @relation("SupplierClarifications")
+  buyerOrders       PurchaseOrder[]    @relation("BuyerOrders")
+  supplierOrders    PurchaseOrder[]    @relation("SupplierOrders")
+  withdrawals       Withdrawal[]
 
   @@index([kybStatus, createdAt])
   @@index([type, kybStatus])
@@ -117,6 +120,8 @@ model BankAccount {
   isDefault      Boolean      @default(false)
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
+
+  withdrawals    Withdrawal[]
 
   @@index([organizationId, isDefault])
 }
