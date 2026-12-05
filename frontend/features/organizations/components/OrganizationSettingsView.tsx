@@ -8,6 +8,7 @@ import { useOrganizationWorkspace } from '../hooks/useOrganizationWorkspace';
 import { CreateOrganizationPrompt } from './CreateOrganizationPrompt';
 import { KybDocumentsPanel } from './KybDocumentsPanel';
 import { OrgSettingsNav } from './OrgSettingsNav';
+import { OrgSubscriptionPanel } from './OrgSubscriptionPanel';
 
 export function OrganizationSettingsView() {
   const { orgQuery, kybQuery, updateOrgMutation, invalidateAll } = useOrganizationWorkspace();
@@ -85,6 +86,8 @@ export function OrganizationSettingsView() {
         documents={kybQuery.data?.documents || []}
         onChanged={invalidateAll}
       />
+
+      <OrgSubscriptionPanel />
     </div>
   );
 }

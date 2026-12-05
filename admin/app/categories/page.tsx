@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { CategoriesManager } from '@/components/categories/CategoriesManager';
 
 export const metadata: Metadata = {
-  title: 'Categories & Taxonomy | Banglance Admin',
+  title: 'Categories & Taxonomy | Meridian Admin',
   description: 'Manage marketplace categories, subcategories, slugs, and service hierarchy.',
 };
 

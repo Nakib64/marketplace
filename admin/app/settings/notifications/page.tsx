@@ -4,7 +4,7 @@ import { WebhooksAlertsForm } from '@/components/settings/WebhooksAlertsForm';
 import { Bell } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Webhooks, Relays & Incident Alerting | Banglance Admin',
+  title: 'Webhooks, Relays & Incident Alerting | Meridian Admin',
   description: 'Outbound webhook events, HMAC signatures, SMTP relays, SMS OTP providers, and Slack alert channels.',
 };
 

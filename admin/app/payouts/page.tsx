@@ -3,7 +3,7 @@ import { PayoutQueueTable } from '@/components/payouts/PayoutQueueTable';
 import { WalletCards } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Payouts & Escrow Ledger | Banglance Admin',
+  title: 'Payouts & Escrow Ledger | Meridian Admin',
   description: 'Process bKash and Nagad withdrawals with transaction verification and automated balance reconciliation.',
 };
 

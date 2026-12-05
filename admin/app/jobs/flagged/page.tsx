@@ -3,7 +3,7 @@ import { JobsDirectoryTable } from '@/components/jobs/JobsDirectoryTable';
 import { AlertTriangle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Flagged Jobs Moderation Queue | Banglance Admin',
+  title: 'Flagged Jobs Moderation Queue | Meridian Admin',
   description: 'Inspect jobs flagged by community reports or automated risk moderation rules.',
 };
 

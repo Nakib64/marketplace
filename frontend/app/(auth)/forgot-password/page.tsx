@@ -3,10 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ForgotPasswordView } from '@/features/auth/components/ForgotPasswordView';
+import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: 'Reset Password | Banglance',
-  description: 'Reset your Banglance password with a secure 6-character verification code.',
+  title: `Reset Password | ${BRAND.name}`,
+  description: `Reset your ${BRAND.name} corporate procurement account password with a 6-character code.`,
 };
 
 export default function ForgotPasswordPage() {
@@ -40,7 +41,7 @@ export default function ForgotPasswordPage() {
         <div className="hidden md:block relative w-full h-full min-h-[580px] bg-slate-100 overflow-hidden">
           <Image
             src="/images/login-hero.jpg"
-            alt="Freelancer collaborating on Banglance"
+            alt="Procurement teams collaborating on Meridian"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             priority

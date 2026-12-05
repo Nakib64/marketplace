@@ -6,6 +6,7 @@ import { RedisQueueService } from '../../queues/services/redis-queue.service.js'
 import type { QuoteJobPayload } from '../../queues/types/quote-job.types.js';
 import type { SubmitQuoteDto } from '../dto/submit-quote.dto.js';
 import { calculateQuoteTotals } from '../utils/quote-math.util.js';
+import { enforceOrgMonthlyBidQuota } from '../../subscriptions/utils/subscription-quota.util.js';
 
 @Injectable()
 export class QuotesSubmissionSubService {
@@ -41,6 +42,9 @@ export class QuotesSubmissionSubService {
     });
     if (existing?.status === QuoteStatus.ACCEPTED) {
       throw new BadRequestException('Accepted quotes are locked and cannot be overwritten.');
+    }
+    if (!existing) {
+      await enforceOrgMonthlyBidQuota(this.prisma, supplierOrgId);
     }
 
     const proformaNumber =

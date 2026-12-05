@@ -34,6 +34,8 @@ model AuditLog {
   targetId   String?
   details    String?
   ipAddress  String?
+  prevHash   String?
+  entryHash  String?
   createdAt  DateTime @default(now())
 
   @@index([adminId])

@@ -68,6 +68,7 @@ model Organization {
   buyerOrders       PurchaseOrder[]    @relation("BuyerOrders")
   supplierOrders    PurchaseOrder[]    @relation("SupplierOrders")
   withdrawals       Withdrawal[]
+  subscription      OrganizationSubscription?
 
   @@index([kybStatus, createdAt])
   @@index([type, kybStatus])

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { TestimonialsCmsEditor } from '@/components/cms/TestimonialsCmsEditor';
 
 export const metadata: Metadata = {
-  title: 'Customer Stories CMS | Banglance Admin',
+  title: 'Customer Stories CMS | Meridian Admin',
   description: 'Manage verified client and freelancer testimonials, ratings, and stats.',
 };
 

@@ -51,8 +51,8 @@
 
 ## 4. Exit Criteria Checklist
 
-* [ ] Brand name, domain, and B2B positioning copy approved.
-* [ ] Tiered commission schedule & SSLCommerz vs. Bank EFT threshold documented.
-* [ ] Mandatory KYB documents list finalized (`Trade License`, `TIN`, `BIN/VAT`).
-* [ ] Launch B2B category taxonomy (6–8 categories + UoMs + spec attributes) defined.
-* [ ] Curated studio product/category photography pack assembled for Phase 1 & Phase 3.
+* [x] Brand name (`MERIDIAN` / `Meridian Procurement Ltd.`), domain, and B2B positioning copy locked in `BRAND` config, auth metadata, `MailService`, and `HomepageCms`.
+* [x] Tiered commission schedule & SSLCommerz vs. Bank EFT threshold documented & configured (`5% / 3.5% / 2%`, `sslcommerzMaxLimit = 500000`, `COMPANY_ESCROW_*` endpoints).
+* [x] Mandatory KYB documents list finalized (`TRADE_LICENSE`, `TIN`, `VAT_BIN`) alongside verified corporate bank accounts.
+* [x] Launch B2B category taxonomy (6 verticals: Packaging, Textiles, Hardware, Corporate IT, Safety & PPE, Furniture) seeded in `seed-catalog.ts`.
+* [x] Curated product showcase imagery assembled for Phase 1 & Phase 3.

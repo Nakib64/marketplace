@@ -3,7 +3,7 @@ import { ClientsDirectoryTable } from '@/components/users/ClientsDirectoryTable'
 import { Building } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Client Governance | Banglance Admin',
+  title: 'Client Governance | Meridian Admin',
   description: 'Manage client accounts, corporate billing profiles, total spend, and job posting metrics.',
 };
 

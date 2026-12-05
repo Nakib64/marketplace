@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { LoginForm } from '@/features/auth/components/LoginForm';
+import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: 'Sign In | Banglance',
-  description: 'Sign in to continue to Banglance - your secure freelance marketplace.',
+  title: `Sign In | ${BRAND.name}`,
+  description: `Sign in to ${BRAND.name} corporate B2B procurement, RFQ, and escrow platform.`,
 };
 
 export default function LoginPage() {
@@ -22,7 +23,7 @@ export default function LoginPage() {
           className="text-xs text-slate-500 hover:text-[#14a800] transition-colors flex items-center gap-1.5 font-medium"
         >
           <span>←</span>
-          <span>Back to Banglance</span>
+          <span>Back to {BRAND.name}</span>
         </Link>
       </div>
 
@@ -37,7 +38,7 @@ export default function LoginPage() {
         <div className="hidden md:block relative w-full h-full min-h-[640px] bg-slate-100 overflow-hidden">
           <Image
             src="/images/login-hero.jpg"
-            alt="Freelancer collaborating on Banglance"
+            alt="Procurement teams collaborating on Meridian"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             priority

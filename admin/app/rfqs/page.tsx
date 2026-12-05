@@ -3,7 +3,7 @@ import { FileText } from 'lucide-react';
 import { AdminRfqsModerationView } from '@/components/catalog/AdminRfqsModerationView';
 
 export const metadata: Metadata = {
-  title: 'B2B RFQs & Quotes | Banglance Admin',
+  title: 'B2B RFQs & Quotes | Meridian Admin',
   description: 'Review corporate RFQs, monitor supplier quote activity, and moderate flagged sourcing tenders.',
 };
 

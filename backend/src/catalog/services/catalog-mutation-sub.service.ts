@@ -4,6 +4,7 @@ import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateProductDto, UpdateProductDto } from '../dto/upsert-product.dto.js';
 import { generateUniqueProductSlug } from '../utils/catalog-query.util.js';
 import { normalizeAndValidateTiers } from '../utils/tier-pricing.util.js';
+import { enforceOrgSkuQuota } from '../../subscriptions/utils/subscription-quota.util.js';
 
 @Injectable()
 export class CatalogMutationSubService {
@@ -31,6 +32,9 @@ export class CatalogMutationSubService {
       }
       const dup = await tx.catalogProduct.findUnique({ where: { organizationId_sku: { organizationId, sku: dto.sku.trim() } } });
       if (dup) throw new ConflictException(`SKU "${dto.sku}" already exists in this organization.`);
+      if (dto.isActive ?? true) {
+        await enforceOrgSkuQuota(tx, organizationId);
+      }
 
       const slug = await generateUniqueProductSlug(tx, dto.title);
       return tx.catalogProduct.create({

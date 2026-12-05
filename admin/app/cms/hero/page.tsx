@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { HeroCmsEditor } from '@/components/cms/HeroCmsEditor';
 
 export const metadata: Metadata = {
-  title: 'Hero & Showcase CMS | Banglance Admin',
+  title: 'Hero & Showcase CMS | Meridian Admin',
   description: 'Manage homepage hero headlines, subtitles, status badge, action CTAs, and showcase card.',
 };
 

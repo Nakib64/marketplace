@@ -3,7 +3,7 @@ import { FreelancersDirectoryTable } from '@/components/users/FreelancersDirecto
 import { UserCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Freelancers Governance | Banglance Admin',
+  title: 'Freelancers Governance | Meridian Admin',
   description: 'Manage freelancer technical credentials, hourly rates, performance ratings, and payouts.',
 };
 

@@ -36,7 +36,7 @@ export function KybOrgSubPanels({
           documents.map((doc) => (
             <div key={doc.id} className="flex items-center justify-between gap-2 rounded-xl border border-outline-variant/60 px-3 py-2 bg-surface-container-low">
               <div className="min-w-0">
-                <p className="font-semibold text-on-surface truncate">{doc.type} · {doc.documentNumber || doc.fileName}</p>
+                <p className="font-semibold text-on-surface truncate">{doc.docType} · {doc.documentNumber || doc.title}</p>
                 <span className="text-[10px] text-on-surface-variant">Status: {doc.status}</span>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">

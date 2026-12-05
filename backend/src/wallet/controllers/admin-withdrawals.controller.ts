@@ -3,6 +3,7 @@ import { Role } from '@prisma/client';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator.js';
 import { Roles } from '../../auth/decorators/roles.decorator.js';
 import { AuditLoggerService } from '../../admin/audit/services/audit-logger.service.js';
+import { AdminGovernanceService } from '../../admin/governance/admin-governance.service.js';
 import { CreateRefundDto } from '../dto/create-refund.dto.js';
 import { WithdrawalQueryDto } from '../dto/withdrawal-query.dto.js';
 import { WalletService } from '../services/wallet.service.js';
@@ -13,6 +14,7 @@ export class AdminWithdrawalsController {
   constructor(
     private readonly walletService: WalletService,
     private readonly auditLogger: AuditLoggerService,
+    private readonly governanceService: AdminGovernanceService,
   ) {}
 
   @Get('withdrawals')
@@ -25,6 +27,9 @@ export class AdminWithdrawalsController {
     @CurrentUser('id') adminId: string,
     @Param('id') id: string,
   ) {
+    const dualApproval = await this.governanceService.maybeQueueHighValuePayout(adminId, id);
+    if (dualApproval) return dualApproval;
+
     const result = await this.walletService.approveWithdrawal(id);
     await this.auditLogger.logAction({
       adminId,

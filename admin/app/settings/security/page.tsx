@@ -4,7 +4,7 @@ import { SecuritySettingsForm } from '@/components/settings/SecuritySettingsForm
 import { ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Enterprise Security & Access Governance | Banglance Admin',
+  title: 'Enterprise Security & Access Governance | Meridian Admin',
   description: 'MFA enforcement, SAML 2.0 Single Sign-On, IP whitelisting, and session timeout policies.',
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SkillsManager } from '@/components/skills/SkillsManager';
 
 export const metadata: Metadata = {
-  title: 'AI & Machine Learning Skills | Banglance Admin',
+  title: 'AI & Machine Learning Skills | Meridian Admin',
   description: 'Manage AI agents, LLMs, data science, and machine learning skill tags.',
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { JobAnalyticsDashboard } from '@/components/analytics/JobAnalyticsDashboard';
 
 export const metadata: Metadata = {
-  title: 'Job Postings Analytics | Banglance Admin',
+  title: 'Job Postings Analytics | Meridian Admin',
   description: 'Employer hiring demand, project fill velocities, status segmentation, and category capital.',
 };
 

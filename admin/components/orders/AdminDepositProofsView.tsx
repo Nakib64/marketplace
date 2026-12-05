@@ -64,7 +64,7 @@ export function AdminDepositProofsView() {
               <tr><td colSpan={5} className="py-8 text-center text-outline">All bank deposit proofs are reconciled.</td></tr>
             ) : (
               proofs.map((p) => {
-                const slipHref = p.slipFileUrl.startsWith('http') ? p.slipFileUrl : `${apiOrigin}${p.slipFileUrl}`;
+                const slipHref = p.slipUrl.startsWith('http') ? p.slipUrl : `${apiOrigin}${p.slipUrl}`;
                 return (
                   <tr key={p.id} className="hover:bg-surface-container-low">
                     <td className="py-3.5 px-4 font-bold text-on-surface">
@@ -72,8 +72,8 @@ export function AdminDepositProofsView() {
                       <span className="block text-[10px] font-normal text-outline">{new Date(p.createdAt).toLocaleString()}</span>
                     </td>
                     <td className="py-3.5 px-4">
-                      <p className="font-semibold text-on-surface">{p.bankName} {p.branchName ? `· ${p.branchName}` : ''}</p>
-                      <p className="text-[11px] text-on-surface-variant">UTR/Ref: {p.referenceNumber}</p>
+                      <p className="font-semibold text-on-surface">{p.bankName}</p>
+                      <p className="text-[11px] text-on-surface-variant">UTR/Ref: {p.transactionRef} · {new Date(p.transferDate).toLocaleDateString()}</p>
                     </td>
                     <td className="py-3.5 px-4 font-bold text-primary">
                       ৳{Number(p.amount).toLocaleString()}

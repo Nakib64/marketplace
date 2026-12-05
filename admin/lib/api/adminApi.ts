@@ -361,3 +361,5 @@ export {
   adminPoDisputesApi,
   fetchB2bAnalyticsSummary,
 } from './adminB2bApi';
+
+export { adminSubscriptionsApi, adminGovernanceApi } from './adminPhase7Api';

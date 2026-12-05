@@ -5,7 +5,7 @@ import { PlatformFeeSetting } from '@/components/settings/PlatformFeeSetting';
 import { Sliders, Activity, Database, Server, Cpu } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Platform Controls & Circuit Breakers | Banglance Admin',
+  title: 'Platform Controls & Circuit Breakers | Meridian Admin',
   description: 'Emergency circuit breakers, platform maintenance, and commission configuration.',
 };
 
