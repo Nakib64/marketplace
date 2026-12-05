@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   LayoutDashboard,
   Briefcase,
+  Package,
   Users,
   FileCheck2,
   MessageSquare,
@@ -31,16 +32,22 @@ export const DashboardNavLinks: React.FC<DashboardNavLinksProps> = ({
 
   const mainNavItems = [
     {
-      label: 'Dashboard',
-      href: isClient ? '/client/jobs' : '/freelancer/dashboard',
+      label: isClient ? 'My RFQs' : 'Dashboard',
+      href: isClient ? '/buyer/rfqs' : '/freelancer/dashboard',
       icon: LayoutDashboard,
-      active: isClient ? pathname === '/client/jobs' : pathname === '/freelancer/dashboard',
+      active: isClient ? pathname.startsWith('/buyer/rfqs') && pathname !== '/buyer/rfqs/new' : pathname === '/freelancer/dashboard',
     },
     {
-      label: isClient ? 'Post a Job' : 'Find Work',
-      href: isClient ? '/client/jobs/new' : '/jobs',
+      label: isClient ? 'Catalog' : 'Product Catalog',
+      href: isClient ? '/products' : '/supplier/products',
+      icon: Package,
+      active: isClient ? pathname.startsWith('/products') : pathname.startsWith('/supplier/products'),
+    },
+    {
+      label: isClient ? 'Post BOQ RFQ' : 'Open Tenders',
+      href: isClient ? '/buyer/rfqs/new' : '/rfqs',
       icon: isClient ? PlusCircle : Briefcase,
-      active: isClient ? pathname === '/client/jobs/new' : pathname === '/jobs',
+      active: isClient ? pathname === '/buyer/rfqs/new' : pathname.startsWith('/rfqs'),
     },
     {
       label: isClient ? 'Find Talent' : 'Browse Talent',

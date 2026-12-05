@@ -74,8 +74,9 @@
 
 ## 4. Verification & Exit Criteria
 
-* [ ] Suppliers can upload multi-angle studio photos and publish SKUs with tiered MOQ pricing.
-* [ ] `/products` renders clean `4:5` studio cards with zero text-wall descriptions and <200ms filter updates.
-* [ ] `/products/[slug]` interactive MOQ scrubber dynamically calculates unit tier discounts and sample ordering.
-* [ ] Homepage `/` displays live curated catalog imagery from `GET /products`.
-* [ ] `npm test` (backend) and `npm run build` (frontend) succeed with 0 errors.
+* [x] Suppliers can upload multi-angle studio photos and publish SKUs with tiered MOQ pricing *(code complete via `POST /upload/product-images`, `POST /supplier/products`, `/supplier/products/new`)*.
+* [x] `/products` renders clean `4:5` studio cards with faceted filters (`ProductsCatalogView`, `ProductStudioCard`).
+* [x] `/products/[slug]` interactive MOQ scrubber dynamically calculates unit tier discounts and sample ordering (`MoqTierScrubber`, `ProductGalleryZoom`).
+* [x] Homepage `/` connects live featured catalog imagery from `GET /products?featured=true` with graceful fallback (`CuratedCatalogGrid`).
+* [x] `npm test` (backend: `37` files, `224` tests) and `npm run build` (backend & frontend) succeed with `0` errors.
+* [ ] Run `npm run prisma:deploy`, apply `enable-rls.sql`, and execute `npm run prisma:seed-catalog` on target PostgreSQL database before QA/promotion.

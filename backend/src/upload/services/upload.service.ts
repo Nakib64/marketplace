@@ -1,18 +1,18 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
-import * as crypto from 'crypto';
-import * as fs from 'fs';
-import * as path from 'path';
+import { BadRequestException, Inject, Injectable, Optional } from '@nestjs/common';
+import {
+  UPLOAD_STORAGE_PROVIDER,
+  type StorageProvider,
+} from '../interfaces/upload-storage.interface.js';
 import type {
   UploadedFilePayload,
   UploadFolder,
   UploadResult,
 } from '../interfaces/uploaded-file.interface.js';
+import { LocalStorageProvider } from './local-storage.provider.js';
 
 @Injectable()
 export class UploadService {
-  private readonly uploadRoot = path.join(process.cwd(), 'uploads');
   private readonly maxImageSize = 10 * 1024 * 1024;
-
   private readonly allowedImageMimeTypes = [
     'image/jpeg',
     'image/png',
@@ -20,30 +20,14 @@ export class UploadService {
     'image/gif',
     'image/svg+xml',
   ];
+  private readonly storage: StorageProvider;
 
-  private readonly allowedFolders: UploadFolder[] = [
-    'portfolio',
-    'certificates',
-    'avatars',
-    'chat',
-    'media',
-    'kyb',
-    'organizations',
-  ];
-
-  constructor() {
-    for (const folder of this.allowedFolders) {
-      this.getFolderPath(folder);
-    }
-  }
-
-  getFolderPath(folder: UploadFolder): string {
-    const safeFolder = this.allowedFolders.includes(folder) ? folder : 'media';
-    const folderPath = path.join(this.uploadRoot, safeFolder);
-    if (!fs.existsSync(folderPath)) {
-      fs.mkdirSync(folderPath, { recursive: true });
-    }
-    return folderPath;
+  constructor(
+    @Optional()
+    @Inject(UPLOAD_STORAGE_PROVIDER)
+    storage?: StorageProvider,
+  ) {
+    this.storage = storage ?? new LocalStorageProvider();
   }
 
   validateImage(file: UploadedFilePayload) {
@@ -72,34 +56,10 @@ export class UploadService {
     file: UploadedFilePayload,
     folder: UploadFolder = 'media',
   ): Promise<UploadResult> {
-    const safeFolder: UploadFolder = this.allowedFolders.includes(folder)
-      ? folder
-      : 'media';
-    const targetDir = this.getFolderPath(safeFolder);
-    const safeBaseName = path.basename(file.originalname).replace(/[^a-zA-Z0-9._-]/g, '_');
-    const storedFileName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeBaseName}`;
-    await fs.promises.writeFile(path.join(targetDir, storedFileName), file.buffer);
-
-    return {
-      url: `/uploads/${safeFolder}/${storedFileName}`,
-      filename: file.originalname,
-      size: file.size,
-      mimetype: file.mimetype,
-      folder: safeFolder,
-    };
+    return this.storage.saveBuffer(file, folder);
   }
 
   async deleteFile(relativeUrl: string): Promise<boolean> {
-    try {
-      if (!relativeUrl.startsWith('/uploads/')) return false;
-      const absolutePath = path.join(this.uploadRoot, relativeUrl.replace(/^\/uploads\//, ''));
-      if (!absolutePath.startsWith(this.uploadRoot) || !fs.existsSync(absolutePath)) {
-        return false;
-      }
-      await fs.promises.unlink(absolutePath);
-      return true;
-    } catch {
-      return false;
-    }
+    return this.storage.deleteByUrl(relativeUrl);
   }
 }

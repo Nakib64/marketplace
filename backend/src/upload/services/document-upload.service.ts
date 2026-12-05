@@ -54,7 +54,7 @@ export class DocumentUploadService {
 
   async saveDocument(
     file: UploadedFilePayload,
-    folder: Extract<UploadFolder, 'kyb' | 'organizations' | 'media'> = 'kyb',
+    folder: Extract<UploadFolder, 'kyb' | 'organizations' | 'media' | 'specs'> = 'kyb',
   ): Promise<UploadResult> {
     this.validateDocument(file);
     return this.uploadService.writeToFolder(file, folder);

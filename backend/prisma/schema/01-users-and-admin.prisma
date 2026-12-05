@@ -58,6 +58,10 @@ model User {
   clientConversations     Conversation[]     @relation("ClientConversations")
   freelancerConversations Conversation[]     @relation("FreelancerConversations")
   sentMessages            Message[]          @relation("SentMessages")
+  createdRfqs             Rfq[]              @relation("CreatedRfqs")
+  submittedQuotes         Quote[]            @relation("SubmittedQuotes")
+  askedClarifications     RfqClarification[] @relation("AskedClarifications")
+  answeredClarifications  RfqClarification[] @relation("AnsweredClarifications")
 
   @@index([email])
   @@index([role])

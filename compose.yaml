@@ -50,6 +50,8 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: 6379
       REDIS_URL: redis://redis:6379
+      REDIS_TLS: "false"
+      REDIS_PASSWORD: ""
       FRONTEND_URL: http://localhost:3000
       ADMIN_FRONTEND_URL: http://localhost:3001
     ports:

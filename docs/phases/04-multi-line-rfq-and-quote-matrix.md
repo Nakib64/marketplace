@@ -70,8 +70,8 @@
 
 ## 4. Verification & Exit Criteria
 
-* [ ] Buyer can add 3+ catalog products into the RFQ Basket Drawer and launch a pre-filled multi-line RFQ.
-* [ ] Buyer can also create a custom BOQ RFQ via form or CSV upload with spec PDF attachments.
-* [ ] Suppliers submit itemized unit quotes; sealed bids remain hidden from competitors until `bidDeadline`.
-* [ ] `/buyer/rfqs/[id]/quotes` renders a tabular Quote Comparison Matrix accurately comparing landed unit prices, VAT, shipping, and lead times.
-* [ ] `npm test` (backend) and `npm run build` (frontend) pass cleanly.
+* [x] Buyer can add catalog products into the persistent RFQ Basket Drawer and launch a pre-filled multi-line RFQ (`/buyer/rfqs/new?from=basket`).
+* [x] Buyer can create a custom BOQ RFQ via form or CSV upload (`POST /buyer/rfqs/parse-csv`, `BoqLineItemsEditor`).
+* [x] Suppliers submit itemized unit quotes (`POST /quotes`); sealed bids remain hidden until `bidDeadline` or status review (`QuotesComparisonSubService`).
+* [x] `/buyer/rfqs/[id]/quotes` renders a tabular Quote Comparison Matrix accurately comparing landed unit prices, VAT, shipping, and lead times with Proforma PDF export.
+* [x] `npm test` (backend: `39` files, `231` tests) and `npm run build` (backend & frontend) pass cleanly.

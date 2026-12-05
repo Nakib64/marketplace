@@ -77,18 +77,18 @@ export function ProductQuickInspectDrawer({ product, onClose }: ProductQuickInsp
 
         <div className="flex items-center gap-3 pt-2">
           <Link
-            href={`/client/jobs/new?sku=${encodeURIComponent(product.sku)}`}
+            href={`/buyer/rfqs/new?sku=${encodeURIComponent(product.sku)}&qty=${qty}`}
             onClick={onClose}
             className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] text-[#FAF9F6] py-3 px-5 text-xs font-medium tracking-wide hover:bg-[#262523] transition-colors"
           >
             Request Quote (RFQ) <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="/suppliers"
+            href={`/products/${product.slug}`}
             onClick={onClose}
             className="rounded-full border border-[#141413]/20 text-[#141413] py-3 px-5 text-xs font-medium hover:bg-[#EAE7E0] transition-colors"
           >
-            Supplier
+            Full Spec
           </Link>
         </div>
       </div>

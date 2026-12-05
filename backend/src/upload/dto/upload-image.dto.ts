@@ -9,21 +9,23 @@ export const ALL_UPLOAD_FOLDERS = [
   'media',
   'kyb',
   'organizations',
+  'products',
+  'specs',
 ] as const;
 
 export class UploadImageQueryDto {
   @IsOptional()
   @IsEnum(ALL_UPLOAD_FOLDERS, {
     message:
-      'folder must be one of: portfolio, certificates, avatars, chat, media, kyb, organizations',
+      'folder must be one of: portfolio, certificates, avatars, chat, media, kyb, organizations, products, specs',
   })
   folder?: UploadFolder = 'media';
 }
 
 export class UploadDocumentQueryDto {
   @IsOptional()
-  @IsEnum(['kyb', 'organizations', 'media'] as const, {
-    message: 'folder must be one of: kyb, organizations, media',
+  @IsEnum(['kyb', 'organizations', 'media', 'specs'] as const, {
+    message: 'folder must be one of: kyb, organizations, media, specs',
   })
-  folder?: Extract<UploadFolder, 'kyb' | 'organizations' | 'media'> = 'kyb';
+  folder?: Extract<UploadFolder, 'kyb' | 'organizations' | 'media' | 'specs'> = 'kyb';
 }
