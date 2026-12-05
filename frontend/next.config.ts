@@ -15,6 +15,9 @@ try {
 }
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   // Standalone output is for self-hosted Docker containers; Vercel handles server tracing natively
   output: process.env.VERCEL ? undefined : 'standalone',
   images: {
