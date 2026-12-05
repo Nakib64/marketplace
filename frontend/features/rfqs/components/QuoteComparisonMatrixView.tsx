@@ -2,16 +2,19 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { FileDown, CheckCircle2, RotateCcw } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { FileDown, CheckCircle2, RotateCcw, ArrowUpRight } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/Badge';
+import { ordersApi } from '@/features/orders/api/ordersApi';
 import { cn } from '@/lib/utils';
 import { quotesApi, rfqsApi } from '../api/rfqsApi';
 import { useQuoteComparisonMatrix } from '../hooks/useRfqs';
 import { SealedBidVaultCard } from './SealedBidVaultCard';
 
 export function QuoteComparisonMatrixView({ rfqId }: { rfqId: string }) {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const { data: matrix, isLoading } = useQuoteComparisonMatrix(rfqId);
 
@@ -43,9 +46,7 @@ export function QuoteComparisonMatrixView({ rfqId }: { rfqId: string }) {
 
   if (isLoading) return <div className="max-w-6xl mx-auto p-10 text-sm text-[#63615B]">Loading comparison matrix...</div>;
   if (!matrix) return <div className="max-w-4xl mx-auto p-12 text-center text-sm text-[#63615B]">Comparison matrix unavailable.</div>;
-  if (matrix.sealed) {
-    return <SealedBidVaultCard rfqNumber={matrix.rfq.rfqNumber} bidDeadline={matrix.rfq.bidDeadline} totalQuotesSubmitted={matrix.totalQuotesSubmitted} onUnsealEarly={handleUnsealEarly} />;
-  }
+  if (matrix.sealed) return <SealedBidVaultCard rfqNumber={matrix.rfq.rfqNumber} bidDeadline={matrix.rfq.bidDeadline} totalQuotesSubmitted={matrix.totalQuotesSubmitted} onUnsealEarly={handleUnsealEarly} />;
 
   return (
     <div className="max-w-7xl mx-auto py-6 space-y-6">
@@ -104,6 +105,7 @@ export function QuoteComparisonMatrixView({ rfqId }: { rfqId: string }) {
                       <button type="button" onClick={() => handleDownloadPdf(v.quoteId, v.proformaNumber)} className="inline-flex items-center gap-1 rounded-full border border-[#141413]/15 bg-white px-2.5 py-1 text-[10px] cursor-pointer"><FileDown className="w-3 h-3" /> PDF</button>
                       <button type="button" onClick={() => quotesApi.updateQuoteStatus(rfqId, v.quoteId, 'SHORTLISTED').then(refreshMatrix)} className="inline-flex items-center gap-1 rounded-full bg-[#1B3B32] text-[#FAF9F6] px-2.5 py-1 text-[10px] cursor-pointer"><CheckCircle2 className="w-3 h-3" /> Shortlist</button>
                       <button type="button" onClick={() => quotesApi.requestRevision(rfqId, v.quoteId, 'Please optimize landed freight cost').then(refreshMatrix)} className="inline-flex items-center gap-1 rounded-full border border-[#8B6B43]/30 text-[#8B6B43] px-2.5 py-1 text-[10px] cursor-pointer"><RotateCcw className="w-3 h-3" /> Revise</button>
+                      <button type="button" onClick={() => ordersApi.createFromQuote(v.quoteId).then((po) => router.push(`/orders/${po.id}`)).catch(() => toast.error('Unable to issue PO.'))} className="inline-flex items-center gap-1 rounded-full bg-[#141413] text-[#FAF9F6] px-2.5 py-1 text-[10px] cursor-pointer">Issue PO <ArrowUpRight className="w-3 h-3" /></button>
                     </div>
                   </td>
                 ))}

@@ -23,6 +23,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     (pathname.startsWith('/buyer/') || pathname === '/buyer') ||
     ((pathname.startsWith('/freelancer/') || pathname === '/freelancer') && !pathname.startsWith('/freelancers')) ||
     ((pathname.startsWith('/supplier/') || pathname === '/supplier') && !pathname.startsWith('/suppliers')) ||
+    pathname.startsWith('/orders') ||
     pathname.startsWith('/contracts') ||
     pathname.startsWith('/wallet') ||
     pathname.startsWith('/messages') ||

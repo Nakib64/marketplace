@@ -1,11 +1,12 @@
-import { Metadata } from 'next';
-import { EscrowVaultsView } from '@/features/wallet/components/EscrowVaultsView';
+import type { Metadata } from 'next';
+import { CorporateWalletView } from '@/features/orders/components/CorporateWalletView';
+import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: 'Payments & Balance Protection | Banglance',
-  description: 'Manage project payments, account balances, and protected funds securely on Banglance.',
+  title: `Organization Treasury & Payouts | ${BRAND.name}`,
+  description: 'Manage organization escrow settlements, verified Bank EFT/RTGS accounts, and disbursement requests.',
 };
 
 export default function WalletPage() {
-  return <EscrowVaultsView />;
+  return <CorporateWalletView />;
 }

@@ -56,11 +56,21 @@ export const DashboardNavLinks: React.FC<DashboardNavLinksProps> = ({
       active: pathname.startsWith('/freelancers'),
     },
     {
-      label: 'Contracts',
-      href: '/contracts',
+      label: 'Purchase Orders',
+      href: '/orders',
       icon: FileCheck2,
-      active: pathname.startsWith('/contracts'),
+      active: pathname.startsWith('/orders') || pathname.startsWith('/contracts'),
     },
+    ...(isClient
+      ? [
+          {
+            label: 'Finance Approvals',
+            href: '/buyer/approvals',
+            icon: UserCheck,
+            active: pathname.startsWith('/buyer/approvals'),
+          },
+        ]
+      : []),
     {
       label: 'Messages',
       href: '/messages',

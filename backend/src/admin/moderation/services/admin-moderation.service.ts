@@ -215,9 +215,11 @@ export class AdminModerationService {
         where: { id: reviewId },
       });
 
-      // 2. Automatically recompute both freelancer and client stats
-      await this.reviewsService.recalculateFreelancerStats(tx, review.contract.freelancerId);
-      await this.reviewsService.recalculateClientStats(tx, review.contract.clientId);
+      // 2. Automatically recompute both freelancer and client stats when tied to a legacy contract
+      if (review.contract) {
+        await this.reviewsService.recalculateFreelancerStats(tx, review.contract.freelancerId);
+        await this.reviewsService.recalculateClientStats(tx, review.contract.clientId);
+      }
     });
 
     // 3. Log permanent audit trail

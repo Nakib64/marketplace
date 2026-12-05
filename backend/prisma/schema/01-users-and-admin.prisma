@@ -62,6 +62,10 @@ model User {
   submittedQuotes         Quote[]            @relation("SubmittedQuotes")
   askedClarifications     RfqClarification[] @relation("AskedClarifications")
   answeredClarifications  RfqClarification[] @relation("AnsweredClarifications")
+  createdPurchaseOrders   PurchaseOrder[]    @relation("CreatedPurchaseOrders")
+  approvedPurchaseOrders  PurchaseOrder[]    @relation("ApprovedPurchaseOrders")
+  submittedDepositProofs  EscrowDepositProof[] @relation("SubmittedDepositProofs")
+  inspectedGrns           GoodsReceiptNote[] @relation("InspectedGrns")
 
   @@index([email])
   @@index([role])

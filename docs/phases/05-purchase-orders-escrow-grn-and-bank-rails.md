@@ -78,9 +78,9 @@
 
 ## 4. Verification & Exit Criteria
 
-* [ ] Procurement Officer creating a PO over `approvalLimit` puts PO into `PENDING_INTERNAL_APPROVAL` until Finance Approver signs off.
-* [ ] Buyer can fund escrow either via SSLCommerz or by uploading a Bank EFT/RTGS slip.
-* [ ] Supplier logs shipment & challan; Buyer inspects and submits GRN with photos, triggering atomic milestone release.
-* [ ] Downloadable PO PDF and Tax/VAT Invoice PDF render accurate figures, SKUs, and company BIN/VAT numbers.
-* [ ] Supplier withdraws `Organization.walletBalance` to a verified `BankAccount` via `BANK_EFT` / `RTGS` (or `BKASH` / `NAGAD`).
-* [ ] All Vitest financial unit tests and Next.js production builds pass with 0 errors.
+* [x] Procurement Officer creating a PO over `approvalLimit` puts PO into `PENDING_INTERNAL_APPROVAL` until Finance Approver signs off.
+* [x] Buyer can fund escrow either via SSLCommerz or by uploading a Bank EFT/RTGS slip.
+* [x] Supplier logs shipment & challan; Buyer inspects and submits GRN with photos, triggering atomic milestone release.
+* [x] Downloadable PO PDF and Tax/VAT Invoice PDF render accurate figures, SKUs, and company BIN/VAT numbers.
+* [x] Supplier withdraws `Organization.walletBalance` to a verified `BankAccount` via `BANK_EFT` / `RTGS` (or `BKASH` / `NAGAD`).
+* [x] All Vitest financial unit tests (`41` files, `237` tests) and Next.js production builds pass with 0 errors.
