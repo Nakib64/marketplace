@@ -4,6 +4,7 @@ import { AdminCategoriesStatsService } from './services/admin-categories-stats.s
 import { AdminFinancialsService } from './services/admin-financials.service.js';
 import { AdminLiquidityService } from './services/admin-liquidity.service.js';
 import { AdminDeepAnalyticsService } from './services/admin-deep-analytics.service.js';
+import { AdminB2bReconciliationService } from './services/admin-b2b-reconciliation.service.js';
 
 @Module({
   controllers: [AdminAnalyticsController],
@@ -12,12 +13,14 @@ import { AdminDeepAnalyticsService } from './services/admin-deep-analytics.servi
     AdminLiquidityService,
     AdminCategoriesStatsService,
     AdminDeepAnalyticsService,
+    AdminB2bReconciliationService,
   ],
   exports: [
     AdminFinancialsService,
     AdminLiquidityService,
     AdminCategoriesStatsService,
     AdminDeepAnalyticsService,
+    AdminB2bReconciliationService,
   ],
 })
 export class AdminAnalyticsModule {}

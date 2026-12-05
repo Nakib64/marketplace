@@ -21,6 +21,7 @@ import {
 import { AnalyticsTimeframeFilter } from './AnalyticsTimeframeFilter';
 import { AnalyticsSubNav } from './AnalyticsSubNav';
 import { AnalyticsAreaLineChart, AnalyticsDoughnutChart } from './AnalyticsChart';
+import { B2bReconciliationPanel } from './B2bReconciliationPanel';
 
 export function CashFlowAnalyticsDashboard() {
   const [timeframe, setTimeframe] = useState('30d');
@@ -68,6 +69,8 @@ export function CashFlowAnalyticsDashboard() {
 
       {/* 2. Sub Nav */}
       <AnalyticsSubNav />
+
+      <B2bReconciliationPanel />
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center p-20 bg-white rounded-2xl border border-[#eaecf0]">

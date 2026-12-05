@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DisputesListTable } from '@/components/disputes/DisputesListTable';
+import { OrderDisputesSection } from '@/components/disputes/OrderDisputesSection';
 import { Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -17,11 +18,12 @@ export default function AdminDisputesPage() {
             <h1 className="text-xl font-bold tracking-tight text-on-surface">Dispute Arbitration Court</h1>
           </div>
           <p className="text-xs text-on-surface-variant mt-1">
-            Review active contract disputes, examine workroom transcripts, inspect deliverable files, and issue legally binding verdicts.
+            Review B2B Purchase Order challan/GRN disputes &amp; contract escalations, inspect evidence, and issue binding escrow verdicts.
           </p>
         </div>
       </div>
 
+      <OrderDisputesSection />
       <DisputesListTable />
     </div>
   );

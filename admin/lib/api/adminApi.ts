@@ -111,6 +111,11 @@ export const adminAnalyticsApi = {
     });
     return data;
   },
+
+  getB2bSummary: async () => {
+    const { data } = await adminApiClient.get('/admin/analytics/b2b-summary');
+    return data;
+  },
 };
 
 
@@ -348,3 +353,11 @@ export const adminAuditApi = {
     return data;
   },
 };
+
+export {
+  adminKybApi,
+  adminDepositProofsApi,
+  adminCatalogModApi,
+  adminPoDisputesApi,
+  fetchB2bAnalyticsSummary,
+} from './adminB2bApi';

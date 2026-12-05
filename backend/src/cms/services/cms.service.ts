@@ -3,46 +3,46 @@ import { PrismaService } from '../../prisma/prisma.service.js';
 import { UpdateHomepageCmsDto } from '../dto/update-homepage-cms.dto.js';
 
 const DEFAULT_METRICS = [
-  { value: '৳50M+', label: 'Protected Payments', sub: 'Completed projects', color: 'text-primary' },
-  { value: '99.4%', label: 'Dispute-Free Rate', sub: 'Successful contracts', color: 'text-secondary' },
-  { value: '14,000+', label: 'Verified Pros', sub: 'Technical talent', color: 'text-on-surface' },
-  { value: '< 5 min', label: 'Average Payout', sub: 'Instant mobile releases', color: 'text-primary-container' },
+  { value: '৳250M+', label: 'Escrow-Protected POs', sub: 'Cleared B2B orders', color: 'text-primary' },
+  { value: '99.4%', label: 'On-Time GRN Rate', sub: 'Verified deliveries', color: 'text-secondary' },
+  { value: '1,200+', label: 'KYB-Verified Orgs', sub: 'Factories & wholesalers', color: 'text-on-surface' },
+  { value: '< 24 hrs', label: 'Bank EFT & RTGS', sub: 'Verified supplier payouts', color: 'text-primary-container' },
 ];
 
 const DEFAULT_TESTIMONIALS = [
   {
-    author: 'Marcus Vance',
-    role: 'Co-Founder, Synthetix Hub',
-    badge: 'Verified Client',
+    author: 'Tariqul Islam',
+    role: 'Head of Procurement, Bengal Apparel Group',
+    badge: 'Verified Corporate Buyer',
     quote:
-      'Hired two NestJS and React developers for our platform within 48 hours. Payment protection gave both parties complete peace of mind, and the transparent fee is unbeatable compared to legacy platforms.',
-    stat: '৳2.1M',
-    statLabel: 'Paid Securely',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80',
+      'Sourced 25,000 meters of OEKO-TEX woven fabric via Banglance RFQ within 48 hours. Milestone escrow gave finance complete security until factory GRN inspection.',
+    stat: '৳14.2M',
+    statLabel: 'Procured via Escrow',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80',
   },
   {
-    author: 'Elena Rostova',
-    role: 'Fullstack Security Specialist',
-    badge: 'Top Rated Talent',
+    author: 'Farhana Rahman',
+    role: 'Managing Director, Delta Corrugated Packaging',
+    badge: 'KYB-Verified Supplier',
     quote:
-      'As a software consultant, getting paid without 14-day clearance delays or currency conversion fee gouging is game changing. Approved milestone payments land directly into my wallet within minutes.',
-    stat: '৳1.45M',
-    statLabel: 'Earned & Payouts',
+      'Selling nationwide without bad-debt cheque bounces transformed our cash cycle. Approved dispatch milestones credit our corporate bank account via BEFTN.',
+    stat: '৳9.8M',
+    statLabel: 'Settled Orders',
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=80',
   },
   {
-    author: 'Kenji Takahashi',
-    role: 'Lead Project Director, Apex Tech',
-    badge: 'Enterprise Client',
+    author: 'Mahmud Hasan',
+    role: 'Supply Chain Director, Northern Pharma Care',
+    badge: 'Enterprise Buyer',
     quote:
-      'Our engineering team manages multiple ongoing contractor workstreams solely through Banglance milestone contracts. Zero payment disputes, automatic delivery tracking, and honest feedback ratings.',
-    stat: '৳3.8M',
-    statLabel: 'Total Volume',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80',
+      'Our procurement team issues multi-lot POs across RMG, packaging, and MRO vendors from one audited workspace with VAT invoices and challan tracking.',
+    stat: '৳21.5M',
+    statLabel: 'Annual PO Volume',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80',
   },
 ];
 
-const DEFAULT_BRANDS = ['Microsoft', 'Airbnb', 'Automattic', 'Bissell', 'GoDaddy'];
+const DEFAULT_BRANDS = ['PRAN-RFL Suppliers', 'Square Packaging', 'Apex Footwear Vendors', 'Walton OEM', 'ACS Textiles'];
 
 @Injectable()
 export class CmsService {
@@ -57,27 +57,27 @@ export class CmsService {
       cms = await this.prisma.homepageCms.create({
         data: {
           id: 'default',
-          heroBadge: 'Banglance Marketplace • 100% Milestone Protection',
-          heroTitle: 'How work should work',
+          heroBadge: 'Banglance B2B • Verified KYB & Milestone Escrow',
+          heroTitle: 'Wholesale trade backed by escrow',
           heroSubtitle:
-            'Forget the old rules. You can have the best software engineers, designers, and specialists. Right now. Right here.',
-          heroPrimaryCtaText: 'Find talent',
-          heroPrimaryCtaLink: '/freelancers',
-          heroSecondaryCtaText: 'Find work',
-          heroSecondaryCtaLink: '/jobs',
-          showcaseBadge: 'FOR CLIENTS & TALENT',
-          showcaseTitle: 'Up your work game, it’s free',
+            'Source bulk RMG inputs, industrial packaging, electronics, and MRO equipment from KYB-verified Bangladesh manufacturers with GRN-protected settlement.',
+          heroPrimaryCtaText: 'Browse Catalog',
+          heroPrimaryCtaLink: '/catalog',
+          heroSecondaryCtaText: 'Post Buying RFQ',
+          heroSecondaryCtaLink: '/dashboard/rfqs',
+          showcaseBadge: 'FOR BUYERS & MANUFACTURERS',
+          showcaseTitle: 'Procure at factory scale with zero counterparty risk',
           showcaseDescription:
-            'Access top 1% technical talent in Bangladesh. Hire with 100% financial protection and zero payment clearance delay.',
+            'Compare tiered MOQ quotes, lock milestone PO escrow via BEFTN/RTGS or SSLCommerz, and release funds automatically upon Goods Received Note acceptance.',
           metrics: DEFAULT_METRICS,
           testimonials: DEFAULT_TESTIMONIALS,
           trustedBrands: DEFAULT_BRANDS,
-          clientCtaTitle: 'Find talent your way',
+          clientCtaTitle: 'Source verified bulk supply',
           clientCtaText:
-            'Work with the largest network of independent professionals and get things done—from quick turnarounds to complex fullstack transformations.',
-          talentCtaTitle: 'Find great work',
+            'Issue structured RFQs, evaluate itemized supplier quotes, and track dispatch challans and VAT invoices in one B2B workspace.',
+          talentCtaTitle: 'Sell to corporate buyers',
           talentCtaText:
-            'Meet clients you’re excited to work with and take your career or business to new heights with 100% milestone payment protection.',
+            'Verify your Trade License and BIN/VAT once, list wholesale SKUs, win institutional RFQs, and receive guaranteed BEFTN settlement.',
         },
       });
     }
