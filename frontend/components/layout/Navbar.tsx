@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, LogOut } from 'lucide-react';
 import { authApi } from '@/features/auth/api/authApi';
+import { resolveAccountTypeFromSession } from '@/lib/auth/decodeTokenClaims';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { resolveAccountType } from '@/types/user';
 import { BrandThemeLogo } from '@/components/ui/BrandThemeLogo';
 import { BRAND } from '@/lib/brand';
 import { RfqBasketButton } from '@/features/rfqs/components/RfqBasketButton';
@@ -16,7 +16,7 @@ import { PUBLIC_NAV, CLIENT_NAV, VENDOR_NAV } from './navLinks';
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, isAuthenticated, logout } = useAuthStore();
+  const { user, accessToken, refreshToken, isAuthenticated, logout } = useAuthStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollRatio, setScrollRatio] = useState(0);
 
@@ -30,8 +30,9 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
 
+  const tokenAccountType = resolveAccountTypeFromSession({ accessToken, refreshToken, user });
   const navItems = isAuthenticated
-    ? resolveAccountType(user) === 'BUYER'
+    ? tokenAccountType === 'BUYER'
       ? CLIENT_NAV
       : VENDOR_NAV
     : PUBLIC_NAV;

@@ -16,7 +16,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function CatalogDetailPage({
+export default async function DashboardCatalogDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;

@@ -28,7 +28,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
       <div className="max-w-4xl mx-auto px-6 py-24 text-center space-y-4">
         <h1 className="font-headline text-headline-md text-on-surface">Product SKU Not Found</h1>
         <Link
-          href="/catalog"
+          href="/dashboard/catalog"
           className="font-label text-label-lg text-primary underline underline-offset-4"
         >
           Back to Verified Catalog
@@ -46,12 +46,12 @@ export function ProductDetailView({ slug }: { slug: string }) {
         aria-label="Breadcrumb"
         className="max-w-[1360px] mx-auto px-5 lg:px-10 pt-8 pb-4 flex items-center gap-2 font-body text-body-sm text-on-surface-muted"
       >
-        <Link href="/catalog" className="hover:text-on-surface transition-colors">
+        <Link href="/dashboard/catalog" className="hover:text-on-surface transition-colors">
           Catalog
         </Link>
         <span>/</span>
         <Link
-          href={`/catalog?category=${product.category.slug}`}
+          href={`/dashboard/catalog?category=${product.category.slug}`}
           className="hover:text-on-surface transition-colors"
         >
           {product.category.name}

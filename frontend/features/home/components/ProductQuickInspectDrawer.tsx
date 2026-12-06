@@ -43,7 +43,7 @@ export function ProductQuickInspectDrawer({ product, onClose }: ProductQuickInsp
             Request Quote <ArrowUpRight className="w-4 h-4 shrink-0" />
           </Link>
           <Link
-            href={`/catalog/${product.slug}`}
+            href={`/dashboard/catalog/${product.slug}`}
             onClick={onClose}
             className="shrink-0 inline-flex items-center justify-center rounded-full border border-outline-strong text-on-surface py-3 px-5 font-label text-label-md sm:text-label-lg whitespace-nowrap hover:border-on-surface transition-colors duration-state-change"
           >

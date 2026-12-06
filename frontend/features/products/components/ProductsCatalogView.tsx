@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ProductQuickInspectDrawer } from '@/features/home/components/ProductQuickInspectDrawer';
 import type { ShowcaseProduct } from '@/features/home/data/b2bShowcaseData';
+import { useAuthStore } from '@/stores/useAuthStore';
 import { useProducts, usePublicCategories } from '../hooks/useProducts';
 import type { ProductSearchParams } from '../types/product.types';
 import { mapCatalogProductToShowcase } from '../utils/tierPricing';
@@ -24,6 +26,8 @@ export function ProductsCatalogView({
     limit: 12,
   });
   const [inspected, setInspected] = useState<ShowcaseProduct | null>(null);
+  const accountType = useAuthStore((s) => s.getAccountType());
+  const isSupplier = accountType === 'SUPPLIER' || accountType === 'BOTH';
 
   const { data: categories = [], isLoading: loadingCategories } = usePublicCategories();
   const { data, isLoading } = useProducts(filters);
@@ -49,22 +53,40 @@ export function ProductsCatalogView({
               lead times, and escrow protection.
             </p>
           </div>
-          {isLoading ? (
-            <div className="flex items-center gap-6 shrink-0">
-              <div className="h-12 w-24 rounded-sm bg-surface-secondary animate-pulse" />
-            </div>
-          ) : (
-            pagination && (
-              <div className="flex items-center gap-6 shrink-0">
-                <div className="flex flex-col">
-                  <span className="font-headline text-headline-md text-on-surface tabular-nums">
-                    {pagination.total}
-                  </span>
-                  <span className="font-body text-body-sm text-on-surface-muted">Active SKUs</span>
-                </div>
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            {isSupplier && (
+              <div className="flex items-center gap-2.5">
+                <Link
+                  href="/dashboard/catalog/manage"
+                  className="rounded-full border border-outline-strong bg-surface-elevated px-4 py-2 font-label text-label-md text-on-surface hover:border-on-surface transition-colors"
+                >
+                  My SKUs
+                </Link>
+                <Link
+                  href="/dashboard/catalog/new"
+                  className="rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md hover:bg-primary-hover transition-colors"
+                >
+                  + Publish SKU
+                </Link>
               </div>
-            )
-          )}
+            )}
+            {isLoading ? (
+              <div className="flex items-center gap-6 shrink-0">
+                <div className="h-12 w-24 rounded-sm bg-surface-secondary animate-pulse" />
+              </div>
+            ) : (
+              pagination && (
+                <div className="flex items-center gap-6 shrink-0">
+                  <div className="flex flex-col">
+                    <span className="font-headline text-headline-md text-on-surface tabular-nums">
+                      {pagination.total}
+                    </span>
+                    <span className="font-body text-body-sm text-on-surface-muted">Active SKUs</span>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
         </div>
       </section>
 

@@ -34,7 +34,7 @@ export function ProductSupplierCard({ org }: { org: CatalogOrganizationSummary }
         </div>
       </div>
       <Link
-        href={`/suppliers/${org.slug}`}
+        href={`/dashboard/suppliers/${org.slug}`}
         className="rounded-full border border-outline-strong px-4 py-2 text-on-surface hover:border-on-surface transition-colors duration-state-change shrink-0 text-center font-label text-label-md"
       >
         Visit Showroom ↗

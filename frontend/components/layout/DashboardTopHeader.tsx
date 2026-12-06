@@ -39,7 +39,7 @@ export const DashboardTopHeader: React.FC<DashboardTopHeaderProps> = ({ onOpenMo
       {/* Desktop: Quick Search */}
       <div className="hidden md:flex items-center flex-1 max-w-md">
         <Link
-          href={isBuyer ? '/suppliers' : '/catalog'}
+          href={isBuyer ? '/dashboard/suppliers' : '/dashboard/catalog'}
           className="w-full flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-surface-secondary border border-outline text-xs text-on-surface-muted hover:border-primary hover:text-on-surface transition-colors"
         >
           <Search className="w-4 h-4 text-primary" />
@@ -65,7 +65,7 @@ export const DashboardTopHeader: React.FC<DashboardTopHeaderProps> = ({ onOpenMo
           </Link>
         ) : (
           <Link
-            href="/rfqs"
+            href="/dashboard/open-rfqs"
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high border border-white/10 hover:bg-surface-container-highest text-on-surface text-xs font-semibold hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
           >
             <Briefcase className="w-3.5 h-3.5 text-primary" />

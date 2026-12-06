@@ -2,14 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { Loader2, ShieldAlert } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import { authApi } from '@/features/auth/api/authApi';
+import { resolveAccountTypeFromSession } from '@/lib/auth/decodeTokenClaims';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { resolveAccountType, type AccountType, type UserRole } from '@/types/user';
+import type { AccountType, UserRole } from '@/types/user';
 
 interface RoleGuardProps {
   allowedRoles?: UserRole[];
   allowedAccountTypes?: AccountType[];
+  initialAccountType?: AccountType | null;
   children: React.ReactNode;
   fallbackRedirect?: string;
 }
@@ -17,12 +19,14 @@ interface RoleGuardProps {
 export function RoleGuard({
   allowedRoles,
   allowedAccountTypes,
+  initialAccountType,
   children,
   fallbackRedirect,
 }: RoleGuardProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, isAuthenticated, updateUser, logout } = useAuthStore();
+  const { user, accessToken, refreshToken, isAuthenticated, syncSessionUser, logout } =
+    useAuthStore();
   const [hasMounted, setHasMounted] = useState(false);
   const [sessionVerified, setSessionVerified] = useState(false);
 
@@ -37,30 +41,46 @@ export function RoleGuard({
 
     const verify = async () => {
       try {
-        // Hydrate / validate active session via access+refresh token cookies or bearer token
         const me = await authApi.getMe();
         if (!active) return;
         if (me?.id) {
-          updateUser(me);
+          syncSessionUser(me);
           setSessionVerified(true);
         } else {
           logout();
           router.replace(`/login?redirect=${encodeURIComponent(pathname || '/dashboard')}`);
         }
-      } catch {
+      } catch (err: any) {
         if (!active) return;
-        logout();
-        router.replace(`/login?redirect=${encodeURIComponent(pathname || '/dashboard')}`);
+        const status = err?.response?.status;
+        if (status === 401 || status === 403 || !isAuthenticated) {
+          logout();
+          router.replace(`/login?redirect=${encodeURIComponent(pathname || '/dashboard')}`);
+        } else {
+          setSessionVerified(true);
+        }
       }
     };
+
+    if (sessionVerified && isAuthenticated && user?.id) {
+      return () => {
+        active = false;
+      };
+    }
 
     verify();
     return () => {
       active = false;
     };
-  }, [hasMounted, pathname, router, updateUser, logout]);
+  }, [hasMounted, sessionVerified, isAuthenticated, user?.id, pathname, router, syncSessionUser, logout]);
 
-  const effectiveAccountType = resolveAccountType(user);
+  const effectiveAccountType = resolveAccountTypeFromSession({
+    accessToken,
+    refreshToken,
+    tokenAccountType: initialAccountType,
+    user,
+  });
+
   const roleAllowed =
     !allowedRoles?.length || (user?.role ? allowedRoles.includes(user.role) : false);
   const accountTypeAllowed =
@@ -76,24 +96,37 @@ export function RoleGuard({
     if (!isAuthorized) {
       router.replace(fallbackRedirect || '/dashboard');
     }
-  }, [hasMounted, sessionVerified, isAuthenticated, user, isAuthorized, fallbackRedirect, pathname, router]);
+  }, [
+    hasMounted,
+    sessionVerified,
+    isAuthenticated,
+    user,
+    isAuthorized,
+    fallbackRedirect,
+    pathname,
+    router,
+  ]);
 
   if (!hasMounted || !sessionVerified) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <span className="text-xs text-on-surface-variant animate-pulse font-medium">
-          Verifying secure workspace session...
-        </span>
+      <div className="space-y-6 py-4">
+        <div className="h-24 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-28 rounded-md bg-surface-secondary border border-outline animate-pulse" />
+          ))}
+        </div>
+        <div className="h-64 rounded-md bg-surface-secondary border border-outline animate-pulse" />
       </div>
     );
   }
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <span className="text-xs text-on-surface-variant">Redirecting to sign in...</span>
+      <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3">
+        <span className="font-body text-body-sm text-on-surface-muted animate-pulse">
+          Redirecting to sign in...
+        </span>
       </div>
     );
   }
@@ -104,11 +137,11 @@ export function RoleGuard({
         <div className="w-14 h-14 rounded-2xl bg-error/10 text-error flex items-center justify-center mb-4 border border-error/20">
           <ShieldAlert className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-bold text-on-surface mb-1">Access Restricted</h2>
-        <p className="text-xs text-on-surface-variant max-w-sm mb-4">
-          This section requires {(allowedAccountTypes || allowedRoles || []).join(' / ').toLowerCase()} permissions. Redirecting to your dashboard...
+        <h2 className="font-headline text-headline-sm text-on-surface mb-1">Access Restricted</h2>
+        <p className="font-body text-body-sm text-on-surface-muted max-w-sm">
+          This workspace route requires{' '}
+          {(allowedAccountTypes || allowedRoles || []).join(' / ')} access permissions.
         </p>
-        <Loader2 className="w-5 h-5 text-primary animate-spin" />
       </div>
     );
   }

@@ -37,7 +37,7 @@ export async function seedB2bDefaults(prisma: PrismaClient) {
       heroSubtitle:
         'Source bulk apparel inputs, industrial packaging, precision hardware, and workplace gear from KYB-verified global manufacturers with GRN-protected USD settlement.',
       heroPrimaryCtaText: 'Browse Catalog',
-      heroPrimaryCtaLink: '/catalog',
+      heroPrimaryCtaLink: '/dashboard/catalog',
       heroSecondaryCtaText: 'Post Buying RFQ',
       heroSecondaryCtaLink: '/dashboard/rfqs/new',
       showcaseBadge: 'FOR BUYERS & MANUFACTURERS',
@@ -81,7 +81,7 @@ export async function seedB2bDefaults(prisma: PrismaClient) {
       heroSubtitle:
         'Source bulk apparel inputs, industrial packaging, precision hardware, and workplace gear from KYB-verified global manufacturers with GRN-protected USD settlement.',
       heroPrimaryCtaText: 'Browse Catalog',
-      heroPrimaryCtaLink: '/catalog',
+      heroPrimaryCtaLink: '/dashboard/catalog',
       heroSecondaryCtaText: 'Post Buying RFQ',
       heroSecondaryCtaLink: '/dashboard/rfqs/new',
       showcaseBadge: 'FOR BUYERS & MANUFACTURERS',

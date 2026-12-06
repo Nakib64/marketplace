@@ -19,12 +19,12 @@ import { productsApi } from '@/features/products/api/productsApi';
 import { rfqsApi } from '@/features/rfqs/api/rfqsApi';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { resolveAccountType } from '@/types/user';
 
 export function UnifiedDashboardView() {
   const user = useAuthStore((s) => s.user);
   const activeMembership = useAuthStore((s) => s.getActiveMembership());
-  const accountType = resolveAccountType(user);
+  const getAccountType = useAuthStore((s) => s.getAccountType);
+  const accountType = getAccountType();
   const isBuyer = accountType === 'BUYER';
   const showBuyerSection = accountType === 'BUYER' || accountType === 'BOTH';
   const showSupplierSection = accountType === 'SUPPLIER' || accountType === 'BOTH';
@@ -148,7 +148,7 @@ export function UnifiedDashboardView() {
           </Link>
 
           <Link
-            href={showBuyerSection ? '/dashboard/rfqs' : '/dashboard/catalog'}
+            href={showBuyerSection ? '/dashboard/rfqs' : '/dashboard/catalog/manage'}
             className="rounded-md border border-outline bg-surface-elevated p-5 hover:border-primary transition-colors"
           >
             <div className="flex items-center justify-between text-on-surface-muted mb-3">
@@ -174,7 +174,7 @@ export function UnifiedDashboardView() {
           </Link>
 
           <Link
-            href={showBuyerSection ? '/dashboard/approvals' : '/rfqs'}
+            href={showBuyerSection ? '/dashboard/approvals' : '/dashboard/open-rfqs'}
             className="rounded-md border border-outline bg-surface-elevated p-5 hover:border-primary transition-colors"
           >
             <div className="flex items-center justify-between text-on-surface-muted mb-3">
@@ -280,7 +280,7 @@ export function UnifiedDashboardView() {
                 {showBuyerSection ? 'Recent Buyer RFQs' : 'Open RFQ Opportunities'}
               </h2>
               <Link
-                href={showBuyerSection ? '/dashboard/rfqs' : '/rfqs'}
+                href={showBuyerSection ? '/dashboard/rfqs' : '/dashboard/open-rfqs'}
                 className="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline"
               >
                 Browse <ArrowRight className="w-3.5 h-3.5" />
@@ -306,7 +306,7 @@ export function UnifiedDashboardView() {
                   href={
                     showBuyerSection
                       ? `/dashboard/rfqs/${rfq.id}/quotes`
-                      : `/rfqs/${rfq.slug || rfq.id}`
+                      : `/dashboard/open-rfqs/${rfq.slug || rfq.id}`
                   }
                   className="p-3.5 rounded-sm border border-outline hover:border-primary transition-colors flex items-start justify-between gap-3"
                 >

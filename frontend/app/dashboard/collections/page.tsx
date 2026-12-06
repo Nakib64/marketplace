@@ -8,6 +8,6 @@ export const metadata: Metadata = {
     'Explore curated B2B wholesale collections across packaging, textiles, industrial hardware, safety PPE, corporate furniture, and factory compliance.',
 };
 
-export default function CollectionsPage() {
+export default function DashboardCollectionsPage() {
   return <CollectionsView />;
 }

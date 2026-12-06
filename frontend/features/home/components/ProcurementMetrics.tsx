@@ -1,23 +1,30 @@
 'use client';
 
-import React from 'react';
-import { useHomepageCms } from '@/features/home/hooks/useHomepageCms';
+import React, { useEffect, useState } from 'react';
+import { useCmsLiveStats, useHomepageCms } from '@/features/home/hooks/useHomepageCms';
+import { useAuthStore } from '@/stores/useAuthStore';
 import { formatCurrency } from '@/lib/utils';
 
 export function ProcurementMetrics() {
+  const [mounted, setMounted] = useState(false);
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const { data: cms, isLoading } = useHomepageCms();
+  const { data: live } = useCmsLiveStats(mounted && isAuthenticated);
 
-  const live = cms?.liveStats;
-  const items = live
-    ? [
-        { value: `${live.totalActiveSkus}`, label: 'Active Catalog SKUs' },
-        { value: `${live.verifiedSuppliersCount}`, label: 'KYB Audited Mills' },
-        { value: `${live.openRfqsCount}`, label: 'Open Sealed RFQs' },
-        { value: `${live.completedOrdersCount}`, label: 'Tracked Purchase Orders' },
-        { value: formatCurrency(live.totalEscrowVolumeUsd), label: 'USD Escrow PO Volume' },
-        ...(cms?.metrics?.slice(0, 2).map((m) => ({ value: m.value, label: m.label })) || []),
-      ]
-    : cms?.metrics?.map((m) => ({ value: m.value, label: m.label })) || [];
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const items =
+    mounted && isAuthenticated && live
+      ? [
+          { value: `${live.totalActiveSkus}`, label: 'Active Catalog SKUs' },
+          { value: `${live.verifiedSuppliersCount}`, label: 'KYB Audited Mills' },
+          { value: `${live.openRfqsCount}`, label: 'Open Sealed RFQs' },
+          { value: `${live.completedOrdersCount}`, label: 'Tracked Purchase Orders' },
+          { value: formatCurrency(live.totalEscrowVolumeUsd), label: 'USD Escrow PO Volume' },
+        ]
+      : cms?.metrics?.map((m) => ({ value: m.value, label: m.label })) || [];
 
   if (isLoading) {
     return (

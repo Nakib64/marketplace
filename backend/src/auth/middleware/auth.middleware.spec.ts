@@ -3,18 +3,26 @@ import { describe, expect, it, vi } from 'vitest';
 import { AuthMiddleware, isPublicApiEndpoint } from './auth.middleware.js';
 
 describe('AuthMiddleware & Public/Private API Boundaries', () => {
-  it('classifies public storefront routes vs private authenticated routes accurately', () => {
-    expect(isPublicApiEndpoint('GET', '/products')).toBe(true);
-    expect(isPublicApiEndpoint('GET', '/products/kraft-box')).toBe(true);
-    expect(isPublicApiEndpoint('GET', '/rfqs/q1-export')).toBe(true);
-    expect(isPublicApiEndpoint('GET', '/jobs/abc-123')).toBe(true);
+  it('classifies public auth/marketing routes vs private authenticated data routes accurately', () => {
+    expect(isPublicApiEndpoint('GET', '/')).toBe(true);
+    expect(isPublicApiEndpoint('GET', '/health')).toBe(true);
+    expect(isPublicApiEndpoint('GET', '/cms/homepage')).toBe(true);
     expect(isPublicApiEndpoint('POST', '/auth/login')).toBe(true);
 
-    // Private routes that MUST require JWT auth
+    // Marketplace data & private routes that MUST require JWT auth
+    expect(isPublicApiEndpoint('GET', '/products')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/products/kraft-box')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/categories')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/suppliers')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/suppliers/bengal-mills')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/rfqs')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/rfqs/q1-export')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/cms/stats')).toBe(false);
     expect(isPublicApiEndpoint('GET', '/orders')).toBe(false);
     expect(isPublicApiEndpoint('GET', '/wallet/balance')).toBe(false);
     expect(isPublicApiEndpoint('GET', '/buyer/rfqs')).toBe(false);
     expect(isPublicApiEndpoint('POST', '/rfqs/123/clarifications')).toBe(false);
+    expect(isPublicApiEndpoint('GET', '/jobs/abc-123')).toBe(false);
     expect(isPublicApiEndpoint('GET', '/jobs/my-jobs')).toBe(false);
     expect(isPublicApiEndpoint('GET', '/jobs/123/proposals')).toBe(false);
     expect(isPublicApiEndpoint('POST', '/jobs')).toBe(false);

@@ -10,12 +10,10 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { Role } from '@prisma/client';
 import type { Request } from 'express';
-import { Public } from '../../auth/decorators/public.decorator.js';
 import { ACCESS_TOKEN_COOKIE } from '../../auth/utils/cookie.util.js';
 import { SearchJobsDto } from '../dto/search-jobs.dto.js';
 import { JobsSearchService } from '../services/jobs-search.service.js';
 
-@Public()
 @Controller('jobs')
 export class JobsSearchController {
   constructor(

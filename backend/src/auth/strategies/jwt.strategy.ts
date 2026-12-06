@@ -45,6 +45,9 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
         (request: Request) => {
+          return (request as any)?.verifiedRawToken || null;
+        },
+        (request: Request) => {
           if (!request || !request.cookies) {
             return null;
           }

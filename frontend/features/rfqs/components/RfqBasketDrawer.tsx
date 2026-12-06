@@ -48,7 +48,7 @@ export function RfqBasketDrawer() {
             Add verified catalog SKUs to combine quantities into a single sealed tender.
           </p>
           <Link
-            href="/catalog"
+            href="/dashboard/catalog"
             onClick={() => setOpen(false)}
             className="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change"
           >

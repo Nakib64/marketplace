@@ -32,7 +32,7 @@ export function HeroVisualMosaic() {
   return (
     <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-stretch">
       <FadeReveal delay={0.08} className="col-span-7 group">
-        <Link href={`/catalog/${featured.slug}`} className="block h-full">
+        <Link href={`/dashboard/catalog/${featured.slug}`} className="block h-full">
           <StudioImageFrame
             src={resolveMediaUrl(featuredImg?.url)}
             alt={featured.title}
@@ -60,7 +60,7 @@ export function HeroVisualMosaic() {
           const itemImg = item.images.find((i) => i.angleTag === 'STUDIO') || item.images[0];
           return (
             <FadeReveal key={item.id} delay={0.14 + idx * 0.08} className="flex-1 group">
-              <Link href={`/catalog/${item.slug}`} className="block h-full">
+              <Link href={`/dashboard/catalog/${item.slug}`} className="block h-full">
                 <StudioImageFrame
                   src={resolveMediaUrl(itemImg?.url)}
                   alt={item.title}

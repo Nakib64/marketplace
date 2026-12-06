@@ -115,7 +115,7 @@ export function SupplierProductsDashboardView() {
 
                 <div className="flex items-center justify-between pt-3 border-t border-outline">
                   <Link
-                    href={`/catalog/${product.slug}`}
+                    href={`/dashboard/catalog/${product.slug}`}
                     className="font-label text-label-md text-primary hover:underline inline-flex items-center gap-1"
                   >
                     View SKU

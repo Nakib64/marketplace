@@ -9,10 +9,10 @@ const FOOTER_COLUMNS = [
   {
     title: 'Procurement',
     links: [
-      { label: 'Catalog', href: '/catalog' },
-      { label: 'Collections', href: '/collections' },
-      { label: 'Suppliers', href: '/suppliers' },
-      { label: 'Open RFQs', href: '/rfqs' },
+      { label: 'Catalog', href: '/dashboard/catalog' },
+      { label: 'Collections', href: '/dashboard/collections' },
+      { label: 'Suppliers', href: '/dashboard/suppliers' },
+      { label: 'Open RFQs', href: '/dashboard/open-rfqs' },
     ],
   },
   {
@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
               Terms of Escrow
             </Link>
             <Link
-              href="/suppliers"
+              href="/dashboard/suppliers"
               className="font-body text-body-sm text-on-dark-muted hover:text-on-dark-surface transition-colors duration-state-change"
             >
               KYB Charter
