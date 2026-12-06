@@ -82,6 +82,10 @@ export class CmsService {
       });
     }
 
+    return cms;
+  }
+
+  async getLiveStats() {
     const [
       totalActiveSkus,
       verifiedSuppliersCount,
@@ -99,14 +103,11 @@ export class CmsService {
     ]);
 
     return {
-      ...cms,
-      liveStats: {
-        totalActiveSkus,
-        verifiedSuppliersCount,
-        openRfqsCount,
-        completedOrdersCount,
-        totalEscrowVolumeUsd: Number(escrowAgg?._sum?.escrowAmount || 0),
-      },
+      totalActiveSkus,
+      verifiedSuppliersCount,
+      openRfqsCount,
+      completedOrdersCount,
+      totalEscrowVolumeUsd: Number(escrowAgg?._sum?.escrowAmount || 0),
     };
   }
 

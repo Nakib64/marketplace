@@ -225,10 +225,10 @@ export function BuyerRfqsDashboardView() {
                     <span className="font-label text-label-lg">Compare Quotes Matrix ↗</span>
                   </Link>
                   <Link
-                    href={`/rfqs/${rfq.slug}`}
+                    href={`/dashboard/open-rfqs/${rfq.slug}`}
                     className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-surface-elevated px-4 py-2.5 font-label text-label-md text-on-surface hover:border-outline-strong transition-colors duration-state-change"
                   >
-                    Public Brief
+                    Tender Brief
                   </Link>
                 </div>
               </article>

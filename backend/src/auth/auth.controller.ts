@@ -99,6 +99,7 @@ export class AuthController {
 
     return {
       message: 'Token refreshed successfully',
+      user: result.user,
       accessToken: result.accessToken,
       refreshToken: result.refreshToken,
     };

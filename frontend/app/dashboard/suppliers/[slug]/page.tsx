@@ -10,11 +10,12 @@ export async function generateMetadata({
   const { slug } = await params;
   return {
     title: `${slug.replace(/-/g, ' ')} — Verified Supplier | ${BRAND.name}`,
-    description: 'View KYB-verified supplier showroom details, production capacity, and on-time metrics.',
+    description:
+      'View KYB-verified supplier showroom details, production capacity, and on-time metrics.',
   };
 }
 
-export default async function SupplierStorefrontPage({
+export default async function DashboardSupplierStorefrontPage({
   params,
 }: {
   params: Promise<{ slug: string }>;

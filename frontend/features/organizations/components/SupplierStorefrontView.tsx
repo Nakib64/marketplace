@@ -39,7 +39,7 @@ export function SupplierStorefrontView({ slug }: { slug: string }) {
           Supplier Showroom Not Found
         </h1>
         <Link
-          href="/suppliers"
+          href="/dashboard/suppliers"
           className="font-label text-label-lg text-primary underline underline-offset-4"
         >
           Back to Verified Suppliers
@@ -55,7 +55,7 @@ export function SupplierStorefrontView({ slug }: { slug: string }) {
         aria-label="Breadcrumb"
         className="max-w-[1360px] mx-auto px-5 lg:px-10 pt-8 pb-4 flex items-center gap-2 font-body text-body-sm text-on-surface-muted"
       >
-        <Link href="/suppliers" className="hover:text-on-surface">
+        <Link href="/dashboard/suppliers" className="hover:text-on-surface">
           Verified Suppliers
         </Link>
         <span>/</span>
@@ -153,7 +153,7 @@ export function SupplierStorefrontView({ slug }: { slug: string }) {
                 Invite to BOQ RFQ ↗
               </Link>
               <Link
-                href="/catalog"
+                href="/dashboard/catalog"
                 className="rounded-full border border-dark-outline text-on-dark-surface px-6 py-3 hover:border-on-dark-surface transition-colors duration-state-change font-label text-label-lg"
               >
                 Browse Catalog
@@ -209,7 +209,7 @@ export function SupplierStorefrontView({ slug }: { slug: string }) {
                   Procurement &amp; Settlement Rails
                 </h2>
               </div>
-              <Link href="/catalog" className="font-label text-label-md text-primary hover:underline">
+              <Link href="/dashboard/catalog" className="font-label text-label-md text-primary hover:underline">
                 View Catalog SKUs ↗
               </Link>
             </div>

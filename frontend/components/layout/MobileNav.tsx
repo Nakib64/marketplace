@@ -13,8 +13,8 @@ export const MobileNav: React.FC = () => {
 
   const navItems = [
     { href: '/', label: 'Home', icon: Home },
-    { href: '/collections', label: 'Collections', icon: LayoutGrid },
-    { href: '/rfqs', label: 'RFQs', icon: FileText },
+    { href: '/dashboard/collections', label: 'Collections', icon: LayoutGrid },
+    { href: '/dashboard/open-rfqs', label: 'RFQs', icon: FileText },
     { href: isAuthenticated ? '/dashboard/wallet' : '/escrow', label: 'Escrow', icon: ShieldCheck },
   ];
 

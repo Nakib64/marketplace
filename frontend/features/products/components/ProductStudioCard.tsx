@@ -37,7 +37,7 @@ export function ProductStudioCard({ product, onQuickInspect }: ProductStudioCard
   return (
     <article className="flex flex-col gap-3.5 group">
       <div className="relative aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
-        <Link href={`/catalog/${product.slug}`} className="block w-full h-full">
+        <Link href={`/dashboard/catalog/${product.slug}`} className="block w-full h-full">
           <Image
             src={imgUrl}
             alt={primaryImage?.altText || product.title}
@@ -88,7 +88,7 @@ export function ProductStudioCard({ product, onQuickInspect }: ProductStudioCard
         </div>
 
         <Link
-          href={`/catalog/${product.slug}`}
+          href={`/dashboard/catalog/${product.slug}`}
           className="hover:text-primary transition-colors duration-state-change"
         >
           <h2 className="font-title text-title-md text-on-surface line-clamp-2">{product.title}</h2>

@@ -30,7 +30,7 @@ export function BottomCTA() {
 
         <FadeReveal delay={0.08} className="flex flex-wrap items-center gap-4 shrink-0">
           <Link
-            href="/rfqs"
+            href="/dashboard/open-rfqs"
             className="rounded-full bg-primary text-on-primary px-7 py-3.5 hover:bg-primary-hover transition-colors duration-state-change"
           >
             <span className="font-label text-label-lg">Explore Open RFQs ↗</span>

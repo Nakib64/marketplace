@@ -217,7 +217,7 @@ export function OpenRfqsDirectoryView() {
                         )}
                       </div>
                       <Link
-                        href={`/rfqs/${rfq.slug}`}
+                        href={`/dashboard/open-rfqs/${rfq.slug}`}
                         className="hover:text-primary transition-colors duration-state-change"
                       >
                         <h2 className="font-headline text-headline-sm text-on-surface">
@@ -256,7 +256,7 @@ export function OpenRfqsDirectoryView() {
                         </span>
                       </div>
                       <Link
-                        href={`/rfqs/${rfq.slug}`}
+                        href={`/dashboard/open-rfqs/${rfq.slug}`}
                         className="rounded-full bg-dark-surface text-on-dark-surface px-5 py-2.5 hover:bg-primary transition-colors duration-state-change font-label text-label-md"
                       >
                         Inspect BOQ ↗

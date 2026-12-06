@@ -43,7 +43,6 @@ export interface HomepageCmsData {
   clientCtaText: string;
   talentCtaTitle: string;
   talentCtaText: string;
-  liveStats?: HomepageLiveStats;
 }
 
 export function useHomepageCms() {
@@ -55,5 +54,17 @@ export function useHomepageCms() {
     },
     staleTime: 1000 * 60 * 5,
     refetchOnWindowFocus: false,
+  });
+}
+
+export function useCmsLiveStats(enabled = true) {
+  return useQuery<HomepageLiveStats>({
+    queryKey: ['homepage-live-stats'],
+    queryFn: async () => {
+      const { data } = await apiClient.get<HomepageLiveStats>('/cms/stats');
+      return data;
+    },
+    enabled,
+    staleTime: 1000 * 60,
   });
 }

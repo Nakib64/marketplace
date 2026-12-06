@@ -1,9 +1,7 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { Public } from '../../auth/decorators/public.decorator.js';
 import { CategoriesService } from '../services/categories.service.js';
 import { SkillsService } from '../services/skills.service.js';
 
-@Public()
 @Controller()
 export class PublicCategoriesController {
   constructor(

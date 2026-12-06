@@ -3,7 +3,6 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator.js';
-import { Public } from '../../auth/decorators/public.decorator.js';
 import { ACCESS_TOKEN_COOKIE } from '../../auth/utils/cookie.util.js';
 import { CurrentOrg } from '../../organizations/decorators/org-roles.decorator.js';
 import { OrgMemberGuard } from '../../organizations/guards/org-member.guard.js';
@@ -19,13 +18,11 @@ export class RfqsController {
     private readonly configService: ConfigService,
   ) {}
 
-  @Public()
   @Get()
   search(@Query() query: SearchRfqsDto) {
     return this.rfqsService.searchPublicRfqs(query);
   }
 
-  @Public()
   @Get(':slugOrId')
   async getDetail(@Param('slugOrId') slugOrId: string, @Req() req: Request) {
     const cookieToken = req.cookies?.[ACCESS_TOKEN_COOKIE];

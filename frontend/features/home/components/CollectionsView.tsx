@@ -212,7 +212,7 @@ export function CollectionsView() {
 
             <div className="pt-4 border-t border-outline flex flex-col gap-2.5">
               <Link
-                href="/catalog"
+                href="/dashboard/catalog"
                 className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-md hover:bg-primary-hover transition-colors"
               >
                 Open Full Catalog ↗
@@ -304,7 +304,7 @@ export function CollectionsView() {
                     <article key={col.id} className="flex flex-col gap-3.5 group">
                       <div className="relative aspect-[4/5] w-full bg-surface-secondary overflow-hidden">
                         <Link
-                          href={`/catalog?category=${encodeURIComponent(col.slug)}`}
+                          href={`/dashboard/catalog?category=${encodeURIComponent(col.slug)}`}
                           className="block w-full h-full"
                         >
                           <Image
@@ -322,7 +322,7 @@ export function CollectionsView() {
 
                         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-within:opacity-100 transition-all duration-150">
                           <Link
-                            href={`/catalog?category=${encodeURIComponent(col.slug)}`}
+                            href={`/dashboard/catalog?category=${encodeURIComponent(col.slug)}`}
                             className="px-3 py-1.5 rounded-full bg-surface-elevated border border-outline-strong font-label text-label-md text-on-surface hover:border-on-surface cursor-pointer"
                           >
                             Browse SKUs
@@ -347,7 +347,7 @@ export function CollectionsView() {
                         </div>
 
                         <Link
-                          href={`/catalog?category=${encodeURIComponent(col.slug)}`}
+                          href={`/dashboard/catalog?category=${encodeURIComponent(col.slug)}`}
                           className="hover:text-primary transition-colors duration-state-change"
                         >
                           <h2 className="font-title text-title-md text-on-surface line-clamp-2">

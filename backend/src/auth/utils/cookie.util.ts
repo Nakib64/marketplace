@@ -10,17 +10,25 @@ export const ACCESS_TOKEN_MAX_AGE = 24 * 60 * 60 * 1000;
 // 7 days in milliseconds
 export const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
-export function getCookieOptions(maxAgeMs: number): CookieOptions {
-  const isProduction =
-    process.env.NODE_ENV === 'production' ||
+function shouldUseSecureCookies(): boolean {
+  if (process.env.COOKIE_SECURE === 'true') return true;
+  if (process.env.COOKIE_SECURE === 'false') return false;
+  const frontendUrl = (process.env.FRONTEND_URL || '').toLowerCase();
+  return (
+    frontendUrl.startsWith('https://') ||
     Boolean(process.env.RAILWAY_ENVIRONMENT) ||
-    Boolean(process.env.RAILWAY_STATIC_URL);
+    Boolean(process.env.RAILWAY_STATIC_URL)
+  );
+}
+
+export function getCookieOptions(maxAgeMs: number): CookieOptions {
+  const secure = shouldUseSecureCookies();
   const cookieDomain = process.env.COOKIE_DOMAIN || undefined;
 
   return {
     httpOnly: true,
-    secure: isProduction,
-    sameSite: cookieDomain ? 'lax' : isProduction ? 'none' : 'lax',
+    secure,
+    sameSite: cookieDomain ? 'lax' : secure ? 'none' : 'lax',
     domain: cookieDomain,
     maxAge: maxAgeMs,
     path: '/',
@@ -28,16 +36,13 @@ export function getCookieOptions(maxAgeMs: number): CookieOptions {
 }
 
 export function getClearCookieOptions(): CookieOptions {
-  const isProduction =
-    process.env.NODE_ENV === 'production' ||
-    Boolean(process.env.RAILWAY_ENVIRONMENT) ||
-    Boolean(process.env.RAILWAY_STATIC_URL);
+  const secure = shouldUseSecureCookies();
   const cookieDomain = process.env.COOKIE_DOMAIN || undefined;
 
   return {
     httpOnly: true,
-    secure: isProduction,
-    sameSite: cookieDomain ? 'lax' : isProduction ? 'none' : 'lax',
+    secure,
+    sameSite: cookieDomain ? 'lax' : secure ? 'none' : 'lax',
     domain: cookieDomain,
     path: '/',
   };

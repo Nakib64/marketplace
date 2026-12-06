@@ -28,15 +28,11 @@ function decodeJwtUserType(token: string): string | undefined {
 
 /**
  * Explicit allowlist of public HTTP API routes that do not require an access token.
- * Every other route is wrapped and protected before reaching any Nest controller.
+ * All catalog, supplier, RFQ, order, review, wallet, and workspace data require authentication.
  */
 export function isPublicApiEndpoint(method: string, path: string): boolean {
   const upperMethod = method.toUpperCase();
   if (upperMethod === 'OPTIONS') return true;
-
-  if (path.startsWith('/uploads/') && !path.startsWith('/uploads/kyb') && !path.startsWith('/uploads/chat')) {
-    return upperMethod === 'GET' || upperMethod === 'HEAD';
-  }
 
   if (upperMethod === 'GET' && (path === '/' || path === '/health')) return true;
 
@@ -70,28 +66,9 @@ export function isPublicApiEndpoint(method: string, path: string): boolean {
     return true;
   }
 
-  if (upperMethod !== 'GET') return false;
-
-  const exactPublicGets = new Set([
-    '/categories',
-    '/skills',
-    '/cms/homepage',
-    '/subscriptions/plans',
-    '/products',
-    '/suppliers',
-    '/users/freelancers',
-    '/rfqs',
-    '/jobs',
-  ]);
-  if (exactPublicGets.has(path)) return true;
-
-  if (/^\/products\/[^/]+$/.test(path)) return true;
-  if (/^\/suppliers\/[^/]+$/.test(path)) return true;
-  if (/^\/users\/freelancers\/[^/]+$/.test(path)) return true;
-  if (/^\/reviews\/user\/[^/]+$/.test(path)) return true;
-  if (/^\/reviews\/organization\/[^/]+$/.test(path)) return true;
-  if (/^\/rfqs\/[^/]+$/.test(path)) return true;
-  if (/^\/jobs\/[^/]+$/.test(path) && path !== '/jobs/my-jobs') return true;
+  if (upperMethod === 'GET' && path === '/cms/homepage') {
+    return true;
+  }
 
   return false;
 }
@@ -118,8 +95,11 @@ export class AuthMiddleware implements NestMiddleware {
       ? authHeader.slice(7).trim()
       : undefined;
 
-    const token = cookieToken || bearerToken;
-    if (!token) {
+    const candidates = [cookieToken, bearerToken].filter(
+      (value, idx, arr): value is string => Boolean(value) && arr.indexOf(value) === idx,
+    );
+
+    if (candidates.length === 0) {
       throw new UnauthorizedException('Authentication token required to access private API.');
     }
 
@@ -129,20 +109,28 @@ export class AuthMiddleware implements NestMiddleware {
     const adminAccessSecret =
       this.configService.get<string>('JWT_ADMIN_ACCESS_SECRET') || userAccessSecret;
 
-    const tokenUserType = decodeJwtUserType(token);
-    if (isAdminRoute && tokenUserType !== 'ADMIN') {
+    for (const token of candidates) {
+      const tokenUserType = decodeJwtUserType(token);
+      if (isAdminRoute && tokenUserType !== 'ADMIN') {
+        continue;
+      }
+
+      const secret =
+        isAdminRoute || tokenUserType === 'ADMIN' ? adminAccessSecret : userAccessSecret;
+
+      try {
+        const verified = await this.jwtService.verifyAsync(token, { secret });
+        (req as any).verifiedRawToken = token;
+        (req as any).verifiedTokenPayload = verified;
+        return next();
+      } catch {
+        // Fall through to next candidate token (e.g. fresh Bearer token when cookie is stale)
+      }
+    }
+
+    if (isAdminRoute) {
       throw new UnauthorizedException('Staff authentication token required.');
     }
-
-    const secret =
-      isAdminRoute || tokenUserType === 'ADMIN' ? adminAccessSecret : userAccessSecret;
-
-    try {
-      const verified = await this.jwtService.verifyAsync(token, { secret });
-      (req as any).verifiedTokenPayload = verified;
-      return next();
-    } catch {
-      throw new UnauthorizedException('Invalid or expired authentication token.');
-    }
+    throw new UnauthorizedException('Invalid or expired authentication token.');
   }
 }

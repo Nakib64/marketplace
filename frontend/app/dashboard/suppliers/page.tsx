@@ -3,10 +3,11 @@ import { SuppliersDirectoryView } from '@/features/organizations/components/Supp
 import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: `Verified Suppliers & Manufacturers | ${BRAND.name}`,
-  description: 'Browse KYB-verified industrial manufacturers, textile mills, and B2B exporters.',
+  title: `KYB Audited Suppliers & Mills | ${BRAND.name}`,
+  description:
+    'Browse KYB-verified global factories and wholesale mills inspected for trade license, tax ID, and on-time USD delivery.',
 };
 
-export default function SuppliersDirectoryPage() {
+export default function DashboardSuppliersPage() {
   return <SuppliersDirectoryView />;
 }

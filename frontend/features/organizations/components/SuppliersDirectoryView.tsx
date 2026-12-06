@@ -89,7 +89,7 @@ export function SuppliersDirectoryView() {
           <section className="max-w-[1360px] mx-auto px-5 lg:px-10 py-10 border-b border-outline">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <Link
-                href={`/suppliers/${featured.slug}`}
+                href={`/dashboard/suppliers/${featured.slug}`}
                 className="lg:col-span-7 relative block aspect-[16/9] bg-surface-secondary overflow-hidden group"
               >
                 <Image
@@ -141,7 +141,7 @@ export function SuppliersDirectoryView() {
                   </div>
                 </div>
                 <Link
-                  href={`/suppliers/${featured.slug}`}
+                  href={`/dashboard/suppliers/${featured.slug}`}
                   className="self-start rounded-full bg-dark-surface text-on-dark-surface px-6 py-3 font-label text-label-lg hover:bg-primary transition-colors duration-state-change"
                 >
                   Open Mill Showroom ↗
@@ -234,7 +234,7 @@ export function SuppliersDirectoryView() {
             {(directoryList.length ? directoryList : suppliers).map((s) => (
               <article key={s.id} className="flex flex-col gap-4 group">
                 <Link
-                  href={`/suppliers/${s.slug}`}
+                  href={`/dashboard/suppliers/${s.slug}`}
                   className="relative block aspect-[16/10] w-full bg-surface-secondary overflow-hidden"
                 >
                   <Image
@@ -256,7 +256,7 @@ export function SuppliersDirectoryView() {
                     </span>
                   </div>
                   <Link
-                    href={`/suppliers/${s.slug}`}
+                    href={`/dashboard/suppliers/${s.slug}`}
                     className="hover:text-primary transition-colors duration-state-change"
                   >
                     <h3 className="font-headline text-headline-sm text-on-surface">

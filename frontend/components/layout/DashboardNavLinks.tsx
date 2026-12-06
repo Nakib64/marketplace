@@ -29,33 +29,35 @@ export const DashboardNavLinks: React.FC<DashboardNavLinksProps> = ({
   onItemClick,
 }) => {
   const isBuyer = role === 'CLIENT' || role === 'BUYER';
+  const isSupplier = role === 'FREELANCER' || role === 'SUPPLIER' || role === 'BOTH';
+  const showBuyer = isBuyer || role === 'BOTH';
 
   const mainNavItems = [
     {
-      label: isBuyer ? 'RFQs' : 'Dashboard',
-      href: isBuyer ? '/dashboard/rfqs' : '/dashboard',
+      label: showBuyer ? 'RFQs' : 'Dashboard',
+      href: showBuyer ? '/dashboard/rfqs' : '/dashboard',
       icon: LayoutDashboard,
-      active: isBuyer
+      active: showBuyer
         ? pathname.startsWith('/dashboard/rfqs') && pathname !== '/dashboard/rfqs/new'
         : pathname === '/dashboard',
     },
     {
       label: 'Catalog',
-      href: isBuyer ? '/catalog' : '/dashboard/catalog',
+      href: '/dashboard/catalog',
       icon: Package,
-      active: isBuyer ? pathname.startsWith('/catalog') : pathname.startsWith('/dashboard/catalog'),
+      active: pathname.startsWith('/dashboard/catalog'),
     },
     {
-      label: isBuyer ? 'Post BOQ RFQ' : 'Open RFQs',
-      href: isBuyer ? '/dashboard/rfqs/new' : '/rfqs',
-      icon: isBuyer ? PlusCircle : Briefcase,
-      active: isBuyer ? pathname === '/dashboard/rfqs/new' : pathname.startsWith('/rfqs'),
+      label: showBuyer ? 'Post BOQ RFQ' : 'Open RFQs',
+      href: showBuyer ? '/dashboard/rfqs/new' : '/dashboard/open-rfqs',
+      icon: showBuyer ? PlusCircle : Briefcase,
+      active: showBuyer ? pathname === '/dashboard/rfqs/new' : pathname.startsWith('/dashboard/open-rfqs'),
     },
     {
       label: 'Suppliers',
-      href: '/suppliers',
+      href: '/dashboard/suppliers',
       icon: Users,
-      active: pathname.startsWith('/suppliers'),
+      active: pathname.startsWith('/dashboard/suppliers'),
     },
     {
       label: 'Orders',
@@ -63,13 +65,23 @@ export const DashboardNavLinks: React.FC<DashboardNavLinksProps> = ({
       icon: FileCheck2,
       active: pathname.startsWith('/dashboard/orders') || pathname.startsWith('/dashboard/contracts'),
     },
-    ...(isBuyer
+    ...(showBuyer
       ? [
           {
             label: 'Approvals',
             href: '/dashboard/approvals',
             icon: UserCheck,
             active: pathname.startsWith('/dashboard/approvals'),
+          },
+        ]
+      : []),
+    ...(isSupplier
+      ? [
+          {
+            label: 'My SKUs',
+            href: '/dashboard/catalog/manage',
+            icon: Package,
+            active: pathname.startsWith('/dashboard/catalog/manage'),
           },
         ]
       : []),

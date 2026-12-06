@@ -81,10 +81,17 @@ apiClient.interceptors.response.use(
         );
         const newAccessToken = refreshRes.data?.accessToken;
         const newRefreshToken = refreshRes.data?.refreshToken;
+        const refreshedUser = refreshRes.data?.user;
         if (newAccessToken) {
           useAuthStore.getState().setAccessToken(newAccessToken);
           if (newRefreshToken) {
             useAuthStore.setState({ refreshToken: newRefreshToken });
+          }
+          if (refreshedUser?.id) {
+            useAuthStore.getState().syncSessionUser(refreshedUser, {
+              accessToken: newAccessToken,
+              refreshToken: newRefreshToken,
+            });
           }
           if (originalRequest.headers) {
             originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;

@@ -10,11 +10,12 @@ export async function generateMetadata({
   const { slug } = await params;
   return {
     title: `${slug.replace(/-/g, ' ')} — BOQ Tender | ${BRAND.name}`,
-    description: 'Inspect multi-line Bill of Quantities specs, ask clarifications, and submit an itemized Proforma Quote.',
+    description:
+      'Inspect multi-line Bill of Quantities specs, ask clarifications, and submit an itemized Proforma Quote.',
   };
 }
 
-export default async function RfqDetailPage({
+export default async function DashboardOpenRfqDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;

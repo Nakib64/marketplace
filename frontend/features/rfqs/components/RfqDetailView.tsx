@@ -30,7 +30,7 @@ export function RfqDetailView({ slug }: { slug: string }) {
     return (
       <div className="max-w-4xl mx-auto px-6 py-24 text-center space-y-4">
         <h1 className="font-headline text-headline-md text-on-surface">RFQ Tender Not Found</h1>
-        <Link href="/rfqs" className="font-label text-label-lg text-primary underline">
+        <Link href="/dashboard/open-rfqs" className="font-label text-label-lg text-primary underline">
           Back to Open RFQs
         </Link>
       </div>
@@ -46,7 +46,7 @@ export function RfqDetailView({ slug }: { slug: string }) {
         aria-label="Breadcrumb"
         className="max-w-[1360px] mx-auto px-5 lg:px-10 pt-8 pb-4 flex items-center gap-2 font-body text-body-sm text-on-surface-muted"
       >
-        <Link href="/rfqs" className="hover:text-on-surface">
+        <Link href="/dashboard/open-rfqs" className="hover:text-on-surface">
           Open BOQ Tenders
         </Link>
         <span>/</span>

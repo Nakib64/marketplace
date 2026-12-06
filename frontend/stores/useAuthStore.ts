@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { resolveAccountType, type OrgMembershipSummary, type User } from '@/types/user';
+import { resolveAccountTypeFromSession } from '@/lib/auth/decodeTokenClaims';
+import { resolveAccountType, type AccountType, type OrgMembershipSummary, type User } from '@/types/user';
 
 interface AuthState {
   user: User | null;
@@ -9,9 +10,11 @@ interface AuthState {
   activeOrgId: string | null;
   isAuthenticated: boolean;
   setAuth: (user: User, accessToken?: string, refreshToken?: string) => void;
+  syncSessionUser: (user: User, tokens?: { accessToken?: string; refreshToken?: string }) => void;
   setAccessToken: (accessToken: string) => void;
   setActiveOrgId: (orgId: string | null) => void;
   updateUser: (partial: Partial<User>) => void;
+  getAccountType: () => AccountType;
   getActiveMembership: () => OrgMembershipSummary | null;
   isKybVerified: () => boolean;
   canApproveOrder: (amount: number) => boolean;
@@ -28,30 +31,93 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
 
       setAuth: (user, accessToken, refreshToken) => {
+        const nextAccess = accessToken ?? get().accessToken ?? null;
+        const nextRefresh = refreshToken ?? get().refreshToken ?? null;
+        const accountType = resolveAccountTypeFromSession({
+          accessToken: nextAccess,
+          refreshToken: nextRefresh,
+          user,
+        });
         const normalizedUser: User = {
           ...user,
-          accountType: resolveAccountType(user),
+          accountType,
         };
         set({
           user: normalizedUser,
-          accessToken: accessToken || null,
-          refreshToken: refreshToken || null,
+          accessToken: nextAccess,
+          refreshToken: nextRefresh,
           activeOrgId:
             user.activeOrganizationId || user.memberships?.[0]?.organizationId || null,
           isAuthenticated: true,
         });
       },
 
+      syncSessionUser: (user, tokens) =>
+        set((state) => {
+          const nextAccess = tokens?.accessToken ?? state.accessToken ?? null;
+          const nextRefresh = tokens?.refreshToken ?? state.refreshToken ?? null;
+          const mergedUser: User = {
+            ...(state.user || ({} as User)),
+            ...user,
+          };
+          mergedUser.accountType = resolveAccountTypeFromSession({
+            accessToken: nextAccess,
+            refreshToken: nextRefresh,
+            user: mergedUser,
+          });
+          return {
+            user: mergedUser,
+            accessToken: nextAccess,
+            refreshToken: nextRefresh,
+            activeOrgId:
+              mergedUser.activeOrganizationId ||
+              state.activeOrgId ||
+              mergedUser.memberships?.[0]?.organizationId ||
+              null,
+            isAuthenticated: true,
+          };
+        }),
+
       setAccessToken: (accessToken) => set({ accessToken }),
       setActiveOrgId: (activeOrgId) => set({ activeOrgId }),
 
       updateUser: (partial) =>
         set((state) => {
-          if (!state.user) return { user: null };
+          if (!state.user) {
+            if (!partial.id || !partial.email) return { user: null };
+            const hydrated = partial as User;
+            return {
+              user: {
+                ...hydrated,
+                accountType: resolveAccountTypeFromSession({
+                  accessToken: state.accessToken,
+                  refreshToken: state.refreshToken,
+                  user: hydrated,
+                }),
+              },
+              activeOrgId:
+                hydrated.activeOrganizationId ||
+                hydrated.memberships?.[0]?.organizationId ||
+                null,
+              isAuthenticated: true,
+            };
+          }
           const nextUser = { ...state.user, ...partial };
           nextUser.accountType = resolveAccountType(nextUser);
-          return { user: nextUser };
+          return {
+            user: nextUser,
+            activeOrgId:
+              nextUser.activeOrganizationId ||
+              state.activeOrgId ||
+              nextUser.memberships?.[0]?.organizationId ||
+              null,
+          };
         }),
+
+      getAccountType: () => {
+        const { accessToken, refreshToken, user } = get();
+        return resolveAccountTypeFromSession({ accessToken, refreshToken, user });
+      },
 
       getActiveMembership: () => {
         const { user, activeOrgId } = get();

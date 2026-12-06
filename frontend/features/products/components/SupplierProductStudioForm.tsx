@@ -76,7 +76,7 @@ export function SupplierProductStudioForm() {
         queryClient.invalidateQueries({ queryKey: ['products'] }),
       ]);
       toast.success('Studio SKU published to the marketplace catalog.');
-      router.push('/dashboard/catalog');
+      router.push('/dashboard/catalog/manage');
     } catch {
       toast.error('Could not save product SKU. Check price tiers, unique SKU code, and organization role.');
     } finally {
@@ -88,7 +88,7 @@ export function SupplierProductStudioForm() {
     <form onSubmit={handleSubmit} className="max-w-[1040px] mx-auto flex flex-col gap-6 pb-16">
       <div className="flex flex-col gap-3 pb-6 border-b border-outline">
         <Link
-          href="/dashboard/catalog"
+          href="/dashboard/catalog/manage"
           className="inline-flex items-center gap-1.5 text-on-surface-muted hover:text-on-surface w-fit"
         >
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
@@ -260,7 +260,7 @@ export function SupplierProductStudioForm() {
       </div>
 
       <div className="flex justify-end gap-3 pt-2">
-        <Button type="button" variant="outline" onClick={() => router.push('/dashboard/catalog')}>
+        <Button type="button" variant="outline" onClick={() => router.push('/dashboard/catalog/manage')}>
           Cancel
         </Button>
         <Button type="submit" isLoading={submitting}>

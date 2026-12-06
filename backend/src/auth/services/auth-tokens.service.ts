@@ -166,7 +166,19 @@ export class AuthTokensService {
 
     // Automatic token rotation with new salt
     const tokens = await this.generateTokens(user);
-    const accountType = resolveAccountType(user.role, payload.orgType);
+    let decodedAccess: Record<string, any> | null = null;
+    try {
+      const part = tokens.accessToken?.split('.')[1];
+      if (part) {
+        decodedAccess = JSON.parse(Buffer.from(part, 'base64url').toString('utf8'));
+      }
+    } catch {
+      decodedAccess = null;
+    }
+    const accountType = resolveAccountType(
+      user.role,
+      decodedAccess?.orgType || decodedAccess?.accountType || payload.orgType,
+    );
 
     return {
       ...tokens,
@@ -176,7 +188,7 @@ export class AuthTokensService {
         role: user.role,
         accountType,
         isEmailVerified: user.isEmailVerified,
-        activeOrganizationId: user.activeOrganizationId ?? null,
+        activeOrganizationId: decodedAccess?.activeOrgId ?? user.activeOrganizationId ?? null,
       },
     };
   }

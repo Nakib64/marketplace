@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RoleGuard } from '@/components/auth/RoleGuard';
 import { SupplierProductStudioForm } from '@/features/products/components/SupplierProductStudioForm';
 import { BRAND } from '@/lib/brand';
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function DashboardNewCatalogSkuPage() {
-  return <SupplierProductStudioForm />;
+  return (
+    <RoleGuard allowedAccountTypes={['SUPPLIER', 'BOTH']} fallbackRedirect="/dashboard/catalog">
+      <SupplierProductStudioForm />
+    </RoleGuard>
+  );
 }

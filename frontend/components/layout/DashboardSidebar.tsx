@@ -6,15 +6,17 @@ import { usePathname, useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { authApi } from '@/features/auth/api/authApi';
+import { resolveAccountTypeFromSession } from '@/lib/auth/decodeTokenClaims';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useRfqCartStore } from '@/stores/useRfqCartStore';
 import { BrandThemeLogo } from '@/components/ui/BrandThemeLogo';
 import { BRAND } from '@/lib/brand';
-import { resolveAccountType } from '@/types/user';
+import type { AccountType } from '@/types/user';
 
 interface DashboardSidebarProps {
   isOpen: boolean;
   onClose: () => void;
+  initialAccountType?: AccountType | null;
 }
 
 interface SidebarNavItem {
@@ -26,10 +28,14 @@ interface SidebarNavItem {
 
 const emptySubscribe = () => () => {};
 
-export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onClose }) => {
+export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
+  isOpen,
+  onClose,
+  initialAccountType = null,
+}) => {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, logout } = useAuthStore();
+  const { user, accessToken, refreshToken, logout } = useAuthStore();
   const openBasket = useRfqCartStore((s) => s.setOpen);
   const storeBasketCount = useRfqCartStore((s) => s.items.length);
   const hydratedBasketCount = useSyncExternalStore(
@@ -39,18 +45,36 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onCl
   );
   const basketCount = hydratedBasketCount === 0 ? 0 : storeBasketCount;
 
-  const isBuyer = resolveAccountType(user) === 'BUYER';
+  // Authoritative accountType comes directly from access/refresh JWT claims
+  const accountType = resolveAccountTypeFromSession({
+    accessToken,
+    refreshToken,
+    tokenAccountType: initialAccountType,
+    user,
+  });
+
+  const showBuyerLinks = accountType === 'BUYER' || accountType === 'BOTH';
+  const showSupplierLinks = accountType === 'SUPPLIER' || accountType === 'BOTH';
+
   const displayName =
     user?.clientProfile?.companyName ||
     user?.name ||
     user?.email?.split('@')[0] ||
     'Procurement Desk';
-  const initials = displayName
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p.charAt(0).toUpperCase())
-    .join('') || 'MR';
+  const initials =
+    displayName
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((p) => p.charAt(0).toUpperCase())
+      .join('') || 'MR';
   const isVerified = user?.isEmailVerified;
+
+  const accountBadgeLabel =
+    accountType === 'BOTH'
+      ? 'Buyer & Supplier'
+      : accountType === 'SUPPLIER'
+        ? 'Verified Supplier'
+        : 'Corporate Buyer';
 
   const handleLogout = async () => {
     try {
@@ -64,38 +88,135 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onCl
     }
   };
 
-  const workspaceItems: SidebarNavItem[] = isBuyer
-    ? [
-        { label: 'Overview', href: '/dashboard', iconName: 'dashboard', active: pathname === '/dashboard' },
-        { label: 'RFQs', href: '/dashboard/rfqs', iconName: 'request_quote', active: pathname.startsWith('/dashboard/rfqs') },
-        { label: 'Approvals', href: '/dashboard/approvals', iconName: 'approval_delegation', active: pathname.startsWith('/dashboard/approvals') },
-        { label: 'Orders', href: '/dashboard/orders', iconName: 'receipt_long', active: pathname.startsWith('/dashboard/orders') || pathname.startsWith('/dashboard/contracts') },
-        { label: 'Catalog', href: '/catalog', iconName: 'inventory_2', active: pathname.startsWith('/catalog') },
-        { label: 'Suppliers', href: '/suppliers', iconName: 'factory', active: pathname.startsWith('/suppliers') },
-        { label: 'Messages', href: '/dashboard/messages', iconName: 'chat_bubble', active: pathname.startsWith('/dashboard/messages') },
-        { label: 'Disputes', href: '/dashboard/disputes', iconName: 'gavel', active: pathname.startsWith('/dashboard/disputes') },
-      ]
-    : [
-        { label: 'Overview', href: '/dashboard', iconName: 'dashboard', active: pathname === '/dashboard' },
-        { label: 'Catalog', href: '/dashboard/catalog', iconName: 'inventory_2', active: pathname.startsWith('/dashboard/catalog') },
-        { label: 'Open RFQs', href: '/rfqs', iconName: 'request_quote', active: pathname.startsWith('/rfqs') },
-        { label: 'Orders', href: '/dashboard/orders', iconName: 'receipt_long', active: pathname.startsWith('/dashboard/orders') || pathname.startsWith('/dashboard/contracts') },
-        { label: 'Suppliers', href: '/suppliers', iconName: 'factory', active: pathname.startsWith('/suppliers') },
-        { label: 'Messages', href: '/dashboard/messages', iconName: 'chat_bubble', active: pathname.startsWith('/dashboard/messages') },
-        { label: 'Disputes', href: '/dashboard/disputes', iconName: 'gavel', active: pathname.startsWith('/dashboard/disputes') },
-      ];
+  const isCatalogBrowseActive =
+    pathname === '/dashboard/catalog' ||
+    (pathname.startsWith('/dashboard/catalog/') &&
+      !pathname.startsWith('/dashboard/catalog/manage') &&
+      !pathname.startsWith('/dashboard/catalog/new'));
+
+  const workspaceItems: SidebarNavItem[] = [
+    {
+      label: 'Overview',
+      href: '/dashboard',
+      iconName: 'dashboard',
+      active: pathname === '/dashboard',
+    },
+    ...(showBuyerLinks
+      ? [
+          {
+            label: 'My RFQs',
+            href: '/dashboard/rfqs',
+            iconName: 'request_quote',
+            active: pathname.startsWith('/dashboard/rfqs'),
+          },
+          {
+            label: 'Approvals',
+            href: '/dashboard/approvals',
+            iconName: 'approval_delegation',
+            active: pathname.startsWith('/dashboard/approvals'),
+          },
+        ]
+      : []),
+    ...(showSupplierLinks
+      ? [
+          {
+            label: 'My SKUs',
+            href: '/dashboard/catalog/manage',
+            iconName: 'sell',
+            active:
+              pathname.startsWith('/dashboard/catalog/manage') ||
+              pathname.startsWith('/dashboard/catalog/new'),
+          },
+          {
+            label: 'Open RFQs',
+            href: '/dashboard/open-rfqs',
+            iconName: 'gavel',
+            active: pathname.startsWith('/dashboard/open-rfqs'),
+          },
+        ]
+      : []),
+    {
+      label: 'Catalog',
+      href: '/dashboard/catalog',
+      iconName: 'inventory_2',
+      active: isCatalogBrowseActive,
+    },
+    {
+      label: 'Collections',
+      href: '/dashboard/collections',
+      iconName: 'category',
+      active: pathname.startsWith('/dashboard/collections'),
+    },
+    {
+      label: 'Suppliers',
+      href: '/dashboard/suppliers',
+      iconName: 'factory',
+      active: pathname.startsWith('/dashboard/suppliers'),
+    },
+    {
+      label: 'Orders',
+      href: '/dashboard/orders',
+      iconName: 'receipt_long',
+      active: pathname.startsWith('/dashboard/orders') || pathname.startsWith('/dashboard/contracts'),
+    },
+    {
+      label: 'Messages',
+      href: '/dashboard/messages',
+      iconName: 'chat_bubble',
+      active: pathname.startsWith('/dashboard/messages'),
+    },
+    {
+      label: 'Disputes',
+      href: '/dashboard/disputes',
+      iconName: 'shield_locked',
+      active: pathname.startsWith('/dashboard/disputes'),
+    },
+  ];
 
   const paymentsItems: SidebarNavItem[] = [
-    { label: 'Wallet', href: '/dashboard/wallet', iconName: 'account_balance_wallet', active: pathname.startsWith('/dashboard/wallet') },
-    { label: 'Transactions', href: '/dashboard/transactions', iconName: 'account_balance', active: pathname.startsWith('/dashboard/transactions') },
+    {
+      label: 'Wallet',
+      href: '/dashboard/wallet',
+      iconName: 'account_balance_wallet',
+      active: pathname.startsWith('/dashboard/wallet'),
+    },
+    {
+      label: 'Transactions',
+      href: '/dashboard/transactions',
+      iconName: 'account_balance',
+      active: pathname.startsWith('/dashboard/transactions'),
+    },
   ];
 
   const accountItems: SidebarNavItem[] = [
-    { label: 'Organization & KYB', href: '/dashboard/settings/organization', iconName: 'corporate_fare', active: pathname === '/dashboard/settings/organization' || pathname === '/dashboard/settings' },
-    { label: 'Team & Limits', href: '/dashboard/settings/team', iconName: 'group', active: pathname.startsWith('/dashboard/settings/team') },
-    { label: 'Bank Accounts', href: '/dashboard/settings/bank-accounts', iconName: 'credit_card', active: pathname.startsWith('/dashboard/settings/bank-accounts') },
-    ...(isBuyer
-      ? [{ label: 'Company Billing', href: '/dashboard/settings/billing', iconName: 'receipt', active: pathname.startsWith('/dashboard/settings/billing') }]
+    {
+      label: 'Organization & KYB',
+      href: '/dashboard/settings/organization',
+      iconName: 'corporate_fare',
+      active:
+        pathname === '/dashboard/settings/organization' || pathname === '/dashboard/settings',
+    },
+    {
+      label: 'Team & Limits',
+      href: '/dashboard/settings/team',
+      iconName: 'group',
+      active: pathname.startsWith('/dashboard/settings/team'),
+    },
+    {
+      label: 'Bank Accounts',
+      href: '/dashboard/settings/bank-accounts',
+      iconName: 'credit_card',
+      active: pathname.startsWith('/dashboard/settings/bank-accounts'),
+    },
+    ...(showBuyerLinks
+      ? [
+          {
+            label: 'Company Billing',
+            href: '/dashboard/settings/billing',
+            iconName: 'receipt',
+            active: pathname.startsWith('/dashboard/settings/billing'),
+          },
+        ]
       : []),
   ];
 
@@ -127,15 +248,15 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onCl
         </div>
 
         <nav aria-label="Workspace Navigation" className="flex flex-col gap-5 px-3">
-          {/* Section 1: Workspace */}
           <div className="flex flex-col gap-1">
             <span
               className={cn(
-                'font-label text-label-sm uppercase text-on-surface-muted px-3 py-1 whitespace-nowrap',
+                'font-label text-label-sm uppercase text-on-surface-muted px-3 py-1 whitespace-nowrap flex items-center justify-between',
                 mobileDrawer ? 'opacity-100' : 'opacity-0 group-hover/sidebar:opacity-100'
               )}
             >
-              Workspace
+              <span>Workspace</span>
+              <span className="text-[10px] text-primary">{accountType}</span>
             </span>
             {workspaceItems.map((item) => (
               <Link
@@ -165,7 +286,6 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onCl
             ))}
           </div>
 
-          {/* Section 2: Payments & Activity */}
           <div className="flex flex-col gap-1 pt-3 border-t border-outline">
             <span
               className={cn(
@@ -201,40 +321,41 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onCl
                 </span>
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                onClose?.();
-                openBasket(true);
-              }}
-              title="RFQ Basket"
-              className="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap text-left w-full cursor-pointer transition-colors duration-state-change"
-            >
-              <span className="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">
-                shopping_bag
-              </span>
-              <span
-                className={cn(
-                  'font-label text-label-lg flex-1 truncate',
-                  mobileDrawer ? 'opacity-100' : 'opacity-0 group-hover/sidebar:opacity-100'
-                )}
+            {showBuyerLinks && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose?.();
+                  openBasket(true);
+                }}
+                title="RFQ Basket"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-secondary whitespace-nowrap text-left w-full cursor-pointer transition-colors duration-state-change"
               >
-                RFQ Basket
-              </span>
-              {basketCount > 0 && (
+                <span className="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">
+                  shopping_bag
+                </span>
                 <span
                   className={cn(
-                    'px-1.5 py-0.5 rounded-full bg-coral text-on-coral tabular-nums font-label text-label-md',
+                    'font-label text-label-lg flex-1 truncate',
                     mobileDrawer ? 'opacity-100' : 'opacity-0 group-hover/sidebar:opacity-100'
                   )}
                 >
-                  {basketCount}
+                  RFQ Basket
                 </span>
-              )}
-            </button>
+                {basketCount > 0 && (
+                  <span
+                    className={cn(
+                      'px-1.5 py-0.5 rounded-full bg-coral text-on-coral tabular-nums font-label text-label-md',
+                      mobileDrawer ? 'opacity-100' : 'opacity-0 group-hover/sidebar:opacity-100'
+                    )}
+                  >
+                    {basketCount}
+                  </span>
+                )}
+              </button>
+            )}
           </div>
 
-          {/* Section 3: Account */}
           <div className="flex flex-col gap-1 pt-3 border-t border-outline">
             <span
               className={cn(
@@ -274,7 +395,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onCl
         </nav>
       </div>
 
-      {/* Bottom Org / KYB Card & Sign Out */}
+      {/* Bottom Org / Token Role Card & Sign Out */}
       <div className="p-3 border-t border-outline flex flex-col gap-2">
         <div className="flex items-center gap-3 px-2 py-2 rounded-sm bg-surface-secondary whitespace-nowrap">
           <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
@@ -297,7 +418,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isOpen, onCl
               >
                 {isVerified ? 'verified' : 'schedule'}
               </span>
-              {isVerified ? 'KYB Verified' : 'Verify Account'}
+              {accountBadgeLabel}
             </span>
           </div>
         </div>
